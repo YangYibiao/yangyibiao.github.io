@@ -176,7 +176,7 @@ for (cur = list, prev = NULL;
 
 <div style="display:flex;align-items:flex-start;gap:20px;" class="split-rule">
 
-<div style="flex:1.25;font-size:0.55em;">
+<div style="flex:1.25;font-size:0.64em;">
 
 <div class="col-label">代码</div>
 
