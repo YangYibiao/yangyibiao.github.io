@@ -93,7 +93,7 @@ presentation:
 
 <div style="display:flex;align-items:flex-start;gap:24px;" class="split-rule">
 
-<div style="flex:1;font-size:0.62em;line-height:1.65;">
+<div style="flex:1;font-size:0.66em;line-height:1.65;">
 
 <div class="col-label">要点</div>
 
@@ -108,7 +108,7 @@ presentation:
 
 </div>
 
-<div style="flex:1.15;font-size:0.58em;">
+<div style="flex:1.15;font-size:0.64em;">
 
 <div class="col-label">代码</div>
 
