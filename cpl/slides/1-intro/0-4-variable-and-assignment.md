@@ -351,7 +351,8 @@ int main(void) {
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div style="flex:1.15;font-size:0.55em;">
+<style>#c4change pre code{max-height:none!important;overflow:visible!important;}</style>
+<div id="c4change" style="flex:1.15;font-size:0.66em;">
 
 ```C{.line-numbers}
 /* change.c: 找零计算 */
@@ -390,8 +391,6 @@ int main(void) {
 </div>
 
 </div>
-
-整数运算会了, 最后看字符:
 
 ---
 
