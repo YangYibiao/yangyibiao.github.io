@@ -888,6 +888,10 @@ calc: calc.o stack.o token.o
 
 ==任务==: 把 RPN 计算器拆成 `calc.c` / `stack.c` / `token.c` + 各自的 `.h` + `Makefile`; `code/` 中已备好 TODO 框架, 补全各函数后构建.
 
+<div style="margin:6px 0;padding:5px 9px;background:#f2f4f0;border-left:3px solid #93a1a1;border-radius:4px;font-size:0.38em;line-height:1.3;padding:4px 8px;">
+<b>按检查点推进:</b> ① <code>stack.c</code>/<code>stack.h</code> 能单独编译 → ② <code>token.c</code>/<code>token.h</code> 能读记号 → ③ <code>calc.c</code> + Makefile 联调通过。不要一开始同时改三份文件。
+</div>
+
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
 <div style="flex:1.15;min-width:0;font-size:0.62em;">
