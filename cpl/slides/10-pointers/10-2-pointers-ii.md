@@ -131,7 +131,7 @@ swap(&x, &y);              /* 这次 x、y 真的交换 */
 
 <div class="swapdemo-code" style="flex:1.05;font-size:0.72em;">
 
-<style>.swapdemo-code pre code{max-height:none!important;font-size:13.5px;line-height:1.03;}</style>
+<style>.swapdemo-code pre code{max-height:none!important;font-size:15px;line-height:1.03;}</style>
 
 <div class="col-label">代码</div>
 
@@ -687,7 +687,7 @@ void print_array(const int *a, int n)
 
 <div class="const-code" style="flex:1.1;font-size:0.58em;">
 
-<style>.const-code pre code{max-height:none!important;font-size:13.5px;line-height:1.05;}</style>
+<style>.const-code pre code{max-height:none!important;font-size:14.5px;line-height:1.05;}</style>
 
 <div class="col-label">完整代码 · const-demo.c</div>
 
