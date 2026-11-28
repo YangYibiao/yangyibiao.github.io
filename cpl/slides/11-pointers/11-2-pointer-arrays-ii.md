@@ -173,6 +173,71 @@ while (*p != 0)     /* 第一个 0 */
 </div>
 
 ---
+<!-- slide data-notes="" -->##### 使用指针作为数组名
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.45;text-align:left;">
+
+<div style="flex:1.05;">
+
+<div class="col-label">指针也能取下标</div>
+
+<style>.parray-code pre code{font-size:14px;line-height:1.25;}</style>
+
+<div class="parray-code">
+
+```C{.line-numbers}
+#include <stdio.h>
+#define N 10
+
+int main(void)
+{
+    int a[N] = {11, 34, 82, 7, 64, 98, 47, 18, 79, 20};
+    int *p = a, sum = 0;
+
+    for (int i = 0; i < N; i++)
+        sum += p[i];       /* p[i] 等价于 *(p + i) */
+    printf("sum = %d", sum);
+    return 0;
+}
+```
+
+</div>
+
+<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+`p` 指向数组首元素后, `p[i]` 与 `a[i]` 一样使用; 编译器把 `p[i]` 视为 `*(p + i)`.
+</div>
+
+</div>
+
+<div style="flex:0.95;">
+
+<div class="col-label">两种写法对照</div>
+
+<table style="width:100%;font-size:0.92em;border-collapse:collapse;">
+<tr style="color:#586e75;">
+<th style="text-align:left;padding:2px 4px;border-bottom:1px solid #d6d6c8;">写法</th>
+<th style="text-align:left;padding:2px 4px;border-bottom:1px solid #d6d6c8;">等价于</th>
+<th style="text-align:left;padding:2px 4px;border-bottom:1px solid #d6d6c8;">说明</th>
+</tr>
+<tr><td style="padding:2px 4px;"><code>a[i]</code></td><td style="padding:2px 4px;"><code>*(a + i)</code></td><td style="padding:2px 4px;">数组名当指针</td></tr>
+<tr><td style="padding:2px 4px;"><code>p[i]</code></td><td style="padding:2px 4px;"><code>*(p + i)</code></td><td style="padding:2px 4px;">指针当数组名</td></tr>
+</table>
+
+<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+`p` 必须指向足够的元素; 这里 `p` 指向 `a[0]`, 所以 `p[0]..p[N-1]` 都合法.
+</div>
+
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+接下来: 用任务巩固“数组名 ↔ 指针”的双向等价，再进入数组参数与二维数组.
+</div>
+
+</div>
+
+</div>
+
+---
 <!-- slide data-notes="" -->##### 任务: 数组名与指针
 
 ---
@@ -247,7 +312,7 @@ int main(void)
     printf("i=%d: a[%d]=%d, *(a+%d)=%d\n",
            i, i, a[i], i, *(a + i));
 
-  printf("sum = %d\n", sum);
+  printf("sum = %d\\n", sum);
   printf("a = %p, &a[0] = %p\n",
          (void *)a, (void *)&a[0]);
   printf("a + 1 = %p, &a[1] = %p\n",
@@ -669,65 +734,66 @@ largest = find_largest(&b[5], 10);
 </div>
 
 ---
-<!-- slide data-notes="" -->##### 使用指针作为数组名
+<!-- slide data-notes="" -->##### 补充: 数组形参的 sizeof
 
 ---
 
+<div style="max-width:1200px;margin:0 auto;">
+
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.45;text-align:left;">
 
-<div style="flex:1.05;">
+<div style="flex:1.1;">
 
-<div class="col-label">指针也能取下标</div>
+<div class="col-label">代码节选 · multidim-type-size.c</div>
 
-<style>.parray-code pre code{font-size:14px;line-height:1.25;}</style>
+<style>.param-size-code pre code{font-size:14.5px;line-height:1.25;}</style>
 
-<div class="parray-code">
+<div class="param-size-code">
 
 ```C{.line-numbers}
-#include <stdio.h>
-#define N 10
+int find_largest(int a[], int n)
+{
+    int max = a[0];
+    printf("sizeof(a) = %zu\n", sizeof(a));  /* 8: 形参是指针 */
+    for (int i = 1; i < n; i++)
+        if (a[i] > max)
+            max = a[i];
+    return max;
+}
 
 int main(void)
 {
-    int a[N] = {11, 34, 82, 7, 64, 98, 47, 18, 79, 20};
-    int *p = a, sum = 0;
-
-    for (int i = 0; i < N; i++)
-        sum += p[i];       /* p[i] 等价于 *(p + i) */
-    printf("sum = %d
-", sum);
+    int b[10] = {0};
+    printf("sizeof(b) = %zu\n", sizeof(b));  /* 40: 数组本身 */
+    find_largest(b, 10);
     return 0;
 }
 ```
 
 </div>
 
-<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-`p` 指向数组首元素后, `p[i]` 与 `a[i]` 一样使用; 编译器把 `p[i]` 视为 `*(p + i)`.
+<div style="margin-top:8px;">
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/multidim-type-size.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.95em;text-decoration:none;">⚡ 在 VS Code 中打开 multidim-type-size.c (完整代码)</a>
 </div>
 
 </div>
 
-<div style="flex:0.95;">
+<div style="flex:0.9;font-size:0.78em;line-height:1.5;">
 
-<div class="col-label">两种写法对照</div>
+<div class="col-label">运行结果</div>
 
-<table style="width:100%;font-size:0.92em;border-collapse:collapse;">
-<tr style="color:#586e75;">
-<th style="text-align:left;padding:2px 4px;border-bottom:1px solid #d6d6c8;">写法</th>
-<th style="text-align:left;padding:2px 4px;border-bottom:1px solid #d6d6c8;">等价于</th>
-<th style="text-align:left;padding:2px 4px;border-bottom:1px solid #d6d6c8;">说明</th>
-</tr>
-<tr><td style="padding:2px 4px;"><code>a[i]</code></td><td style="padding:2px 4px;"><code>*(a + i)</code></td><td style="padding:2px 4px;">数组名当指针</td></tr>
-<tr><td style="padding:2px 4px;"><code>p[i]</code></td><td style="padding:2px 4px;"><code>*(p + i)</code></td><td style="padding:2px 4px;">指针当数组名</td></tr>
-</table>
-
-<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-`p` 必须指向足够的元素; 这里 `p` 指向 `a[0]`, 所以 `p[0]..p[N-1]` 都合法.
-</div>
+```text
+sizeof(b) = 40
+sizeof(a) = 8
+```
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
-接下来: 指针也可以指向多维数组的元素——下一节看二维数组的<strong>元素</strong>、<strong>行</strong>、<strong>列</strong>.
+- `b` 是数组, `sizeof(b) = 40`.
+- 形参 `int a[]` 会调整为 `int *`; `sizeof(a) = 8`.
+- 编译器可能警告 `-Wsizeof-array-argument`; 这里故意保留, 用来看清“数组形参不是数组”.
+- `sizeof` 不会把 main 里的数组转成指针; 但形参已经是指针.
+</div>
+
 </div>
 
 </div>
@@ -1121,73 +1187,6 @@ a + 1        = 基址 + 16 字节
 - `a[1]` 与 `&a[1][0]` 地址相同, 但 `sizeof` 不同: 前者是数组 (16), 后者是指针 (8).
 - `a + 1` 跳一行; `&a[0][0] + 1` 跳一个 int.
 - 数组形参的 `sizeof` 见下一页.
-</div>
-
-</div>
-
-</div>
-
-</div>
-
----
-<!-- slide data-notes="" -->##### 补充: 数组形参的 sizeof
-
----
-
-<div style="max-width:1200px;margin:0 auto;">
-
-<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.45;text-align:left;">
-
-<div style="flex:1.1;">
-
-<div class="col-label">代码节选 · multidim-type-size.c</div>
-
-<style>.param-size-code pre code{font-size:14.5px;line-height:1.25;}</style>
-
-<div class="param-size-code">
-
-```C{.line-numbers}
-int find_largest(int a[], int n)
-{
-    int max = a[0];
-    printf("sizeof(a) = %zu\n", sizeof(a));  /* 8: 形参是指针 */
-    for (int i = 1; i < n; i++)
-        if (a[i] > max)
-            max = a[i];
-    return max;
-}
-
-int main(void)
-{
-    int b[10] = {0};
-    printf("sizeof(b) = %zu\n", sizeof(b));  /* 40: 数组本身 */
-    find_largest(b, 10);
-    return 0;
-}
-```
-
-</div>
-
-<div style="margin-top:8px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/multidim-type-size.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.95em;text-decoration:none;">⚡ 在 VS Code 中打开 multidim-type-size.c (完整代码)</a>
-</div>
-
-</div>
-
-<div style="flex:0.9;font-size:0.78em;line-height:1.5;">
-
-<div class="col-label">运行结果</div>
-
-```text
-sizeof(b) = 40
-sizeof(a) = 8
-```
-
-<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
-- `b` 是数组, `sizeof(b) = 40`.
-- 形参 `int a[]` 会调整为 `int *`; `sizeof(a) = 8`.
-- 编译器可能警告 `-Wsizeof-array-argument`; 这里故意保留, 用来看清“数组形参不是数组”.
-- `sizeof` 不会把 main 里的数组转成指针; 但形参已经是指针.
 </div>
 
 </div>
