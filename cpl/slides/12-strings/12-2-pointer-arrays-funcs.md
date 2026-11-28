@@ -103,7 +103,7 @@ presentation:
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div style="flex:1.3;font-size:0.5em;">
+<div style="flex:1.3;font-size:0.62em;">
 
 ```C{.line-numbers}
 void skip_spaces(char *p)
@@ -126,7 +126,7 @@ int main(void)
 
 </div>
 
-<div style="flex:1;font-size:0.6em;">
+<div style="flex:1;font-size:0.66em;">
 
 函数参数按值传递. 调用 `skip_spaces(p)` 时, p 的值被复制给形参.
 
@@ -150,7 +150,7 @@ int main(void)
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div style="flex:1.3;font-size:0.5em;">
+<div style="flex:1.3;font-size:0.62em;">
 
 ```C{.line-numbers}
 void skip_spaces(char **p)
@@ -172,7 +172,7 @@ int main(void)
 
 </div>
 
-<div style="flex:1;font-size:0.6em;">
+<div style="flex:1;font-size:0.66em;">
 
 `char **p` 表示 p 指向一个 `char *` 变量.
 
@@ -197,7 +197,7 @@ int main(void)
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div style="flex:1.4;font-size:0.55em;">
+<div style="flex:1.4;font-size:0.62em;">
 
 ```
 ls
@@ -214,7 +214,7 @@ int main(int argc, char *argv[])
 
 </div>
 
-<div style="flex:1;font-size:0.6em;">
+<div style="flex:1;font-size:0.64em;">
 
 运行程序时, 经常需要提供一些信息.
 
@@ -337,7 +337,7 @@ double y = (*f)(x);   /* 等价于 f(x) */
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div style="flex:1.4;font-size:0.55em;">
+<div style="flex:1.4;font-size:0.62em;">
 
 ```C
 void qsort(void *base, size_t nmemb, size_t size,
@@ -346,7 +346,7 @@ void qsort(void *base, size_t nmemb, size_t size,
 
 </div>
 
-<div style="flex:1;font-size:0.6em;">
+<div style="flex:1;font-size:0.64em;">
 
 C 库中一些功能强大的函数要求把函数指针作为参数.
 
@@ -474,7 +474,7 @@ ops[1](i);   /* 调用 g(i) */
 
 <div style="display:flex;align-items:flex-start;gap:24px;" class="split-rule">
 
-<div class="small-code" style="flex:1.4;min-width:0;font-size:0.55em;">
+<div class="small-code" style="flex:1.4;min-width:0;font-size:0.62em;">
 
 <div class="col-label">代码</div>
 
@@ -484,8 +484,9 @@ ops[1](i);   /* 调用 g(i) */
 #include <stdio.h>
 #include <math.h>
 
-void tabulate(double (*f)(double), double a,
-              double b, double step)
+void tabulate(double (*f)(double),
+              double a, double b,
+              double step)
 {
   int n = (int)((b - a) / step + 0.5);
   printf("     x       f(x)\n");
