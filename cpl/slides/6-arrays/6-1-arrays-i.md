@@ -1148,7 +1148,7 @@ int main(void)
 
 ---
 
-<!-- slide data-notes="" -->##### 现场挑战: 回文数
+<!-- slide data-notes="" -->##### 现场挑战: 回文数（数组版）
 
 ---
 
@@ -1170,6 +1170,10 @@ int main(void)
 
 <span class="blue">:fa-lightbulb-o:</span> 方向提示: 先想清楚"第 i 位"和"倒数第 i 位"在数组里的下标关系
 
+<div style="margin:8px 0 0;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.62em;line-height:1.5;">
+<b>硬约束:</b> 必须先把整数逐位存入数组，再用 <code>digits[i]</code> 与 <code>digits[len-1-i]</code> 比较；<b>不得用整数反转的旧解</b>。
+</div>
+
 ---
 
 
@@ -1177,7 +1181,7 @@ int main(void)
 <!-- slide data-notes="" -->
 
 
-##### 回文数: 先想清楚对称关系
+##### 回文数: 先想清楚数组的对称关系
 
 ---
 
@@ -1224,7 +1228,7 @@ int main(void)
 <!-- slide data-notes="" -->
 
 
-##### 现场挑战: 回文数 (参考代码)
+##### 现场挑战: 回文数（数组版）(参考代码)
 
 ---
 
