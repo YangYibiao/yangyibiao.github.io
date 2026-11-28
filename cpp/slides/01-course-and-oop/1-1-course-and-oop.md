@@ -88,6 +88,19 @@ presentation:
 
 ---
 
+<style>
+.reveal .slides section[data-h="2"] .flow-step,
+.reveal .slides section[data-h="3"] .flow-step {
+  font-size: 1rem !important;
+  line-height: 1.42 !important;
+}
+.reveal .slides section[data-h="2"] .flow-step strong,
+.reveal .slides section[data-h="3"] .flow-step strong {
+  font-size: 1.15rem !important;
+}
+</style>
+
+
 <div class="cols">
 
 <div class="col-55">
