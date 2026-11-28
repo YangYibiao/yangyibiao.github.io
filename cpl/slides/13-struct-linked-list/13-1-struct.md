@@ -998,23 +998,27 @@ Enter operation code: q
 
 <!-- slide data-notes="" -->
 
-##### 课堂编码
+##### 课堂编码: 零件数据库（struct 版）
 
 ---
 
-==现场演示==: 补全 `inventory.c` 的五个函数
+==现场演示==: 补全 `inventory.c`。零件必须存放在 `struct part inventory[MAX_PARTS]` 中；不得用多个并行数组替代。
 
 <div style="display:flex;align-items:flex-start;gap:28px;">
 
 <div style="flex:1.15;font-size:0.62em;">
 
-1. `find_part`: 按零件号查找, 返回数组下标; 找不到返回 -1.
+**必做**
 
+1. `find_part`: 按零件号查找, 返回数组下标; 找不到返回 -1.
 2. `insert`: 先判重、再判满, 然后读入 number、name、on_hand, `num_parts++`.
 
-3. `search`: 读零件号, 找到则打印名称与数量, 否则输出 `Part not found.`
+**进阶**
 
+3. `search`: 读零件号, 找到则打印名称与数量, 否则输出 `Part not found.`
 4. `update`: 读零件号与增减量, 找到则 `on_hand += change`, 否则输出 `Part not found.`
+
+**挑战**
 
 5. `print`: 打印表头, 再逐行打印每个零件的编号、名称、数量.
 
@@ -1032,7 +1036,7 @@ p
 q
 ```
 
-<span class="blue">:fa-lightbulb-o:</span> 提示: 插入前先调用 `find_part` 判重, 再检查 `num_parts == MAX_PARTS`.
+<span class="blue">:fa-lightbulb-o:</span> 先完成必做的两个函数; 进阶/挑战按时间选做。插入前先调用 `find_part` 判重, 再检查 `num_parts == MAX_PARTS`.
 
 <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/inventory.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 inventory.c</a>
 
@@ -1040,6 +1044,7 @@ q
 </div>
 
 ---
+
 
 <!-- slide data-notes="" -->
 
