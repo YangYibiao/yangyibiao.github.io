@@ -712,8 +712,8 @@ int pop(void)   { return *--top_ptr; }
 
 ==任务==: 打开 `task-stack.c`, 补全 `push` 和 `pop` 里的两条语句, 用 `*` 与 `++/--` 实现栈.
 
-- `push`: 用 `*top_ptr++` 把 `i` 存入当前空位, 再后移
-- `pop`: 用 `*--top_ptr` 先回退, 再返回该位置的值
+- `push`: 先判断 `top_ptr` 指向“下一个空位”还是栈顶, 再决定先存还是先移
+- `pop`: 先判断应该先移还是先取, 再写出对应表达式
 
 `main` 和栈满/栈空检查已给出; 运行应输出:
 
@@ -728,13 +728,13 @@ pop = 7
 
 <div style="flex:0.9;">
 
-==提示==: `*top_ptr++` 等价于 `*(top_ptr++)`; `*--top_ptr` 等价于 `*(--top_ptr)`.
+==提示==: 写完后比较 `*top_ptr++` 与 `*++top_ptr`, `*--top_ptr` 与 `*(--top_ptr)`; 哪一种符合你对 `top_ptr` 指向的判断?
 
-<div class="task-criteria" style="margin:8px 0 0;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<div style="margin:8px 0 0;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.6em;line-height:1.45;">
 <b>完成标准:</b>
-<div>· push 用 `*top_ptr++`, pop 用 `*--top_ptr`</div>
-<div>· 输出 `9`、`8`、`10`、`7`</div>
-<div>· 不破坏栈满/栈空检查</div>
+<div>· push/pop 必须用 <code>*</code> 与 <code>++/--</code> 组合, 不得用下标</div>
+<div>· 输出 <code>9</code>、<code>8</code>、<code>10</code>、<code>7</code></div>
+<div>· 能解释 <code>top_ptr</code> 指向哪里, 以及自增/自减发生的顺序</div>
 </div>
 
 <div style="margin-top:10px;">
