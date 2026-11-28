@@ -471,7 +471,7 @@ double d = 1.0 / 3.0;    /* 0.333333333333333   */
 
 <!-- slide data-notes="" -->
 
-##### IEEE 754: 符号 + 指数 + 尾数 (了解)
+##### IEEE 754: 符号、指数、尾数
 
 ---
 
@@ -479,7 +479,7 @@ double d = 1.0 / 3.0;    /* 0.333333333333333   */
 
 <div style="flex:1.05;">
 
-浮点数按 ==IEEE 754== 存: "二进制的科学计数法"——==符号 + 指数 + 尾数==
+浮点数按 ==IEEE 754== 存: “二进制的科学计数法”——==符号 + 指数 + 尾数==
 
 <div class="fullborder">
 
@@ -500,6 +500,31 @@ double d = 1.0 / 3.0;    /* 0.333333333333333   */
 
 <div style="flex:1.1;">
 
+<div style="padding:10px 12px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+<b>先记住结构:</b> 符号位决定正负; 指数位决定数量级; 尾数位决定有效数字.
+</div>
+
+<div style="margin-top:12px;padding:10px 12px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+这部分只要求“了解”: 能说出 float/double 各有多少位、为什么 0 附近更密即可.
+</div>
+
+</div>
+
+</div>
+
+---
+
+
+<!-- slide data-notes="" -->
+
+##### IEEE 754: 0.75 怎么存
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.84em;">
+
+<div style="flex:1.1;">
+
 ==例: 0.75 怎么存==
 
 1. 拆: ==0.75 = 0.11₂ = 1.1₂ × 2⁻¹==
@@ -510,6 +535,10 @@ double d = 1.0 / 3.0;    /* 0.333333333333333   */
 
 4. 验算: 指数 $126 - 127 = -1$, 尾数补回 1 得 $1.1_2$, 即 $1.1_2 \times 2^{-1} = 0.75$ ✓
 
+</div>
+
+<div style="flex:1;">
+
 ==特殊值 (选讲)==: 指数段==全 0 / 全 1== 保留——全 0 给 `±0` 与极小非规格化数, 全 1 给 `±∞` (尾数 0) 或 `NaN` (尾数非 0)
 
 <span class="blue">:fa-lightbulb-o:</span> 32 位只有 42.9 亿个图案, 约==一半的 float 挤在 -1 到 1 之间==——0 附近密, 越远越稀
@@ -518,7 +547,8 @@ double d = 1.0 / 3.0;    /* 0.333333333333333   */
 
 </div>
 
-存法看清了, 再算算 32 位能表示多少个数:
+---
+
 
 <!-- slide data-notes="" -->##### 42.9 亿个刻度 vs 无穷多的数
 
