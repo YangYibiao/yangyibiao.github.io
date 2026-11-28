@@ -247,20 +247,20 @@ presentation:
 ```cpp
 struct Point { int x, y; };
 
-void move(Point& p, int dx, int dy) {
-    p.x += dx;
-    p.y += dy;
+void move(Point *p, int dx, int dy) {
+    p->x += dx;
+    p->y += dy;
 }
 
 int main() {
     Point p{1, 2};
-    move(p, 3, 4);
-    std::cout << p.x << "," << p.y << "\n";
+    move(&p, 3, 4);
+    std::cout << p->x << "," << p->y << "\n";
 }
 ```
 
 <div class="xsmall muted mt1">
-若对“指针与数组”“结构体”不熟，请复习前置 C 课程；引用参数是 C++ 新增内容，下面示例会介绍。
+若对“指针与数组”“结构体”不熟，请复习前置 C 课程；纯 C 用指针传地址，C++ 引用参数将在后续介绍。
 </div>
 
 </div>
@@ -269,7 +269,7 @@ int main() {
 
 <div class="question">
 <span class="label">自检</span>
-`Point& p` 与 `Point p` 作为参数，调用时分别发生了什么？为什么修改 `p.x` 能影响实参？
+`Point *p` 与 `Point p` 作为参数，调用时分别发生了什么？为什么修改 `p->x` 能影响实参？
 </div>
 
 ---
