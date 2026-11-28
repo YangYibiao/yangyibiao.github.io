@@ -348,7 +348,7 @@ i=5: a[5]=12, *(a+5)=12
 
 <div style="display:flex;align-items:flex-start;gap:24px;" class="split-rule">
 
-<div style="flex:1.15;font-size:0.58em;">
+<div style="flex:1.15;font-size:0.64em;">
 
 <div class="col-label">代码</div>
 
@@ -1142,7 +1142,7 @@ a + 1        = 基址 + 16 字节
 
 <div class="col-label">代码节选 · multidim-type-size.c</div>
 
-<style>.param-size-code pre code{font-size:13.5px;line-height:1.25;}</style>
+<style>.param-size-code pre code{font-size:14.5px;line-height:1.25;}</style>
 
 <div class="param-size-code">
 
@@ -1326,22 +1326,19 @@ for (p = &a[0]; p < &a[ROWS]; p++)
 
 <div class="col-label">完整代码 · multidim-col.c</div>
 
-<style>.col-code pre code{font-size:13.5px;line-height:1.2;}</style>
+<style>.col-code pre code{font-size:14px;line-height:1.2;max-height:none!important;overflow:visible!important;}</style>
 
 <div class="col-code">
 
 ```C{.line-numbers}
 #include <stdio.h>
-
 #define ROWS 3
 #define COLS 4
 
 int main(void)
 {
     int a[ROWS][COLS] = {
-        {1, 2, 3, 4},
-        {5, 6, 7, 8},
-        {9, 10, 11, 12}
+        {1, 2, 3, 4}, {5, 6, 7, 8}, {9, 10, 11, 12}
     };
     int (*p)[COLS];
     int i = 2;
@@ -1351,12 +1348,11 @@ int main(void)
         printf("%d ", (*p)[i]);
     printf("\n");
 
-    for (p = &a[0]; p < &a[ROWS]; p++)
-        (*p)[i] = 0;
-
     printf("清零后第 %d 列: ", i);
-    for (p = &a[0]; p < &a[ROWS]; p++)
+    for (p = &a[0]; p < &a[ROWS]; p++) {
+        (*p)[i] = 0;
         printf("%d ", (*p)[i]);
+    }
     printf("\n");
     return 0;
 }
@@ -1399,7 +1395,7 @@ int main(void)
 
 <div class="col-label">完整代码 · matrix-param.c</div>
 
-<style>.matrix-code pre code{font-size:13.5px;line-height:1.2;}</style>
+<style>.matrix-code pre code{font-size:14.5px;line-height:1.2;}</style>
 
 <div class="matrix-code">
 
