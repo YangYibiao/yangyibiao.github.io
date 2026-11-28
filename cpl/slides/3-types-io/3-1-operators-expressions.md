@@ -283,34 +283,29 @@ int main(void) {
 <!-- slide data-notes="" -->
 
 
-##### 动手算一算
+##### 动手算一算 (1/2): 优先级与结合性
 
 ---
 
 <div style="font-size:0.86em;line-height:1.45;">
-
 先自己心算下面表达式的值——不用编译器, 想清楚:
-
 </div>
 
-<div id="p8q" class="fullborder">
+<div id="p8aq" class="fullborder">
 
 | 表达式 | 表达式 |
 | :-- | :-- |
-| 1. `10 + 20 % 7 * 3` | 5. `9 - 3 / 2 + 1` |
-| 2. `2 + 3 * 4 / 2 % 3` | 6. `-5 - -3` |
-| 3. `-10 / 3` | 7. `-5 + 6 * 4 % 5` |
-| 4. `(10 + 4) / (3 + 1)` | 8. `10 - 4 % 3` |
+| 1. `10 + 20 % 7 * 3` | 3. `-10 / 3` |
+| 2. `2 + 3 * 4 / 2 % 3` | 4. `(10 + 4) / (3 + 1)` |
 
 </div>
 
-<span class="blue">:fa-lightbulb-o:</span> 每题问自己两个问题: ==先算谁==? (优先级) 同级的==从左还是从右==? (结合性) 两个 `-` 挨着是什么意思? (一元负号)
+<span class="blue">:fa-lightbulb-o:</span> 每题问自己两个问题: ==先算谁==? (优先级) 同级的==从左还是从右==? (结合性)
 
 <details style="font-size:0.8em;margin-top:4px;">
-
 <summary style="cursor:pointer;color:#268bd2;">参考答案 (点击展开)</summary>
 
-<div id="p8a" class="fullborder">
+<div id="p8aa" class="fullborder">
 
 | 表达式 | 值 | 为什么 |
 | :-- | :-- | :-- |
@@ -318,23 +313,61 @@ int main(void) {
 | `2 + 3 * 4 / 2 % 3` | `2` | 长链同级, 全部左结合: ((3*4)/2)%3 = 0 |
 | `-10 / 3` | `-3` | 向零截断 (不是 -4!) |
 | `(10 + 4) / (3 + 1)` | `3` | 括号管顺序, 管不了截断: 14/4 |
+
+</div>
+</details>
+
+<style>#p8aq table,#p8aa table{margin:0.2rem auto}#p8aq table{width:86%}#p8aa table{width:97%}#p8aq td,#p8aa td,#p8aa th{padding:0.08rem 0.45rem;font-size:1.0rem;line-height:1.2}</style>
+
+---
+
+
+<!-- slide data-notes="" -->
+
+
+##### 动手算一算 (2/2): 负号与截断
+
+---
+
+<div style="font-size:0.86em;line-height:1.45;">
+继续手算——注意一元负号和整数除法:
+</div>
+
+<div id="p8bq" class="fullborder">
+
+| 表达式 | 表达式 |
+| :-- | :-- |
+| 5. `9 - 3 / 2 + 1` | 7. `-5 + 6 * 4 % 5` |
+| 6. `-5 - -3` | 8. `10 - 4 % 3` |
+
+</div>
+
+<span class="blue">:fa-lightbulb-o:</span> 先分清二元减号与一元负号；整数除法先截断，再参与加减。
+
+<details style="font-size:0.8em;margin-top:4px;">
+<summary style="cursor:pointer;color:#268bd2;">参考答案 (点击展开)</summary>
+
+<div id="p8ba" class="fullborder">
+
+| 表达式 | 值 | 为什么 |
+| :-- | :-- | :-- |
 | `9 - 3 / 2 + 1` | `9` | 先截断: 3/2 = 1, 再 9-1+1 |
 | `-5 - -3` | `-2` | (-5) - (-3); 第二个 `-` 是一元负号 |
 | `-5 + 6 * 4 % 5` | `-1` | 先 6*4%5 = 4, 再 -5+4 |
 | `10 - 4 % 3` | `9` | `%` 比 `-` 高 |
 
 </div>
-
 </details>
 
-<style>#p8q table,#p8a table{margin:0.2rem auto}#p8q table{width:86%}#p8a table{width:97%}#p8q td,#p8a td,#p8a th{padding:0.08rem 0.45rem;font-size:1.0rem;line-height:1.2}</style>
+<style>#p8bq table,#p8ba table{margin:0.2rem auto}#p8bq table{width:86%}#p8ba table{width:97%}#p8bq td,#p8ba td,#p8ba th{padding:0.08rem 0.45rem;font-size:1.0rem;line-height:1.2}</style>
 
 ---
+
 
 <!-- slide data-notes="" -->
 
 
-##### 位运算
+##### 位运算: 与、或、异或、取反
 
 ---
 
@@ -367,6 +400,28 @@ int main(void) {
 
 <div style="flex:1;font-size:0.8em;line-height:1.45;">
 
+<span class="blue">:fa-lightbulb-o:</span> 先判断参与运算的是“按位”还是“逻辑”运算符; 位运算得到的是整数。
+
+</div>
+
+</div>
+
+<style>#p9 table{table-layout:auto;width:92%}#p9 td,#p9 th{padding:0.12rem 0.5rem;font-size:1.05rem;line-height:1.25}#p9 th:first-child,#p9 td:first-child{white-space:nowrap}#p9 table{margin:0.3rem auto}</style>
+
+---
+
+
+<!-- slide data-notes="" -->
+
+
+##### 移位: 左移与右移
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:24px;">
+
+<div style="flex:1;font-size:0.8em;line-height:1.45;">
+
 ==移位==: `<<` 左移, `>>` 右移; 所有位整体挪动, 空出来的位置==补 0==
 
 <div id="p9b" class="fullborder">
@@ -381,17 +436,18 @@ int main(void) {
 
 - 左移 $n$ 位 = 乘 $2^n$; 右移 $n$ 位 = 整除 $2^n$ (对正数; 负数右移是实现定义的, 别依赖)
 
-- 用途举例: `n & 1` 判奇偶 (结果是 1 就是奇数); `n << 1` 是乘 2 的快捷写法
+- 用途举例: `n & 1` 判奇偶; `n << 1` 是乘 2 的快捷写法
 
-<span class="blue">:fa-lightbulb-o:</span> 了解即可——知道"位运算在动二进制"就够了, 后面复合赋值会用到它们的缩写
-
-</div>
+<span class="blue">:fa-lightbulb-o:</span> 了解即可——知道“位运算在动二进制”就够了, 后面复合赋值会用到它们的缩写
 
 </div>
 
-<style>#p9 table,#p9b table{table-layout:auto;width:92%}#p9 td,#p9 th,#p9b td,#p9b th{padding:0.12rem 0.5rem;font-size:1.05rem;line-height:1.25}#p9 th:first-child,#p9 td:first-child{white-space:nowrap}#p9 table{margin:0.3rem auto}#p9b table{margin:0.3rem auto}</style>
+</div>
+
+<style>#p9b table{table-layout:auto;width:92%}#p9b td,#p9b th{padding:0.12rem 0.5rem;font-size:1.05rem;line-height:1.25}#p9b table{margin:0.3rem auto}</style>
 
 ---
+
 
 <!-- slide data-notes="" -->##### 任务 3: 位运算实验 (选做)
 ---
