@@ -177,7 +177,7 @@ p -= 6;      /* p 指向 a[2] */
 </div>
 
 ---
-<!-- slide data-notes="" -->##### 指针算术: 地址值怎么变
+<!-- slide data-notes="" -->##### 指针 + 整数: 地址按元素大小缩放
 
 ---
 
@@ -188,7 +188,6 @@ p -= 6;      /* p 指向 a[2] */
 ==公式==:
 
 <div><code>(p + j)</code> 的值 = <code>p</code> 的值 + <code>j × sizeof(*p)</code></div>
-<div style="margin-top:6px;"><code>(p - j)</code> 的值 = <code>p</code> 的值 − <code>j × sizeof(*p)</code></div>
 
 <div style="margin-top:10px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
 依据: C 的指针算术以所指对象为单位, 编译器按 <code>sizeof(*p)</code> 缩放.<br>
@@ -207,7 +206,7 @@ p -= 6;      /* p 指向 a[2] */
 
 <div style="flex:1;font-size:0.7em;line-height:1.5;text-align:left;">
 
-<div class="col-label">+ 整数（假设 <code>int *p</code>）</div>
+<div class="col-label">例子（假设 <code>int *p</code>）</div>
 
 <table style="width:100%;font-size:0.92em;border-collapse:collapse;">
 <tr style="color:#586e75;">
@@ -219,7 +218,42 @@ p -= 6;      /* p 指向 a[2] */
 <tr><td style="padding:2px 4px;"><code>p + 3</code></td><td style="padding:2px 4px;">0x1014</td><td style="padding:2px 4px;"><code>a[5]</code></td></tr>
 </table>
 
-<div class="col-label" style="margin-top:12px;">− 整数（假设 <code>int *p</code>）</div>
+<div style="margin-top:12px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<code>p + 3</code> 不是“地址加 3 字节”，而是加 <code>3 × sizeof(int)</code>。先算元素步数，再换算成字节。
+</div>
+
+</div>
+
+</div>
+
+---
+
+
+<!-- slide data-notes="" -->##### 指针 - 整数: 同一规则反方向
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:24px;">
+
+<div style="flex:1;font-size:0.7em;line-height:1.6;text-align:left;">
+
+==公式==:
+
+<div><code>(p - j)</code> 的值 = <code>p</code> 的值 − <code>j × sizeof(*p)</code></div>
+
+<div style="margin-top:12px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+减法是加法的逆运算: 同样是先按元素个数移动，再按 <code>sizeof(*p)</code> 换算成字节。
+</div>
+
+<div style="margin-top:10px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+两个指针相减是同一原理的逆运算: <code>(p - q)</code> 的值 = (p 的值 − q 的值) / <code>sizeof(*p)</code>, 结果是元素个数——下一页.
+</div>
+
+</div>
+
+<div style="flex:1;font-size:0.7em;line-height:1.5;text-align:left;">
+
+<div class="col-label">例子（假设 <code>int *p</code>）</div>
 
 <table style="width:100%;font-size:0.92em;border-collapse:collapse;">
 <tr style="color:#586e75;">
@@ -231,15 +265,13 @@ p -= 6;      /* p 指向 a[2] */
 <tr><td style="padding:2px 4px;"><code>p - 3</code></td><td style="padding:2px 4px;">0x1014</td><td style="padding:2px 4px;"><code>a[5]</code></td></tr>
 </table>
 
-<div style="margin-top:12px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-两个指针相减是同一原理的逆运算: <code>(p - q)</code> 的值 = (p 的值 − q 的值) / <code>sizeof(*p)</code>, 结果是元素个数——下一页.
-</div>
-
 </div>
 
 </div>
 
 ---
+
+
 <!-- slide data-notes="" -->##### 两个指针相减
 
 ---

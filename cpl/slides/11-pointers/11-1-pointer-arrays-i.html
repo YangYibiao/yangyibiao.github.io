@@ -240,13 +240,12 @@ p <span class="token operator">-=</span> <span class="token number">6</span><spa
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="指针算术--地址值怎么变">指针算术: 地址值怎么变 </h5>
+</section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="指针---整数--地址按元素大小缩放">指针 + 整数: 地址按元素大小缩放 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div style="flex:1;font-size:0.7em;line-height:1.55;text-align:left;">
 <p><mark>公式</mark>:</p>
 <div><code>(p + j)</code> 的值 = <code>p</code> 的值 + <code>j × sizeof(*p)</code></div>
-<div style="margin-top:6px;"><code>(p - j)</code> 的值 = <code>p</code> 的值 − <code>j × sizeof(*p)</code></div>
 <div style="margin-top:10px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
 <p>依据: C 的指针算术以所指对象为单位, 编译器按 <code>sizeof(*p)</code> 缩放.<br><br> 不同指针类型的 <code>sizeof(*p)</code> 不同: <code>char *</code> 为 1、<code>int *</code> 为 4、<code>double *</code> 为 8 (常见平台), 所以 <code>p + 1</code> 分别增加 1/4/8 字节.</p>
 </div>
@@ -258,7 +257,7 @@ p <span class="token operator">-=</span> <span class="token number">6</span><spa
 </div>
 </div>
 <div style="flex:1;font-size:0.7em;line-height:1.5;text-align:left;">
-<div class="col-label">+ 整数（假设 <code>int *p</code>）</div>
+<div class="col-label">例子（假设 <code>int *p</code>）</div>
 <table style="width:100%;font-size:0.92em;border-collapse:collapse;">
 <tr style="color:#586e75;">
 <th style="text-align:left;padding:2px 4px;border-bottom:1px solid #d6d6c8;">表达式</th>
@@ -268,7 +267,27 @@ p <span class="token operator">-=</span> <span class="token number">6</span><spa
 <tr><td style="padding:2px 4px;"><code>p</code></td><td style="padding:2px 4px;">0x1008</td><td style="padding:2px 4px;"><code>a[2]</code></td></tr>
 <tr><td style="padding:2px 4px;"><code>p + 3</code></td><td style="padding:2px 4px;">0x1014</td><td style="padding:2px 4px;"><code>a[5]</code></td></tr>
 </table>
-<div class="col-label" style="margin-top:12px;">− 整数（假设 <code>int *p</code>）</div>
+<div style="margin-top:12px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<code>p + 3</code> 不是“地址加 3 字节”，而是加 <code>3 × sizeof(int)</code>。先算元素步数，再换算成字节。
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="指针---整数--同一规则反方向">指针 - 整数: 同一规则反方向 </h5>
+<hr>
+<div style="display:flex;align-items:flex-start;gap:24px;">
+<div style="flex:1;font-size:0.7em;line-height:1.6;text-align:left;">
+<p><mark>公式</mark>:</p>
+<div><code>(p - j)</code> 的值 = <code>p</code> 的值 − <code>j × sizeof(*p)</code></div>
+<div style="margin-top:12px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+<p>减法是加法的逆运算: 同样是先按元素个数移动，再按 <code>sizeof(*p)</code> 换算成字节。</p>
+</div>
+<div style="margin-top:10px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<p>两个指针相减是同一原理的逆运算: <code>(p - q)</code> 的值 = (p 的值 − q 的值) / <code>sizeof(*p)</code>, 结果是元素个数——下一页.</p>
+</div>
+</div>
+<div style="flex:1;font-size:0.7em;line-height:1.5;text-align:left;">
+<div class="col-label">例子（假设 <code>int *p</code>）</div>
 <table style="width:100%;font-size:0.92em;border-collapse:collapse;">
 <tr style="color:#586e75;">
 <th style="text-align:left;padding:2px 4px;border-bottom:1px solid #d6d6c8;">表达式</th>
@@ -278,13 +297,10 @@ p <span class="token operator">-=</span> <span class="token number">6</span><spa
 <tr><td style="padding:2px 4px;"><code>p</code></td><td style="padding:2px 4px;">0x1020</td><td style="padding:2px 4px;"><code>a[8]</code></td></tr>
 <tr><td style="padding:2px 4px;"><code>p - 3</code></td><td style="padding:2px 4px;">0x1014</td><td style="padding:2px 4px;"><code>a[5]</code></td></tr>
 </table>
-<div style="margin-top:12px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-<p>两个指针相减是同一原理的逆运算: <code>(p - q)</code> 的值 = (p 的值 − q 的值) / <code>sizeof(*p)</code>, 结果是元素个数——下一页.</p>
-</div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="两个指针相减">两个指针相减 </h5>
+</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="两个指针相减">两个指针相减 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.45;text-align:left;">
 <div style="flex:1.05;">
@@ -317,7 +333,7 @@ i <span class="token operator">=</span> q <span class="token operator">-</span> 
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="比较指针">比较指针 </h5>
+</section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="比较指针">比较指针 </h5>
 <hr>
 <p>关系运算符(<, <=, >, >=)和判等运算符(==, !=)进行指针比较.</p>
 <p>使用关系运算符仅对指向同一数组元素的指针有意义. 比较的结果取决于数组中两个元素的相对位置.</p>
@@ -361,7 +377,7 @@ p <span class="token operator">&gt;=</span> q<span class="token punctuation">;</
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="使用指针进行数组处理">使用指针进行数组处理 </h5>
+</section><section data-notes="" lineno="178" class="slide " data-source-line="178" data-h="9" data-v="0"><h5 id="使用指针进行数组处理">使用指针进行数组处理 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.6em;">
 <div style="flex:1.35;">
@@ -394,7 +410,7 @@ p <span class="token operator">&gt;=</span> q<span class="token punctuation">;</
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="178" class="slide " data-source-line="178" data-h="9" data-v="0"><h5 id="课堂编码--指针遍历数组">课堂编码: 指针遍历数组 </h5>
+</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="课堂编码--指针遍历数组">课堂编码: 指针遍历数组 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div style="flex:1.15;font-size:0.75em;">
@@ -426,7 +442,7 @@ p <span class="token operator">&gt;=</span> q<span class="token punctuation">;</
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="课堂编码参考--指针遍历数组">课堂编码参考: 指针遍历数组 </h5>
+</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="课堂编码参考--指针遍历数组">课堂编码参考: 指针遍历数组 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div class="findsummax-code" style="flex:1.1;font-size:0.58em;">
@@ -487,7 +503,7 @@ max <span class="token operator">=</span> <span class="token number">102</span><
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="结合---和----运算符">结合 * 和 ++ 运算符 </h5>
+</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="结合---和----运算符">结合 * 和 ++ 运算符 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div style="flex:1.2;font-size:0.6em;">
@@ -543,7 +559,7 @@ max <span class="token operator">=</span> <span class="token number">102</span><
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="结合---和-----现场演示">结合 * 和 ++: 现场演示 </h5>
+</section><section data-notes="" lineno="234" class="slide " data-source-line="234" data-h="13" data-v="0"><h5 id="结合---和-----现场演示">结合 * 和 ++: 现场演示 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.6em;line-height:1.45;text-align:left;">
 <div style="flex:1.15;">
@@ -612,7 +628,7 @@ a<span class="token punctuation">[</span><span class="token number">0</span><spa
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="234" class="slide " data-source-line="234" data-h="13" data-v="0"><h5 id="结合---和-----栈的应用">结合 * 和 ++: 栈的应用 </h5>
+</section><section data-notes="" lineno="248" class="slide " data-source-line="248" data-h="14" data-v="0"><h5 id="结合---和-----栈的应用">结合 * 和 ++: 栈的应用 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.62em;line-height:1.45;text-align:left;">
 <div style="flex:1;">
@@ -663,7 +679,7 @@ a<span class="token punctuation">[</span><span class="token number">0</span><spa
 </ul>
 </div>
 <hr>
-</section><section data-notes="" lineno="248" class="slide " data-source-line="248" data-h="14" data-v="0"><h5 id="课堂编码--补全栈的-push-pop">课堂编码: 补全栈的 push/pop </h5>
+</section><section data-notes="" lineno="262" class="slide " data-source-line="262" data-h="15" data-v="0"><h5 id="课堂编码--补全栈的-push-pop">课堂编码: 补全栈的 push/pop </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.4;text-align:left;">
 <div style="flex:1.1;">
@@ -698,7 +714,7 @@ pop <span class="token operator">=</span> <span class="token number">7</span></c
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="262" class="slide " data-source-line="262" data-h="15" data-v="0"><h5 id="栈的现场演示--stack-demo-c">栈的现场演示: stack-demo.c </h5>
+</section><section data-notes="" lineno="276" class="slide " data-source-line="276" data-h="16" data-v="0"><h5 id="栈的现场演示--stack-demo-c">栈的现场演示: stack-demo.c </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.6em;line-height:1.45;text-align:left;">
 <div style="flex:1.1;">
@@ -765,7 +781,7 @@ pop <span class="token operator">=</span> <span class="token number">7</span></c
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="276" class="slide " data-source-line="276" data-h="16" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
+</section><section data-notes="" lineno="290" class="slide " data-source-line="290" data-h="17" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
 <hr>
 <ol>
 <li><code>int a[5]; int *p = a;</code> 中 <code>p + 1</code> 表示什么？<code>p + 1</code> 的地址比 p 大多少字节？
@@ -778,7 +794,7 @@ pop <span class="token operator">=</span> <span class="token number">7</span></c
 </li>
 </ol>
 <hr>
-</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="17" data-v="0"><hr>
+</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="18" data-v="0"><hr>
 <div class="bottom20"></div>
 <hr class="width50 center">
 <h2 id="未完待续">未完待续 </h2>
