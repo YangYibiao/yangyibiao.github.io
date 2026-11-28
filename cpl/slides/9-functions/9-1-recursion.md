@@ -814,6 +814,9 @@ Segmentation fault (core dumped)
 
 <!-- slide data-notes="" -->##### 课堂编码 1: 递归求幂
 
+<div style="margin:4px 0;padding:5px 9px;background:#f2f4f0;border-left:3px solid #93a1a1;border-radius:4px;font-size:0.45em;line-height:1.3;padding:4px 8px;"><b>硬约束:</b> 函数体内不得出现 <code>for</code>/<code>while</code>；必须用递归完成。</div>
+
+
 ---
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
@@ -865,6 +868,9 @@ int power(int x, int n)
 
 <!-- slide data-notes="" -->##### 课堂编码 2: 递归求和
 
+<div style="margin:4px 0;padding:5px 9px;background:#f2f4f0;border-left:3px solid #93a1a1;border-radius:4px;font-size:0.45em;line-height:1.3;padding:4px 8px;"><b>硬约束:</b> 函数体内不得出现 <code>for</code>/<code>while</code>；必须用递归完成。</div>
+
+
 ---
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
@@ -915,6 +921,9 @@ int sum(int n)
 ---
 
 <!-- slide data-notes="" -->##### 课堂编码 3: 递归打印整数
+
+<div style="margin:4px 0;padding:5px 9px;background:#f2f4f0;border-left:3px solid #93a1a1;border-radius:4px;font-size:0.45em;line-height:1.3;padding:4px 8px;"><b>硬约束:</b> 函数体内不得出现 <code>for</code>/<code>while</code>；必须用递归完成。</div>
+
 
 ---
 
@@ -1035,6 +1044,9 @@ void print(int n)
 
 </div>
 <!-- slide data-notes="" -->##### 课堂编码 4: 递归打印二进制
+
+<div style="margin:4px 0;padding:5px 9px;background:#f2f4f0;border-left:3px solid #93a1a1;border-radius:4px;font-size:0.45em;line-height:1.3;padding:4px 8px;"><b>硬约束:</b> 函数体内不得出现 <code>for</code>/<code>while</code>；必须用递归完成。</div>
+
 
 ---
 
@@ -1160,6 +1172,9 @@ int main(void)
 
 ##### 课堂案例: 递归求最大值与判断回文
 
+<div style="margin:4px 0;padding:5px 9px;background:#f2f4f0;border-left:3px solid #93a1a1;border-radius:4px;font-size:0.45em;line-height:1.3;padding:4px 8px;"><b>硬约束:</b> 函数体内不得出现 <code>for</code>/<code>while</code>；必须用递归完成。</div>
+
+
 ---
 
 <div class="mcols two">
@@ -1241,6 +1256,9 @@ int is_pal(char s[], int l, int r)
 </div>
 <!-- slide data-notes="" -->##### 课堂案例: 二分查找
 
+<div style="margin:4px 0;padding:5px 9px;background:#f2f4f0;border-left:3px solid #93a1a1;border-radius:4px;font-size:0.45em;line-height:1.3;padding:4px 8px;"><b>硬约束:</b> 函数体内不得出现 <code>for</code>/<code>while</code>；必须用递归完成。</div>
+
+
 ---
 
 <div class="ct">课堂案例 6: 二分查找</div>
@@ -1294,6 +1312,9 @@ int bin_search(int a[], int low, int high, int key)
 <!-- slide data-notes="" -->
 
 ##### 课堂案例: 组合数与爬楼梯
+
+<div style="margin:4px 0;padding:5px 9px;background:#f2f4f0;border-left:3px solid #93a1a1;border-radius:4px;font-size:0.45em;line-height:1.3;padding:4px 8px;"><b>硬约束:</b> 函数体内不得出现 <code>for</code>/<code>while</code>；必须用递归完成。</div>
+
 
 ---
 
