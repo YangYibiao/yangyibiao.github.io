@@ -497,14 +497,16 @@ int main() {
 
 <!-- slide data-notes="" -->
 
-##### 辅助例子：用 C 的结构体与函数管理任务
+##### 辅助例子 (1/2): 结构体与 task_add
+
+---
 
 > 先用一个小的 <code>Task</code> 记录讲“数据与操作分离”；MiniBuild 的 <code>Target</code> 会把同样的思想用在构建目标上。
 
 ---
 
-<div class="code-pane code-xs">
-<div class="code-label"><span>C 风格 · 数据与操作分离</span><span class="tag">task.c</span></div>
+<div class="code-pane code-sm">
+<div class="code-label"><span>C 风格 · 数据结构与 task_add</span><span class="tag">task.c</span></div>
 
 ```c
 #include <stdio.h>
@@ -526,13 +528,40 @@ void task_add(struct Task tasks[], int *n, int id,
     tasks[*n].done = 0;
     (*n)++;
 }
+```
 
+</div>
+
+---
+
+
+<!-- slide data-notes="" -->
+
+##### 辅助例子 (2/2): 操作函数与调用
+
+---
+
+所有操作都必须显式传入 `struct Task *`；数据仍然暴露在结构体里。
+
+<div class="code-pane code-sm">
+<div class="code-label"><span>C 风格 · 操作函数与调用</span><span class="tag">task.c</span></div>
+
+```c
 void task_complete(struct Task *t) { t->done = 1; }
 
 void task_print(const struct Task *t) {
     printf("[%d] %s (p=%d) %s\n",
            t->id, t->title, t->priority,
            t->done ? "done" : "todo");
+}
+
+int main(void) {
+    struct Task tasks[10];
+    int n = 0;
+    task_add(tasks, &n, 1, "build", 2);
+    task_complete(&tasks[0]);
+    task_print(&tasks[0]);
+    return 0;
 }
 ```
 
