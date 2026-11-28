@@ -40,7 +40,7 @@
   font-size: 1.15rem !important;
 }
 </style>
-<style>pre[class*=language-]{overflow:hidden!important;scrollbar-width:none}pre[class*=language-]::-webkit-scrollbar{display:none}</style><style>/* inlined: ../css/cpp.css */
+<style>pre[class*=language-]{overflow:hidden!important;scrollbar-width:none}pre[class*=language-]::-webkit-scrollbar{display:none}</style><style>pre[class*=language-]{overflow:hidden!important;scrollbar-width:none}pre[class*=language-]::-webkit-scrollbar{display:none}</style><style>/* inlined: ../css/cpp.css */
 /* =========================================================
    高级程序设计（C++）课件专用样式
    与 slides-cpl 的 solarized 主题、字体、版式保持一致，
@@ -1107,8 +1107,10 @@ g<span class="token operator">++</span> <span class="token operator">-</span>std
 <p>先用一个小的 <code>Task</code> 记录讲“数据与操作分离”；MiniBuild 的 <code>Target</code> 会把同样的思想用在构建目标上。</p>
 </blockquote>
 <hr>
-<div class="code-pane code-sm">
-<div class="code-label"><span>C 风格 · 数据结构与 task_add</span><span class="tag">task.c</span></div>
+<style>.code-md pre { font-size: 1rem; }</style>
+<div style="display:flex;align-items:flex-start;gap:18px;">
+<div class="code-pane code-md" style="flex:1;min-width:0;">
+<div class="code-label"><span>C 风格 · 结构与头文件</span><span class="tag">task.c</span></div>
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;string.h&gt;</span></span>
 
@@ -1117,9 +1119,11 @@ g<span class="token operator">++</span> <span class="token operator">-</span>std
     <span class="token keyword keyword-char">char</span> title<span class="token punctuation">[</span><span class="token number">32</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
     <span class="token keyword keyword-int">int</span> priority<span class="token punctuation">;</span>
     <span class="token keyword keyword-int">int</span> done<span class="token punctuation">;</span>
-<span class="token punctuation">}</span><span class="token punctuation">;</span>
-
-<span class="token keyword keyword-void">void</span> <span class="token function">task_add</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> Task tasks<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> <span class="token operator">*</span>n<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> id<span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+</div>
+<div class="code-pane code-md" style="flex:1.25;min-width:0;">
+<div class="code-label"><span>C 风格 · task_add</span><span class="tag">task.c</span></div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-void">void</span> <span class="token function">task_add</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> Task tasks<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> <span class="token operator">*</span>n<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> id<span class="token punctuation">,</span>
               <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>title<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> priority<span class="token punctuation">)</span> <span class="token punctuation">{</span>
     tasks<span class="token punctuation">[</span><span class="token operator">*</span>n<span class="token punctuation">]</span><span class="token punctuation">.</span>id <span class="token operator">=</span> id<span class="token punctuation">;</span>
     <span class="token function">strncpy</span><span class="token punctuation">(</span>tasks<span class="token punctuation">[</span><span class="token operator">*</span>n<span class="token punctuation">]</span><span class="token punctuation">.</span>title<span class="token punctuation">,</span> title<span class="token punctuation">,</span> <span class="token number">31</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
@@ -1128,6 +1132,7 @@ g<span class="token operator">++</span> <span class="token operator">-</span>std
     tasks<span class="token punctuation">[</span><span class="token operator">*</span>n<span class="token punctuation">]</span><span class="token punctuation">.</span>done <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
     <span class="token punctuation">(</span><span class="token operator">*</span>n<span class="token punctuation">)</span><span class="token operator">++</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
+</div>
 </div>
 <hr>
 </section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="辅助例子--2-2---操作函数与调用">辅助例子 (2/2): 操作函数与调用 </h5>
