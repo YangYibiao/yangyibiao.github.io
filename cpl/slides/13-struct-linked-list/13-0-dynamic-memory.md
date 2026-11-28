@@ -172,7 +172,7 @@ void free(void *ptr);
 
 <div class="col-label">完整代码 · malloc-exhaust.c</div>
 
-<style>.exhaust-code pre code{font-size:13px;line-height:1.2;}</style>
+<style>.exhaust-code pre code{font-size:14px;line-height:1.2;max-height:none!important;overflow:visible!important;}</style>
 
 <div class="exhaust-code">
 
@@ -189,27 +189,16 @@ static long rss_mb(void)
 {
     struct rusage ru;
     getrusage(RUSAGE_SELF, &ru);
-#ifdef __APPLE__
-    return ru.ru_maxrss / (1024 * 1024);
-#else
-    return ru.ru_maxrss / 1024;
-#endif
+    return ru.ru_maxrss / (1024 * 1024);  /* macOS; Linux 用 /1024 */
 }
 
 int main(void)
 {
     int used = 0;
     for (;;) {
-        if (used >= LIMIT_MB) {
-            printf("已分配 %d MB, 达到演示上限 %d MB\n", used, LIMIT_MB);
-            printf("真实程序会继续增长, 最终 malloc 返回 NULL 或被 OOM 杀死.\n");
-            break;
-        }
+        if (used >= LIMIT_MB) { printf("达到演示上限\n"); break; }
         unsigned char *p = malloc(BLOCK_MB * 1024 * 1024);
-        if (p == NULL) {
-            printf("malloc failed after %d MB\n", used);
-            break;
-        }
+        if (p == NULL) { printf("malloc failed\n"); break; }
         memset(p, 0, BLOCK_MB * 1024 * 1024);
         used += BLOCK_MB;
         if (used % 16 == 0)
@@ -237,7 +226,6 @@ allocated  32 MB, RSS ~ 33 MB
 ...
 allocated 128 MB, RSS ~ 129 MB
 已分配 128 MB, 达到演示上限 128 MB
-真实程序会继续增长, 最终 malloc 返回 NULL 或被 OOM 杀死.
 ```
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
@@ -262,7 +250,7 @@ allocated 128 MB, RSS ~ 129 MB
 
 <div class="col-label">完整代码 · use-after-free.c</div>
 
-<style>.uaf-code pre code{font-size:13px;line-height:1.2;}</style>
+<style>.uaf-code pre code{font-size:14.5px;line-height:1.2;}</style>
 
 <div class="uaf-code">
 
@@ -309,14 +297,13 @@ $ ./uaf
 <div class="col-label" style="margin-top:6px;">AddressSanitizer: 报错</div>
 
 ```text
-$ cc -g -fsanitize=address use-after-free.c -o uaf-asan
+$ cc -g -fsanitize=address use-after-free.c \
+     -o uaf-asan
 $ ./uaf-asan
-==ERROR: AddressSanitizer: heap-use-after-free ...
-READ of size 4 ...
+==ERROR: AddressSanitizer:
+heap-use-after-free
     #0 main use-after-free.c:17
-freed by thread T0 here:
-    #1 main use-after-free.c:13
-SUMMARY: AddressSanitizer: heap-use-after-free ...
+SUMMARY: heap-use-after-free
 ```
 
 <div style="margin-top:8px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
@@ -339,7 +326,7 @@ SUMMARY: AddressSanitizer: heap-use-after-free ...
 
 <div class="dyn-code" style="flex:1.1;font-size:0.62em;">
 
-<style>.dyn-code pre code{max-height:none!important;font-size:13.5px;line-height:1.2;}</style>
+<style>.dyn-code pre code{max-height:none!important;font-size:14.5px;line-height:1.2;}</style>
 
 <div class="col-label">完整代码 · dynamic-array.c</div>
 
@@ -447,7 +434,7 @@ int main(void)
 
 <div class="col-label">参考实现 · reverse-array.c</div>
 
-<style>.rev-code pre code{font-size:13.5px;line-height:1.2;}</style>
+<style>.rev-code pre code{font-size:14.5px;line-height:1.2;max-height:none!important;overflow:visible!important;}</style>
 
 <div class="rev-code">
 

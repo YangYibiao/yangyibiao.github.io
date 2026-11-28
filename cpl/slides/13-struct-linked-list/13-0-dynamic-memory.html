@@ -274,7 +274,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.6em;line-height:1.45;text-align:left;">
 <div style="flex:1.15;">
 <div class="col-label">完整代码 · malloc-exhaust.c</div>
-<style>.exhaust-code pre code{font-size:13px;line-height:1.2;}</style>
+<style>.exhaust-code pre code{font-size:14px;line-height:1.2;max-height:none!important;overflow:visible!important;}</style>
 <div class="exhaust-code">
 <pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdlib.h&gt;</span></span>
@@ -288,27 +288,16 @@ document.addEventListener("DOMContentLoaded", function () {
 <span class="token punctuation">{</span>
     <span class="token keyword keyword-struct">struct</span> rusage ru<span class="token punctuation">;</span>
     <span class="token function">getrusage</span><span class="token punctuation">(</span>RUSAGE_SELF<span class="token punctuation">,</span> <span class="token operator">&</span>ru<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifdef</span> __APPLE__</span>
-    <span class="token keyword keyword-return">return</span> ru<span class="token punctuation">.</span>ru_maxrss <span class="token operator">/</span> <span class="token punctuation">(</span><span class="token number">1024</span> <span class="token operator">*</span> <span class="token number">1024</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">else</span></span>
-    <span class="token keyword keyword-return">return</span> ru<span class="token punctuation">.</span>ru_maxrss <span class="token operator">/</span> <span class="token number">1024</span><span class="token punctuation">;</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span>
+    <span class="token keyword keyword-return">return</span> ru<span class="token punctuation">.</span>ru_maxrss <span class="token operator">/</span> <span class="token punctuation">(</span><span class="token number">1024</span> <span class="token operator">*</span> <span class="token number">1024</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">/* macOS; Linux 用 /1024 */</span>
 <span class="token punctuation">}</span>
 
 <span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
 <span class="token punctuation">{</span>
     <span class="token keyword keyword-int">int</span> used <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
     <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token punctuation">;</span><span class="token punctuation">;</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>used <span class="token operator">&gt;=</span> LIMIT_MB<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-            <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"已分配 %d MB, 达到演示上限 %d MB\n"</span><span class="token punctuation">,</span> used<span class="token punctuation">,</span> LIMIT_MB<span class="token punctuation">)</span><span class="token punctuation">;</span>
-            <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"真实程序会继续增长, 最终 malloc 返回 NULL 或被 OOM 杀死.\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-            <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
-        <span class="token punctuation">}</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>used <span class="token operator">&gt;=</span> LIMIT_MB<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"达到演示上限\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
         <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>p <span class="token operator">=</span> <span class="token function">malloc</span><span class="token punctuation">(</span>BLOCK_MB <span class="token operator">*</span> <span class="token number">1024</span> <span class="token operator">*</span> <span class="token number">1024</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>p <span class="token operator">==</span> NULL<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-            <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"malloc failed after %d MB\n"</span><span class="token punctuation">,</span> used<span class="token punctuation">)</span><span class="token punctuation">;</span>
-            <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
-        <span class="token punctuation">}</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>p <span class="token operator">==</span> NULL<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"malloc failed\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
         <span class="token function">memset</span><span class="token punctuation">(</span>p<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> BLOCK_MB <span class="token operator">*</span> <span class="token number">1024</span> <span class="token operator">*</span> <span class="token number">1024</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
         used <span class="token operator">+=</span> BLOCK_MB<span class="token punctuation">;</span>
         <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>used <span class="token operator">%</span> <span class="token number">16</span> <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span>
@@ -327,8 +316,7 @@ document.addEventListener("DOMContentLoaded", function () {
 allocated  <span class="token number">32</span> MB<span class="token punctuation">,</span> RSS ~ <span class="token number">33</span> MB
 <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
 allocated <span class="token number">128</span> MB<span class="token punctuation">,</span> RSS ~ <span class="token number">129</span> MB
-已分配 <span class="token number">128</span> MB<span class="token punctuation">,</span> 达到演示上限 <span class="token number">128</span> MB
-真实程序会继续增长<span class="token punctuation">,</span> 最终 malloc 返回 NULL 或被 OOM 杀死<span class="token punctuation">.</span></code></pre>
+已分配 <span class="token number">128</span> MB<span class="token punctuation">,</span> 达到演示上限 <span class="token number">128</span> MB</code></pre>
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
 <ul>
 <li>
@@ -357,7 +345,7 @@ allocated <span class="token number">128</span> MB<span class="token punctuation
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.6em;line-height:1.45;text-align:left;">
 <div style="flex:1.15;">
 <div class="col-label">完整代码 · use-after-free.c</div>
-<style>.uaf-code pre code{font-size:13px;line-height:1.2;}</style>
+<style>.uaf-code pre code{font-size:14.5px;line-height:1.2;}</style>
 <div class="uaf-code">
 <pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdlib.h&gt;</span></span>
@@ -389,14 +377,13 @@ $ <span class="token punctuation">.</span><span class="token operator">/</span>u
 <span class="token operator">*</span>p <span class="token operator">=</span> <span class="token number">42</span>
 <span class="token operator">*</span>p after free <span class="token operator">=</span> <span class="token number">3</span>     ← 本机<span class="token punctuation">;</span> 实际是未定义行为</code></pre>
 <div class="col-label" style="margin-top:6px;">AddressSanitizer: 报错</div>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>$ cc <span class="token operator">-</span>g <span class="token operator">-</span>fsanitize<span class="token operator">=</span>address use<span class="token operator">-</span>after<span class="token operator">-</span>free<span class="token punctuation">.</span>c <span class="token operator">-</span>o uaf<span class="token operator">-</span>asan
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>$ cc <span class="token operator">-</span>g <span class="token operator">-</span>fsanitize<span class="token operator">=</span>address use<span class="token operator">-</span>after<span class="token operator">-</span>free<span class="token punctuation">.</span>c \
+     <span class="token operator">-</span>o uaf<span class="token operator">-</span>asan
 $ <span class="token punctuation">.</span><span class="token operator">/</span>uaf<span class="token operator">-</span>asan
-<span class="token operator">==</span>ERROR<span class="token operator">:</span> AddressSanitizer<span class="token operator">:</span> heap<span class="token operator">-</span>use<span class="token operator">-</span>after<span class="token operator">-</span>free <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
-READ of size <span class="token number">4</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token operator">==</span>ERROR<span class="token operator">:</span> AddressSanitizer<span class="token operator">:</span>
+heap<span class="token operator">-</span>use<span class="token operator">-</span>after<span class="token operator">-</span>free
     <span class="token macro property"><span class="token directive-hash">#</span>0 main use-after-free.c:17</span>
-freed by thread T0 here<span class="token operator">:</span>
-    <span class="token macro property"><span class="token directive-hash">#</span>1 main use-after-free.c:13</span>
-SUMMARY<span class="token operator">:</span> AddressSanitizer<span class="token operator">:</span> heap<span class="token operator">-</span>use<span class="token operator">-</span>after<span class="token operator">-</span>free <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span></code></pre>
+SUMMARY<span class="token operator">:</span> heap<span class="token operator">-</span>use<span class="token operator">-</span>after<span class="token operator">-</span>free</code></pre>
 <div style="margin-top:8px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
 <ul>
 <li>
@@ -424,7 +411,7 @@ SUMMARY<span class="token operator">:</span> AddressSanitizer<span class="token 
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div class="dyn-code" style="flex:1.1;font-size:0.62em;">
-<style>.dyn-code pre code{max-height:none!important;font-size:13.5px;line-height:1.2;}</style>
+<style>.dyn-code pre code{max-height:none!important;font-size:14.5px;line-height:1.2;}</style>
 <div class="col-label">完整代码 · dynamic-array.c</div>
 <pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdlib.h&gt;</span></span>
@@ -506,7 +493,7 @@ SUMMARY<span class="token operator">:</span> AddressSanitizer<span class="token 
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.6em;line-height:1.45;text-align:left;">
 <div style="flex:1.1;">
 <div class="col-label">参考实现 · reverse-array.c</div>
-<style>.rev-code pre code{font-size:13.5px;line-height:1.2;}</style>
+<style>.rev-code pre code{font-size:14.5px;line-height:1.2;max-height:none!important;overflow:visible!important;}</style>
 <div class="rev-code">
 <pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdlib.h&gt;</span></span>
