@@ -444,7 +444,7 @@ for (p = &a[0]; p < &a[N]; p++)
 
 <div class="findsummax-code" style="flex:1.1;font-size:0.58em;">
 
-<style>.findsummax-code pre code{max-height:none!important;font-size:13.5px;line-height:1.08;}</style>
+<style>.findsummax-code pre code{max-height:none!important;font-size:14.5px;line-height:1.08;}</style>
 
 <div class="col-label">参考实现 · find-sum-max.c</div>
 
@@ -577,7 +577,7 @@ C程序员经常结合使用`*`(间接寻址)和`++`运算符.
 
 <div class="col-label">完整代码 · pointer-inc-demo.c</div>
 
-<style>.pinc-code pre code{font-size:13.5px;line-height:1.2;}</style>
+<style>.pinc-code pre code{font-size:15px;line-height:1.2;}</style>
 
 <div class="pinc-code">
 
@@ -756,13 +756,12 @@ pop = 7
 
 <div class="col-label">完整代码 · stack-demo.c</div>
 
-<style>.stackdemo-code pre code{font-size:12px;line-height:1.15;}</style>
+<style>.stackdemo-code pre code{font-size:14px;line-height:1.15;max-height:none!important;overflow:visible!important;}</style>
 
 <div class="stackdemo-code">
 
 ```C{.line-numbers}
 #include <stdio.h>
-
 #define N 5
 
 int contents[N];
@@ -770,32 +769,23 @@ int *top_ptr = contents;
 
 void push(int i)
 {
-    if (top_ptr == contents + N) {
-        printf("栈满\n");
-        return;
-    }
+    if (top_ptr == contents + N) { printf("栈满\n"); return; }
     *top_ptr++ = i;
 }
 
 int pop(void)
 {
-    if (top_ptr == contents) {
-        printf("栈空\n");
-        return -1;
-    }
+    if (top_ptr == contents) { printf("栈空\n"); return -1; }
     return *--top_ptr;
 }
 
 int main(void)
 {
-    push(7);
-    push(8);
-    push(9);
-    printf("pop = %d\n", pop());
-    printf("pop = %d\n", pop());
+    push(7); push(8); push(9);
+    printf("pop = %d\n", pop());   /* 9 */
+    printf("pop = %d\n", pop());   /* 8 */
     push(10);
-    printf("pop = %d\n", pop());
-    printf("pop = %d\n", pop());
+    printf("pop = %d\n", pop());   /* 10 */
     return 0;
 }
 ```
