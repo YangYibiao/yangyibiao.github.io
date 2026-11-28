@@ -255,7 +255,7 @@ void move(Point *p, int dx, int dy) {
 int main() {
     Point p{1, 2};
     move(&p, 3, 4);
-    std::cout << p->x << "," << p->y << "\n";
+    std::cout << p.x << "," << p.y << "\n";
 }
 ```
 
