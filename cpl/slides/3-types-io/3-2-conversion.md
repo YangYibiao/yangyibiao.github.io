@@ -455,12 +455,14 @@ int main(void) {
 
 <span class="blue">:fa-lightbulb-o:</span> 提示: `/` 取高位、`%` 取低位
 
-<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.85em;line-height:1.5;">
+<div style="margin-top:8px;"><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/3-types-io/code/task-digits.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 task-digits.c (骨架)</a></div>
+
+<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.55em;line-height:1.45;">
 <b>定位:</b> 本题主要练 `/` 和 `%`，不是类型转换题；类型转换见任务 4。<br>
 <b>挑战:</b> 若先把输入读成 <code>double x</code>，再写 <code>int n = (int)x;</code>，输入 <code>1234.9</code> 时 n 是多少? 为什么?
 </div>
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/3-types-io/code/task-digits.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 task-digits.c (骨架)</a>
+
 
 ---
 
@@ -521,12 +523,14 @@ int main(void) {
 
 <span class="blue">:fa-lightbulb-o:</span> 提示: 一小时 `3600` 秒
 
-<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.85em;line-height:1.5;">
+<div style="margin-top:8px;"><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/3-types-io/code/task-time.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 task-time.c (骨架)</a></div>
+
+<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.55em;line-height:1.45;">
 <b>定位:</b> 本题主要练整除与取余，不是类型转换题。<br>
 <b>挑战:</b> 输入 <code>double h</code>（小时，可带小数），先用 <code>(int)(h * 3600)</code> 转成总秒数，再拆成时/分/秒；说明截断发生在哪里。
 </div>
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/3-types-io/code/task-time.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 task-time.c (骨架)</a>
+
 
 ---
 
