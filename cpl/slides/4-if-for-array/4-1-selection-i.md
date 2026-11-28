@@ -581,7 +581,7 @@ if (i < 0 || i >= n) { … }
 
 <div class="tight14 split-rule" style="display:flex;align-items:flex-start;gap:24px;">
 
-<div style="flex:1;font-size:0.52em;">
+<div style="flex:1;font-size:0.6em;">
 
 <div class="col-label">缩进版（不用大括号）</div>
 
@@ -601,7 +601,7 @@ if (i > j) {
 
 </div>
 
-<div style="flex:1;font-size:0.52em;">
+<div style="flex:1;font-size:0.6em;">
 
 <div class="col-label">大括号版（层次清晰）</div>
 
