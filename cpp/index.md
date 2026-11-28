@@ -45,7 +45,7 @@
 | 14 | [内存安全与智能指针](slides/14-memory-safety/14-1-memory-safety.html) | 空间/时间类错误、UB、ASan、`unique_ptr`/`shared_ptr`/`weak_ptr` |
 | 15 | [并发与多线程](slides/15-concurrency/15-1-concurrency.html) | 线程、数据竞争、mutex、条件变量、atomic、async、线程池 |
 | 16 | [声明式与事件驱动](slides/16-declarative-event/16-1-declarative-event.html) | filter/map/reduce、Ranges、事件循环、观察者 |
-| 17 | [项目指导与总复习](slides/17-project-review/17-1-project-review.html) | 项目设计、测试、评分、知识地图、模拟题 |
+| 17 | [总复习与答疑](slides/17-project-review/17-1-project-review.html) | 知识地图、易错点、模拟题与答疑 |
 
 #### 考核
 
