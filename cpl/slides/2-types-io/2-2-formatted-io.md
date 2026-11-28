@@ -497,19 +497,17 @@ scanf("%d%d%lf%lf", &i, &j, &x, &y);
 
 <!-- slide data-notes="" -->
 
-
-##### 遗留换行: %c 会读到上一次的回车
+##### 遗留换行: %c 会读到上一次的回车 (1/2)
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:20px;" class="split-rule">
+<div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div style="flex:1.2;font-size:0.55em;">
+<div style="flex:1.2;font-size:0.68em;line-height:1.3;">
 
 <div class="col-label">代码</div>
 
-
-<div style="line-height:1.2;text-align:left;margin-left:2rem;">先看两条 scanf 如何依次读取:</div>
+先看两条 scanf 如何依次读取:
 
 ```C{.line-numbers}
 int a, b;
@@ -530,47 +528,64 @@ b = 20
 
 </div>
 
-<div style="flex:1;font-size:0.8em;line-height:1.65;">
+<div style="flex:1;font-size:0.8em;line-height:1.6;">
 
 <div class="col-label">要点</div>
 
-
 - 输入==先全部进入缓冲区==, 两条 `scanf` 依次"消费": 第一个拿走 `10`, 第二个接着拿走 `20`
-
 - `scanf` 读走的数据==不会再次被读到==; 夹在中间的 `printf` 只打印已读到的值
-
 - 若第一次只输入 `10↵` 就回车, 第二个 `scanf` 在缓冲区找不到整数, 程序==卡住==等待继续输入
-
-- `%d` / `%f` 跳过空白, ==`%c` 不跳过==——它读到的可能就是上一次留下的换行
-
-</div>
-
-</div>
-
-<div style="display:flex;align-items:flex-start;gap:20px;margin-top:4px;">
-
-<div style="flex:1.1;font-size:0.6em;">
-
-```C
-int n; char ch;
-scanf("%d", &n);
-scanf("%c", &ch);     /* ch 读到 '\n', 不是新字符! */
-scanf(" %c", &ch);    /* 空格: 跳过所有空白 */
-```
-
-</div>
-
-<div style="flex:1;font-size:0.64em;line-height:1.5;">
-
-==修复==: 在 `%c` 前加一个空格 (`" %c"`), 格式串里的空白会跳过所有空白字符.
-
-`scanf` 与 `getchar()` 混用同理: `scanf` 结束后==换行符还留在输入流里==, 会被后面的 `getchar()` 当"第一个字符"吃掉; 先 `getchar()` 把换行吃掉再读, 也常用于读整行之前.
+- `%d` / `%f` 跳过空白, ==`%c` 不跳过==——下一页看这个坑
 
 </div>
 
 </div>
 
 ---
+
+
+<!-- slide data-notes="" -->
+
+##### 遗留换行: %c 会读到上一次的回车 (2/2)
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:24px;">
+
+<div style="flex:1.1;font-size:0.68em;line-height:1.3;">
+
+<div class="col-label">代码</div>
+
+```C{.line-numbers}
+int n;
+char ch;
+scanf("%d", &n);
+scanf("%c", &ch);     /* ch 读到 '\n', 不是新字符! */
+scanf(" %c", &ch);    /* 空格: 跳过所有空白 */
+```
+
+`%c` 不跳过空白, 所以第一次 `%c` 读到的是上一次输入留下的换行.
+
+</div>
+
+<div style="flex:1;font-size:0.8em;line-height:1.6;">
+
+<div class="col-label">修复</div>
+
+==修复==: 在 `%c` 前加一个空格 (`" %c"`), 格式串里的空白会跳过所有空白字符.
+
+`scanf` 与 `getchar()` 混用同理: `scanf` 结束后==换行符还留在输入流里==, 会被后面的 `getchar()` 当"第一个字符"吃掉; 先 `getchar()` 把换行吃掉再读, 也常用于读整行之前.
+
+<div style="margin-top:10px;padding:8px 10px;background:#f2f4f0;border-left:4px solid #859900;border-radius:4px;">
+记住: `%d`/`%f`/`%s` 会自动跳过前导空白; `%c` 和 `getchar()` 不会.
+</div>
+
+</div>
+
+</div>
+
+---
+
 
 <!-- slide data-notes="" -->##### 任务 3: 遗留换行的坑
 ---
