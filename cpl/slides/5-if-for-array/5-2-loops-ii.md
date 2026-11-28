@@ -628,7 +628,7 @@ int main(void)
 
 <div style="display:flex;align-items:flex-start;gap:24px;" class="split-rule">
 
-<div style="flex:1.3;font-size:0.55em;">
+<div style="flex:1.3;font-size:0.66em;">
 
 <div class="col-label">代码</div>
 
