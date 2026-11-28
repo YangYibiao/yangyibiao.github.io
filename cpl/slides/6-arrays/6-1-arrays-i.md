@@ -499,34 +499,29 @@ int main(void)
 
 <!-- slide data-notes="" -->
 
-##### 为什么需要数组
+##### 为什么需要数组 (1/2): 需要回头
 
 ---
 
-<style>#why .narrative>p{font-size:24px!important;line-height:1.32!important;margin:8px 0!important}#why .narrative ul{margin:4px 0!important;padding-left:28px!important}#why .narrative ul>li{margin:0 0 4px 0!important;font-size:18px!important;line-height:1.35!important}#why .narrative li p{margin:0!important;font-size:18px!important;line-height:1.35!important}#why .narrative ul ul li{font-size:17px!important}#why .narrative hr{margin:6px 0!important;width:100%!important}#why .codepane pre code{font-size:16px!important;line-height:1.15!important}#why .codepane ul{margin:6px 0!important;padding-left:28px!important}#why .codepane ul>li{margin:0 0 5px 0!important;font-size:18px!important;line-height:1.35!important}#why .codepane li p{margin:0!important;font-size:18px!important;line-height:1.35!important}</style>
+<div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div id="why" style="display:flex;align-items:flex-start;gap:24px;">
+<div style="flex:1;font-size:0.7em;line-height:1.5;">
 
-<div class="narrative" style="flex:1;">
+我们已经会处理一批数据了——回头想想: 为什么有些问题==必须先把数据存下来==?
 
-我们已经会用数组了——回头想想: 它到底解决了什么问题?
-
----
-
-- 第一节课的"找最高分": 读一个、比一个、丢一个——==一个变量就够==, 因为不需要回头
-
-- 有了数组, 问题就敢这样提了:
-  - 把 10 个成绩==逆序==打印——读完了还要"回头"
+- 第一节课的“找最高分”: 读一个、比一个、丢一个——==一个变量就够==, 因为不需要回头
+- 但下面这些问题不一样:
+  - 把 10 个成绩==逆序==打印——读完了还要“回头”
   - 算完平均分, 统计有几人==高于平均==——先算平均, 再回头比每个人
   - 给全班成绩==排序==——数据之间要反复比较
 
----
-
-结论: 需要"回头"再看的数据, 必须先==存下来==——这就是数组要解决的问题
+<div style="margin-top:10px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+结论: 需要“回头”再看的数据, 必须先==存下来==——这正是数组要解决的问题.
+</div>
 
 </div>
 
-<div class="codepane" style="flex:1.15;">
+<div style="flex:1.1;font-size:0.72em;line-height:1.35;">
 
 ```C
 /* 不用数组: 变量不够用了 */
@@ -536,26 +531,58 @@ int n6, n7, n8, n9, n10;
 scanf("%d", &n1);    /* 第 1 个 */
 scanf("%d", &n2);    /* 第 2 个 */
 /* … 第 100 个怎么办? 第 i 个呢? */
+```
 
-/* ---- 用数组: 下标管理一批数据 ---- */
+- 10 个变量写 10 行, 1000 个写 1000 行——而且==没法用循环==
+- 每个变量名字不同, 不能用一个下标统一访问
+
+</div>
+
+</div>
+
+---
+
+
+<!-- slide data-notes="" -->
+
+##### 为什么需要数组 (2/2): 用数组管理一批数据
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:24px;">
+
+<div style="flex:1.1;font-size:0.72em;line-height:1.35;">
+
+```C
+/* 用数组: 下标管理一批数据 */
 int n[10];
 int i;
 
 for (i = 0; i < 10; i++) {
   scanf("%d", &n[i]);
 }
-printf("%d", n[i]);  /* 想要第几个都行 */
+printf("%d", n[i]);
 ```
 
-- 10 个变量写 10 行, 1000 个写 1000 行——而且==没法用循环==
+<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+数组把“一批同类型数据”变成一个整体; 用下标就能批量处理.
+</div>
 
-- 数组给一批同类型数据==编号==: 用下标就能批量处理
+</div>
 
-- 这就是数组的第一个重要性: 让"一批数据"变成一个整体
+<div style="flex:1;font-size:0.7em;line-height:1.55;">
+
+- 数组给一批同类型数据==编号==: 用下标 `0..9` 访问, 不需要起 10 个名字
+- 同一个循环就能读入、打印、求和、找最大值——==代码量不随数据量增长==
+- 这就是数组的第一个重要性: 让“一批数据”变成一个可整体处理的对象
+- ==注意==: 数组长度固定, 越界不会自动检查; 后面会讲如何避免
 
 </div>
 
 </div>
+
+---
+
 
 <!-- slide data-notes="" -->
 
