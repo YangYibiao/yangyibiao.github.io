@@ -27,7 +27,7 @@ password: "cpl2026"
 
 - 案例: 约瑟夫问题 (问题 → 思路 → 代码)
 
-- 程序: 维护零件数据库 (改进版)
+- 程序: 维护任务清单 (改进版)
 
 - 课堂编码与小测
 
@@ -203,7 +203,7 @@ int main(void)
 <!-- slide data-notes="" -->
 
 
-##### 程序: 维护零件数据库 (改进版)
+##### 程序: 维护任务清单 (改进版)
 
 ---
 
@@ -212,13 +212,14 @@ int main(void)
 <div style="flex:1.5;font-size:0.7em;">
 
 ```C{.line-numbers}
-#define NAME_LEN 25
+#define TITLE_LEN 25
 
-struct part {
-  int number;
-  char name[NAME_LEN+1];
-  int on_hand;
-  struct part *next;
+struct task {
+  int id;
+  char title[TITLE_LEN+1];
+  int priority;
+  int done;
+  struct task *next;
 };
 ```
 
@@ -226,31 +227,29 @@ struct part {
 
 <div style="flex:1;font-size:0.6em;">
 
-`inventory2.c` 是对上一节 13-1 零件数据库程序的改进, 这次数据库存储在一个链表中. 
+`tasklist2.c` 是对上一节 13-1 任务清单程序的改进, 这次任务存储在一个链表中.
 
-使用链表的优点: 
+使用链表的优点:
 
-- 无需限制数据库的大小. 
+- 无需限制任务数量.
+- 可以按任务编号有序插入.
 
-- 数据库可以很容易地按零件编号排序. 
+在原始数组中, 任务是连续存放的; 链表用 `next` 把结点串起来.
 
-在原始程序中, 数据库没有排序.
+结构体多加一个成员: 指向下一个结点的指针:
 
+`struct task *task_list = NULL;`
 
-part 结构体多加一个成员: 指向下一个结点的指针:
+新程序中的大多数函数与数组版相似.
 
-`inventory` 将指向链表首结点: 
-
-`struct part *inventory = NULL;`
-
-
-新程序中的大多数函数与原始程序中的版本非常相似. 
-
-`find_part` 和 `insert` 会更复杂, 因为要按零件编号对链表 `inventory` 中的结点排序; 这两个函数在课堂编码中完成.
+`find_task` 和 `add_task` 会更复杂, 因为要按编号在链表 `task_list` 中有序查找/插入; 这两个函数在课堂编码中完成.
 
 </div>
 
 </div>
+
+---
+
 
 <!-- slide data-notes="" -->
 

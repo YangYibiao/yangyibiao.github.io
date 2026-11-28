@@ -69,7 +69,7 @@ presentation:
 
 - 文件定位: fseek / ftell / rewind
 
-- 案例: 文件复制、修改零件记录
+- 案例: 文件复制、重置任务状态
 
 ---
 
@@ -990,42 +990,42 @@ fseek 修改第一个参数 (文件指针) 的文件位置, 第三个参数是�
 
 <!-- slide data-notes="" -->
 
-##### 程序: 修改零件记录文件
+##### 程序: 重置任务完成状态文件
 
 ---
 
-<style>#invclear-ref pre code{font-size:16px!important;line-height:1.15!important}#invclear-ref p{text-align:left!important}</style>
+<style>#taskreset-ref pre code{font-size:16px!important;line-height:1.15!important}#taskreset-ref p{text-align:left!important}</style>
 
-<div id="invclear-ref" style="display:flex;align-items:flex-start;gap:20px;">
+<div id="taskreset-ref" style="display:flex;align-items:flex-start;gap:20px;">
 
 <div style="flex:1.3;font-size:0.46em;">
 
 ```C
-/* Modifies a file of part records by setting the quantity
-   on hand to zero for all records */
+/* Resets the done flag for every task in the file */
 #include <stdio.h>
 #include <stdlib.h>
-#define NAME_LEN 25
-#define MAX_PARTS 100
-struct part {
-  int number;
-  char name[NAME_LEN+1];
-  int on_hand;
-} inventory[MAX_PARTS];
-int num_parts;
+#define TITLE_LEN 25
+#define MAX_TASKS 100
+struct task {
+  int id;
+  char title[TITLE_LEN+1];
+  int priority;
+  int done;
+} tasks[MAX_TASKS];
+int num_tasks;
 int main(void)
 {
   FILE *fp;
-  if((fp = fopen("inventory.dat", "rb+")) == NULL) {
-    fprintf(stderr, "Can't open inventory file\n");
+  if((fp = fopen("tasks.dat", "rb+")) == NULL) {
+    fprintf(stderr, "Can't open tasks file\n");
     exit(EXIT_FAILURE);
   }
-  num_parts = fread(inventory, sizeof(struct part),
-                    MAX_PARTS, fp);
-  for(int i = 0; i < num_parts; i++)
-    inventory[i].on_hand = 0;
+  num_tasks = fread(tasks, sizeof(struct task),
+                    MAX_TASKS, fp);
+  for(int i = 0; i < num_tasks; i++)
+    tasks[i].done = 0;
   rewind(fp);
-  fwrite(inventory, sizeof(struct part), num_parts, fp);
+  fwrite(tasks, sizeof(struct task), num_tasks, fp);
   fclose(fp);
   return 0;
 }
@@ -1035,26 +1035,29 @@ int main(void)
 
 <div style="flex:1;font-size:0.82em;">
 
-==问题==: 把 `inventory.dat` 中每条 `struct part` 记录的 `on_hand` 清零.
+==问题==: 把 `tasks.dat` 中每条 `struct task` 记录的 `done` 清零.
 
-`invclear.c` 程序执行的操作:
+`taskreset.c` 程序执行的操作:
 
-- 打开包含 `struct part` 结构的二进制文件
-- 将结构读入数组, 把每个结构的成员 `on_hand` 设置为 0
+- 打开包含 `struct task` 记录的二进制文件
+- 将记录读入数组, 把每个结构的成员 `done` 设置为 0
 - 将结构写回文件
 
 `"rb+"` 模式打开文件, 允许读写. ==样例==: 文件中原有两条记录, 运行前后:
 
 ```text
-运行前: 1  Widget  10    2  Gadget  25
-运行后: 1  Widget  0     2  Gadget  0
+运行前: 1  复习指针   2  1    2  写实验报告  1  0
+运行后: 1  复习指针   2  0    2  写实验报告  1  0
 ```
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/invclear.c" style="display:inline-block;margin-top:4px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 invclear.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/taskreset.c" style="display:inline-block;margin-top:4px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 taskreset.c</a>
 
 </div>
 
 </div>
+
+---
+
 
 <!-- slide data-notes="" -->
 

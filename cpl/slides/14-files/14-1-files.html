@@ -157,7 +157,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </li>
 <li>
-<p>案例: 文件复制、修改零件记录</p>
+<p>案例: 文件复制、重置任务状态</p>
 
 </li>
 </ul>
@@ -913,50 +913,50 @@ ch <span class="token operator">=</span> <span class="token function">getc</span
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="472" class="slide " data-source-line="472" data-h="30" data-v="0"><h5 id="程序--修改零件记录文件">程序: 修改零件记录文件 </h5>
+</section><section data-notes="" lineno="472" class="slide " data-source-line="472" data-h="30" data-v="0"><h5 id="程序--重置任务完成状态文件">程序: 重置任务完成状态文件 </h5>
 <hr>
-<style>#invclear-ref pre code{font-size:16px!important;line-height:1.15!important}#invclear-ref p{text-align:left!important}</style>
-<div id="invclear-ref" style="display:flex;align-items:flex-start;gap:20px;">
+<style>#taskreset-ref pre code{font-size:16px!important;line-height:1.15!important}#taskreset-ref p{text-align:left!important}</style>
+<div id="taskreset-ref" style="display:flex;align-items:flex-start;gap:20px;">
 <div style="flex:1.3;font-size:0.46em;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* Modifies a file of part records by setting the quantity
-   on hand to zero for all records */</span>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* Resets the done flag for every task in the file */</span>
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdlib.h&gt;</span></span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> NAME_LEN 25</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> MAX_PARTS 100</span>
-<span class="token keyword keyword-struct">struct</span> part <span class="token punctuation">{</span>
-  <span class="token keyword keyword-int">int</span> number<span class="token punctuation">;</span>
-  <span class="token keyword keyword-char">char</span> name<span class="token punctuation">[</span>NAME_LEN<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
-  <span class="token keyword keyword-int">int</span> on_hand<span class="token punctuation">;</span>
-<span class="token punctuation">}</span> inventory<span class="token punctuation">[</span>MAX_PARTS<span class="token punctuation">]</span><span class="token punctuation">;</span>
-<span class="token keyword keyword-int">int</span> num_parts<span class="token punctuation">;</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> TITLE_LEN 25</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> MAX_TASKS 100</span>
+<span class="token keyword keyword-struct">struct</span> task <span class="token punctuation">{</span>
+  <span class="token keyword keyword-int">int</span> id<span class="token punctuation">;</span>
+  <span class="token keyword keyword-char">char</span> title<span class="token punctuation">[</span>TITLE_LEN<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-int">int</span> priority<span class="token punctuation">;</span>
+  <span class="token keyword keyword-int">int</span> done<span class="token punctuation">;</span>
+<span class="token punctuation">}</span> tasks<span class="token punctuation">[</span>MAX_TASKS<span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-int">int</span> num_tasks<span class="token punctuation">;</span>
 <span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
 <span class="token punctuation">{</span>
   FILE <span class="token operator">*</span>fp<span class="token punctuation">;</span>
-  <span class="token keyword keyword-if">if</span><span class="token punctuation">(</span><span class="token punctuation">(</span>fp <span class="token operator">=</span> <span class="token function">fopen</span><span class="token punctuation">(</span><span class="token string">"inventory.dat"</span><span class="token punctuation">,</span> <span class="token string">"rb+"</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">==</span> NULL<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token function">fprintf</span><span class="token punctuation">(</span>stderr<span class="token punctuation">,</span> <span class="token string">"Can't open inventory file\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-if">if</span><span class="token punctuation">(</span><span class="token punctuation">(</span>fp <span class="token operator">=</span> <span class="token function">fopen</span><span class="token punctuation">(</span><span class="token string">"tasks.dat"</span><span class="token punctuation">,</span> <span class="token string">"rb+"</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">==</span> NULL<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">fprintf</span><span class="token punctuation">(</span>stderr<span class="token punctuation">,</span> <span class="token string">"Can't open tasks file\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
     <span class="token function">exit</span><span class="token punctuation">(</span>EXIT_FAILURE<span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token punctuation">}</span>
-  num_parts <span class="token operator">=</span> <span class="token function">fread</span><span class="token punctuation">(</span>inventory<span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> part<span class="token punctuation">)</span><span class="token punctuation">,</span>
-                    MAX_PARTS<span class="token punctuation">,</span> fp<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token keyword keyword-for">for</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator"><</span> num_parts<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
-    inventory<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>on_hand <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+  num_tasks <span class="token operator">=</span> <span class="token function">fread</span><span class="token punctuation">(</span>tasks<span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> task<span class="token punctuation">)</span><span class="token punctuation">,</span>
+                    MAX_TASKS<span class="token punctuation">,</span> fp<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-for">for</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator"><</span> num_tasks<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
+    tasks<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>done <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
   <span class="token function">rewind</span><span class="token punctuation">(</span>fp<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token function">fwrite</span><span class="token punctuation">(</span>inventory<span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> part<span class="token punctuation">)</span><span class="token punctuation">,</span> num_parts<span class="token punctuation">,</span> fp<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">fwrite</span><span class="token punctuation">(</span>tasks<span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> task<span class="token punctuation">)</span><span class="token punctuation">,</span> num_tasks<span class="token punctuation">,</span> fp<span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token function">fclose</span><span class="token punctuation">(</span>fp<span class="token punctuation">)</span><span class="token punctuation">;</span>
   <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
 </div>
 <div style="flex:1;font-size:0.82em;">
-<p><mark>问题</mark>: 把 <code>inventory.dat</code> 中每条 <code>struct part</code> 记录的 <code>on_hand</code> 清零.</p>
-<p><code>invclear.c</code> 程序执行的操作:</p>
+<p><mark>问题</mark>: 把 <code>tasks.dat</code> 中每条 <code>struct task</code> 记录的 <code>done</code> 清零.</p>
+<p><code>taskreset.c</code> 程序执行的操作:</p>
 <ul>
 <li>
-<p>打开包含 <code>struct part</code> 结构的二进制文件</p>
+<p>打开包含 <code>struct task</code> 记录的二进制文件</p>
 
 </li>
 <li>
-<p>将结构读入数组, 把每个结构的成员 <code>on_hand</code> 设置为 0</p>
+<p>将记录读入数组, 把每个结构的成员 <code>done</code> 设置为 0</p>
 
 </li>
 <li>
@@ -965,9 +965,9 @@ ch <span class="token operator">=</span> <span class="token function">getc</span
 </li>
 </ul>
 <p><code>"rb+"</code> 模式打开文件, 允许读写. <mark>样例</mark>: 文件中原有两条记录, 运行前后:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>运行前<span class="token operator">:</span> <span class="token number">1</span>  Widget  <span class="token number">10</span>    <span class="token number">2</span>  Gadget  <span class="token number">25</span>
-运行后<span class="token operator">:</span> <span class="token number">1</span>  Widget  <span class="token number">0</span>     <span class="token number">2</span>  Gadget  <span class="token number">0</span></code></pre>
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/invclear.c" style="display:inline-block;margin-top:4px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 invclear.c</a>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>运行前<span class="token operator">:</span> <span class="token number">1</span>  复习指针   <span class="token number">2</span>  <span class="token number">1</span>    <span class="token number">2</span>  写实验报告  <span class="token number">1</span>  <span class="token number">0</span>
+运行后<span class="token operator">:</span> <span class="token number">1</span>  复习指针   <span class="token number">2</span>  <span class="token number">0</span>    <span class="token number">2</span>  写实验报告  <span class="token number">1</span>  <span class="token number">0</span></code></pre>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/taskreset.c" style="display:inline-block;margin-top:4px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 taskreset.c</a>
 </div>
 </div>
 <hr>
