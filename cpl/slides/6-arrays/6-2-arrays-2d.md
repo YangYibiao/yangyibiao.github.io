@@ -262,7 +262,8 @@ m[i,j]     /*** WRONG: 不是二维访问! ***/
 
 <div style="display:flex;align-items:flex-start;gap:24px;margin-top:2px;" class="split-rule">
 
-<div style="flex:1;font-size:0.6em;line-height:1.55;">
+<style>#c62row pre code{max-height:none!important;overflow:visible!important;}</style>
+<div id="c62row" style="flex:1;font-size:0.6em;line-height:1.55;">
 
 <div class="col-label">要点</div>
 
@@ -278,7 +279,7 @@ m[i,j]     /*** WRONG: 不是二维访问! ***/
 </div>
 
 <style>.rm62 pre code{font-size:16px!important;line-height:1.15!important}</style>
-<div class="rm62" style="flex:1.05;font-size:0.5em;">
+<div class="rm62" style="flex:1.05;font-size:0.62em;">
 
 <div class="col-label">代码</div>
 
@@ -648,62 +649,37 @@ int main(void)
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div style="flex:1;min-width:0;font-size:0.55em;">
+<style>#c62life pre code{max-height:none!important;overflow:visible!important;}</style>
+<div id="c62life" style="flex:1;min-width:0;font-size:0.62em;">
 
 ```C{.line-numbers}
-/* 生命游戏: 一代更新 */
-#include <stdio.h>
-#define N 5
-
-int main(void)
-{
-  int old_grid[N][N] = {
-    0, 0, 0, 0, 0,
-    0, 0, 1, 0, 0,
-    0, 0, 1, 0, 0,
-    0, 0, 1, 0, 0,
-    0, 0, 0, 0, 0
-  };
-  int new_grid[N][N];
-  /* 对照表: 0->. 1-># */
-  const char cell[] = {'.', '#'};
-  int i, j, di, dj, count;
-
-  for (i = 0; i < N; i++) {
-    for (j = 0; j < N; j++) {
-      count = 0;
-      for (di = -1; di <= 1; di++) {
-        for (dj = -1; dj <= 1; dj++) {
-          int ni = i + di, nj = j + dj;
-          if (ni >= 0 && ni < N &&
-              nj >= 0 && nj < N &&
-              !(di == 0 && dj == 0)) {
-            if (old_grid[ni][nj]) {
-              count++;
-            }
-          }
-        }
-      }
-      if (old_grid[i][j]) {
-        new_grid[i][j] =
-            (count == 2 || count == 3);
-      } else {
-        new_grid[i][j] = (count == 3);
+/* 一代更新: 从 old_grid 数邻居, 写进 new_grid */
+for (i = 0; i < N; i++) {
+  for (j = 0; j < N; j++) {
+    count = 0;
+    for (di = -1; di <= 1; di++) {
+      for (dj = -1; dj <= 1; dj++) {
+        int ni = i + di, nj = j + dj;
+        if (ni >= 0 && ni < N &&
+            nj >= 0 && nj < N &&
+            !(di == 0 && dj == 0) &&
+            old_grid[ni][nj])
+          count++;
       }
     }
+    if (old_grid[i][j])
+      new_grid[i][j] =
+          (count == 2 || count == 3);
+    else
+      new_grid[i][j] = (count == 3);
   }
-
-  for (i = 0; i < N; i++) {
-    for (j = 0; j < N; j++) {
-      printf("%c ", cell[new_grid[i][j]]);
-    }
-    printf("\n");
-  }
-  return 0;
 }
 ```
 
-</div>
+
+<div style="margin-top:8px;">
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/6-arrays/code/task-life.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 task-life.c</a>
+</div></div>
 
 <div style="flex:1;">
 
@@ -928,48 +904,36 @@ Wrong   (有重复)
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div style="flex:1.3;font-size:0.5em;">
+<style>#c62sudoku pre code{max-height:none!important;overflow:visible!important;}</style>
+<div id="c62sudoku" style="flex:1.3;font-size:0.58em;">
 
 ```C{.line-numbers}
-#include <stdio.h>
 #define N 9
-int main(void)
-{
-  int board[N][N], i, j, k, ok = 1;
-  for (i = 0; i < N; i++) {
-    for (j = 0; j < N; j++) {
-      scanf("%d", &board[i][j]);
-    }
-  }
+int board[N][N], i, j, k, ok = 1;
 
-  for (i = 0; i < N && ok; i++) {          /* 每行查重 */
-    int seen[10] = {0};
-    for (j = 0; j < N; j++) {
-      if (seen[board[i][j]]) { ok = 0; break; }
-      seen[board[i][j]] = 1;
-    }
+/* 每行查重 */
+for (i = 0; i < N && ok; i++) {
+  int seen[10] = {0};
+  for (j = 0; j < N; j++) {
+    if (seen[board[i][j]]) ok = 0;
+    seen[board[i][j]] = 1;
   }
-  for (j = 0; j < N && ok; j++) {          /* 每列查重 */
-    int seen[10] = {0};
-    for (i = 0; i < N; i++) {
-      if (seen[board[i][j]]) { ok = 0; break; }
-      seen[board[i][j]] = 1;
-    }
-  }
-  for (i = 0; i < N && ok; i += 3)         /* 九宫格查重 */ {
-    for (j = 0; j < N && ok; j += 3) {
-      int seen[10] = {0};
-      for (k = 0; k < 9; k++) {
-        int v = board[i + k / 3][j + k % 3];
-        if (seen[v]) { ok = 0; break; }
-        seen[v] = 1;
-      }
-    }
-  }
-  printf(ok ? "Right\n" : "Wrong\n");
-  return 0;
 }
+/* 每列查重: 只把 i/j 对调, 代码同上 */
+
+/* 九宫格查重 */
+for (i = 0; i < N && ok; i += 3)
+  for (j = 0; j < N && ok; j += 3) {
+    int seen[10] = {0};
+    for (k = 0; k < 9; k++) {
+      int v = board[i + k / 3][j + k % 3];
+      if (seen[v]) ok = 0;
+      seen[v] = 1;
+    }
+  }
+printf(ok ? "Right\n" : "Wrong\n");
 ```
+
 
 </div>
 
@@ -981,6 +945,11 @@ int main(void)
 
 - 出错就 `ok = 0` 提前退出——早停的思想
 
+
+
+<div style="margin-top:12px;">
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/6-arrays/code/task-sudoku.c" style="display:inline-block;width:fit-content;white-space:nowrap;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.8em;text-decoration:none;">⚡ 打开 task-sudoku.c</a>
+</div>
 </div>
 
 </div>
