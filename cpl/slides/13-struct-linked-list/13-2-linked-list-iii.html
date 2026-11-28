@@ -128,7 +128,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </li>
 <li>
-<p>程序: 维护零件数据库 (改进版)</p>
+<p>程序: 维护任务清单 (改进版)</p>
 
 </li>
 <li>
@@ -271,38 +271,38 @@ document.addEventListener("DOMContentLoaded", function () {
 </li>
 </ul>
 <hr>
-</section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="程序--维护零件数据库--改进版">程序: 维护零件数据库 (改进版) </h5>
+</section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="程序--维护任务清单--改进版">程序: 维护任务清单 (改进版) </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div style="flex:1.5;font-size:0.7em;">
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> NAME_LEN 25</span>
+<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> TITLE_LEN 25</span>
 
-<span class="token keyword keyword-struct">struct</span> part <span class="token punctuation">{</span>
-  <span class="token keyword keyword-int">int</span> number<span class="token punctuation">;</span>
-  <span class="token keyword keyword-char">char</span> name<span class="token punctuation">[</span>NAME_LEN<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
-  <span class="token keyword keyword-int">int</span> on_hand<span class="token punctuation">;</span>
-  <span class="token keyword keyword-struct">struct</span> part <span class="token operator">*</span>next<span class="token punctuation">;</span>
+<span class="token keyword keyword-struct">struct</span> task <span class="token punctuation">{</span>
+  <span class="token keyword keyword-int">int</span> id<span class="token punctuation">;</span>
+  <span class="token keyword keyword-char">char</span> title<span class="token punctuation">[</span>TITLE_LEN<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-int">int</span> priority<span class="token punctuation">;</span>
+  <span class="token keyword keyword-int">int</span> done<span class="token punctuation">;</span>
+  <span class="token keyword keyword-struct">struct</span> task <span class="token operator">*</span>next<span class="token punctuation">;</span>
 <span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
 </div>
 <div style="flex:1;font-size:0.6em;">
-<p><code>inventory2.c</code> 是对上一节 13-1 零件数据库程序的改进, 这次数据库存储在一个链表中.</p>
+<p><code>tasklist2.c</code> 是对上一节 13-1 任务清单程序的改进, 这次任务存储在一个链表中.</p>
 <p>使用链表的优点:</p>
 <ul>
 <li>
-<p>无需限制数据库的大小.</p>
+<p>无需限制任务数量.</p>
 
 </li>
 <li>
-<p>数据库可以很容易地按零件编号排序.</p>
+<p>可以按任务编号有序插入.</p>
 
 </li>
 </ul>
-<p>在原始程序中, 数据库没有排序.</p>
-<p>part 结构体多加一个成员: 指向下一个结点的指针:</p>
-<p><code>inventory</code> 将指向链表首结点:</p>
-<p><code>struct part *inventory = NULL;</code></p>
-<p>新程序中的大多数函数与原始程序中的版本非常相似.</p>
-<p><code>find_part</code> 和 <code>insert</code> 会更复杂, 因为要按零件编号对链表 <code>inventory</code> 中的结点排序; 这两个函数在课堂编码中完成.</p>
+<p>在原始数组中, 任务是连续存放的; 链表用 <code>next</code> 把结点串起来.</p>
+<p>结构体多加一个成员: 指向下一个结点的指针:</p>
+<p><code>struct task *task_list = NULL;</code></p>
+<p>新程序中的大多数函数与数组版相似.</p>
+<p><code>find_task</code> 和 <code>add_task</code> 会更复杂, 因为要按编号在链表 <code>task_list</code> 中有序查找/插入; 这两个函数在课堂编码中完成.</p>
 </div>
 </div>
 <hr>

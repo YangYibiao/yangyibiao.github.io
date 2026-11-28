@@ -67,7 +67,7 @@ presentation:
 
 - 嵌套的结构体
 
-- 结构体数组与案例: 零件数据库
+- 结构体数组与案例: 任务清单
 
 ---
 
@@ -85,10 +85,11 @@ presentation:
 
 ```C{.line-numbers}
 struct {
-  int number;
-  char name[NAME_LEN+1];
-  int on_hand;
-} part1, part2;
+  int id;
+  char title[TITLE_LEN+1];
+  int priority;
+  int done;
+} task1, task2;
 ```
 
 </div>
@@ -103,9 +104,9 @@ struct {
 
 在某些语言中, 结构体称为记录, 成员称为字段. 
 
-一个零件有编号、名字、库存量——数组只能存同类型, 拆成三个数组就互不关联了。==结构体==把一件事物的信息==打包==在一起: 
+一个任务有编号、标题、优先级和完成状态——数组只能存同类型, 拆成四个数组就互不关联了。==结构体==把一件事物的信息==打包==在一起: 
 
-声明两个结构体变量, 存仓库里零件的信息:
+声明两个结构体变量, 存任务清单里的任务信息:
 
 </div>
 
@@ -118,17 +119,17 @@ struct {
     </marker>
   </defs>
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
-    <text x="8" y="14" font-size="10" fill="#dc322f">拆成三个数组</text>
+    <text x="8" y="14" font-size="10" fill="#dc322f">拆成多个数组</text>
     <text x="210" y="14" font-size="10" fill="#268bd2">一个结构体 (打包)</text>
 
     <rect x="8" y="24" width="120" height="30" rx="3" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.2"/>
-    <text x="14" y="43" font-size="8.5" fill="#073642">number: 528</text>
+    <text x="14" y="43" font-size="8.5" fill="#073642">id: 1</text>
     <rect x="8" y="54" width="120" height="30" rx="3" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.2"/>
-    <text x="14" y="73" font-size="8.5" fill="#073642">name: "Disk drive"</text>
+    <text x="14" y="73" font-size="8.5" fill="#073642">title: "复习指针"</text>
     <rect x="8" y="84" width="120" height="30" rx="3" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.2"/>
-    <text x="14" y="103" font-size="8.5" fill="#073642">on_hand: 10</text>
+    <text x="14" y="103" font-size="8.5" fill="#073642">priority: 2</text>
 
-    <text x="134" y="64" font-size="8" fill="#dc322f" text-anchor="middle">三块</text>
+    <text x="134" y="64" font-size="8" fill="#dc322f" text-anchor="middle">各自独立</text>
     <text x="134" y="76" font-size="8" fill="#dc322f" text-anchor="middle">独立内存</text>
 
     <line x1="150" y1="69" x2="204" y2="69" stroke="#268bd2" stroke-width="1.6" marker-end="url(#struct-arrow)"/>
@@ -137,9 +138,9 @@ struct {
     <rect x="210" y="24" width="150" height="90" rx="5" fill="#fdf6e3" stroke="#268bd2" stroke-width="2"/>
     <line x1="210" y1="54" x2="360" y2="54" stroke="#93a1a1" stroke-width="1"/>
     <line x1="210" y1="84" x2="360" y2="84" stroke="#93a1a1" stroke-width="1"/>
-    <text x="220" y="43" font-size="8.5" fill="#073642">number: 528</text>
-    <text x="220" y="73" font-size="8.5" fill="#073642">name: "Disk drive"</text>
-    <text x="220" y="103" font-size="8.5" fill="#073642">on_hand: 10</text>
+    <text x="220" y="43" font-size="8.5" fill="#073642">id: 1</text>
+    <text x="220" y="73" font-size="8.5" fill="#073642">title: "复习指针"</text>
+    <text x="220" y="103" font-size="8.5" fill="#073642">priority: 2</text>
 
     <path d="M366,24 L374,24 L374,114 L366,114" fill="none" stroke="#859900" stroke-width="1.3"/>
     <text x="378" y="72" font-size="8" fill="#859900">连续</text>
@@ -161,9 +162,7 @@ struct {
 
 <div style="text-align:center;">三个成员按==声明顺序==连续存放:</div>
 
-<div class="top-2" style="text-align:center;">
-  <img src="figs/15-1.png" width=275px>
-</div>
+
 
 </div>
 
@@ -190,14 +189,15 @@ struct {
 
 ```C{.line-numbers}
 struct {
-  int number;
-  char name[NAME_LEN+1];
-  int on_hand;
-} part1, part2;
+  int id;
+  char title[TITLE_LEN+1];
+  int priority;
+  int done;
+} task1, task2;
 
 struct {
-  char name[NAME_LEN+1];
-  int number;
+  char name[TITLE_LEN+1];
+  int id;
   char sex;
 } employee1, employee2;
 ```
@@ -214,20 +214,18 @@ struct {
 
 假设: 
 
-- part1位于地址2000. 
+- task1位于地址2000. 
 
 - 整数占用4个字节. 
 
-- NAME_LEN的值为25. 
+- TITLE_LEN的值为25. 
 
 - 成员之间没有间隙.
 
 
 结构体的抽象示意: 
 
-<div class="top-2">
-  <img src="figs/15-2.png">
-</div>
+
 
 成员的值将在稍后放入盒子中.
 
@@ -259,11 +257,12 @@ struct {
 
 ```C
 struct {
- int number;
- char name[NAME_LEN+1];
- int on_hand;
-} part1 = {528, "Disk drive", 10},
-  part2 = {914, "Printer cable", 5};
+ int id;
+ char title[TITLE_LEN+1];
+ int priority;
+ int done;
+} task1 = {1, "复习指针", 2},
+  task2 = {2, "写实验报告", 1};
 ```
 
 </div>
@@ -278,11 +277,6 @@ struct {
 
 声明结构体变量的同时可以初始化:
 
-part1 初始化后的样子: 
-
-<div class="top-2">
-  <img src="figs/15-3.png" width=360px>
-</div>
 
 
 结构体初始化式遵循类似于数组初始化式的规则. 
@@ -313,20 +307,20 @@ part1 初始化后的样子:
 <div style="flex:1.3;font-size:0.6em;">
 
 ```C{.line-numbers}
-printf("Part number: %d\n", part1.number);
-printf("Part name: %s\n", part1.name);
-printf("Quantity on hand: %d\n", part1.on_hand);
+printf("Task id: %d\n", task1.id);
+printf("Task title: %s\n", task1.title);
+printf("Priority: %d\n", task1.priority);
 ```
 
 ```C
-part1.number = 258;     
- /* changes part1's part number */
-part1.on_hand++;
- /* increments part1's quantity on hand */
+task1.id = 258;     
+ /* changes task1's task id */
+task1.priority++;
+ /* changes task1's priority */
 ```
 
 ```C
-scanf("%d", &part1.on_hand);
+scanf("%d", &task1.priority);
 ```
 
 </div>
@@ -341,7 +335,7 @@ scanf("%d", &part1.on_hand);
 
 要访问结构体中的成员, 首先写出结构体的名称, 然后写一个句点, 再写出成员的名称. 
 
-打印 part1 成员值的语句:
+打印 task1 成员值的语句:
 
 结构体的成员是左值. 
 
@@ -351,14 +345,14 @@ scanf("%d", &part1.on_hand);
 
 它比几乎所有运算符优先级都高。例子:
 
-`.`运算符优先级高于`&`运算符, 因此`&`计算part1.on_hand的地址.
+`.`运算符优先级高于`&`运算符, 因此`&`计算task1.priority的地址.
 
 
 结构体另一个常用操作是赋值: 
 
-`part2 = part1;`
+`task2 = task1;`
 
-该语句的效果是将 part1.number 复制到part2.number, 将 part1.name 复制到 part2.name , 依此类推.
+该语句的效果是将 task1.id 复制到task2.id, 将 task1.title 复制到 task2.title , 依此类推.
 
 </div>
 
@@ -402,7 +396,7 @@ a1 = a2;
 <div style="font-size:0.8em;">
 
 ```C
-struct { int number; char name[20]; } a, b;
+struct { int id; char title[20]; } a, b;
 
 a = b;                  /* OK: 整体赋值 (连数组都复制) */
 if (a == b)             /* 编译错误! C 不提供整体比较 */
@@ -417,7 +411,7 @@ if (a == b)             /* 编译错误! C 不提供整体比较 */
 
 - 但 `a == b` ==编译不通过==——C 只给了赋值, 没给比较
 
-- 想比较就写函数, ==逐成员比==: `a.number == b.number && strcmp(a.name, b.name) == 0`
+- 想比较就写函数, ==逐成员比==: `a.id == b.id && strcmp(a.title, b.title) == 0`
 
 <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/struct-compare.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 struct-compare.c</a>
 
@@ -435,25 +429,27 @@ if (a == b)             /* 编译错误! C 不提供整体比较 */
 <div style="flex:1.4;font-size:0.58em;">
 
 ```C{.line-numbers}
-struct part {
-  int number;
-  char name[NAME_LEN+1];
-  int on_hand;
+struct task {
+  int id;
+  char title[TITLE_LEN+1];
+  int priority;
+  int done;
 };
 ```
 
 ```C
-struct part {
- int number;
- char name[NAME_LEN+1];
- int on_hand;
-} part1, part2;
+struct task {
+ int id;
+ char title[TITLE_LEN+1];
+ int priority;
+ int done;
+} task1, task2;
 ```
 
 ```C
-struct part part1 = {528, "Disk drive", 10};
-struct part part2;
-part2 = part1; /* legal; both parts have the same type */
+struct task task1 = {1, "复习指针", 2};
+struct task task2;
+task2 = task1; /* legal; both tasks have the same type */
 ```
 
 </div>
@@ -472,17 +468,17 @@ part2 = part1; /* legal; both parts have the same type */
 
 - 使用typedef定义类型名
 
-名为part的结构体标记的声明 (注意分号必须跟在右大括号后):
+名为task的结构体标记的声明 (注意分号必须跟在右大括号后):
 
-part标记可用于声明变量 (struct不能省略):
+task标记可用于声明变量 (struct不能省略):
 
-`struct part part1, part2;`
+`struct task task1, task2;`
 
-`part part1, part2;   /*** WRONG ***/`
+`task task1, task2;   /*** WRONG ***/`
 
-part不是类型名; 结构体标记只在struct后有意义, 因此不会与其他名称冲突.
+task不是类型名; 结构体标记只在struct后有意义, 因此不会与其他名称冲突.
 
-结构体标记的声明可与结构体变量的声明相结合; 所有声明为struct part类型的结构体相互兼容:
+结构体标记的声明可与结构体变量的声明相结合; 所有声明为struct task类型的结构体相互兼容:
 
 
 
@@ -501,19 +497,20 @@ part不是类型名; 结构体标记只在struct后有意义, 因此不会与其
 
 ---
 
-除了声明结构体标记, 还可以用typedef定义真实的类型名——一个名为Part的类型的定义: 
+除了声明结构体标记, 还可以用typedef定义真实的类型名——一个名为Task的类型的定义: 
 
 ```C
 typedef struct {
-  int number;
-  char name[NAME_LEN+1];
-  int on_hand;
-} Part;
+  int id;
+  char title[TITLE_LEN+1];
+  int priority;
+  int done;
+} Task;
 ```
 
-Part的使用方式与内置类型相同: 
+Task的使用方式与内置类型相同: 
 
-`Part part1, part2;`
+`Task task1, task2;`
 
 
 命名结构体时可以选择结构体标记或typedef; 后面讲到链表时, 还会用到结构体标记.
@@ -743,34 +740,34 @@ const 与 `#define` 不同: 宏只做==文本替换==（没有类型、没有作
 <div class="struct-param" style="flex:1.35;font-size:0.55em;">
 
 ```C{.line-numbers}
-void print_part(struct part p)
+void print_task(struct task p)
 {
-  printf("Part number: %d\n", p.number);
-  printf("Part name: %s\n", p.name);
-  printf("Quantity on hand: %d\n", p.on_hand);
+  printf("Task id: %d\n", p.id);
+  printf("Task title: %s\n", p.title);
+  printf("Priority: %d\n", p.priority);
 }
 ```
 
 ```C
-print_part(part1);
+print_task(task1);
 ```
 
 ```C{.line-numbers}
-struct part build_part(int number,
-                       const char *name,
-                       int on_hand)
+struct task build_task(int id,
+                       const char *title,
+                       int priority)
 {
-  struct part p;
+  struct task p;
 
-  p.number = number;
-  strcpy(p.name, name);
-  p.on_hand = on_hand;
+  p.id = id;
+  strcpy(p.title, title);
+  p.priority = priority;
   return p;
 }
 ```
 
 ```C
-part1 = build_part(528, "Disk drive", 10);
+task1 = build_task(1, "复习指针", 2);
 ```
 
 </div>
@@ -779,9 +776,9 @@ part1 = build_part(528, "Disk drive", 10);
 
 函数可以有结构体类型的参数和返回值.
 
-- `print_part`: 调用时把 part1 的==所有成员复制==给形参 p.
+- `print_task`: 调用时把 task1 的==所有成员复制==给形参 p.
 
-- `build_part`: 构造并返回 `struct part`; 返回时同样复制所有成员.
+- `build_task`: 构造并返回 `struct task`; 返回时同样复制所有成员.
 
 - 结构体很大时复制开销大, 可以改用指向结构体的指针来代替结构体本身.
 
@@ -859,21 +856,21 @@ struct student {
 
 数组和结构体的最常见组合之一是其元素是结构体的数组. 
 
-这种数组可以作为一个简单的数据库. 
+这种数组可以作为一个简单的任务清单. 
 
-能够存储100个零件信息的结构体part数组: 
+能够存储100个任务信息的结构体task数组: 
 
-`struct part inventory[100];`
+`struct task tasks[100];`
 
 
-通过取下标来访问数组中的零件: 
-`print_part(inventory[i]);`
+通过取下标来访问数组中的任务: 
+`print_task(tasks[i]);`
 
-访问结构体part中的成员需要结合使用下标和成员选择: 
-`inventory[i].number = 883;`
+访问结构体task中的成员需要结合使用下标和成员选择: 
+`tasks[i].id = 883;`
 
-访问零件名称中的单个字符需要先取下标, 然后是选择成员, 然后再取下标: 
-`inventory[i].name[0] = '\0';`
+访问任务标题中的单个字符需要先取下标, 然后是选择成员, 然后再取下标: 
+`tasks[i].title[0] = '\0';`
 
 ---
 
@@ -935,20 +932,19 @@ const struct dialing_code country_codes[] =
 
 C99 的指定初始化式允许每一项有多个指示符.
 
-声明 inventory 数组, 使用指定初始化式来包含一个零件:
+声明 tasks 数组, 使用指定初始化式来包含一个任务:
 
 ```C
-struct part inventory[100] =
- {[0].number = 528, [0].on_hand = 10,
-  [0].name[0] = '\0'};
+struct task tasks[100] =
+ {[0].id = 1, [0].priority = 2,
+  [0].title[0] = '\0'};
 ```
 
 初始化式中的前两项使用两个指示符; 最后一项使用三个.
 
 <!-- slide data-notes="" -->
 
-
-##### 程序: 维护零件数据库
+##### 程序: 维护任务清单
 
 ---
 
@@ -959,18 +955,17 @@ struct part inventory[100] =
 <div class="io34" style="flex:1.15;font-size:0.58em;">
 
 ```
-Enter operation code: i
-Enter part number: 528
-Enter part name: Disk drive
-Enter quantity on hand: 10
+Enter operation code: a
+Enter task id: 1
+Enter task title: 复习指针
+Enter priority: 2
 
-Enter operation code: u
-Enter part number: 528
-Enter change in quantity on hand: -2
+Enter operation code: c
+Enter task id: 1
 
 Enter operation code: p
-Part Number   Part Name             Quantity on Hand
-   528       Disk drive                    8
+ID   Title                 Priority   Status
+1    复习指针              2          done
 
 Enter operation code: q
 ```
@@ -979,30 +974,31 @@ Enter operation code: q
 
 <div style="flex:1;font-size:0.6em;">
 
-从 `inventory.c` 的框架开始写: 程序演示==嵌套数组与结构体==的实战——零件存在结构体数组中, 每个结构体含零件号、名称、数量.
+从 `tasklist.c` 的框架开始写: 程序演示==结构体数组与函数==的实战——任务存在 `struct task tasks[]` 中, 每个结构体含编号、标题、优先级和完成状态.
 
-支持的操作: 插入 (i)、搜索 (s)、更新 (u)、打印 (p)、退出 (q).
+支持的操作: 添加 (a)、搜索 (s)、完成 (c)、打印 (p)、退出 (q).
 
-结构体存进 inventory 数组, num_parts 跟踪当前零件数.
+`num_tasks` 跟踪当前任务数.
 
-- 主循环: 读操作码 → `switch` 分发到 `insert`/`search`/`update`/`print`; `q` 退出.
+- 主循环: 读操作码 → `switch` 分发到 `add_task`/`search_task`/`complete_task`/`print_tasks`; `q` 退出.
 
-- 代码结构: `struct part` 定义 → 各操作函数 → `main` 主循环.
+- 代码结构: `struct task` 定义 → 各操作函数 → `main` 主循环.
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/inventory.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 inventory.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/tasklist.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 tasklist.c</a>
 
 </div>
 </div>
 
+---
 
 
 <!-- slide data-notes="" -->
 
-##### 课堂编码: 零件数据库（struct 版）
+##### 课堂编码: 任务清单（struct 版）
 
 ---
 
-==现场演示==: 补全 `inventory.c`。零件必须存放在 `struct part inventory[MAX_PARTS]` 中；不得用多个并行数组替代。
+==现场演示==: 补全 `tasklist.c`。任务必须存放在 `struct task tasks[MAX_TASKS]` 中；不得用多个并行数组替代。
 
 <div style="display:flex;align-items:flex-start;gap:28px;">
 
@@ -1010,17 +1006,17 @@ Enter operation code: q
 
 **必做**
 
-1. `find_part`: 按零件号查找, 返回数组下标; 找不到返回 -1.
-2. `insert`: 先判重、再判满, 然后读入 number、name、on_hand, `num_parts++`.
+1. `find_task`: 按编号查找, 返回数组下标; 找不到返回 -1.
+2. `add_task`: 先判重、再判满, 然后读入 id、title、priority, 新任务 `done = 0`, `num_tasks++`.
 
 **进阶**
 
-3. `search`: 读零件号, 找到则打印名称与数量, 否则输出 `Part not found.`
-4. `update`: 读零件号与增减量, 找到则 `on_hand += change`, 否则输出 `Part not found.`
+3. `search_task`: 读编号, 找到则打印标题、优先级和状态, 否则输出 `Task not found.`
+4. `complete_task`: 读编号, 找到则 `done = 1`, 否则输出 `Task not found.`
 
 **挑战**
 
-5. `print`: 打印表头, 再逐行打印每个零件的编号、名称、数量.
+5. `print_tasks`: 打印表头, 再逐行打印每个任务的编号、标题、优先级、状态.
 
 </div>
 
@@ -1029,16 +1025,16 @@ Enter operation code: q
 样例操作序列:
 
 ```C
-i 528 Disk_drive 10
-s 528
-u 528 -2
+a 1 复习指针 2
+s 1
+c 1
 p
 q
 ```
 
-<span class="blue">:fa-lightbulb-o:</span> 先完成必做的两个函数; 进阶/挑战按时间选做。插入前先调用 `find_part` 判重, 再检查 `num_parts == MAX_PARTS`.
+<span class="blue">:fa-lightbulb-o:</span> 先完成必做的两个函数; 进阶/挑战按时间选做。添加前先调用 `find_task` 判重, 再检查 `num_tasks == MAX_TASKS`.
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/inventory.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 inventory.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/tasklist.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 tasklist.c</a>
 
 </div>
 </div>
@@ -1058,7 +1054,7 @@ q
 
 3. 代码阅读: `struct { int x; } a, b; a.x = 1; b = a; b.x = 2;` 执行后 `a.x` 是多少？这说明结构体赋值是"复制"还是"共享"？
 
-4. 纠错: `struct part a, b; if (a == b) ...` 错在哪里？应怎么改？
+4. 纠错: `struct task a, b; if (a == b) ...` 错在哪里？应怎么改？
 
 ---
 
