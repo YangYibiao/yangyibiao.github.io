@@ -66,8 +66,7 @@
 |   ^    | [链表（三）](slides/13-struct-linked-list/13-2-linked-list-iii.html) | 链表（三）：综合案例（约瑟夫问题等） |
 |   ^    | [文件操作](slides/14-files/14-1-files.html) | 文件操作 |
 |   ^    | [预处理命令与多文件组织](slides/14-files/14-2-multi-file.html) | 预处理与多文件（自学/选学） |
-| 第15周  | [期末项目指导](slides/15-project-review/15-1-project.html) | 期末项目指导 |
-|   ^    | [总复习与答疑](slides/15-project-review/15-2-review.html) | 总复习与答疑 |
+| 第15周  | [总复习与答疑](slides/15-project-review/15-2-review.html) | 总复习与答疑 |
 
 </div>
 
