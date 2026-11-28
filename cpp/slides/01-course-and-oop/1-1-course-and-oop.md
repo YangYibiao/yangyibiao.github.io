@@ -505,8 +505,13 @@ int main() {
 
 ---
 
-<div class="code-pane code-sm">
-<div class="code-label"><span>C 风格 · 数据结构与 task_add</span><span class="tag">task.c</span></div>
+<style>.code-md pre { font-size: 1rem; }</style>
+
+<div style="display:flex;align-items:flex-start;gap:18px;">
+
+<div class="code-pane code-md" style="flex:1;min-width:0;">
+
+<div class="code-label"><span>C 风格 · 结构与头文件</span><span class="tag">task.c</span></div>
 
 ```c
 #include <stdio.h>
@@ -518,7 +523,15 @@ struct Task {
     int priority;
     int done;
 };
+```
 
+</div>
+
+<div class="code-pane code-md" style="flex:1.25;min-width:0;">
+
+<div class="code-label"><span>C 风格 · task_add</span><span class="tag">task.c</span></div>
+
+```c
 void task_add(struct Task tasks[], int *n, int id,
               const char *title, int priority) {
     tasks[*n].id = id;
@@ -529,6 +542,8 @@ void task_add(struct Task tasks[], int *n, int id,
     (*n)++;
 }
 ```
+
+</div>
 
 </div>
 
