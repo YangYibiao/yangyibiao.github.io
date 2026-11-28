@@ -1254,7 +1254,7 @@ int is_pal(char s[], int l, int r)
 </div>
 
 </div>
-<!-- slide data-notes="" -->##### 课堂案例: 二分查找
+<!-- slide data-notes="" -->##### 课堂案例: 二分查找（选做/挑战）
 
 <div style="margin:4px 0;padding:5px 9px;background:#f2f4f0;border-left:3px solid #93a1a1;border-radius:4px;font-size:0.45em;line-height:1.3;padding:4px 8px;"><b>硬约束:</b> 函数体内不得出现 <code>for</code>/<code>while</code>；必须用递归完成。</div>
 
@@ -1311,7 +1311,7 @@ int bin_search(int a[], int low, int high, int key)
 
 <!-- slide data-notes="" -->
 
-##### 课堂案例: 组合数与爬楼梯
+##### 课堂案例: 组合数与爬楼梯（选做/挑战）
 
 <div style="margin:4px 0;padding:5px 9px;background:#f2f4f0;border-left:3px solid #93a1a1;border-radius:4px;font-size:0.45em;line-height:1.3;padding:4px 8px;"><b>硬约束:</b> 函数体内不得出现 <code>for</code>/<code>while</code>；必须用递归完成。</div>
 
