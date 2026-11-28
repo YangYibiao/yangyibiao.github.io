@@ -855,27 +855,30 @@
 </ul>
 </div>
 <div class="col">
-<p><strong>本课程会反复用到</strong></p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> Point <span class="token punctuation">{</span> <span class="token keyword keyword-int">int</span> x<span class="token punctuation">,</span> y<span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<p><strong>先用 C 的写法</strong></p>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-int">#include</span> <span class="token string">&lt;stdio.h&gt;</span>
 
-<span class="token keyword keyword-void">void</span> <span class="token function">move</span><span class="token punctuation">(</span>Point <span class="token operator">*</span>p<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> dx<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> dy<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+<span class="token keyword keyword-struct">struct</span> Point <span class="token punctuation">{</span> <span class="token keyword keyword-int">int</span> x<span class="token punctuation">,</span> y<span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-void">void</span> <span class="token function">move</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> Point <span class="token operator">*</span>p<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> dx<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> dy<span class="token punctuation">)</span> <span class="token punctuation">{</span>
     p<span class="token operator">-&gt;</span>x <span class="token operator">+=</span> dx<span class="token punctuation">;</span>
     p<span class="token operator">-&gt;</span>y <span class="token operator">+=</span> dy<span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
 
-<span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    Point p<span class="token punctuation">{</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> Point p <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
     <span class="token function">move</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>p<span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    std<span class="token operator">::</span>cout <span class="token operator">&lt;&lt;</span> p<span class="token punctuation">.</span>x <span class="token operator">&lt;&lt;</span> <span class="token string">","</span> <span class="token operator">&lt;&lt;</span> p<span class="token punctuation">.</span>y <span class="token operator">&lt;&lt;</span> <span class="token string">"\n"</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre>
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d,%d\n"</span><span class="token punctuation">,</span> p<span class="token punctuation">.</span>x<span class="token punctuation">,</span> p<span class="token punctuation">.</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre></code></pre>
 <div class="xsmall muted mt1">
-<p>若对“指针与数组”“结构体”不熟，请复习前置 C 课程；纯 C 用指针传地址，C++ 引用参数将在后续介绍。</p>
+<p>这是纯 C 写法；C++ 里可以省略 struct、使用 Point& 引用参数和 std::cout，后续会介绍。</p>
 </div>
 </div>
 </div>
 <div class="question">
 <span class="label">自检</span>
-<p><code>Point *p</code> 与 <code>Point p</code> 作为参数，调用时分别发生了什么？为什么修改 <code>p-&gt;x</code> 能影响实参？</p>
+<p><code>struct Point *p</code> 与 <code>struct Point p</code> 作为参数，调用时分别发生了什么？</p>
 </div>
 <hr>
 </section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="工具链-本课程使用的-c---标准与环境">工具链：本课程使用的 C++ 标准与环境 </h5>
