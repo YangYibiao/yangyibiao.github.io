@@ -125,7 +125,7 @@ n 个人围成一圈 (编号 1~n), 从 1 号开始报数, 报到 m 的人==出�
 
 ---
 
-<style>.joseph-ref pre{font-size:13.5px;line-height:1.18;padding:5px 8px;}.joseph-ref pre code{max-height:none;padding:2px 4px;}.joseph-ref .p2 pre.line-numbers{counter-reset:linenumber 30;}</style>
+<style>.joseph-ref pre{font-size:14px;line-height:1.18;padding:5px 8px;}.joseph-ref pre code{max-height:none;padding:2px 4px;}.joseph-ref .p2 pre.line-numbers{counter-reset:linenumber 30;}</style>
 
 <div class="joseph-ref" style="display:flex;align-items:flex-start;gap:16px;">
 
