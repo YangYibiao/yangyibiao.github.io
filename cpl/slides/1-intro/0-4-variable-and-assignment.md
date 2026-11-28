@@ -107,13 +107,15 @@ presentation:
 
 ---
 
-<!-- slide data-notes="" -->##### 任务 1: 打印年龄
+<!-- slide data-notes="" -->##### 任务 1: 打印年龄（3 分钟热身）
 
 ---
 
 <div style="font-size:1.05em;line-height:1.85;">
 
 ==任务==: 把自己的年龄存进一个变量, 打印出来
+
+<div style="margin:6px 0 0;padding:5px 9px;background:#f2f4f0;border-left:3px solid #93a1a1;border-radius:4px;font-size:0.6em;line-height:1.4;"><b>定位:</b> 只确认“声明 → 初始化 → 打印”流程；主任务是下一页的输入与计算。</div>
 
 样例:
 
@@ -174,7 +176,7 @@ int main(void)
 
 ---
 
-<!-- slide data-notes="" -->##### 任务 2: 输入出生年份, 算年龄
+<!-- slide data-notes="" -->##### 任务 2: 输入出生年份, 算年龄（主任务）
 
 ---
 
@@ -394,13 +396,15 @@ int main(void) {
 
 ---
 
-<!-- slide data-notes="" -->##### 任务 5: 字符与编码
+<!-- slide data-notes="" -->##### 任务 5: 字符与编码（课后/选做）
 
 ---
 
 <div style="font-size:1.0em;line-height:1.75;">
 
 ==任务==: 存一个大写字母, 输出它的 ASCII 编码; 再把编码存成整数, 输出对应的字符
+
+<div style="margin:6px 0 0;padding:5px 9px;background:#f2f4f0;border-left:3px solid #93a1a1;border-radius:4px;font-size:0.6em;line-height:1.4;"><b>定位:</b> 课后选做；先完成主任务，再观察同一个值的两种打印视角。</div>
 
 样例:
 
