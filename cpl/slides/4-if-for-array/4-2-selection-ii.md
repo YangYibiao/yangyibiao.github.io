@@ -646,11 +646,11 @@ switch (grade) {
 
 </div>
 
-<!-- slide data-notes="" -->##### 任务 3: 成绩等级
+<!-- slide data-notes="" -->##### 任务 3: 成绩等级（switch 版）
 
 ---
 
-<div style="font-size:1.0em;line-height:1.75;">
+<div style="font-size:0.9em;line-height:1.6;">
 
 ==任务==: 输入百分制成绩 (0–100 的整数), 输出等级 A/B/C/D/F
 
@@ -665,11 +665,16 @@ switch (grade) {
 
 ==提示==:
 
-- 用 `switch (score / 10)` 把分数段变成 10、9、8……
-
+- 先观察 0–100 的十位数字: `score / 10` 会得到什么?
 - 多个 `case` 可以共用一组语句; 每个分支别忘 `break`
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/4-if-for-array/code/task-grade.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 task-grade.c (骨架)</a>
+<div style="margin:8px 0;"><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/4-if-for-array/code/task-grade.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 task-grade.c (骨架)</a></div>
+
+<div style="margin:8px 0 0;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.55em;line-height:1.45;">
+<b>硬约束:</b> 主实现必须使用 <code>switch</code>, 不能直接用级联 <code>if</code> 代替；补测 <code>0</code>、<code>59</code>、<code>60</code>、<code>89</code>、<code>90</code>、<code>100</code>、<code>101</code>、负数。
+</div>
+
+
 
 </div>
 
@@ -716,6 +721,7 @@ int main(void) {
 - 先判 `0–100`, 非法成绩不进入 switch
 
 - switch 的控制表达式==必须是整数==, 不能用浮点
+- 级联 `if` 也能完成; 本题强制 `switch` 是为练“离散分档”; 若分数段更细 (如 90–94/95–100), 级联 `if` 更自然
 
 </div>
 
