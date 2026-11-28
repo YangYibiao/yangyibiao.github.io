@@ -804,7 +804,7 @@ int main(void) {
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div style="flex:1;font-size:0.55em;">
+<div style="flex:1;font-size:0.65em;">
 
 ==用 continue 的版本==: 
 
@@ -823,7 +823,7 @@ while (n < 10) {
 
 </div>
 
-<div style="flex:1;font-size:0.55em;">
+<div style="flex:1;font-size:0.65em;">
 
 ==不用 continue 的版本==: 
 
