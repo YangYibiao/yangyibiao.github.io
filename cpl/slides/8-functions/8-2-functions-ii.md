@@ -381,7 +381,7 @@ int main() {
 
 <!-- slide data-notes="" -->
 
-##### 课堂编码: 阶乘改写
+##### 课堂编码: 阶乘改写（函数抽取热身）
 
 ---
 
@@ -415,6 +415,13 @@ int main(void)
 ==任务==: 抽出 `long factorial(int n)`, main 只剩输入、调用、输出
 
 <span class="blue">:fa-lightbulb-o:</span> 提示: 阶乘函数在后面的递归课上还会==再次登场== (n! = n × (n-1)!)
+
+<div style="margin:8px 0 0;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.65em;line-height:1.45;">
+<b>完成标准:</b>
+<div>· main 中不再出现阶乘循环, 只保留输入、调用、输出</div>
+<div>· n=0 和 n=1 都输出 1</div>
+<div>· 测试 n=20, 说明 long 是否溢出、为什么</div>
+</div>
 
 <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/8-functions/code/factorial-re.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 factorial-re.c</a>
 
