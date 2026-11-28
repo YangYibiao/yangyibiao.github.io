@@ -975,7 +975,7 @@ void print(int n)
 
 <div class="mcols">
 
-<div style="font-size:0.58em;line-height:1.5;padding-right:12px;border-right:1px solid #eee8d5;">
+<div style="font-size:0.7em;line-height:1.5;padding-right:12px;border-right:1px solid #eee8d5;">
 
 <div class="ct">参考实现 1: 递归求幂</div>
 
@@ -992,7 +992,7 @@ int power(int x, int n)
 
 </div>
 
-<div style="font-size:0.58em;line-height:1.5;padding-right:12px;border-right:1px solid #eee8d5;">
+<div style="font-size:0.7em;line-height:1.5;padding-right:12px;border-right:1px solid #eee8d5;">
 
 <div class="ct">参考实现 2: 递归求和</div>
 
@@ -1009,7 +1009,7 @@ int sum(int n)
 
 </div>
 
-<div style="font-size:0.58em;line-height:1.5;">
+<div style="font-size:0.7em;line-height:1.5;">
 
 <div class="ct">参考实现 3: 递归打印整数</div>
 
@@ -1199,7 +1199,7 @@ int main(void)
 
 <div class="mcols two">
 
-<div style="font-size:0.58em;line-height:1.5;padding-right:12px;border-right:1px solid #eee8d5;">
+<div style="font-size:0.7em;line-height:1.5;padding-right:12px;border-right:1px solid #eee8d5;">
 
 <div class="ct">案例 4: 递归求最大值</div>
 
@@ -1219,7 +1219,7 @@ int max_rec(int a[], int n)
 
 </div>
 
-<div style="font-size:0.58em;line-height:1.5;">
+<div style="font-size:0.7em;line-height:1.5;">
 
 <div class="ct">案例 5: 判断回文</div>
 
@@ -1332,7 +1332,7 @@ int bin_search(int a[], int low, int high, int key)
 
 <div class="mcols two">
 
-<div style="font-size:0.58em;line-height:1.5;padding-right:12px;border-right:1px solid #eee8d5;">
+<div style="font-size:0.7em;line-height:1.5;padding-right:12px;border-right:1px solid #eee8d5;">
 
 <div class="ct">案例 7: 组合数</div>
 
@@ -1350,7 +1350,7 @@ long comb(int m, int n)
 
 </div>
 
-<div style="font-size:0.58em;line-height:1.5;">
+<div style="font-size:0.7em;line-height:1.5;">
 
 <div class="ct">案例 8: 爬楼梯</div>
 
