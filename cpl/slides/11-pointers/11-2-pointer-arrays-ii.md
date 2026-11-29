@@ -886,7 +886,6 @@ C 以==行优先==顺序存储二维数组:
 <span style="color:#586e75;font-size:0.9em;"><code>int</code></span>
 </div>
 
-<div style="margin-top:6px;font-size:0.85em;color:#93a1a1;">↓ = 取下标</div>
 
 </div>
 
