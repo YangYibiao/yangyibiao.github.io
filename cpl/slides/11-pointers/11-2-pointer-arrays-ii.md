@@ -995,22 +995,25 @@ C 以==行优先==顺序存储二维数组:
 
 <div style="padding:10px 12px;background:#fff;border:1px solid #e5e5dc;border-radius:6px;">
 
-<table style="width:100%;font-size:0.94em;border-collapse:collapse;">
+<div style="margin-bottom:6px;color:#586e75;font-size:0.8em;">数组名本身是数组；下表看它在表达式中的类型。</div>
+
+<table id="type-table" style="width:100%;table-layout:fixed;font-size:0.92em;border-collapse:collapse;">
+<style>#type-table td:first-child code,#type-table th:first-child{white-space:nowrap;}</style>
+<colgroup><col style="width:22%"><col style="width:34%"><col style="width:44%"></colgroup>
 <thead>
 <tr style="background:#f2f4f0;color:#586e75;">
 <th style="text-align:left;padding:6px 8px;">表达式</th>
-<th style="text-align:left;padding:6px 8px;">本身的类型</th>
-<th style="text-align:left;padding:6px 8px;">表达式中转成</th>
+<th style="text-align:left;padding:6px 8px;">表达式中的类型</th>
 <th style="text-align:left;padding:6px 8px;">含义</th>
 </tr>
 </thead>
 <tbody>
-<tr style="background:#fff;"><td style="padding:6px 8px;"><code>a</code></td><td style="padding:6px 8px;"><code>int [ROWS][COLS]</code></td><td style="padding:6px 8px;"><code>int (*)[COLS]</code></td><td style="padding:6px 8px;">指向一行</td></tr>
-<tr style="background:#fafaf7;"><td style="padding:6px 8px;"><code>a + i</code></td><td style="padding:6px 8px;">—</td><td style="padding:6px 8px;"><code>int (*)[COLS]</code></td><td style="padding:6px 8px;">第 i 行</td></tr>
-<tr style="background:#fff;"><td style="padding:6px 8px;"><code>*(a + i)</code></td><td style="padding:6px 8px;"><code>int [COLS]</code></td><td style="padding:6px 8px;"><code>int *</code></td><td style="padding:6px 8px;">第 i 行数组</td></tr>
-<tr style="background:#fafaf7;"><td style="padding:6px 8px;"><code>a[i]</code></td><td style="padding:6px 8px;"><code>int [COLS]</code></td><td style="padding:6px 8px;"><code>int *</code></td><td style="padding:6px 8px;">第 i 行数组</td></tr>
-<tr style="background:#fff;"><td style="padding:6px 8px;"><code>&amp;a[i][0]</code></td><td style="padding:6px 8px;">—</td><td style="padding:6px 8px;"><code>int *</code></td><td style="padding:6px 8px;">行首元素地址</td></tr>
-<tr style="background:#fafaf7;"><td style="padding:6px 8px;"><code>a[i][j]</code></td><td style="padding:6px 8px;">—</td><td style="padding:6px 8px;"><code>int</code></td><td style="padding:6px 8px;">元素</td></tr>
+<tr style="background:#fff;"><td style="padding:6px 8px;"><code>a</code></td><td style="padding:6px 8px;"><code>int (*)[COLS]</code></td><td style="padding:6px 8px;">指向一行</td></tr>
+<tr style="background:#fafaf7;"><td style="padding:6px 8px;"><code>a + i</code></td><td style="padding:6px 8px;"><code>int (*)[COLS]</code></td><td style="padding:6px 8px;">第 i 行</td></tr>
+<tr style="background:#fff;"><td style="padding:6px 8px;"><code>*(a + i)</code></td><td style="padding:6px 8px;"><code>int *</code></td><td style="padding:6px 8px;">第 i 行数组</td></tr>
+<tr style="background:#fafaf7;"><td style="padding:6px 8px;"><code>a[i]</code></td><td style="padding:6px 8px;"><code>int *</code></td><td style="padding:6px 8px;">第 i 行数组</td></tr>
+<tr style="background:#fff;"><td style="padding:6px 8px;"><code>&amp;a[i][0]</code></td><td style="padding:6px 8px;"><code>int *</code></td><td style="padding:6px 8px;">行首元素地址</td></tr>
+<tr style="background:#fafaf7;"><td style="padding:6px 8px;"><code>a[i][j]</code></td><td style="padding:6px 8px;"><code>int</code></td><td style="padding:6px 8px;">元素</td></tr>
 </tbody>
 </table>
 
@@ -1045,9 +1048,7 @@ int *pi = a[1];        /* 指向 a[1][0] */
 </div>
 </div>
 
-<div style="margin-top:10px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-不用背; 记住前两页的两条规则, 表可以现推.
-</div>
+
 
 </div>
 
