@@ -518,7 +518,7 @@ int main(void) {
 </div>
 
 ---
-<!-- slide data-notes="" -->##### 数组型实际参数: 修改与 const 保护
+<!-- slide data-notes="" -->##### 数组型实际参数: 函数可以修改原数组
 
 ---
 
@@ -536,23 +536,16 @@ void store_zeros(int a[], int n)
 }
 ```
 
-```C
-int find_largest(const int a[], int n)
-{
-    ...
-}
-```
-
 </div>
 
 <div style="flex:0.9;">
 
-- `store_zeros(b, N)` 会把调用者的数组清零——数组参数可以被修改.
-- 如果函数只读, 在形参前加 `const`: `const int a[]`; 编译器会检查函数体没有对 `a` 的元素赋值.
-- 这既表达意图, 也能在误改时直接报错.
+- `store_zeros(b, N)` 会把调用者的数组清零——数组参数不是副本，函数通过地址直接修改原数组.
+- 普通变量传值, 改形参不影响原变量; 数组传的是首地址, 所以能改原数组.
+- 只读参数写 `const int a[]`; 这一点 ==10-2 已讲过==, 这里不重复展开.
 
 <div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-普通变量传值, 改形参不影响原变量; 数组传的是地址, 函数能改原数组——不想被改就加 <code>const</code>.
+判断函数是否会改原数组, 看形参是否收到地址、函数体是否赋值即可.
 </div>
 
 </div>
@@ -560,6 +553,8 @@ int find_largest(const int a[], int n)
 </div>
 
 ---
+
+
 <!-- slide data-notes="" -->##### 数组型实际参数: 形参 int a[] 与 int *a 等价
 
 ---
@@ -894,13 +889,13 @@ C 以==行优先==顺序存储二维数组:
 </div>
 
 ---
-<!-- slide data-notes="" -->##### 二维数组的类型 2/3: 数组转首元素指针
+<!-- slide data-notes="" -->##### 二维数组的类型 2/3: 数组名转成指针
 
 ---
 
 <div style="max-width:1200px;margin:0 auto;">
 
-<div style="font-size:0.66em;line-height:1.5;text-align:left;">
+<div style="font-size:0.7em;line-height:1.5;text-align:left;">
 
 <div style="padding:8px 12px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 <b>规则 2:</b> 数组名在大多数表达式里 → 指向第一个元素的指针; 第一个元素是什么类型, 指针就指向什么类型.
@@ -932,6 +927,29 @@ C 以==行优先==顺序存储二维数组:
 
 </div>
 
+<div style="margin-top:12px;padding:7px 12px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;text-align:center;">
+<code>a</code> 的首元素是“一行” → <code>a</code> 转成行指针 <code>int (*)[4]</code>.
+</div>
+
+</div>
+
+</div>
+
+---
+
+
+<!-- slide data-notes="" -->##### 二维数组的类型 2/3 (续): a[i] 与例外
+
+---
+
+<div style="max-width:1200px;margin:0 auto;">
+
+<div style="font-size:0.7em;line-height:1.5;text-align:left;">
+
+<div style="padding:8px 12px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+把同一条规则用在 <code>a[i]</code> 上，并记住两个不转换的例外。
+</div>
+
 <div style="display:flex;align-items:flex-start;gap:20px;margin-top:12px;">
 
 <div style="flex:1;padding:10px 12px;background:#f6f9f1;border-left:4px solid #859900;border-radius:4px;">
@@ -955,7 +973,7 @@ C 以==行优先==顺序存储二维数组:
 </div>
 
 <div style="margin-top:12px;padding:7px 12px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;text-align:center;">
-<code>a</code> 的首元素是“一行” → 行指针; <code>a[i]</code> 的首元素是“一个 int” → int 指针.
+<code>a[i]</code> 的首元素是“一个 int” → <code>a[i]</code> 转成 <code>int *</code> 指针.
 </div>
 
 </div>
@@ -963,6 +981,8 @@ C 以==行优先==顺序存储二维数组:
 </div>
 
 ---
+
+
 <!-- slide data-notes="" -->##### 二维数组的类型 3/3: 表达式类型表
 
 ---
