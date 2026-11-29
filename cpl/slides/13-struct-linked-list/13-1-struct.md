@@ -631,7 +631,7 @@ Suit s1, s2;
 <!-- slide data-notes="" -->
 
 
-##### 枚举作为整数
+##### 枚举作为整数 (1/2): 默认值与显式值
 
 ---
 
@@ -656,6 +656,38 @@ enum EGA_colors {BLACK, LT_GRAY = 7,
                 DK_GRAY, WHITE = 15};
 ```
 
+</div>
+
+<div style="flex:1;font-size:0.6em;">
+
+在系统内部, C 将枚举常量视为整数: 默认从 0 开始, 依次加 1——花色枚举中 CLUBS、DIAMONDS、HEARTS、SPADES 分别为 0、1、2、3.
+
+- 可为枚举常量指定任意整数值, 不必按顺序; 两个常量取相同值也合法.
+
+- 未指定值时, 比前一个常量大 1; 第一个默认为 0.
+
+EGA_colors 中: BLACK 为 0, LT_GRAY 为 7, DK_GRAY 为 8, WHITE 为 15.
+
+</div>
+
+</div>
+
+---
+
+
+<!-- slide data-notes="" -->
+
+
+##### 枚举作为整数 (2/2): 与普通整数混用
+
+---
+
+<style>.enum-int pre{font-size:16px;line-height:1.25;padding:6px 10px;margin:4px 0;}.enum-int pre code{max-height:none;padding:2px 4px;overflow:hidden!important;}</style>
+
+<div style="display:flex;align-items:flex-start;gap:24px;">
+
+<div class="enum-int" style="flex:1.1;font-size:0.62em;">
+
 ```C{.line-numbers}
 int i;
 enum {CLUBS, DIAMONDS, HEARTS, SPADES} s;
@@ -668,23 +700,25 @@ i = s + 2;      /* i is now 3            */
 
 </div>
 
-<div style="flex:1;font-size:0.6em;">
+<div style="flex:1;font-size:0.65em;line-height:1.55;">
 
-在系统内部, C 将枚举变量和常量视为整数: 默认从 0 开始, 依次加 1——花色枚举中 CLUBS、DIAMONDS、HEARTS、SPADES 分别为 0、1、2、3.
+枚举值可以==与普通整数混合==——`s` 被视为整型变量, 枚举常量就是整数 0、1、2、3 的名称.
 
-- 可为枚举常量指定任意整数值, 不必按顺序; 两个常量取相同值也合法.
+- `i = DIAMONDS;` → i 为 1
+- `s = 0;` → s 变成 CLUBS
+- `s++;` → s 变成 DIAMONDS
+- `i = s + 2;` → i 为 3
 
-- 未指定值时, 比前一个常量大 1; 第一个默认为 0.
-
-EGA_colors 中: BLACK 为 0, LT_GRAY 为 7, DK_GRAY 为 8, WHITE 为 15.
-
-枚举值可与普通整数混合——s 被视为整型变量, 枚举常量就是整数 0、1、2、3 的名称:
-
-`i = DIAMONDS;` (i 为 1) → `s = 0;` (CLUBS) → `s++;` (DIAMONDS) → `i = s + 2;` (i 为 3).
-
+<div style="margin-top:10px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+枚举提供“名字”，但不提供额外的类型检查；需要更强约束时，后续可用 `enum` 配合 switch 做分支。
 </div>
 
 </div>
+
+</div>
+
+---
+
 
 <!-- slide data-notes="" -->
 
