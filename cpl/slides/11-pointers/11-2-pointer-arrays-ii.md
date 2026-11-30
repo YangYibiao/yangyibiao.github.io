@@ -294,7 +294,8 @@ a + 1 = 0x7ffd1a2f, &a[1] = 0x7ffd1a2f
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div style="flex:1.1;font-size:0.6em;">
+<style>.addr-ref pre code{max-height:none!important;overflow:visible!important;font-size:15px!important;line-height:1.2!important;}</style>
+<div class="addr-ref" style="flex:1.1;font-size:0.6em;">
 
 ```C{.line-numbers}
 #include <stdio.h>
@@ -312,11 +313,9 @@ int main(void)
     printf("i=%d: a[%d]=%d, *(a+%d)=%d\n",
            i, i, a[i], i, *(a + i));
 
-  printf("sum = %d\\n", sum);
+  printf("sum = %d\n", sum);
   printf("a = %p, &a[0] = %p\n",
          (void *)a, (void *)&a[0]);
-  printf("a + 1 = %p, &a[1] = %p\n",
-         (void *)(a + 1), (void *)&a[1]);
   return 0;
 }
 ```
