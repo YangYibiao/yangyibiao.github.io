@@ -73,7 +73,7 @@ presentation:
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:28px;font-size:0.6em;line-height:1.5;text-align:left;">
+<div style="display:flex;align-items:flex-start;gap:28px;font-size:0.8em;line-height:1.55;text-align:left;">
 
 <div style="flex:1;">
 
@@ -98,7 +98,7 @@ presentation:
 
 </div>
 
-<div style="margin-top:10px;padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.6em;line-height:1.4;">
+<div style="margin-top:10px;padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.75em;line-height:1.45;">
 <b>取舍:</b> 先完成核心内容和 `apply` 任务；演示部分按时间选讲，声明阅读作为课后练习。
 </div>
 
