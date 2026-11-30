@@ -920,6 +920,11 @@ int count_spaces(const char *s)
 
 ##### strcpy(字符串复制)
 
+
+
+
+
+
 ---
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
@@ -962,6 +967,64 @@ strcpy返回s1(指向目标字符串的指针).
 </div>
 
 </div>
+<!-- slide data-notes="" -->
+
+##### 课堂练习: 自己实现 strcpy (5 分钟)
+
+---
+
+<style>#strcpy-task pre code{font-size:14px!important;line-height:1.25!important;}</style>
+
+<div id="strcpy-task" style="font-size:0.65em;line-height:1.5;text-align:left;">
+
+==任务==: 写 `char *my_strcpy(char *dest, const char *src)`，从 `src` 复制到 `dest`（包括结尾的 `'\0'`），返回 `dest`；不得调用库函数 `strcpy`。
+
+样例:
+
+```text
+my_strcpy(dst, "hello") -> hello
+my_strcpy(dst, "")      -> 空串
+```
+
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:10px;">
+
+<div style="flex:1;">
+
+<div class="col-label">函数骨架</div>
+
+```C{.line-numbers}
+char *my_strcpy(char *dest, const char *src)
+{
+  /* TODO: 逐字符复制, 包括 '\0' */
+  return dest;
+}
+```
+
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-strcpy.c" style="display:inline-block;margin-top:8px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-strcpy.c (骨架)</a>
+
+</div>
+
+<div style="flex:1;">
+
+<div style="padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>完成标准:</b>
+<div>· 不调用库函数 <code>strcpy</code></div>
+<div>· 循环把字符逐个复制，直到 <code>'\0'</code> 也被复制</div>
+<div>· 返回 dest，能处理空串</div>
+</div>
+
+<div style="margin-top:10px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+<b>想一想:</b> 为什么循环不能只写到 <code>src[i] != '\0'</code> 就结束？还差哪一个字符？
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+---
+
 
 <!-- slide data-notes="" -->
 
