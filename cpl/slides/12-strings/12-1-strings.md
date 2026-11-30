@@ -260,6 +260,10 @@ char digit_to_hex_char(int digit)
 
 ---
 
+<div style="margin-bottom:10px;padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.5em;line-height:1.4;">
+<b>承接上一页:</b> <code>p = "abc"</code> 只是让 p 指向首字符，<code>"abc"[1]</code> 只是下标；字面量本身仍是数组。
+</div>
+
 包含单个字符的字符串字面量与字符常量不同.
 
 - `"a"` 是==字符串字面量==（也常叫==字符串常量==），类型是 ==`char[2]`==: 存 `'a'` 和结尾的 `'\0'`；它是数组对象，不是指针变量.
