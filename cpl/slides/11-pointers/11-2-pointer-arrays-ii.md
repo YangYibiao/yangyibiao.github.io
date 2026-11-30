@@ -942,7 +942,9 @@ C 以==行优先==顺序存储二维数组:
 
 ---
 
-<div style="max-width:1200px;margin:0 auto;">
+<style>#type-cont code{white-space:nowrap;}</style>
+
+<div id="type-cont" style="max-width:1200px;margin:0 auto;">
 
 <div style="font-size:0.7em;line-height:1.5;text-align:left;">
 
@@ -956,7 +958,8 @@ C 以==行优先==顺序存储二维数组:
 <div class="col-label">a[i] 也一样</div>
 <div style="margin-top:8px;">
 - `a[i]` 本身: `int [4]`
-- 首元素 `a[i][0]` → `&a[i][0]`, `int *`
+- 首元素地址: `&a[i][0]`
+- 该地址的类型: `int *`
 - `a[i] + 1` → 下一个 int
 </div>
 </div>
