@@ -517,13 +517,13 @@ p = str;        /* 让 p 指向字符数组 */
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.6em;line-height:1.45;text-align:left;">
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
 
 <div style="flex:1.15;">
 
 <div class="col-label">完整代码 · string-array-vs-pointer.c</div>
 
-<style>.strarr-code pre code{font-size:13.5px;line-height:1.2;}</style>
+<style>.strarr-code pre code{font-size:15px;line-height:1.25;}</style>
 
 <div class="strarr-code">
 
@@ -558,7 +558,8 @@ int main(void)
 
 </div>
 
-<div style="flex:0.85;font-size:0.78em;line-height:1.45;">
+<style>#strarr-res pre code{font-size:13.5px;line-height:1.3;}</style>
+<div id="strarr-res" style="flex:0.85;font-size:0.9em;line-height:1.55;">
 
 <div class="col-label">运行结果</div>
 
