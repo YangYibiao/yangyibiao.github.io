@@ -76,7 +76,7 @@ presentation:
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:28px;font-size:0.6em;line-height:1.5;text-align:left;">
+<div style="display:flex;align-items:flex-start;gap:28px;font-size:0.8em;line-height:1.55;text-align:left;">
 
 <div style="flex:1;">
 
@@ -103,7 +103,7 @@ presentation:
 
 </div>
 
-<div style="margin-top:10px;padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.6em;line-height:1.4;">
+<div style="margin-top:10px;padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.75em;line-height:1.45;">
 <b>取舍:</b> 先保证核心概念和 `strlen` 任务；演示页按课堂时间选 1–2 个，其余留作课后阅读。
 </div>
 
@@ -116,37 +116,40 @@ presentation:
 
 ---
 
-<div style="font-size:0.92em;">
-==字符串字面量==: 用双引号括起来的字符序列. 程序处理的名字、句子、文件名……都是字符串; 本章讲字符串常量(字面量)与字符串变量.
-</div>
+<div style="font-size:0.78em;line-height:1.5;text-align:left;">
 
-<div style="display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:start;margin-top:4px;">
+**定义**: ==字符串字面量==就是双引号括起来的字符序列。
 
-<div style="font-size:0.76em;">
-
-这一串打印出来是四行诗 (诗只在这里出现一次):
-
-```text
-Candy
-Is dandy
-But liquor
-Is quicker.
-  --Ogden Nash
+```C
+"hello"      "CS 101"      ""
 ```
 
+- `"hello"` 是 5 个字符，末尾自动补 `'\0'`。
+- `""` 是空字符串：没有任何字符，但仍然以 `'\0'` 结尾。
+- 字符串字面量是常量，不能修改其中的字符。
+
 </div>
 
-<div style="font-size:0.82em;">
+<div style="display:flex;align-items:flex-start;gap:28px;margin-top:12px;font-size:0.78em;line-height:1.5;text-align:left;">
 
-字符串字面量可以包含==转义序列==; 转义字符经常出现在 `printf`/`scanf` 的格式串里.
+<div style="flex:1;">
 
-最常用的是 `\n`: 每个 `\n` 使光标移到下一行.
+**转义序列**: 反斜杠 `\` 把后面的字符变成特殊含义。
+
+- `\n`: 换行
+- `\t`: 制表
+- `\"`: 双引号本身
+- `\\`: 一个反斜杠
+
+</div>
+
+<div style="flex:1;">
 
 ```C
 printf("one\ntwo\n");
 ```
 
-输出为两行:
+输出两行：
 
 ```text
 one
@@ -157,7 +160,10 @@ two
 
 </div>
 
-字符串是字符数组, 用==空字符== `'\0'` 标记结束; C 库提供一组字符串处理函数.
+
+
+---
+
 
 <!-- slide data-notes="" -->
 
