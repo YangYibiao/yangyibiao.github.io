@@ -812,7 +812,11 @@ C 以==行优先==顺序存储二维数组:
 - 先存第 0 行, 再存第 1 行, ...
 - 同一行内的元素地址连续
 
-`a[0][0], a[0][1], ..., a[0][COLS-1], a[1][0], ...`
+<div style="margin-top:8px;padding:5px 8px;background:#f7f9fc;border:1px solid #d6e2ea;border-radius:5px;font-family:Menlo, monospace;font-size:0.7em;line-height:1.55;color:#073642;">
+a[0][0], a[0][1], …, a[0][COLS-1]<br>
+a[1][0], a[1][1], …, a[1][COLS-1]<br>
+…
+</div>
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
 所以 `p = &a[0][0]` 后, `p++` 会按行优先顺序依次走过每个元素.
