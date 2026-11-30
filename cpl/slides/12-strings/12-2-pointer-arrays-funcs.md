@@ -62,6 +62,8 @@ presentation:
 
 - 函数指针与 qsort
 
+- 课堂编码: 函数指针 apply
+
 - 指针声明怎么读 (复杂声明的解读小结)
 
 
@@ -327,6 +329,67 @@ double y = (*f)(x);   /* 等价于 f(x) */
 </div>
 
 </div>
+
+<!-- slide data-notes="" -->
+
+##### 课堂编码: 函数指针 apply (10 分钟)
+
+---
+
+<div id="apply-page" style="font-size:0.62em;line-height:1.45;text-align:left;">
+
+<style>#apply-page pre code{font-size:14px!important;line-height:1.25!important;}</style>
+
+==任务==: 实现 `void apply(int a[], int n, int (*f)(int))`，把函数 `f` 应用到数组每个元素，直接修改原数组。
+
+样例输出:
+
+```text
+square: 1 4 9 16 25
+negate: -1 -4 -9 -16 -25
+```
+
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:10px;">
+
+<div style="flex:1.05;">
+
+<div class="col-label">函数骨架</div>
+
+```C{.line-numbers}
+void apply(int a[], int n, int (*f)(int))
+{
+  /* TODO: 遍历 a[0..n-1],
+     把 a[i] 替换成 f(a[i]) */
+}
+```
+
+<div style="margin-top:8px;">
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-apply.c" style="display:inline-block;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:1em;text-decoration:none;">⚡ 在 VS Code 中打开 task-apply.c (骨架)</a>
+</div>
+
+</div>
+
+<div style="flex:1;">
+
+<div style="padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>完成标准:</b>
+<div>· apply 内只能通过 <code>f(a[i])</code> 调用，不能直接写 <code>square</code>/<code>negate</code></div>
+<div>· 原地修改数组，不复制整个数组</div>
+<div>· 同一个 apply 分别传入 square、negate，得到两组结果</div>
+</div>
+
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+<b>想一想:</b> 为什么 <code>main</code> 只改传入的函数，就能改变 apply 的行为？<code>f</code> 的类型为什么是 <code>int (*)(int)</code>？
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+---
+
 
 <!-- slide data-notes="" -->
 
