@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </li>
 <li>
-<p>任务: 自己实现 <code>strlen</code></p>
+<p>任务: 自己实现 <code>strcpy</code> / <code>strlen</code> / <code>strcat</code> / <code>strcmp</code></p>
 
 </li>
 </ul>
@@ -818,106 +818,113 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="332" class="slide " data-source-line="332" data-h="20" data-v="0"><h5 id="strcpy-字符串复制">strcpy(字符串复制) </h5>
+</section><section data-notes="" lineno="332" class="slide " data-source-line="332" data-h="20" data-v="0"><h5 id="课堂编码-1-4--strcpy">课堂编码 1/4: strcpy </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.2;font-size:0.62em;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">strcpy</span><span class="token punctuation">(</span>str2<span class="token punctuation">,</span> <span class="token string">"abcd"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token comment">/* str2 现在包含 "abcd" */</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">strcpy</span><span class="token punctuation">(</span>str1<span class="token punctuation">,</span> str2<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token comment">/* str1 现在包含 "abcd" */</span></code></pre>
-</div>
-<div style="flex:1;font-size:0.75em;">
-<p>strcpy函数的原型:</p>
-<p><code>char *strcpy(char *s1, const char *s2);</code></p>
-<p>strcpy、strlen、strcat、strcmp 都声明在 <code>&lt;string.h&gt;</code> 中, 使用前要 <code>#include &lt;string.h&gt;</code>.</p>
-<p>strcpy将字符串s2复制到字符串s1中.</p>
-<p>准确地说, strcpy将 <mark>s2指向的字符串</mark> 复制到 <mark>s1指向的数组中</mark>.</p>
-<p>strcpy返回s1(指向目标字符串的指针).</p>
-<p>调用strcpy, 把字符串"abcd"存储到str2中:</p>
-<p>把str2的内容复制到str1:</p>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="346" class="slide " data-source-line="346" data-h="21" data-v="0"><h5 id="课堂练习--自己实现-strcpy--5-分钟">课堂练习: 自己实现 strcpy (5 分钟) </h5>
-<hr>
-<style>#strcpy-task pre code{font-size:14px!important;line-height:1.25!important;}</style>
-<div id="strcpy-task" style="font-size:0.65em;line-height:1.5;text-align:left;">
-<p><mark>任务</mark>: 写 <code>char *my_strcpy(char *dest, const char *src)</code>，从 <code>src</code> 复制到 <code>dest</code>（包括结尾的 <code>'\0'</code>），返回 <code>dest</code>；不得调用库函数 <code>strcpy</code>。</p>
+<div id="task-strcpy" style="font-size:0.65em;line-height:1.5;text-align:left;">
+<style>#task-strcpy pre code{font-size:14px!important;line-height:1.25!important;}</style>
+<p><strong>函数</strong>: <code>char *my_strcpy(char *dest, const char *src);</code></p>
+<p><strong>任务</strong>: 把 <code>src</code> 复制到 <code>dest</code>（包括结尾的 <code>'\0'</code>），返回 <code>dest</code>；不得调用库函数 <code>strcpy</code>。</p>
 <p>样例:</p>
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">my_strcpy</span><span class="token punctuation">(</span>dst<span class="token punctuation">,</span> <span class="token string">"hello"</span><span class="token punctuation">)</span> <span class="token operator">-&gt;</span> hello
 <span class="token function">my_strcpy</span><span class="token punctuation">(</span>dst<span class="token punctuation">,</span> <span class="token string">""</span><span class="token punctuation">)</span>      <span class="token operator">-&gt;</span> 空串</code></pre>
-<div style="display:flex;align-items:flex-start;gap:24px;margin-top:10px;">
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:8px;">
 <div style="flex:1;">
-<div class="col-label">函数骨架</div>
+<div class="col-label">函数框架</div>
 <pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token function">my_strcpy</span><span class="token punctuation">(</span><span class="token keyword keyword-char">char</span> <span class="token operator">*</span>dest<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>src<span class="token punctuation">)</span>
 <span class="token punctuation">{</span>
   <span class="token comment">/* TODO: 逐字符复制, 包括 '\0' */</span>
   <span class="token keyword keyword-return">return</span> dest<span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-strcpy.c" style="display:inline-block;margin-top:8px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-strcpy.c (骨架)</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-strcpy.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-strcpy.c (骨架)</a>
 </div>
 <div style="flex:1;">
 <div style="padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
 <b>完成标准:</b>
 <div>· 不调用库函数 <code>strcpy</code></div>
-<div>· 循环把字符逐个复制，直到 <code>'\0'</code> 也被复制</div>
+<div>· 循环到 <code>'\0'</code> 被复制为止</div>
 <div>· 返回 dest，能处理空串</div>
 </div>
-<div style="margin-top:10px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
-<b>想一想:</b> 为什么循环不能只写到 <code>src[i] != '\0'</code> 就结束？还差哪一个字符？
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+<b>想一想:</b> 为什么循环条件不能只写到 <code>src[i] != '\0'</code> 就结束？
 </div>
 </div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="360" class="slide " data-source-line="360" data-h="22" data-v="0"><h5 id="strlen-字符串长度">strlen(字符串长度) </h5>
+</section><section data-notes="" lineno="346" class="slide " data-source-line="346" data-h="21" data-v="0"><h5 id="strcpy--参考实现">strcpy: 参考实现 </h5>
 <hr>
-<p>strlen函数的原型:</p>
-<p><code>size_t strlen(const char *s);</code></p>
-<p>size_t是一个typedef名称, 表示C的一种无符号整型.</p>
-<p>strlen返回字符串s的长度, 不包括空字符. 例子:</p>
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-int">int</span> len<span class="token punctuation">;</span>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
+<div style="flex:1.15;">
+<div class="col-label">my_strcpy</div>
+<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token function">my_strcpy</span><span class="token punctuation">(</span><span class="token keyword keyword-char">char</span> <span class="token operator">*</span>dest<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>src<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>d <span class="token operator">=</span> dest<span class="token punctuation">;</span>
 
-len <span class="token operator">=</span> <span class="token function">strlen</span><span class="token punctuation">(</span><span class="token string">"abc"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">/* len is now 3 */</span>
-len <span class="token operator">=</span> <span class="token function">strlen</span><span class="token punctuation">(</span><span class="token string">""</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">/* len is now 0 */</span>
-<span class="token function">strcpy</span><span class="token punctuation">(</span>str1<span class="token punctuation">,</span> <span class="token string">"abc"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-len <span class="token operator">=</span> <span class="token function">strlen</span><span class="token punctuation">(</span>str1<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">/* len is now 3 */</span></code></pre>
-<hr>
-</section><section data-notes="" lineno="374" class="slide " data-source-line="374" data-h="23" data-v="0"><h5 id="任务--自己实现-strlen">任务: 自己实现 strlen </h5>
-<hr>
-<div style="font-size:0.9em;line-height:1.55;">
-<p><mark>任务</mark>: 写 <code>int my_strlen(const char *s)</code>, 返回字符串长度 (<mark>不含</mark>结尾的 <code>'\0'</code>), 分别用<mark>下标版</mark>和<mark>指针版</mark>实现</p>
-<p>在 main 中验证:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token string">"abc"</span> 的长度 <span class="token operator">=</span> <span class="token number">3</span>
-<span class="token string">""</span> 的长度 <span class="token operator">=</span> <span class="token number">0</span>
-<span class="token string">"hello world"</span> 的长度 <span class="token operator">=</span> <span class="token number">11</span></code></pre>
-<p><mark>提示</mark>:</p>
+  <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token operator">*</span>d<span class="token operator">++</span> <span class="token operator">=</span> <span class="token operator">*</span>src<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token operator">!=</span> <span class="token string">'\0'</span><span class="token punctuation">)</span>
+    <span class="token punctuation">;</span>
+  <span class="token keyword keyword-return">return</span> dest<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/strcpy-impl.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 strcpy-impl.c</a>
+</div>
+<div style="flex:1;">
 <ul>
 <li>
-<p>下标版: 从 <code>s[0]</code> 数到 <code>s[i] == '\0'</code> 为止</p>
+<p><code>*d++ = *src++</code>：先复制当前字符，再让两个指针后移</p>
 
 </li>
 <li>
-<p>指针版: <code>*s</code> 非零就计数并 <code>s++</code>, 循环结束时走过的步数就是长度</p>
+<p>赋值表达式的值就是刚复制的字符：复制到 <code>'\0'</code> 时循环结束，<code>'\0'</code> 也已经被写入</p>
 
 </li>
 <li>
-<p>不要调用 <code>&lt;string.h&gt;</code> 的 <code>strlen</code>, 自己数</p>
+<p>返回 <code>dest</code>，支持链式使用</p>
+
+</li>
+<li>
+<p>调用者必须保证 <code>dest</code> 空间足够</p>
 
 </li>
 </ul>
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-strlen.c" style="display:inline-block;margin-top:3px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 task-strlen.c (骨架)</a>
+</div>
 </div>
 <hr>
-</section><section data-notes="" lineno="388" class="slide " data-source-line="388" data-h="24" data-v="0"><h5 id="任务--参考代码与要点">任务: 参考代码与要点 </h5>
+</section><section data-notes="" lineno="360" class="slide " data-source-line="360" data-h="22" data-v="0"><h5 id="课堂编码-2-4--strlen">课堂编码 2/4: strlen </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div class="small-code" style="flex:1.08;min-width:0;font-size:0.60em;">
+<div id="task-strlen" style="font-size:0.65em;line-height:1.5;text-align:left;">
+<style>#task-strlen pre code{font-size:14px!important;line-height:1.25!important;}</style>
+<p><strong>函数</strong>: <code>int my_strlen_index(const char *s);</code> 和 <code>int my_strlen_pointer(const char *s);</code></p>
+<p><strong>任务</strong>: 返回字符串长度（不包含结尾 <code>'\0'</code>），分别用下标版和指针版实现；不得调用库函数 <code>strlen</code>。</p>
+<p>样例:</p>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token string">"abc"</span>         <span class="token operator">-&gt;</span> <span class="token number">3</span>
+<span class="token string">""</span>            <span class="token operator">-&gt;</span> <span class="token number">0</span>
+<span class="token string">"hello world"</span> <span class="token operator">-&gt;</span> <span class="token number">11</span></code></pre>
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:8px;">
+<div style="flex:1;">
+<div class="col-label">函数框架</div>
+<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-int">int</span> <span class="token function">my_strlen_index</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>s<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token comment">/* TODO */</span> <span class="token punctuation">}</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">my_strlen_pointer</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>s<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token comment">/* TODO */</span> <span class="token punctuation">}</span></code></pre>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-strlen.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-strlen.c (骨架)</a>
+</div>
+<div style="flex:1;">
+<div style="padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>完成标准:</b>
+<div>· 下标版用 <code>s[i]</code> 数到 <code>'\0'</code></div>
+<div>· 指针版用 <code>*p</code> 走到 <code>'\0'</code></div>
+<div>· 空串返回 0，且不调用库函数</div>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="374" class="slide " data-source-line="374" data-h="23" data-v="0"><h5 id="strlen--参考实现">strlen: 参考实现 </h5>
+<hr>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
+<div style="flex:1.15;">
+<div class="col-label">两种版本</div>
 <pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-int">int</span> <span class="token function">my_strlen_index</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>s<span class="token punctuation">)</span>
 <span class="token punctuation">{</span>
   <span class="token keyword keyword-int">int</span> n <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
-  <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span>s<span class="token punctuation">[</span>n<span class="token punctuation">]</span> <span class="token operator">!=</span> <span class="token string">'\0'</span><span class="token punctuation">)</span>      <span class="token comment">/* 下标版 */</span>
+  <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span>s<span class="token punctuation">[</span>n<span class="token punctuation">]</span> <span class="token operator">!=</span> <span class="token string">'\0'</span><span class="token punctuation">)</span>
     n<span class="token operator">++</span><span class="token punctuation">;</span>
   <span class="token keyword keyword-return">return</span> n<span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
@@ -925,88 +932,172 @@ len <span class="token operator">=</span> <span class="token function">strlen</s
 <span class="token keyword keyword-int">int</span> <span class="token function">my_strlen_pointer</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>s<span class="token punctuation">)</span>
 <span class="token punctuation">{</span>
   <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>p <span class="token operator">=</span> s<span class="token punctuation">;</span>
-  <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span><span class="token operator">*</span>p <span class="token operator">!=</span> <span class="token string">'\0'</span><span class="token punctuation">)</span>        <span class="token comment">/* 指针版 */</span>
+  <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span><span class="token operator">*</span>p <span class="token operator">!=</span> <span class="token string">'\0'</span><span class="token punctuation">)</span>
     p<span class="token operator">++</span><span class="token punctuation">;</span>
   <span class="token keyword keyword-return">return</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span><span class="token punctuation">)</span><span class="token punctuation">(</span>p <span class="token operator">-</span> s<span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
-<div style="margin-top:8px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-strlen.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-strlen.c (完整代码)</a>
-</div></div>
-<div style="flex:1;min-width:0;font-size:0.66em;line-height:1.55;">
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/strlen-impl.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 strlen-impl.c</a>
+</div>
+<div style="flex:1;">
 <ul>
 <li>
-<p>字符串以 <code>'\0'</code> 结尾, 长度<mark>不包含</mark>这个空字符</p>
+<p>下标版和指针版本质相同：都在找 <code>'\0'</code> 的位置</p>
 
 </li>
 <li>
-<p><code>s[i]</code> 就是 <code>*(s + i)</code>: 下标版和指针版本质相同, 只是写法不同</p>
+<p>指针版用 <code>p - s</code> 得到走过的元素个数，即长度</p>
 
 </li>
 <li>
-<p>指针版用 <code>p - s</code> 得到走过的元素个数——这就是 11-1 讲的指针相减</p>
+<p><code>const char *</code> 表示函数不会修改字符串</p>
 
 </li>
 <li>
-<p>参数写 <mark><code>const char *</code></mark> 表明函数不会修改字符串</p>
-
-</li>
-<li>
-<p><code>&lt;string.h&gt;</code> 的 strlen 返回 <code>size_t</code> (无符号); 自己实现返回 <code>int</code> 便于 <code>%d</code> 打印</p>
+<p>返回类型用 <code>int</code> 便于 <code>%d</code> 打印；库函数 strlen 返回 <code>size_t</code></p>
 
 </li>
 </ul>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="402" class="slide " data-source-line="402" data-h="25" data-v="0"><h5 id="strcat-字符串拼接">strcat(字符串拼接) </h5>
+</section><section data-notes="" lineno="388" class="slide " data-source-line="388" data-h="24" data-v="0"><h5 id="课堂编码-3-4--strcat">课堂编码 3/4: strcat </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.3;font-size:0.6em;">
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-char">char</span> str1<span class="token punctuation">[</span><span class="token number">20</span><span class="token punctuation">]</span><span class="token punctuation">,</span> str2<span class="token punctuation">[</span><span class="token number">20</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
-<span class="token function">strcpy</span><span class="token punctuation">(</span>str1<span class="token punctuation">,</span> <span class="token string">"abc"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token function">strcat</span><span class="token punctuation">(</span>str1<span class="token punctuation">,</span> <span class="token string">"def"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
- <span class="token comment">/* str1 now contains "abcdef" */</span>
-<span class="token function">strcpy</span><span class="token punctuation">(</span>str1<span class="token punctuation">,</span> <span class="token string">"abc"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token function">strcpy</span><span class="token punctuation">(</span>str2<span class="token punctuation">,</span> <span class="token string">"def"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token function">strcat</span><span class="token punctuation">(</span>str1<span class="token punctuation">,</span> str2<span class="token punctuation">)</span><span class="token punctuation">;</span>
- <span class="token comment">/* str1 now contains "abcdef" */</span> </code></pre>
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-char">char</span> str1<span class="token punctuation">[</span><span class="token number">20</span><span class="token punctuation">]</span><span class="token punctuation">,</span> str2<span class="token punctuation">[</span><span class="token number">20</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
-<span class="token function">strcpy</span><span class="token punctuation">(</span>str1<span class="token punctuation">,</span> <span class="token string">"abc"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token function">strcpy</span><span class="token punctuation">(</span>str2<span class="token punctuation">,</span> <span class="token string">"def"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token function">strcat</span><span class="token punctuation">(</span>str1<span class="token punctuation">,</span> <span class="token function">strcat</span><span class="token punctuation">(</span>str2<span class="token punctuation">,</span> <span class="token string">"ghi"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token comment">/* str1 now contains "abcdefghi";
-   str2 contains "defghi" */</span></code></pre>
+<div id="task-strcat" style="font-size:0.65em;line-height:1.5;text-align:left;">
+<style>#task-strcat pre code{font-size:14px!important;line-height:1.25!important;}</style>
+<p><strong>函数</strong>: <code>char *my_strcat(char *dest, const char *src);</code></p>
+<p><strong>任务</strong>: 把 <code>src</code> 接到 <code>dest</code> 的末尾，返回 <code>dest</code>；不得调用库函数 <code>strcat</code>。调用者负责保证 <code>dest</code> 空间足够。</p>
+<p>样例:</p>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>dst <span class="token operator">=</span> <span class="token string">"Hello"</span>
+<span class="token function">my_strcat</span><span class="token punctuation">(</span>dst<span class="token punctuation">,</span> <span class="token string">", world"</span><span class="token punctuation">)</span> <span class="token operator">-&gt;</span> <span class="token string">"Hello, world"</span></code></pre>
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:8px;">
+<div style="flex:1;">
+<div class="col-label">函数框架</div>
+<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token function">my_strcat</span><span class="token punctuation">(</span><span class="token keyword keyword-char">char</span> <span class="token operator">*</span>dest<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>src<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token comment">/* TODO: 先找到 dest 的 '\0', 再复制 src */</span>
+  <span class="token keyword keyword-return">return</span> dest<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-strcat.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-strcat.c (骨架)</a>
 </div>
 <div style="flex:1;">
-<p>strcat函数的原型:</p>
-<p><code>char *strcat(char *s1, const char *s2);</code></p>
-<p>strcat将字符串s2的内容附加到字符串s1的末尾.</p>
-<p>它返回s1(指向结果字符串的指针). strcat示例:</p>
-<p>与strcpy一样, strcat返回的值通常会被丢弃.</p>
-<p>左侧最后一段代码使用了返回值:</p>
+<div style="padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>完成标准:</b>
+<div>· 先走到 dest 末尾，不能覆盖原串</div>
+<div>· 把 src 连同 <code>'\0'</code> 一起接到末尾</div>
+<div>· 返回 dest，不调用库函数</div>
+</div>
+</div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="416" class="slide " data-source-line="416" data-h="26" data-v="0"><h5 id="strcmp-字符串比较">strcmp(字符串比较) </h5>
+</section><section data-notes="" lineno="402" class="slide " data-source-line="402" data-h="25" data-v="0"><h5 id="strcat--参考实现">strcat: 参考实现 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.2;font-size:0.62em;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-int">int</span> <span class="token function">strcmp</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>s1<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>s2<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">strcmp</span><span class="token punctuation">(</span>str1<span class="token punctuation">,</span> str2<span class="token punctuation">)</span> <span class="token operator"><</span> <span class="token number">0</span><span class="token punctuation">)</span>    <span class="token comment">/* is str1 &lt; str2? */</span>
-  …</code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">strcmp</span><span class="token punctuation">(</span>str1<span class="token punctuation">,</span> str2<span class="token punctuation">)</span> <span class="token operator">&lt;=</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token comment">/* is str1 &lt;= str2? */</span>
-  …</code></pre>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
+<div style="flex:1.15;">
+<div class="col-label">my_strcat</div>
+<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token function">my_strcat</span><span class="token punctuation">(</span><span class="token keyword keyword-char">char</span> <span class="token operator">*</span>dest<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>src<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>d <span class="token operator">=</span> dest<span class="token punctuation">;</span>
+
+  <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span><span class="token operator">*</span>d <span class="token operator">!=</span> <span class="token string">'\0'</span><span class="token punctuation">)</span>
+    d<span class="token operator">++</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token operator">*</span>d<span class="token operator">++</span> <span class="token operator">=</span> <span class="token operator">*</span>src<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token operator">!=</span> <span class="token string">'\0'</span><span class="token punctuation">)</span>
+    <span class="token punctuation">;</span>
+  <span class="token keyword keyword-return">return</span> dest<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/strcat-impl.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 strcat-impl.c</a>
 </div>
 <div style="flex:1;">
-<p>strcmp函数的原型:</p>
-<p>strcmp比较字符串s1和s2, 根据s1是小于、等于还是大于s2, 返回一个小于、等于或大于0的值.</p>
-<p>检查str1是否小于str2:</p>
-<p>检查str1是否小于或等于str2 :</p>
-<p>通过选择适当的运算符(<、 <=、 >、 >=、 ==、 !=), 可以测试str1和str2之间的任何可能的关系.</p>
+<ul>
+<li>
+<p>第一个循环把 <code>d</code> 移到目标串末尾</p>
+
+</li>
+<li>
+<p>第二个循环与 strcpy 相同：复制 src，包括 <code>'\0'</code></p>
+
+</li>
+<li>
+<p>返回 <code>dest</code>；空间不足会越界，调用者负责容量</p>
+
+</li>
+<li>
+<p><code>dest</code> 和 <code>src</code> 不应重叠</p>
+
+</li>
+</ul>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="430" class="slide " data-source-line="430" data-h="27" data-v="0"><h5 id="接下来-演示与选学内容">接下来：演示与选学内容 </h5>
+</section><section data-notes="" lineno="416" class="slide " data-source-line="416" data-h="26" data-v="0"><h5 id="课堂编码-4-4--strcmp">课堂编码 4/4: strcmp </h5>
+<hr>
+<div id="task-strcmp" style="font-size:0.65em;line-height:1.5;text-align:left;">
+<style>#task-strcmp pre code{font-size:14px!important;line-height:1.25!important;}</style>
+<p><strong>函数</strong>: <code>int my_strcmp(const char *s1, const char *s2);</code></p>
+<p><strong>任务</strong>: 按字典序比较两个字符串：<code>s1 &lt; s2</code> 返回负数，相等返回 0，<code>s1 &gt; s2</code> 返回正数；不得调用库函数 <code>strcmp</code>。</p>
+<p>样例:</p>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">my_strcmp</span><span class="token punctuation">(</span><span class="token string">"abc"</span><span class="token punctuation">,</span> <span class="token string">"abd"</span><span class="token punctuation">)</span> <span class="token operator">-&gt;</span> 负数
+<span class="token function">my_strcmp</span><span class="token punctuation">(</span><span class="token string">"abc"</span><span class="token punctuation">,</span> <span class="token string">"abc"</span><span class="token punctuation">)</span> <span class="token operator">-&gt;</span> <span class="token number">0</span>
+<span class="token function">my_strcmp</span><span class="token punctuation">(</span><span class="token string">"abd"</span><span class="token punctuation">,</span> <span class="token string">"abc"</span><span class="token punctuation">)</span> <span class="token operator">-&gt;</span> 正数</code></pre>
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:8px;">
+<div style="flex:1;">
+<div class="col-label">函数框架</div>
+<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-int">int</span> <span class="token function">my_strcmp</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>s1<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>s2<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token comment">/* TODO: 找到第一个不同字符, 返回差值 */</span>
+  <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-strcmp.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-strcmp.c (骨架)</a>
+</div>
+<div style="flex:1;">
+<div style="padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>完成标准:</b>
+<div>· 逐字符比较，直到不同或遇到 <code>'\0'</code></div>
+<div>· 返回第一个不同字符的差值（用 <code>unsigned char</code>）</div>
+<div>· 相等时返回 0，不调用库函数</div>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="430" class="slide " data-source-line="430" data-h="27" data-v="0"><h5 id="strcmp--参考实现">strcmp: 参考实现 </h5>
+<hr>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
+<div style="flex:1.15;">
+<div class="col-label">my_strcmp</div>
+<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-int">int</span> <span class="token function">my_strcmp</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>s1<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>s2<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span><span class="token operator">*</span>s1 <span class="token operator">!=</span> <span class="token string">'\0'</span> <span class="token operator">&amp;&amp;</span> <span class="token operator">*</span>s1 <span class="token operator">==</span> <span class="token operator">*</span>s2<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    s1<span class="token operator">++</span><span class="token punctuation">;</span>
+    s2<span class="token operator">++</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  <span class="token keyword keyword-return">return</span> <span class="token punctuation">(</span><span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-char">char</span><span class="token punctuation">)</span><span class="token operator">*</span>s1 <span class="token operator">-</span> <span class="token punctuation">(</span><span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-char">char</span><span class="token punctuation">)</span><span class="token operator">*</span>s2<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/strcmp-impl.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 strcmp-impl.c</a>
+</div>
+<div style="flex:1;">
+<ul>
+<li>
+<p>循环在“遇到结尾”或“字符不同”时停止</p>
+
+</li>
+<li>
+<p>返回第一个不同字符的差值：负数/0/正数</p>
+
+</li>
+<li>
+<p>转成 <code>unsigned char</code> 再相减，避免有符号字符的负数影响比较</p>
+
+</li>
+<li>
+<p>不要写 <code>if (s1 == s2)</code>，那比较的是指针地址</p>
+
+</li>
+</ul>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="444" class="slide " data-source-line="444" data-h="28" data-v="0"><h5 id="接下来-演示与选学内容">接下来：演示与选学内容 </h5>
 <hr>
 <p>下面几页用于把字符串放到完整程序里，并补充常见写法：</p>
 <ul>
@@ -1028,7 +1119,7 @@ len <span class="token operator">=</span> <span class="token function">strlen</s
 <p>核心内容和课堂小测优先；这些页面可以现场演示，也可以直接布置为课后阅读。</p>
 </div>
 <hr>
-</section><section data-notes="" lineno="444" class="slide " data-source-line="444" data-h="28" data-v="0"><h5 id="程序--打印一个月的提醒列表-演示">程序: 打印一个月的提醒列表（演示） </h5>
+</section><section data-notes="" lineno="458" class="slide " data-source-line="458" data-h="29" data-v="0"><h5 id="程序--打印一个月的提醒列表-演示">程序: 打印一个月的提醒列表（演示） </h5>
 <hr>
 <div style="display:grid;grid-template-columns:1.12fr 1fr;gap:22px;align-items:start;">
 <div style="font-size:0.55em;">
@@ -1071,7 +1162,7 @@ len <span class="token operator">=</span> <span class="token function">strlen</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="458" class="slide " data-source-line="458" data-h="29" data-v="0"><h5 id="程序--打印一个月的提醒列表-演示参考">程序: 打印一个月的提醒列表（演示参考） </h5>
+</section><section data-notes="" lineno="472" class="slide " data-source-line="472" data-h="30" data-v="0"><h5 id="程序--打印一个月的提醒列表-演示参考">程序: 打印一个月的提醒列表（演示参考） </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div class="small-code" style="flex:1.42;min-width:0;font-size:0.54em;">
@@ -1124,7 +1215,7 @@ len <span class="token operator">=</span> <span class="token function">strlen</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="472" class="slide " data-source-line="472" data-h="30" data-v="0"><h5 id="字符串惯用法--搜索结尾与复制-选学">字符串惯用法: 搜索结尾与复制（选学） </h5>
+</section><section data-notes="" lineno="486" class="slide " data-source-line="486" data-h="31" data-v="0"><h5 id="字符串惯用法--搜索结尾与复制-选学">字符串惯用法: 搜索结尾与复制（选学） </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div style="flex:1.3;font-size:0.62em;">
@@ -1160,7 +1251,7 @@ len <span class="token operator">=</span> <span class="token function">strlen</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="486" class="slide " data-source-line="486" data-h="31" data-v="0"><h5 id="字符串数组-选学">字符串数组（选学） </h5>
+</section><section data-notes="" lineno="500" class="slide " data-source-line="500" data-h="32" data-v="0"><h5 id="字符串数组-选学">字符串数组（选学） </h5>
 <hr>
 <div style="display:grid;grid-template-columns:1.12fr 1fr;gap:22px;align-items:start;">
 <div style="font-size:0.76em;">
@@ -1183,7 +1274,7 @@ len <span class="token operator">=</span> <span class="token function">strlen</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="500" class="slide " data-source-line="500" data-h="32" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
+</section><section data-notes="" lineno="514" class="slide " data-source-line="514" data-h="33" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
 <hr>
 <p style="margin:0.25rem 2rem;"><strong>1. 概念：</strong> <code>"abc"</code> 和 <code>'a'</code> 的区别是什么？<code>"abc"</code> 在内存里占几个字节？</p>
 <p style="margin:0.25rem 2rem;"><strong>2. 概念：</strong> <code>char s[] = "hello";</code> 与 <code>char *p = "hello";</code> 有什么区别？</p>
@@ -1203,7 +1294,7 @@ len <span class="token operator">=</span> <span class="token function">strlen</s
 <span class="token function">strcpy</span><span class="token punctuation">(</span>p<span class="token punctuation">,</span> <span class="token string">"hi"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 </div>
 <hr>
-</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="33" data-v="0"><hr>
+</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="34" data-v="0"><hr>
 <div class="bottom20"></div>
 <hr class="width50 center">
 <h2 id="未完待续">未完待续 </h2>
