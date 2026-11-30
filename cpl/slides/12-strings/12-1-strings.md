@@ -409,13 +409,13 @@ char date3[7] = "June 14";
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.6em;line-height:1.45;text-align:left;">
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
 
 <div style="flex:1.15;">
 
 <div class="col-label">完整代码 · string-init-demo.c</div>
 
-<style>.strinit-code pre code{font-size:13px;line-height:1.2;}</style>
+<style>.strinit-code pre code{font-size:15px;line-height:1.25;}</style>
 
 <div class="strinit-code">
 
@@ -453,7 +453,7 @@ int main(void)
 
 </div>
 
-<div style="flex:0.85;font-size:0.78em;line-height:1.45;">
+<div style="flex:0.85;font-size:0.9em;line-height:1.55;">
 
 <div class="col-label">本机运行结果</div>
 
