@@ -495,7 +495,11 @@ date3 as string<span class="token operator">:</span> June <span class="token num
 
 </li>
 <li>
-<p><code>date3[7]</code> 只存下 7 个字符, <mark>没有 <code>'\0'</code></mark>: <code>sizeof = 7</code>, 但 <code>%s</code>/<code>strlen</code> 会越过数组继续读, 是未定义行为.</p>
+<p><code>date3[7]</code> 只存下 7 个字符, <mark>没有 <code>'\0'</code></mark>: 作为普通数组, <code>date3[0]</code>～<code>date3[6]</code> 仍可正常读写.</p>
+
+</li>
+<li>
+<p>但 <code>%s</code>/<code>strlen</code> 要求字符串以 <code>'\0'</code> 结尾, 所以它们会越过数组继续读, 是未定义行为.</p>
 
 </li>
 <li>
