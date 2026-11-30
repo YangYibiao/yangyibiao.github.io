@@ -164,6 +164,10 @@ int main(void)
 }
 ```
 
+<div style="margin-top:8px;">
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/pointer-to-pointer-bug.c" style="display:inline-block;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 按值传递: pointer-to-pointer-bug.c</a>
+</div>
+
 </div>
 
 <div style="flex:1;font-size:0.66em;">
@@ -209,6 +213,10 @@ int main(void)
   return 0;
 }
 ```
+
+<div style="margin-top:8px;">
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/pointer-to-pointer.c" style="display:inline-block;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 修正版: pointer-to-pointer.c</a>
+</div>
 
 </div>
 
