@@ -862,25 +862,45 @@ C 以==行优先==顺序存储二维数组:
 
 </div>
 
-<div style="flex:0.9;">
+<div style="flex:0.95;">
 
 <div class="col-label">三层模型</div>
 
-<div style="margin-top:4px;padding:8px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
-<b>一整栋</b> <code>a</code><br>
-<span style="color:#586e75;font-size:0.9em;"><code>int [ROWS][COLS]</code></span>
+<div style="margin-top:5px;border:1px solid #cbd8e1;border-radius:10px;overflow:hidden;background:#fff;">
+
+<div style="background:#dceaf5;border-left:6px solid #268bd2;padding:10px 14px;">
+<div style="display:flex;justify-content:space-between;align-items:baseline;">
+<b style="color:#075985;">一整栋</b>
+<code style="font-size:1.35em;color:#073642;">a</code>
 </div>
-<div style="text-align:center;color:#93a1a1;font-size:0.9em;">↓ 取一次下标 (得到一层)</div>
-<div style="padding:8px 10px;background:#f6f9f1;border-left:4px solid #859900;border-radius:4px;">
-<b>一层</b> <code>a[i]</code><br>
-<span style="color:#586e75;font-size:0.9em;"><code>int [COLS]</code></span>
-</div>
-<div style="text-align:center;color:#93a1a1;font-size:0.9em;">↓ 再取一次下标 (得到一个元素)</div>
-<div style="padding:8px 10px;background:#fafaf7;border-left:4px solid #93a1a1;border-radius:4px;">
-<b>一间</b> <code>a[i][j]</code><br>
-<span style="color:#586e75;font-size:0.9em;"><code>int</code></span>
+<div style="font-family:Menlo,monospace;font-size:0.82em;color:#586e75;margin-top:3px;">int [ROWS][COLS]</div>
 </div>
 
+<div style="text-align:center;padding:5px 0;background:#fff;color:#268bd2;font-size:0.78em;">↓ 取一次下标（得到一层）</div>
+
+<div style="background:#e4f0d9;border-left:6px solid #859900;padding:10px 14px;">
+<div style="display:flex;justify-content:space-between;align-items:baseline;">
+<b style="color:#4d6b00;">一层</b>
+<code style="font-size:1.35em;color:#073642;">a[i]</code>
+</div>
+<div style="font-family:Menlo,monospace;font-size:0.82em;color:#586e75;margin-top:3px;">int [COLS]</div>
+</div>
+
+<div style="text-align:center;padding:5px 0;background:#fff;color:#859900;font-size:0.78em;">↓ 再取一次下标（得到一个元素）</div>
+
+<div style="background:#f5e7c8;border-left:6px solid #b58900;padding:10px 14px;">
+<div style="display:flex;justify-content:space-between;align-items:baseline;">
+<b style="color:#8a5a00;">一间</b>
+<code style="font-size:1.35em;color:#073642;">a[i][j]</code>
+</div>
+<div style="font-family:Menlo,monospace;font-size:0.82em;color:#586e75;margin-top:3px;">int</div>
+</div>
+
+</div>
+
+<div style="margin-top:10px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.8em;color:#586e75;">
+“取下标”就是降一层；每降一层，维度少一维。
+</div>
 
 </div>
 
