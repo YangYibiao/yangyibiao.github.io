@@ -86,7 +86,7 @@ presentation:
 - 字符数组 vs 字符指针
 - `printf`/`puts`/`scanf`/`getchar`
 - `strcpy`/`strlen`/`strcat`/`strcmp`
-- 任务: 自己实现 `strlen`
+- 任务: 自己实现 `strcpy` / `strlen` / `strcat` / `strcmp`
 
 </div>
 
@@ -917,67 +917,17 @@ int count_spaces(const char *s)
 
 <!-- slide data-notes="" -->
 
-
-##### strcpy(字符串复制)
-
-
-
-
-
+##### 课堂编码 1/4: strcpy
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;">
+<div id="task-strcpy" style="font-size:0.65em;line-height:1.5;text-align:left;">
 
-<div style="flex:1.2;font-size:0.62em;">
+<style>#task-strcpy pre code{font-size:14px!important;line-height:1.25!important;}</style>
 
-```C
-strcpy(str2, "abcd");
-/* str2 现在包含 "abcd" */
-```
+**函数**: `char *my_strcpy(char *dest, const char *src);`
 
-```C
-strcpy(str1, str2);
-/* str1 现在包含 "abcd" */
-```
-
-</div>
-
-<div style="flex:1;font-size:0.75em;">
-
-strcpy函数的原型: 
-
-`char *strcpy(char *s1, const char *s2);`
-
-strcpy、strlen、strcat、strcmp 都声明在 `<string.h>` 中, 使用前要 `#include <string.h>`.
-
-strcpy将字符串s2复制到字符串s1中. 
-
-准确地说, strcpy将 ==s2指向的字符串== 复制到 ==s1指向的数组中==. 
-
-strcpy返回s1(指向目标字符串的指针).
-
-
-调用strcpy, 把字符串"abcd"存储到str2中:
-
-把str2的内容复制到str1:
-
-
-
-</div>
-
-</div>
-<!-- slide data-notes="" -->
-
-##### 课堂练习: 自己实现 strcpy (5 分钟)
-
----
-
-<style>#strcpy-task pre code{font-size:14px!important;line-height:1.25!important;}</style>
-
-<div id="strcpy-task" style="font-size:0.65em;line-height:1.5;text-align:left;">
-
-==任务==: 写 `char *my_strcpy(char *dest, const char *src)`，从 `src` 复制到 `dest`（包括结尾的 `'\0'`），返回 `dest`；不得调用库函数 `strcpy`。
+**任务**: 把 `src` 复制到 `dest`（包括结尾的 `'\0'`），返回 `dest`；不得调用库函数 `strcpy`。
 
 样例:
 
@@ -986,11 +936,11 @@ my_strcpy(dst, "hello") -> hello
 my_strcpy(dst, "")      -> 空串
 ```
 
-<div style="display:flex;align-items:flex-start;gap:24px;margin-top:10px;">
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:8px;">
 
 <div style="flex:1;">
 
-<div class="col-label">函数骨架</div>
+<div class="col-label">函数框架</div>
 
 ```C{.line-numbers}
 char *my_strcpy(char *dest, const char *src)
@@ -1000,7 +950,7 @@ char *my_strcpy(char *dest, const char *src)
 }
 ```
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-strcpy.c" style="display:inline-block;margin-top:8px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-strcpy.c (骨架)</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-strcpy.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-strcpy.c (骨架)</a>
 
 </div>
 
@@ -1009,12 +959,12 @@ char *my_strcpy(char *dest, const char *src)
 <div style="padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
 <b>完成标准:</b>
 <div>· 不调用库函数 <code>strcpy</code></div>
-<div>· 循环把字符逐个复制，直到 <code>'\0'</code> 也被复制</div>
+<div>· 循环到 <code>'\0'</code> 被复制为止</div>
 <div>· 返回 dest，能处理空串</div>
 </div>
 
-<div style="margin-top:10px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
-<b>想一想:</b> 为什么循环不能只写到 <code>src[i] != '\0'</code> 就结束？还差哪一个字符？
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+<b>想一想:</b> 为什么循环条件不能只写到 <code>src[i] != '\0'</code> 就结束？
 </div>
 
 </div>
@@ -1028,77 +978,117 @@ char *my_strcpy(char *dest, const char *src)
 
 <!-- slide data-notes="" -->
 
-
-##### strlen(字符串长度)
+##### strcpy: 参考实现
 
 ---
 
-strlen函数的原型: 
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
 
-`size_t strlen(const char *s);`
+<div style="flex:1.15;">
 
-size_t是一个typedef名称, 表示C的一种无符号整型.
-
-
-strlen返回字符串s的长度, 不包括空字符. 例子: 
+<div class="col-label">my_strcpy</div>
 
 ```C{.line-numbers}
-int len;
+char *my_strcpy(char *dest, const char *src)
+{
+  char *d = dest;
 
-len = strlen("abc");  /* len is now 3 */
-len = strlen("");     /* len is now 0 */
-strcpy(str1, "abc");
-len = strlen(str1);   /* len is now 3 */
+  while ((*d++ = *src++) != '\0')
+    ;
+  return dest;
+}
 ```
 
----
-
-
-<!-- slide data-notes="" -->
-
-##### 任务: 自己实现 strlen
-
----
-
-<div style="font-size:0.9em;line-height:1.55;">
-
-==任务==: 写 `int my_strlen(const char *s)`, 返回字符串长度 (==不含==结尾的 `'\0'`), 分别用==下标版==和==指针版==实现
-
-在 main 中验证:
-
-```
-"abc" 的长度 = 3
-"" 的长度 = 0
-"hello world" 的长度 = 11
-```
-
-==提示==:
-
-- 下标版: 从 `s[0]` 数到 `s[i] == '\0'` 为止
-
-- 指针版: `*s` 非零就计数并 `s++`, 循环结束时走过的步数就是长度
-
-- 不要调用 `<string.h>` 的 `strlen`, 自己数
-
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-strlen.c" style="display:inline-block;margin-top:3px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 task-strlen.c (骨架)</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/strcpy-impl.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 strcpy-impl.c</a>
 
 </div>
 
-<!-- slide data-notes="" -->
+<div style="flex:1;">
 
-##### 任务: 参考代码与要点
+- `*d++ = *src++`：先复制当前字符，再让两个指针后移
+- 赋值表达式的值就是刚复制的字符：复制到 `'\0'` 时循环结束，`'\0'` 也已经被写入
+- 返回 `dest`，支持链式使用
+- 调用者必须保证 `dest` 空间足够
+
+</div>
+
+</div>
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div class="small-code" style="flex:1.08;min-width:0;font-size:0.60em;">
+<!-- slide data-notes="" -->
+
+##### 课堂编码 2/4: strlen
+
+---
+
+<div id="task-strlen" style="font-size:0.65em;line-height:1.5;text-align:left;">
+
+<style>#task-strlen pre code{font-size:14px!important;line-height:1.25!important;}</style>
+
+**函数**: `int my_strlen_index(const char *s);` 和 `int my_strlen_pointer(const char *s);`
+
+**任务**: 返回字符串长度（不包含结尾 `'\0'`），分别用下标版和指针版实现；不得调用库函数 `strlen`。
+
+样例:
+
+```text
+"abc"         -> 3
+""            -> 0
+"hello world" -> 11
+```
+
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:8px;">
+
+<div style="flex:1;">
+
+<div class="col-label">函数框架</div>
+
+```C{.line-numbers}
+int my_strlen_index(const char *s) { /* TODO */ }
+int my_strlen_pointer(const char *s) { /* TODO */ }
+```
+
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-strlen.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-strlen.c (骨架)</a>
+
+</div>
+
+<div style="flex:1;">
+
+<div style="padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>完成标准:</b>
+<div>· 下标版用 <code>s[i]</code> 数到 <code>'\0'</code></div>
+<div>· 指针版用 <code>*p</code> 走到 <code>'\0'</code></div>
+<div>· 空串返回 0，且不调用库函数</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+---
+
+
+<!-- slide data-notes="" -->
+
+##### strlen: 参考实现
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
+
+<div style="flex:1.15;">
+
+<div class="col-label">两种版本</div>
 
 ```C{.line-numbers}
 int my_strlen_index(const char *s)
 {
   int n = 0;
-  while (s[n] != '\0')      /* 下标版 */
+  while (s[n] != '\0')
     n++;
   return n;
 }
@@ -1106,130 +1096,228 @@ int my_strlen_index(const char *s)
 int my_strlen_pointer(const char *s)
 {
   const char *p = s;
-  while (*p != '\0')        /* 指针版 */
+  while (*p != '\0')
     p++;
   return (int)(p - s);
 }
 ```
 
-
-
-<div style="margin-top:8px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-strlen.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-strlen.c (完整代码)</a>
-</div></div>
-
-<div style="flex:1;min-width:0;font-size:0.66em;line-height:1.55;">
-
-- 字符串以 `'\0'` 结尾, 长度==不包含==这个空字符
-
-- `s[i]` 就是 `*(s + i)`: 下标版和指针版本质相同, 只是写法不同
-
-- 指针版用 `p - s` 得到走过的元素个数——这就是 11-1 讲的指针相减
-
-- 参数写 ==`const char *`== 表明函数不会修改字符串
-
-- `<string.h>` 的 strlen 返回 `size_t` (无符号); 自己实现返回 `int` 便于 `%d` 打印
-
-</div>
-
-</div>
-
-<!-- slide data-notes="" -->
-
-
-##### strcat(字符串拼接)
-
----
-
-<div style="display:flex;align-items:flex-start;gap:24px;">
-
-<div style="flex:1.3;font-size:0.6em;">
-
-```C{.line-numbers}
-char str1[20], str2[20];
-strcpy(str1, "abc");
-strcat(str1, "def");
- /* str1 now contains "abcdef" */
-strcpy(str1, "abc");
-strcpy(str2, "def");
-strcat(str1, str2);
- /* str1 now contains "abcdef" */ 
-```
-
-```C{.line-numbers}
-char str1[20], str2[20];
-strcpy(str1, "abc");
-strcpy(str2, "def");
-strcat(str1, strcat(str2, "ghi"));
-/* str1 now contains "abcdefghi";
-   str2 contains "defghi" */
-```
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/strlen-impl.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 strlen-impl.c</a>
 
 </div>
 
 <div style="flex:1;">
 
-strcat函数的原型: 
-
-`char *strcat(char *s1, const char *s2);`
-
-strcat将字符串s2的内容附加到字符串s1的末尾. 
-
-它返回s1(指向结果字符串的指针). strcat示例:
-
-与strcpy一样, strcat返回的值通常会被丢弃. 
-
-左侧最后一段代码使用了返回值:
-
-
+- 下标版和指针版本质相同：都在找 `'\0'` 的位置
+- 指针版用 `p - s` 得到走过的元素个数，即长度
+- `const char *` 表示函数不会修改字符串
+- 返回类型用 `int` 便于 `%d` 打印；库函数 strlen 返回 `size_t`
 
 </div>
 
 </div>
-
-<!-- slide data-notes="" -->
-
-
-##### strcmp(字符串比较)
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div style="flex:1.2;font-size:0.62em;">
+<!-- slide data-notes="" -->
 
-```C
-int strcmp(const char *s1, const char *s2);
+##### 课堂编码 3/4: strcat
+
+---
+
+<div id="task-strcat" style="font-size:0.65em;line-height:1.5;text-align:left;">
+
+<style>#task-strcat pre code{font-size:14px!important;line-height:1.25!important;}</style>
+
+**函数**: `char *my_strcat(char *dest, const char *src);`
+
+**任务**: 把 `src` 接到 `dest` 的末尾，返回 `dest`；不得调用库函数 `strcat`。调用者负责保证 `dest` 空间足够。
+
+样例:
+
+```text
+dst = "Hello"
+my_strcat(dst, ", world") -> "Hello, world"
 ```
 
-```C
-if (strcmp(str1, str2) < 0)    /* is str1 < str2? */
-  …
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:8px;">
+
+<div style="flex:1;">
+
+<div class="col-label">函数框架</div>
+
+```C{.line-numbers}
+char *my_strcat(char *dest, const char *src)
+{
+  /* TODO: 先找到 dest 的 '\0', 再复制 src */
+  return dest;
+}
 ```
 
-```C
-if (strcmp(str1, str2) <= 0) /* is str1 <= str2? */
-  …
-```
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-strcat.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-strcat.c (骨架)</a>
 
 </div>
 
 <div style="flex:1;">
 
-strcmp函数的原型:
+<div style="padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>完成标准:</b>
+<div>· 先走到 dest 末尾，不能覆盖原串</div>
+<div>· 把 src 连同 `'\0'` 一起接到末尾</div>
+<div>· 返回 dest，不调用库函数</div>
+</div>
 
-strcmp比较字符串s1和s2, 根据s1是小于、等于还是大于s2, 返回一个小于、等于或大于0的值.
-
-
-检查str1是否小于str2:
-
-检查str1是否小于或等于str2 :
-
-通过选择适当的运算符(<、 <=、 >、 >=、 ==、 !=), 可以测试str1和str2之间的任何可能的关系.
+</div>
 
 </div>
 
 </div>
+
+---
+
+
+<!-- slide data-notes="" -->
+
+##### strcat: 参考实现
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
+
+<div style="flex:1.15;">
+
+<div class="col-label">my_strcat</div>
+
+```C{.line-numbers}
+char *my_strcat(char *dest, const char *src)
+{
+  char *d = dest;
+
+  while (*d != '\0')
+    d++;
+  while ((*d++ = *src++) != '\0')
+    ;
+  return dest;
+}
+```
+
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/strcat-impl.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 strcat-impl.c</a>
+
+</div>
+
+<div style="flex:1;">
+
+- 第一个循环把 `d` 移到目标串末尾
+- 第二个循环与 strcpy 相同：复制 src，包括 `'\0'`
+- 返回 `dest`；空间不足会越界，调用者负责容量
+- `dest` 和 `src` 不应重叠
+
+</div>
+
+</div>
+
+---
+
+
+<!-- slide data-notes="" -->
+
+##### 课堂编码 4/4: strcmp
+
+---
+
+<div id="task-strcmp" style="font-size:0.65em;line-height:1.5;text-align:left;">
+
+<style>#task-strcmp pre code{font-size:14px!important;line-height:1.25!important;}</style>
+
+**函数**: `int my_strcmp(const char *s1, const char *s2);`
+
+**任务**: 按字典序比较两个字符串：`s1 < s2` 返回负数，相等返回 0，`s1 > s2` 返回正数；不得调用库函数 `strcmp`。
+
+样例:
+
+```text
+my_strcmp("abc", "abd") -> 负数
+my_strcmp("abc", "abc") -> 0
+my_strcmp("abd", "abc") -> 正数
+```
+
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:8px;">
+
+<div style="flex:1;">
+
+<div class="col-label">函数框架</div>
+
+```C{.line-numbers}
+int my_strcmp(const char *s1, const char *s2)
+{
+  /* TODO: 找到第一个不同字符, 返回差值 */
+  return 0;
+}
+```
+
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-strcmp.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-strcmp.c (骨架)</a>
+
+</div>
+
+<div style="flex:1;">
+
+<div style="padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>完成标准:</b>
+<div>· 逐字符比较，直到不同或遇到 `'\0'`</div>
+<div>· 返回第一个不同字符的差值（用 `unsigned char`）</div>
+<div>· 相等时返回 0，不调用库函数</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+---
+
+
+<!-- slide data-notes="" -->
+
+##### strcmp: 参考实现
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
+
+<div style="flex:1.15;">
+
+<div class="col-label">my_strcmp</div>
+
+```C{.line-numbers}
+int my_strcmp(const char *s1, const char *s2)
+{
+  while (*s1 != '\0' && *s1 == *s2) {
+    s1++;
+    s2++;
+  }
+  return (unsigned char)*s1 - (unsigned char)*s2;
+}
+```
+
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/strcmp-impl.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 strcmp-impl.c</a>
+
+</div>
+
+<div style="flex:1;">
+
+- 循环在“遇到结尾”或“字符不同”时停止
+- 返回第一个不同字符的差值：负数/0/正数
+- 转成 `unsigned char` 再相减，避免有符号字符的负数影响比较
+- 不要写 `if (s1 == s2)`，那比较的是指针地址
+
+</div>
+
+</div>
+
+---
+
 
 <!-- slide data-notes="" -->
 
