@@ -67,6 +67,44 @@ presentation:
 - 指针声明怎么读 (复杂声明的解读小结)
 
 
+<!-- slide data-notes="" -->
+
+##### 本讲分层：核心、演示与自学
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:28px;font-size:0.6em;line-height:1.5;text-align:left;">
+
+<div style="flex:1;">
+
+<div style="font-weight:700;color:#268bd2;margin-bottom:4px;">核心（课堂必讲）</div>
+
+- 指针家族与指向指针的指针
+- 函数指针 + `apply` 任务
+- `qsort` 的比较函数
+
+</div>
+
+<div style="flex:1;">
+
+<div style="font-weight:700;color:#859900;margin-bottom:4px;">演示 / 自学（课后消化）</div>
+
+- 命令行参数
+- 函数指针的其他用途
+- 三角函数表
+- 指针声明阅读练习
+
+</div>
+
+</div>
+
+<div style="margin-top:10px;padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.6em;line-height:1.4;">
+<b>取舍:</b> 先完成核心内容和 `apply` 任务；演示部分按时间选讲，声明阅读作为课后练习。
+</div>
+
+---
+
+
 <!-- slide data-notes="" -->##### 指针家族: 四种声明
 
 ---
@@ -189,69 +227,6 @@ int main(void)
 </div>
 
 </div>
-
-<!-- slide data-notes="" -->
-
-
-##### 命令行参数: 带参数的 main
-
----
-
-<div style="display:flex;align-items:flex-start;gap:24px;">
-
-<div style="flex:1.4;font-size:0.62em;">
-
-```
-ls
-ls -l
-ls -l remind.c
-```
-
-```C
-int main(int argc, char *argv[])
-{
-  …
-}
-```
-
-</div>
-
-<div style="flex:1;font-size:0.64em;">
-
-运行程序时, 经常需要提供一些信息.
-
-这可能包括文件名或修改程序行为的开关.
-
-UNIX `ls` 命令的示例:
-
-命令行信息对所有程序都是可用的, 不仅仅是操作系统命令.
-
-要用==命令行参数==, main 必须带两个参数:
-
-命令行参数在 C 标准中称为 ==程序参数==.
-
-</div>
-
-</div>
-
-<!-- slide data-notes="" -->
-
-##### 命令行参数: 带参数的 main (续)
-
----
-
-`argc` 与 `argv` 的含义:
-
-| 表达式 | 含义 |
-| ---- | ---- |
-| `argc` | 命令行参数的数量 (含程序名) |
-| `argv[0]` | 程序名 |
-| `argv[1]` … `argv[argc-1]` | 其余命令行参数 |
-| `argv[argc]` | 空指针 NULL |
-
-以 `./demo names.dat dates.dat` 为例, `argc` 为 3: `argv[0]` = `"./demo"`, `argv[1]` = `"names.dat"`, `argv[2]` = `"dates.dat"`, `argv[3]` = `NULL`.
-
-`argv` 是一个==指针数组==: 元素类型是 `char *`, 分别指向一个参数字符串. 类似地, `int *pa[5]` 是含 5 个 `int *` 元素的数组, `pa[0]` 的类型是 `int *`.
 
 <!-- slide data-notes="" -->
 
@@ -465,7 +440,91 @@ int cmp_int(const void *p, const void *q)
 
 <!-- slide data-notes="" -->
 
-##### 函数指针的其他用途: 变量与数组
+##### 接下来：演示与自学内容
+
+---
+
+以下内容用于扩展视野和练习，不占用核心讲解时间：
+
+- 命令行参数与 `main`
+- 函数指针的其他用途
+- 用函数指针列三角函数表
+- 复杂指针声明的阅读练习
+
+<div class="tip">
+<span class="label">课堂建议</span>
+核心内容完成后，可选择三角函数表或声明阅读现场演示；其余留给课后。
+</div>
+
+---
+
+
+<!-- slide data-notes="" -->
+
+
+##### 命令行参数: 带参数的 main（演示/选学）
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:24px;">
+
+<div style="flex:1.4;font-size:0.62em;">
+
+```
+ls
+ls -l
+ls -l remind.c
+```
+
+```C
+int main(int argc, char *argv[])
+{
+  …
+}
+```
+
+</div>
+
+<div style="flex:1;font-size:0.64em;">
+
+运行程序时, 经常需要提供一些信息.
+
+这可能包括文件名或修改程序行为的开关.
+
+UNIX `ls` 命令的示例:
+
+命令行信息对所有程序都是可用的, 不仅仅是操作系统命令.
+
+要用==命令行参数==, main 必须带两个参数:
+
+命令行参数在 C 标准中称为 ==程序参数==.
+
+</div>
+
+</div>
+
+<!-- slide data-notes="" -->
+
+##### 命令行参数: 带参数的 main（续，演示/选学）
+
+---
+
+`argc` 与 `argv` 的含义:
+
+| 表达式 | 含义 |
+| ---- | ---- |
+| `argc` | 命令行参数的数量 (含程序名) |
+| `argv[0]` | 程序名 |
+| `argv[1]` … `argv[argc-1]` | 其余命令行参数 |
+| `argv[argc]` | 空指针 NULL |
+
+以 `./demo names.dat dates.dat` 为例, `argc` 为 3: `argv[0]` = `"./demo"`, `argv[1]` = `"names.dat"`, `argv[2]` = `"dates.dat"`, `argv[3]` = `NULL`.
+
+`argv` 是一个==指针数组==: 元素类型是 `char *`, 分别指向一个参数字符串. 类似地, `int *pa[5]` 是含 5 个 `int *` 元素的数组, `pa[0]` 的类型是 `int *`.
+
+<!-- slide data-notes="" -->
+
+##### 函数指针的其他用途: 变量与数组（演示）
 
 ---
 
@@ -504,7 +563,7 @@ ops[1](i);   /* 调用 g(i) */
 
 <!-- slide data-notes="" -->
 
-##### 程序: 列三角函数表
+##### 程序: 列三角函数表（演示）
 
 ---
 
@@ -531,7 +590,7 @@ ops[1](i);   /* 调用 g(i) */
 
 <!-- slide data-notes="" -->
 
-##### 程序: 列三角函数表 (参考代码)
+##### 程序: 列三角函数表（演示参考代码）
 
 ---
 
@@ -581,7 +640,7 @@ void tabulate(double (*f)(double),
 
 <!-- slide data-notes="" -->
 
-##### 指针声明怎么读: 规则与圆括号
+##### 指针声明怎么读: 规则与圆括号（自学/练习）
 
 ---
 
@@ -621,7 +680,7 @@ void (*pf)(int);    /* pf 是函数指针 */
 11-2 的二维数组列已经用过 `int (*p)[NUM_COLS]`; 这里和 `int *p[10]` 放在一起正式对比.
 </div>
 
-<!-- slide data-notes="" -->##### 指针声明怎么读 · 综合练习
+<!-- slide data-notes="" -->##### 指针声明怎么读 · 综合练习（自学/练习）
 
 ---
 
