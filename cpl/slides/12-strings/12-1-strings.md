@@ -635,37 +635,58 @@ p 的值   = 0x...
 ---
 <!-- slide data-notes="" -->
 
-
 ##### 写字符串: printf 与 puts
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;">
+<div style="font-size:0.8em;line-height:1.5;text-align:left;">
 
-<div style="flex:1.2;font-size:0.62em;">
+<style>#write-str pre code{font-size:17px!important;line-height:1.35!important;}</style>
+<div id="write-str" class="code-pane code-md" style="margin-bottom:12px;">
 
 ```C
 char str[] = "Are we having fun yet?";
-printf("%.6s\n", str);
-puts(str);
+
+printf("%.6s\n", str);   /* Are we */
+puts(str);                /* 整串 + 换行 */
 ```
 
 </div>
 
-<div style="flex:1;">
+<div style="display:flex;align-items:stretch;gap:20px;">
 
-要打印字符串的一部分, 可以使用转换说明 ==%.ps==
+<div style="flex:1;padding:10px 14px;background:#f7f9fc;border-left:5px solid #268bd2;border-radius:6px;">
 
-==p== 是要打印的字符数量.
+<div style="font-weight:700;color:#268bd2;margin-bottom:6px;">printf: 控制打印长度</div>
 
-`printf("%.6s\n", str);` 将打印
-`Are we`
+- `%.ps` 中的 `p` 是==最多打印的字符数==
+- `printf("%.6s\n", str);` 只打印前 6 个字符：
 
-`puts(str);` 打印整个字符串并自动换行 (相当于 `printf("%s\n", str)`).
+```text
+Are we
+```
+
+</div>
+
+<div style="flex:1;padding:10px 14px;background:#f6f9f1;border-left:5px solid #859900;border-radius:6px;">
+
+<div style="font-weight:700;color:#859900;margin-bottom:6px;">puts: 打印整串并换行</div>
+
+- `puts(str);` 打印整个字符串
+- 自动追加换行，等价于 `printf("%s\n", str);`
+
+```text
+Are we having fun yet?
+```
 
 </div>
 
 </div>
+
+</div>
+
+---
+
 
 <!-- slide data-notes="" -->
 
