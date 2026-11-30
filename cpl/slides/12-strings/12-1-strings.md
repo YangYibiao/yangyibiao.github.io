@@ -72,6 +72,46 @@ presentation:
 
 <!-- slide data-notes="" -->
 
+##### 本讲分层：核心、演示与自学
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:28px;font-size:0.6em;line-height:1.5;text-align:left;">
+
+<div style="flex:1;">
+
+<div style="font-weight:700;color:#268bd2;margin-bottom:4px;">核心（课堂必讲）</div>
+
+- 字符串字面量、存储与字符常量
+- 字符数组 vs 字符指针
+- `printf`/`puts`/`scanf`/`getchar`
+- `strcpy`/`strlen`/`strcat`/`strcmp`
+- 任务: 自己实现 `strlen`
+
+</div>
+
+<div style="flex:1;">
+
+<div style="font-weight:700;color:#859900;margin-bottom:4px;">演示 / 自学（课后消化）</div>
+
+- 现场演示: 字面量、初始化、数组 vs 指针
+- `remind.c`: 一个月的提醒列表
+- 字符串惯用法: 搜索结尾与复制
+- 字符串数组
+
+</div>
+
+</div>
+
+<div style="margin-top:10px;padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.6em;line-height:1.4;">
+<b>取舍:</b> 先保证核心概念和 `strlen` 任务；演示页按课堂时间选 1–2 个，其余留作课后阅读。
+</div>
+
+---
+
+
+<!-- slide data-notes="" -->
+
 ##### 字符串字面量: 定义与转义
 
 ---
@@ -1098,7 +1138,27 @@ strcmp比较字符串s1和s2, 根据s1是小于、等于还是大于s2, 返回�
 
 <!-- slide data-notes="" -->
 
-##### 程序: 打印一个月的提醒列表
+##### 接下来：演示与选学内容
+
+---
+
+下面几页用于把字符串放到完整程序里，并补充常见写法：
+
+- `remind.c`: 结构化的提醒列表
+- 字符串惯用法: 搜索结尾与复制
+- 字符串数组
+
+<div class="tip">
+<span class="label">课堂建议</span>
+核心内容和课堂小测优先；这些页面可以现场演示，也可以直接布置为课后阅读。
+</div>
+
+---
+
+
+<!-- slide data-notes="" -->
+
+##### 程序: 打印一个月的提醒列表（演示）
 
 ---
 
@@ -1146,7 +1206,7 @@ strcmp比较字符串s1和s2, 根据s1是小于、等于还是大于s2, 返回�
 
 <!-- slide data-notes="" -->
 
-##### 程序: 打印一个月的提醒列表 (参考实现)
+##### 程序: 打印一个月的提醒列表（演示参考）
 
 ---
 
@@ -1198,7 +1258,7 @@ for (;;) {
 <!-- slide data-notes="" -->
 
 
-##### 字符串惯用法: 搜索结尾与复制
+##### 字符串惯用法: 搜索结尾与复制（选学）
 
 ---
 
@@ -1257,7 +1317,7 @@ while ((*s1++ = *s2++))
 
 <!-- slide data-notes="" -->
 
-##### 字符串数组
+##### 字符串数组（选学）
 
 ---
 
