@@ -517,7 +517,8 @@ date3 as string: June 14k
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
 - `date1[8]` 有 7 个字符 + `'\0'`: `strlen = 7`, `%s` 正常.
-- `date3[7]` 只存下 7 个字符, ==没有 `'\0'`==: `sizeof = 7`, 但 `%s`/`strlen` 会越过数组继续读, 是未定义行为.
+- `date3[7]` 只存下 7 个字符, ==没有 `'\0'`==: 作为普通数组, `date3[0]`～`date3[6]` 仍可正常读写.
+- 但 `%s`/`strlen` 要求字符串以 `'\0'` 结尾, 所以它们会越过数组继续读, 是未定义行为.
 - 本机 `strlen(date3) = 8`, `%s` 多打印了一个字符; 结果依环境而变, 可能更多或崩溃.
 - 编译器会警告 `initializer-string ... too long`——这正是“不是字符串”的信号.
 </div>
