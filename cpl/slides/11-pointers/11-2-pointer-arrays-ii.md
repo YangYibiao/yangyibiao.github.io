@@ -859,8 +859,7 @@ a[1][0], a[1][1], …, a[1][COLS-1]<br>
 - 一间 `a[i][j]`: 第 i 行第 j 个 int
 
 <div style="margin-top:10px;padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-口诀: 先降层——一整栋 → 一层 → 一间.<br>
-这一页只看声明和下标; 数组名怎么变成指针, 下一页讲.
+口诀: 先降层——一整栋 → 一层 → 一间.
 </div>
 
 </div>
