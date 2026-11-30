@@ -237,13 +237,13 @@ printf('\n'); /*** 错误的 ***/
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.6em;line-height:1.45;text-align:left;">
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
 
 <div style="flex:1.15;">
 
 <div class="col-label">完整代码 · string-literal.c</div>
 
-<style>.strlit-code pre code{font-size:13.5px;line-height:1.2;}</style>
+<style>.strlit-code pre code{font-size:16px;line-height:1.3;}</style>
 
 <div class="strlit-code">
 
@@ -273,7 +273,7 @@ int main(void)
 
 </div>
 
-<div style="flex:0.85;font-size:0.78em;line-height:1.45;">
+<div style="flex:0.85;font-size:0.92em;line-height:1.6;">
 
 <div class="col-label">运行结果</div>
 
