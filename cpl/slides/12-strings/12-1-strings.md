@@ -156,6 +156,10 @@ printf("%c %d\\n", ch, ch);  /* A 65 */
 printf("%c\\n", ch + 1);     /* B */
 ```
 
+<div style="margin-top:6px;">
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/char-ascii-demo.c" style="display:inline-block;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 char-ascii-demo.c</a>
+</div>
+
 - `'A'` 是字符常量，值是整数 65
 - `%c` 把 65 当字符打印；`%d` 直接打印 65
 - `'0'` 是字符，值是 48；整数 `0` 是 0
