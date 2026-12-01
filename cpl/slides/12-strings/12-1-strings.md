@@ -356,6 +356,12 @@ printf("%c", "abc"[2]);  /* c */
 
 </div>
 
+
+
+<div style="margin-top:10px;margin-left:32px;margin-right:32px;">
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/char-sizeof-demo.c" style="display:inline-block;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 char-sizeof-demo.c</a>
+</div>
+
 ---
 
 
