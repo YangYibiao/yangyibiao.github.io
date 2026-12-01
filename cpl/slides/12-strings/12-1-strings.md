@@ -335,30 +335,58 @@ char digit_to_hex_char(int digit)
 
 <!-- slide data-notes="" -->
 
-
-##### 字符串字面量与字符常量
+##### 字符串字面量 vs 字符常量: "a" 与 'a'
 
 ---
 
-<div style="margin-bottom:10px;padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.5em;line-height:1.4;">
-<b>承接上一页:</b> <code>p = "abc"</code> 只是让 p 指向首字符，<code>"abc"[1]</code> 只是下标；字面量本身仍是数组。
+<div style="font-size:0.7em;line-height:1.45;text-align:left;">
+
+<div style="margin-bottom:8px;color:#586e75;font-size:0.9em;">
+上一页的 <code>p = "abc"</code> 说明指针可以指向字面量；这一页只比较单个字符的两种写法。
 </div>
 
-包含单个字符的字符串字面量与字符常量不同.
+<div style="display:flex;align-items:stretch;gap:20px;margin-left:32px;margin-right:32px;">
 
-- `"a"` 是==字符串字面量==（也常叫==字符串常量==），类型是 ==`char[2]`==: 存 `'a'` 和结尾的 `'\0'`；它是数组对象，不是指针变量.
-- 在大多数表达式里, 数组会转换成指向首字符的 ==`char *`==；`sizeof("a")` 仍是 2, 说明它本身不是指针.
-- `'a'` 是==字符常量==, C 中它的值是整数 97. 
+<div style="flex:1;padding:10px 14px;background:#dceaf5;border-left:6px solid #268bd2;border-radius:7px;">
 
-合法调用: 
-```C
-printf("\n");
-```
+<div style="font-size:1.15em;font-weight:700;color:#075985;margin-bottom:4px;"><code>"a"</code> 字符串字面量</div>
 
-非法调用: 
-```C
-printf('\n'); /*** 错误的 ***/
-```
+<div style="display:flex;gap:3px;align-items:flex-end;margin:8px 0;font-family:Menlo,monospace;">
+<span style="padding:4px 9px;background:#fff;border:1px solid #268bd2;border-radius:3px;">a</span>
+<span style="padding:4px 9px;background:#f5e7c8;border:1px solid #b58900;border-radius:3px;color:#8a5a00;">\0</span>
+</div>
+
+- 类型：==`char[2]`==
+- 内容：`'a'` + `'\0'`
+- `sizeof("a")` = ==2==
+- 在表达式里转换成 `char *`
+
+</div>
+
+<div style="flex:1;padding:10px 14px;background:#f5e7c8;border-left:6px solid #b58900;border-radius:7px;">
+
+<div style="font-size:1.15em;font-weight:700;color:#8a5a00;margin-bottom:4px;"><code>'a'</code> 字符常量</div>
+
+<div style="margin:8px 0;font-family:Menlo,monospace;font-size:1.4em;font-weight:700;color:#073642;">
+'a' = 97
+</div>
+
+- 类型：==`int`==
+- 值：==97==（ASCII 编码）
+- `sizeof('a')` = `sizeof(int)`，不是 1
+- 它只是一个整数，==不是字符串==
+
+</div>
+
+</div>
+
+
+
+<div style="margin-top:8px;margin-left:32px;margin-right:32px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.9em;">
+<code>printf("%s", "a");</code> 合法；<code>printf("%c", 'a');</code> 合法；<code>printf("%s", 'a');</code> 错误——`%s` 需要 <code>char *</code>，而 <code>'a'</code> 是整数。
+</div>
+
+</div>
 
 ---
 
@@ -431,57 +459,12 @@ two
 ---
 <!-- slide data-notes="" -->
 
-##### 字符串变量: 字符数组
-
----
-
-<div class="split-rule" style="display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:start;">
-
-<div style="font-size:0.68em;">
-
-<div class="col-label">代码</div>
-
-```C
-#define STR_LEN 80
-
-char str[STR_LEN + 1];
-```
-
-```C
-str[0] = 'H';
-str[1] = 'i';
-str[2] = '\0';   /* 现在 str 是字符串 "Hi" */
-```
-
-</div>
-
-<div style="font-size:0.8em;">
-
-<div class="col-label">说明</div>
-
-任何一维字符数组都可以用来存储字符串, 但必须以空字符 `'\0'` 结尾.
-
-要存 80 个字符, 数组必须声明为 81: 多出的 1 个字节留给空字符; 先 `#define STR_LEN 80` 再加 1 是==惯用法==.
-
-用数组存字符串的难点:
-
-- 很难判断一个字符数组是否被当作字符串;
-- 字符串处理函数必须小心处理空字符;
-- 确定字符串长度需要搜索空字符.
-
-</div>
-
-</div>
-
-`STR_LEN + 1` 的数组可保存长度 0 ~ `STR_LEN` 的字符串; ==实际长度取决于空字符的位置==. 不留空字符空间, 程序执行时可能得到不可预知的结果.
-
-<!-- slide data-notes="" -->
-
 ##### 初始化字符串变量: 恰好、过短、过长
 
 ---
 
 <div style="font-size:0.8em;">
+字符数组容量 = 最大字符数 + 1，多出的 1 个字节留给 `'\0'`。<br>
 声明时可以直接用字符串初始化. 编译器把 `"June 14"` 当作==字符数组初始化式==的缩写, 并自动补上空字符.
 </div>
 
