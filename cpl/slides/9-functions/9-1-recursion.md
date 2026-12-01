@@ -1422,7 +1422,7 @@ int climb(int n)
 <svg viewBox='0 0 400 210' style='max-width:100%;height:310px;display:block;margin:0 auto;'><g font-family='LXGWWenKai, Noto Sans SC, sans-serif'><defs><marker id='qk-blue' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0 0 L8 4 L0 8 z' fill='#268bd2'/></marker><marker id='qk-green' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0 0 L8 4 L0 8 z' fill='#859900'/></marker></defs><g font-size='9' fill='#586e75' text-anchor='end' font-weight='700'><text x='90' y='49'>原数组</text><text x='90' y='111'>划分后</text><text x='90' y='173'>最终</text></g><g font-size='11' text-anchor='middle' font-weight='700'><rect x='98' y='30' width='34' height='30' fill='#b58900' stroke='#b58900'/><text x='115' y='50' fill='#fdf6e3'>5</text><rect x='132' y='30' width='34' height='30' fill='#fdf6e3' stroke='#93a1a1'/><text x='149' y='50' fill='#073642'>2</text><rect x='166' y='30' width='34' height='30' fill='#fdf6e3' stroke='#93a1a1'/><text x='183' y='50' fill='#073642'>9</text><rect x='200' y='30' width='34' height='30' fill='#fdf6e3' stroke='#93a1a1'/><text x='217' y='50' fill='#073642'>1</text><rect x='234' y='30' width='34' height='30' fill='#fdf6e3' stroke='#93a1a1'/><text x='251' y='50' fill='#073642'>8</text><rect x='268' y='30' width='34' height='30' fill='#fdf6e3' stroke='#93a1a1'/><text x='285' y='50' fill='#073642'>3</text></g><path d='M200 60 V88' stroke='#268bd2' stroke-width='2' fill='none' marker-end='url(#qk-blue)'/><text x='208' y='76' font-size='9' fill='#268bd2'>① 划分</text><g font-weight='700'><rect x='98' y='92' width='34' height='30' fill='#dceaf5' stroke='#268bd2'/><text x='115' y='112' font-size='11' fill='#073642' text-anchor='middle'>2</text><rect x='132' y='92' width='34' height='30' fill='#dceaf5' stroke='#268bd2'/><text x='149' y='112' font-size='11' fill='#073642' text-anchor='middle'>1</text><rect x='166' y='92' width='34' height='30' fill='#dceaf5' stroke='#268bd2'/><text x='183' y='112' font-size='11' fill='#073642' text-anchor='middle'>3</text><rect x='200' y='92' width='34' height='30' fill='#b58900' stroke='#b58900'/><text x='217' y='112' font-size='11' fill='#fdf6e3' text-anchor='middle'>5</text><rect x='234' y='92' width='34' height='30' fill='#fdf6e3' stroke='#859900'/><text x='251' y='112' font-size='11' fill='#073642' text-anchor='middle'>9</text><rect x='268' y='92' width='34' height='30' fill='#fdf6e3' stroke='#859900'/><text x='285' y='112' font-size='11' fill='#073642' text-anchor='middle'>8</text></g><g fill='none' stroke-width='1.5'><path d='M98 90 V86 H200 V90' stroke='#268bd2'/><path d='M200 90 V86 H302 V90' stroke='#859900'/></g><text x='149' y='82' font-size='8.5' fill='#268bd2' text-anchor='middle'>左段（&lt;5）</text><text x='268' y='82' font-size='8.5' fill='#859900' text-anchor='middle'>右段（&gt;5）</text><path d='M200 122 V150' stroke='#859900' stroke-width='2' fill='none' marker-end='url(#qk-green)'/><text x='208' y='140' font-size='9' fill='#859900'>② 各自递归</text><g font-size='11' text-anchor='middle' font-weight='700'><rect x='98' y='154' width='34' height='30' fill='#fdf6e3' stroke='#859900'/><text x='115' y='174' fill='#073642'>1</text><rect x='132' y='154' width='34' height='30' fill='#fdf6e3' stroke='#859900'/><text x='149' y='174' fill='#073642'>2</text><rect x='166' y='154' width='34' height='30' fill='#fdf6e3' stroke='#859900'/><text x='183' y='174' fill='#073642'>3</text><rect x='200' y='154' width='34' height='30' fill='#b58900' stroke='#b58900'/><text x='217' y='174' fill='#fdf6e3'>5</text><rect x='234' y='154' width='34' height='30' fill='#fdf6e3' stroke='#859900'/><text x='251' y='174' fill='#073642'>8</text><rect x='268' y='154' width='34' height='30' fill='#fdf6e3' stroke='#859900'/><text x='285' y='174' fill='#073642'>9</text></g><text x='312' y='49' font-size='9' fill='#b58900' font-weight='700'>基准 = 5</text><text x='312' y='106' font-size='9' fill='#586e75'>5 已就位</text><text x='312' y='120' font-size='9' fill='#859900'>左右各自递归</text><text x='312' y='173' font-size='9' fill='#859900' font-weight='700'>无需合并</text><text x='98' y='202' font-size='9.5' fill='#586e75'>基准位置一次到位 → 左右两段递归即可，不需要合并</text></g></svg>
 </div>
 
-- ==① 划分==: 选基准 5, 小的放左、大的放右——5 的位置就此==一次到位==
+- ==① 划分==: 选基准 5, 小的放左、大的放右——5 的位置就此==一次到位==；下一页先看 quicksort 整体，再拆划分细节
 
 - ==② 治==: 左段 [2, 1, 3] 和右段 [9, 8] 各自递归——同样先划分、再递归
 
@@ -1457,6 +1457,105 @@ void quicksort(int a[], int low, int high)
 
 - `split` 是划分函数, 下一页展开
 
+
+<!-- slide data-notes="" -->
+
+##### 快速排序: 一趟划分怎么做
+
+---
+
+<div style="font-size:0.68em;line-height:1.45;text-align:left;">
+
+<div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>目标:</b> 以 <code>5</code> 为基准，一趟扫描后让 5 左边都 <code>&lt; 5</code>，右边都 <code>&gt; 5</code>。例子: <code>{5, 2, 9, 1, 8, 3}</code>。
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:20px;margin-top:8px;">
+
+<div style="flex:1.55;padding:2px;background:#fdf6e3;border:1px solid #e7e0c9;border-radius:8px;">
+<svg viewBox="0 0 760 350" width="100%" style="display:block;font-family:'LXGWWenKai','Noto Sans SC',sans-serif;">
+<text x="10" y="42" font-size="13" font-weight="700" fill="#586e75">① 取基准</text>
+<text x="10" y="102" font-size="13" font-weight="700" fill="#586e75">② high 找小数</text>
+<text x="10" y="162" font-size="13" font-weight="700" fill="#586e75">③ low 找大数</text>
+<text x="10" y="222" font-size="13" font-weight="700" fill="#586e75">④ high 找小数</text>
+<text x="10" y="282" font-size="13" font-weight="700" fill="#586e75">⑤ 基准归位</text>
+
+<g font-family="Menlo,monospace" font-size="15" text-anchor="middle">
+<!-- row 0 -->
+<rect x="120" y="20" width="50" height="36" fill="#f5e7c8" stroke="#b58900" stroke-width="2"/><text x="145" y="43" fill="#073642">5</text>
+<rect x="174" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="199" y="43" fill="#073642">2</text>
+<rect x="228" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="253" y="43" fill="#073642">9</text>
+<rect x="282" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="307" y="43" fill="#073642">1</text>
+<rect x="336" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="361" y="43" fill="#073642">8</text>
+<rect x="390" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="415" y="43" fill="#073642">3</text>
+<text x="452" y="12" font-size="12" fill="#b58900">pivot = 5 先存起来</text>
+<text x="145" y="75" font-size="11" fill="#268bd2" text-anchor="middle">↑ low</text>
+<text x="415" y="75" font-size="11" fill="#859900" text-anchor="middle">↑ high</text>
+<!-- row 1 -->
+<rect x="120" y="80" width="50" height="36" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/><text x="145" y="103" fill="#073642">3</text>
+<rect x="174" y="80" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="199" y="103" fill="#073642">2</text>
+<rect x="228" y="80" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="253" y="103" fill="#073642">9</text>
+<rect x="282" y="80" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="307" y="103" fill="#073642">1</text>
+<rect x="336" y="80" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="361" y="103" fill="#073642">8</text>
+<rect x="390" y="80" width="50" height="36" fill="#fff4f2" stroke="#dc322f" stroke-width="2" stroke-dasharray="5,3"/><text x="415" y="103" fill="#dc322f" font-size="12">洞</text>
+<text x="145" y="135" font-size="11" fill="#268bd2" text-anchor="middle">↑ low</text>
+<text x="415" y="135" font-size="11" fill="#859900" text-anchor="middle">↑ high</text>
+<!-- row 2 -->
+<rect x="120" y="140" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="145" y="163" fill="#073642">3</text>
+<rect x="174" y="140" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="199" y="163" fill="#073642">2</text>
+<rect x="228" y="140" width="50" height="36" fill="#fff4f2" stroke="#dc322f" stroke-width="2" stroke-dasharray="5,3"/><text x="253" y="163" fill="#dc322f" font-size="12">洞</text>
+<rect x="282" y="140" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="307" y="163" fill="#073642">1</text>
+<rect x="336" y="140" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="361" y="163" fill="#073642">8</text>
+<rect x="390" y="140" width="50" height="36" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/><text x="415" y="163" fill="#073642">9</text>
+<text x="253" y="195" font-size="11" fill="#268bd2" text-anchor="middle">↑ low</text>
+<text x="361" y="195" font-size="11" fill="#859900" text-anchor="middle">↑ high</text>
+<!-- row 3 -->
+<rect x="120" y="200" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="145" y="223" fill="#073642">3</text>
+<rect x="174" y="200" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="199" y="223" fill="#073642">2</text>
+<rect x="228" y="200" width="50" height="36" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/><text x="253" y="223" fill="#073642">1</text>
+<rect x="282" y="200" width="50" height="36" fill="#fff4f2" stroke="#dc322f" stroke-width="2" stroke-dasharray="5,3"/><text x="307" y="223" fill="#dc322f" font-size="12">洞</text>
+<rect x="336" y="200" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="361" y="223" fill="#073642">8</text>
+<rect x="390" y="200" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="415" y="223" fill="#073642">9</text>
+<text x="307" y="255" font-size="11" fill="#dc322f" text-anchor="middle">↑ low = high</text>
+<!-- row 4 -->
+<rect x="120" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="145" y="283" fill="#073642">3</text>
+<rect x="174" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="199" y="283" fill="#073642">2</text>
+<rect x="228" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="253" y="283" fill="#073642">1</text>
+<rect x="282" y="260" width="50" height="36" fill="#f5e7c8" stroke="#b58900" stroke-width="2"/><text x="307" y="283" fill="#073642">5</text>
+<rect x="336" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="361" y="283" fill="#073642">8</text>
+<rect x="390" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="415" y="283" fill="#073642">9</text>
+<text x="307" y="315" font-size="13" fill="#b58900" text-anchor="middle">pivot 归位</text>
+</g>
+
+<text x="120" y="335" font-size="12" fill="#586e75">左段全部 &lt; 5</text>
+<text x="390" y="335" font-size="12" fill="#586e75" text-anchor="end">右段全部 &gt; 5</text>
+</svg>
+</div>
+
+<div style="flex:1;font-size:0.82em;line-height:1.5;">
+
+<div class="col-label">填洞规则</div>
+
+<div style="padding:7px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+1. 先存 <code>pivot = a[low]</code>，<code>low</code> 位置变成洞<br>
+2. <code>high</code> 从右往左找 <code>&lt; pivot</code>，填到左洞<br>
+3. <code>low</code> 从左往右找 <code>&gt; pivot</code>，填到右洞<br>
+4. 重复，直到 <code>low == high</code><br>
+5. 把 <code>pivot</code> 填进相遇处
+</div>
+
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+洞在左右之间移动；相遇处就是基准的最终位置。<br>
+下一 页的 <code>split</code> 就是这段过程。
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+---
 
 <!-- slide data-notes="" -->
 
