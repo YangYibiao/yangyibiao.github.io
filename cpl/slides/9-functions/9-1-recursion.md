@@ -1474,65 +1474,97 @@ void quicksort(int a[], int low, int high)
 
 <div style="flex:1.55;padding:2px;background:#fdf6e3;border:1px solid #e7e0c9;border-radius:8px;">
 <svg viewBox="0 0 760 350" width="100%" style="display:block;font-family:'LXGWWenKai','Noto Sans SC',sans-serif;">
-<text x="10" y="42" font-size="13" font-weight="700" fill="#586e75">① 取基准</text>
-<text x="10" y="102" font-size="13" font-weight="700" fill="#586e75">② high 找小数</text>
-<text x="10" y="162" font-size="13" font-weight="700" fill="#586e75">③ low 找大数</text>
-<text x="10" y="222" font-size="13" font-weight="700" fill="#586e75">④ high 找小数</text>
-<text x="10" y="282" font-size="13" font-weight="700" fill="#586e75">⑤ 基准归位</text>
-
-<g font-family="Menlo,monospace" font-size="15" text-anchor="middle">
-<!-- row 0 -->
-<rect x="120" y="20" width="50" height="36" fill="#f5e7c8" stroke="#b58900" stroke-width="2"/><text x="145" y="43" fill="#073642">5</text>
-<rect x="174" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="199" y="43" fill="#073642">2</text>
-<rect x="228" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="253" y="43" fill="#073642">9</text>
-<rect x="282" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="307" y="43" fill="#073642">1</text>
-<rect x="336" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="361" y="43" fill="#073642">8</text>
-<rect x="390" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="415" y="43" fill="#073642">3</text>
-<text x="452" y="12" font-size="12" fill="#b58900">pivot = 5 先存起来</text>
+<g class="step" font-family="Menlo,monospace" font-size="15" text-anchor="middle">
+<text x="10" y="42" font-size="13" font-weight="700" fill="#586e75" font-family="'LXGWWenKai','Noto Sans SC',sans-serif" text-anchor="start">① 取基准</text>
+<rect x="120" y="20" width="50" height="36" fill="#f5e7c8" stroke="#b58900" stroke-width="2"/>
+<text x="145" y="43" fill="#073642" font-size="15">5</text>
+<rect x="174" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="199" y="43" fill="#073642" font-size="15">2</text>
+<rect x="228" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="253" y="43" fill="#073642" font-size="15">9</text>
+<rect x="282" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="307" y="43" fill="#073642" font-size="15">1</text>
+<rect x="336" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="361" y="43" fill="#073642" font-size="15">8</text>
+<rect x="390" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="415" y="43" fill="#073642" font-size="15">3</text>
 <text x="145" y="75" font-size="11" fill="#268bd2" text-anchor="middle">↑ low</text>
 <text x="415" y="75" font-size="11" fill="#859900" text-anchor="middle">↑ high</text>
-<!-- row 1 -->
-<rect x="120" y="80" width="50" height="36" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/><text x="145" y="103" fill="#073642">3</text>
-<rect x="174" y="80" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="199" y="103" fill="#073642">2</text>
-<rect x="228" y="80" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="253" y="103" fill="#073642">9</text>
-<rect x="282" y="80" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="307" y="103" fill="#073642">1</text>
-<rect x="336" y="80" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="361" y="103" fill="#073642">8</text>
-<rect x="390" y="80" width="50" height="36" fill="#fff4f2" stroke="#dc322f" stroke-width="2" stroke-dasharray="5,3"/><text x="415" y="103" fill="#dc322f" font-size="12">洞</text>
-<text x="145" y="135" font-size="11" fill="#268bd2" text-anchor="middle">↑ low</text>
+<text x="452" y="12" font-size="12" fill="#b58900" text-anchor="start">pivot = 5 先存起来</text>
+</g>
+<g class="fragment step" font-family="Menlo,monospace" font-size="15" text-anchor="middle">
+<text x="10" y="102" font-size="13" font-weight="700" fill="#586e75" font-family="'LXGWWenKai','Noto Sans SC',sans-serif" text-anchor="start">② high 找小数</text>
+<rect x="120" y="80" width="50" height="36" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/>
+<text x="145" y="103" fill="#073642" font-size="15">3</text>
+<rect x="174" y="80" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="199" y="103" fill="#073642" font-size="15">2</text>
+<rect x="228" y="80" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="253" y="103" fill="#073642" font-size="15">9</text>
+<rect x="282" y="80" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="307" y="103" fill="#073642" font-size="15">1</text>
+<rect x="336" y="80" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="361" y="103" fill="#073642" font-size="15">8</text>
+<rect x="390" y="80" width="50" height="36" fill="#fff4f2" stroke="#dc322f" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="415" y="103" fill="#dc322f" font-size="12">洞</text>
+<text x="199" y="135" font-size="11" fill="#268bd2" text-anchor="middle">↑ low</text>
 <text x="415" y="135" font-size="11" fill="#859900" text-anchor="middle">↑ high</text>
-<!-- row 2 -->
-<rect x="120" y="140" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="145" y="163" fill="#073642">3</text>
-<rect x="174" y="140" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="199" y="163" fill="#073642">2</text>
-<rect x="228" y="140" width="50" height="36" fill="#fff4f2" stroke="#dc322f" stroke-width="2" stroke-dasharray="5,3"/><text x="253" y="163" fill="#dc322f" font-size="12">洞</text>
-<rect x="282" y="140" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="307" y="163" fill="#073642">1</text>
-<rect x="336" y="140" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="361" y="163" fill="#073642">8</text>
-<rect x="390" y="140" width="50" height="36" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/><text x="415" y="163" fill="#073642">9</text>
+</g>
+<g class="fragment step" font-family="Menlo,monospace" font-size="15" text-anchor="middle">
+<text x="10" y="162" font-size="13" font-weight="700" fill="#586e75" font-family="'LXGWWenKai','Noto Sans SC',sans-serif" text-anchor="start">③ low 找大数</text>
+<rect x="120" y="140" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="145" y="163" fill="#073642" font-size="15">3</text>
+<rect x="174" y="140" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="199" y="163" fill="#073642" font-size="15">2</text>
+<rect x="228" y="140" width="50" height="36" fill="#fff4f2" stroke="#dc322f" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="253" y="163" fill="#dc322f" font-size="12">洞</text>
+<rect x="282" y="140" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="307" y="163" fill="#073642" font-size="15">1</text>
+<rect x="336" y="140" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="361" y="163" fill="#073642" font-size="15">8</text>
+<rect x="390" y="140" width="50" height="36" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/>
+<text x="415" y="163" fill="#073642" font-size="15">9</text>
 <text x="253" y="195" font-size="11" fill="#268bd2" text-anchor="middle">↑ low</text>
 <text x="361" y="195" font-size="11" fill="#859900" text-anchor="middle">↑ high</text>
-<!-- row 3 -->
-<rect x="120" y="200" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="145" y="223" fill="#073642">3</text>
-<rect x="174" y="200" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="199" y="223" fill="#073642">2</text>
-<rect x="228" y="200" width="50" height="36" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/><text x="253" y="223" fill="#073642">1</text>
-<rect x="282" y="200" width="50" height="36" fill="#fff4f2" stroke="#dc322f" stroke-width="2" stroke-dasharray="5,3"/><text x="307" y="223" fill="#dc322f" font-size="12">洞</text>
-<rect x="336" y="200" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="361" y="223" fill="#073642">8</text>
-<rect x="390" y="200" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="415" y="223" fill="#073642">9</text>
-<text x="307" y="255" font-size="11" fill="#dc322f" text-anchor="middle">↑ low = high</text>
-<!-- row 4 -->
-<rect x="120" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="145" y="283" fill="#073642">3</text>
-<rect x="174" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="199" y="283" fill="#073642">2</text>
-<rect x="228" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="253" y="283" fill="#073642">1</text>
-<rect x="282" y="260" width="50" height="36" fill="#f5e7c8" stroke="#b58900" stroke-width="2"/><text x="307" y="283" fill="#073642">5</text>
-<rect x="336" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="361" y="283" fill="#073642">8</text>
-<rect x="390" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="415" y="283" fill="#073642">9</text>
-<text x="307" y="315" font-size="13" fill="#b58900" text-anchor="middle">pivot 归位</text>
 </g>
-
-<text x="120" y="335" font-size="12" fill="#586e75">左段全部 &lt; 5</text>
+<g class="fragment step" font-family="Menlo,monospace" font-size="15" text-anchor="middle">
+<text x="10" y="222" font-size="13" font-weight="700" fill="#586e75" font-family="'LXGWWenKai','Noto Sans SC',sans-serif" text-anchor="start">④ high 找小数</text>
+<rect x="120" y="200" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="145" y="223" fill="#073642" font-size="15">3</text>
+<rect x="174" y="200" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="199" y="223" fill="#073642" font-size="15">2</text>
+<rect x="228" y="200" width="50" height="36" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/>
+<text x="253" y="223" fill="#073642" font-size="15">1</text>
+<rect x="282" y="200" width="50" height="36" fill="#fff4f2" stroke="#dc322f" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="307" y="223" fill="#dc322f" font-size="12">洞</text>
+<rect x="336" y="200" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="361" y="223" fill="#073642" font-size="15">8</text>
+<rect x="390" y="200" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="415" y="223" fill="#073642" font-size="15">9</text>
+<text x="307" y="255" font-size="11" fill="#dc322f" text-anchor="middle">↑ low = high</text>
+</g>
+<g class="fragment step" font-family="Menlo,monospace" font-size="15" text-anchor="middle">
+<text x="10" y="282" font-size="13" font-weight="700" fill="#586e75" font-family="'LXGWWenKai','Noto Sans SC',sans-serif" text-anchor="start">⑤ 基准归位</text>
+<rect x="120" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="145" y="283" fill="#073642" font-size="15">3</text>
+<rect x="174" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="199" y="283" fill="#073642" font-size="15">2</text>
+<rect x="228" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="253" y="283" fill="#073642" font-size="15">1</text>
+<rect x="282" y="260" width="50" height="36" fill="#f5e7c8" stroke="#b58900" stroke-width="2"/>
+<text x="307" y="283" fill="#073642" font-size="15">5</text>
+<rect x="336" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="361" y="283" fill="#073642" font-size="15">8</text>
+<rect x="390" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1"/>
+<text x="415" y="283" fill="#073642" font-size="15">9</text>
+<text x="307" y="315" font-size="13" fill="#b58900" text-anchor="middle">pivot 归位</text>
+<text x="120" y="335" font-size="12" fill="#586e75" text-anchor="start">左段全部 &lt; 5</text>
 <text x="390" y="335" font-size="12" fill="#586e75" text-anchor="end">右段全部 &gt; 5</text>
+</g>
 </svg>
+<div style="text-align:center;font-size:0.9em;color:#586e75;margin-top:4px;">按空格 / → 逐行显示：① → ⑤</div>
 </div>
 
-<div style="flex:1;font-size:0.82em;line-height:1.5;">
+<div style="flex:1;font-size:0.92em;line-height:1.5;">
 
 <div class="col-label">填洞规则</div>
 
@@ -1564,7 +1596,7 @@ void quicksort(int a[], int low, int high)
 
 ---
 
-<style>#split-code pre{padding:0.35em 0.6em!important;margin:0.2rem 0!important}#split-code pre code{font-size:17px!important;line-height:1.2!important;padding:0!important;max-height:none!important}</style>
+<style>#split-code pre{padding:0.35em 0.6em!important;margin:0.2rem 0!important}#split-code pre code{font-size:16px!important;line-height:1.25!important;padding:0!important;max-height:none!important}</style>
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
@@ -1573,28 +1605,28 @@ void quicksort(int a[], int low, int high)
 ```C{.line-numbers}
 int split(int a[], int low, int high)
 {
-  int part_element = a[low];
+  int part_element = a[low];   /* ① 存基准; low 成为洞 */
 
   for (;;) {
     while (low < high && part_element <= a[high]) {
-      high--;
+      high--;                  /* 从右往左找小数 */
     }
     if (low >= high) {
-      break;
+      break;                   /* 相遇, 划分结束 */
     }
-    a[low++] = a[high];
+    a[low++] = a[high];        /* ② 小数填左洞 */
 
     while (low < high && a[low] <= part_element) {
-      low++;
+      low++;                   /* 从左往右找大数 */
     }
     if (low >= high) {
       break;
     }
-    a[high--] = a[low];
+    a[high--] = a[low];        /* ③ 大数填右洞 */
   }
 
-  a[high] = part_element;
-  return high;
+  a[high] = part_element;      /* ④ 基准归位 */
+  return high;                 /* 返回基准下标 */
 }
 ```
 
@@ -1603,6 +1635,8 @@ int split(int a[], int low, int high)
 <div style="flex:1;">
 
 ==split==: 以 `a[low]` 为基准, 把小元素换到左边、大的换到右边, 返回基准的最终下标
+
+代码中的 ①–④ 对应上一页的划分过程.
 
 完整可运行程序: [code/qsort-split.c](code/qsort-split.c) (无指针版, 全部用数组下标)
 
