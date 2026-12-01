@@ -815,26 +815,57 @@ Are we having fun yet?
 
 <!-- slide data-notes="" -->
 
-##### 写字符串: 字段宽度
+##### printf 字段宽度: %ms 与 %m.ps
 
 ---
 
-转换说明 ==%ms== 将在大小为 ==m== 的字段内打印字符串.
+<div style="font-size:0.75em;line-height:1.5;text-align:left;">
 
-如果字符串少于 ==m== 个字符, 则会在字段内右对齐输出.
+<div style="margin-left:32px;margin-right:32px;padding:8px 12px;background:#eef4e6;border-left:5px solid #859900;border-radius:6px;">
+<b>三个部分:</b> <code>m</code> 是最小字段宽度；<code>-</code> 表示左对齐；<code>.p</code> 表示最多打印 p 个字符。
+</div>
 
-如果要强制左对齐, 在 m 前面加一个减号.
+<div style="display:flex;align-items:stretch;gap:24px;margin-top:14px;margin-left:32px;margin-right:32px;">
 
-m 和 p 可以组合使用:
+<div style="flex:1;padding:10px 14px;background:#f7f9fc;border-left:5px solid #268bd2;border-radius:7px;">
 
-转换说明 ==%m.ps== 会使字符串的前 ==p== 个字符打印在大小为 ==m== 的字段中.
-
-例如:
+<div style="font-weight:700;color:#075985;margin-bottom:6px;">宽度与对齐</div>
 
 ```C
-printf("%10.6s|\n", str);  /* 字段宽 10, 取前 6 个字符, 右对齐 */
-printf("%-10.6s|\n", str); /* 左对齐 */
+printf("|%10s|", str);   /* 右对齐 */
+printf("|%-10s|", str);  /* 左对齐 */
 ```
+
+- `%10s`: 字段至少 10 个字符，内容在右边
+- `%-10s`: 字段至少 10 个字符，内容在左边
+- 内容比 10 长时，==不会截断==，字段自动变宽
+
+</div>
+
+<div style="flex:1;padding:10px 14px;background:#f5e7c8;border-left:5px solid #b58900;border-radius:7px;">
+
+<div style="font-weight:700;color:#8a5a00;margin-bottom:6px;">宽度 + 精度</div>
+
+```C
+printf("|%10.6s|", str);
+```
+
+- 先取字符串前 6 个字符
+- 再放进宽度至少为 10 的字段
+- `.p` 才会截断；`m` 只负责最小宽度
+
+</div>
+
+</div>
+
+<div style="margin-top:12px;margin-left:32px;margin-right:32px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.9em;">
+记忆: <code>m</code> 管“占多宽”，<code>-</code> 管“靠哪边”，<code>.p</code> 管“打印几个字符”。
+</div>
+
+</div>
+
+---
+
 
 <!-- slide data-notes="" -->
 
@@ -992,7 +1023,7 @@ int read_line(char str[], int n)
 <!-- slide data-notes="" -->
 
 
-##### 访问字符串中的字符
+##### 访问字符串中的字符: 下标与指针两种写法
 
 ---
 
