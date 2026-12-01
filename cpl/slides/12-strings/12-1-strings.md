@@ -85,8 +85,8 @@ presentation:
 - 字符串字面量、存储与字符常量
 - 字符数组 vs 字符指针
 - `printf`/`puts`/`scanf`/`getchar`
-- `strcpy`/`strlen`/`strcat`/`strcmp`
-- 任务: 自己实现 `strcpy` / `strlen` / `strcat` / `strcmp`
+- `strcpy`/`strlen`（课堂）
+- 任务: 自己实现 `strcpy` / `strlen`
 
 </div>
 
@@ -95,6 +95,7 @@ presentation:
 <div style="font-weight:700;color:#859900;margin-bottom:4px;">演示 / 自学（课后消化）</div>
 
 - 现场演示: 字面量、初始化、数组 vs 指针
+- `strcat` / `strcmp` 任务与参考实现（课后）
 - `remind.c`: 一个月的提醒列表
 - 字符串惯用法: 搜索结尾与复制
 - 字符串数组
@@ -104,7 +105,7 @@ presentation:
 </div>
 
 <div style="margin-top:10px;padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.75em;line-height:1.45;">
-<b>取舍:</b> 先保证核心概念和 `strlen` 任务；演示页按课堂时间选 1–2 个，其余留作课后阅读。
+<b>取舍:</b> 先保证核心概念和 `strcpy`/`strlen` 任务；`strcat`/`strcmp` 与演示页留作课后。
 </div>
 
 ---
@@ -1122,7 +1123,28 @@ int my_strlen_pointer(const char *s)
 
 <!-- slide data-notes="" -->
 
-##### 课堂编码 3/4: strcat
+##### 接下来：演示与选学内容
+
+---
+
+下面几页是选学内容，课堂可按时间选讲：
+
+- `strcat` / `strcmp` 任务与参考实现
+- `remind.c`: 结构化的提醒列表
+- 字符串惯用法: 搜索结尾与复制
+- 字符串数组
+
+<div class="tip">
+<span class="label">课堂建议</span>
+核心内容和课堂小测优先；这些页面可以现场演示，也可以直接布置为课后阅读。
+</div>
+
+---
+
+
+<!-- slide data-notes="" -->
+
+##### 课堂编码 3/4: strcat（选做/课后）
 
 ---
 
@@ -1179,7 +1201,7 @@ char *my_strcat(char *dest, const char *src)
 
 <!-- slide data-notes="" -->
 
-##### strcat: 参考实现
+##### strcat: 参考实现（选做/课后）
 
 ---
 
@@ -1222,7 +1244,7 @@ char *my_strcat(char *dest, const char *src)
 
 <!-- slide data-notes="" -->
 
-##### 课堂编码 4/4: strcmp
+##### 课堂编码 4/4: strcmp（选做/课后）
 
 ---
 
@@ -1280,7 +1302,7 @@ int my_strcmp(const char *s1, const char *s2)
 
 <!-- slide data-notes="" -->
 
-##### strcmp: 参考实现
+##### strcmp: 参考实现（选做/课后）
 
 ---
 
@@ -1314,26 +1336,6 @@ int my_strcmp(const char *s1, const char *s2)
 
 </div>
 
-</div>
-
----
-
-
-<!-- slide data-notes="" -->
-
-##### 接下来：演示与选学内容
-
----
-
-下面几页用于把字符串放到完整程序里，并补充常见写法：
-
-- `remind.c`: 结构化的提醒列表
-- 字符串惯用法: 搜索结尾与复制
-- 字符串数组
-
-<div class="tip">
-<span class="label">课堂建议</span>
-核心内容和课堂小测优先；这些页面可以现场演示，也可以直接布置为课后阅读。
 </div>
 
 ---
