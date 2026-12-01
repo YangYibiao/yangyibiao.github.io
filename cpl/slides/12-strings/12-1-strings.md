@@ -290,9 +290,11 @@ printf("%c", "abc"[2]);  /* c */
 ==只读==: 字面量通常放在只读区；`p[0] = 'A'` 或 `"abc"[0] = 'A'` 都是未定义行为。
 </div>
 
-<div style="margin-top:8px;margin-left:32px;margin-right:32px;font-size:0.85em;color:#586e75;">
-课后选看: <code>"0123456789ABCDEF"[digit]</code> 可以把数字转成十六进制字符，见 <code>digit-to-hex.c</code>。
+<div style="margin-top:8px;margin-left:32px;margin-right:32px;">
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/string-literal-ops.c" style="display:inline-block;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 string-literal-ops.c</a>
 </div>
+
+
 
 </div>
 
