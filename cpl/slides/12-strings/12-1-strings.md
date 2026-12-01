@@ -162,7 +162,7 @@ printf("%c\\n", ch + 1);     /* B */
 
 - `'A'` 是字符常量，值是整数 65
 - `%c` 把 65 当字符打印；`%d` 直接打印 65
-- `'0'` 是字符，值是 48；整数 `0` 是 0
+- `'0'` 是字符, 编码 48；`'\0'` 是空字符, 编码 ==0==；整数 `0` 不是字符
 
 </div>
 
@@ -198,110 +198,43 @@ printf("%c\\n", ch + 1);     /* B */
 
 <div style="font-size:0.74em;line-height:1.45;text-align:left;">
 
-**定义**: ==字符串字面量==就是双引号括起来的字符序列。
+**定义**: ==字符串字面量==就是双引号括起来的字符序列；它本身是一个==只读字符数组==。
 
-<div style="display:flex;align-items:stretch;gap:24px;margin-top:10px;">
-
-<div style="flex:1.15;">
-
-**一个字符串 = 字符数组 + `'\0'`**
-
-<div style="margin-top:6px;margin-left:32px;font-family:Menlo,monospace;font-size:0.95em;">
-<div style="display:flex;gap:3px;align-items:flex-end;">
-<span style="padding:4px 8px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">h</span>
-<span style="padding:4px 8px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">e</span>
-<span style="padding:4px 8px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">l</span>
-<span style="padding:4px 8px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">l</span>
-<span style="padding:4px 8px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">o</span>
-<span style="padding:4px 8px;background:#f5e7c8;border:1px solid #b58900;border-radius:3px;color:#8a5a00;">\0</span>
-</div>
-<div style="margin-top:3px;color:#586e75;font-size:0.8em;">"hello": 5 个字符 + 1 个结尾空字符, sizeof = 6</div>
+<div style="margin-top:8px;margin-left:32px;margin-right:32px;padding:6px 10px;background:#eef4e6;border-left:5px solid #859900;border-radius:5px;">
+长度 n 的字符串字面量占 ==n+1== 字节：n 个字符 + 一个结尾空字符 `'\0'`。
 </div>
 
-- `""` 是空字符串：0 个字符，但仍然有一个 `'\0'`
-- 字符串字面量是常量，不能修改其中的字符
+<div style="display:flex;align-items:stretch;gap:24px;margin-top:12px;margin-left:32px;margin-right:32px;">
 
-</div>
-
-<div style="flex:1;">
-
-**只强调 `'\0'`**
-
-- `'\0'` 是一个字符，ASCII 编码 ==0==
-- 它是字符串的==结束标记==
-- 不要和字符 `'0'`（编码 48）或整数 `0` 混淆
-- `\n`、`\t`、`\"`、`\\` 等转义之前已经学过，这里不再展开
-
-<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
-`'\0'` 不显示在屏幕上，但它决定了字符串在哪里结束。
-</div>
-
-</div>
-
-</div>
-
-<div style="margin-top:12px;padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.85em;">
-<b>一句话:</b> 字符串字面量是只读字符数组，字符个数之外还要多留一个 `'\0'`。
-</div>
-
-</div>
-
----
-
-
-<!-- slide data-notes="" -->
-
-##### 字符串字面量: n 个字符占 n+1 字节
-
----
-
-<div style="font-size:0.74em;line-height:1.45;text-align:left;">
-
-<div style="margin-left:32px;margin-right:32px;padding:8px 12px;background:#eef4e6;border-left:5px solid #859900;border-radius:6px;font-size:1.1em;">
-长度 <b>n</b> 的字符串字面量，编译器分配 <b>n+1</b> 个字节：n 个字符 + 一个结尾空字符 <code>'\0'</code>。
-</div>
-
-<div style="display:flex;align-items:stretch;gap:24px;margin-top:14px;margin-left:32px;margin-right:32px;">
-
-<div style="flex:1;padding:10px 14px;background:#f7f9fc;border-left:5px solid #268bd2;border-radius:7px;">
-
-<div style="font-size:1.1em;font-weight:700;color:#075985;margin-bottom:6px;"><code>"abc"</code>：3 个字符，占 4 字节</div>
-
+<div style="flex:1;padding:8px 12px;background:#f7f9fc;border-left:5px solid #268bd2;border-radius:6px;">
+<div style="font-weight:700;color:#075985;margin-bottom:5px;"><code>"abc"</code>: 3 个字符, 4 字节</div>
 <div style="display:flex;gap:3px;align-items:flex-end;font-family:Menlo,monospace;">
-<span style="padding:4px 10px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">a</span>
-<span style="padding:4px 10px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">b</span>
-<span style="padding:4px 10px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">c</span>
-<span style="padding:4px 10px;background:#f5e7c8;border:1px solid #b58900;border-radius:3px;color:#8a5a00;">\0</span>
+<span style="padding:3px 8px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">a</span>
+<span style="padding:3px 8px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">b</span>
+<span style="padding:3px 8px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">c</span>
+<span style="padding:3px 8px;background:#f5e7c8;border:1px solid #b58900;border-radius:3px;color:#8a5a00;">\0</span>
+</div>
+<div style="margin-top:4px;">`sizeof("abc")` = ==4==</div>
 </div>
 
-<div style="margin-top:6px;">`sizeof("abc")` = ==4==</div>
-
-</div>
-
-<div style="flex:1;padding:10px 14px;background:#fafaf7;border-left:5px solid #93a1a1;border-radius:7px;">
-
-<div style="font-size:1.1em;font-weight:700;color:#586e75;margin-bottom:6px;"><code>""</code>：0 个字符，占 1 字节</div>
-
+<div style="flex:1;padding:8px 12px;background:#fafaf7;border-left:5px solid #93a1a1;border-radius:6px;">
+<div style="font-weight:700;color:#586e75;margin-bottom:5px;"><code>""</code>: 0 个字符, 1 字节</div>
 <div style="display:flex;gap:3px;align-items:flex-end;font-family:Menlo,monospace;">
-<span style="padding:4px 10px;background:#f5e7c8;border:1px solid #b58900;border-radius:3px;color:#8a5a00;">\0</span>
+<span style="padding:3px 8px;background:#f5e7c8;border:1px solid #b58900;border-radius:3px;color:#8a5a00;">\0</span>
 </div>
-
-<div style="margin-top:6px;">`sizeof("")` = ==1==</div>
-
-</div>
-
-</div>
-
-<div style="margin-top:10px;margin-left:32px;margin-right:32px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;font-size:0.95em;">
-`'\0'` 是所有位都为 0 的字节；它是字符串的结尾标记，不显示在屏幕上。
+<div style="margin-top:4px;">`sizeof("")` = ==1==</div>
 </div>
 
 </div>
 
+<div style="margin-top:10px;margin-left:32px;margin-right:32px;padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.92em;">
+<b>为什么用 `'\0'` 结尾？</b> C 字符串函数通常只拿到首地址，没有单独的长度参数，于是约定扫描到值为 0 的字节就停止。`'\0'` 的 ASCII 编码是 0，不是字符 `'0'`（48）。
+</div>
 
+<div style="margin-top:6px;margin-left:32px;margin-right:32px;font-size:0.88em;color:#586e75;">
+代价：字符串中不能包含 0 字节；求长度要扫描；数组必须多留 1 个字节。
+</div>
 
-<div style="margin-top:10px;padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.78em;line-height:1.4;">
-<b>为什么用 `'\0'` 结尾？</b> C 的字符串函数通常只拿到首地址，没有单独的长度参数；于是约定扫描到值为 0 的字节就停止。这是 C 字符串的==表示约定/接口契约==，不是网络协议。代价：字符串不能含 0 字节；求长度要扫描；数组必须多留 1 个字节。
 </div>
 
 ---
