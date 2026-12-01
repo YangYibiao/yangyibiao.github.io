@@ -56,15 +56,15 @@ presentation:
 
 - 指针家族: 四种声明
 
-- 指向指针的指针
+- 指向指针的指针（含关系图）
 
-- 指针数组与带参数的 main
+- 函数指针: 具体例子、integrate 与 apply
 
-- 函数指针与 qsort
+- qsort: 比较函数
 
-- 课堂编码: 函数指针 apply
+- 指针数组: argv 与函数指针数组
 
-- 指针声明怎么读 (复杂声明的解读小结)
+- 指针声明怎么读（复杂声明的解读小结）
 
 
 <!-- slide data-notes="" -->
@@ -80,17 +80,17 @@ presentation:
 <div style="font-weight:700;color:#268bd2;margin-bottom:4px;">核心（课堂必讲）</div>
 
 - 指针家族与指向指针的指针
-- 函数指针 + `apply` 任务
+- 函数指针 + `integrate` / `apply` 任务
 - `qsort` 的比较函数
 
 </div>
 
 <div style="flex:1;">
 
-<div style="font-weight:700;color:#859900;margin-bottom:4px;">演示 / 自学（课后消化）</div>
+<div style="font-weight:700;color:#859900;margin-bottom:4px;">演示 / 练习（不占主线）</div>
 
 - 命令行参数
-- 函数指针的其他用途
+- 函数指针数组
 - 三角函数表
 - 指针声明阅读练习
 
@@ -99,7 +99,7 @@ presentation:
 </div>
 
 <div style="margin-top:10px;padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.75em;line-height:1.45;">
-<b>取舍:</b> 先完成核心内容和 `apply` 任务；演示部分按时间选讲，声明阅读作为课后练习。
+<b>取舍:</b> 先完成核心内容和 `apply` 任务；演示与练习按时间选讲，声明阅读作为课后练习。
 </div>
 
 ---
@@ -141,16 +141,22 @@ presentation:
 
 ---
 
+<div style="padding:7px 11px;background:#eef4e6;border-left:5px solid #859900;border-radius:6px;font-size:0.72em;line-height:1.45;text-align:left;margin-bottom:10px;">
+<b>本页目标:</b> 写一个函数，把调用者的 <code>p</code> 移到第一个非空格字符。先按普通 <code>char *</code> 参数写，观察 <code>main</code> 里的 <code>p</code> 为什么没变；下一页再用 <code>char **</code> 修正。
+</div>
+
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
 <div style="flex:1.3;font-size:0.62em;">
 
+<div style="font-weight:700;color:#dc322f;margin-bottom:4px;">错误尝试: 普通 <code>char *</code> 参数</div>
+
 ```C{.line-numbers}
-void skip_spaces(char *p)
+void skip_spaces(char *q)
 {
-  while (*p == ' ')
-    p++;
-  printf("%s\n", p);
+  while (*q == ' ')
+    q++;
+  printf("%s\n", q);
 }
 
 int main(void)
@@ -172,9 +178,9 @@ int main(void)
 
 <div style="flex:1;font-size:0.66em;">
 
-函数参数按值传递. 调用 `skip_spaces(p)` 时, p 的值被复制给形参.
+函数参数按值传递. 调用 `skip_spaces(p)` 时, p 的值被复制给形参 `q`.
 
-函数内的 `p` 是副本, 在函数里移动它, 调用者的 `p` 不受影响.
+函数内的 `q` 是副本, 在函数里移动它, 调用者的 `p` 不受影响.
 
 程序输出: 第一行是 `hello`, 第二行开头仍有三个空格, 后接 `hello`.
 
@@ -192,15 +198,21 @@ int main(void)
 
 ---
 
+<div style="padding:7px 11px;background:#eef4e6;border-left:5px solid #859900;border-radius:6px;font-size:0.72em;line-height:1.45;text-align:left;margin-bottom:10px;">
+<b>本页目标:</b> 上一页函数只拿到 <code>p</code> 的副本；这一页把 <code>p</code> 的地址 <code>&amp;p</code> 传进去，让函数通过 <code>char **</code> 改写 <code>main</code> 的 <code>p</code>。
+</div>
+
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
 <div style="flex:1.3;font-size:0.62em;">
 
+<div style="font-weight:700;color:#859900;margin-bottom:4px;">修正: 传 <code>&amp;p</code>，用 <code>char **pp</code> 接收</div>
+
 ```C{.line-numbers}
-void skip_spaces(char **p)
+void skip_spaces(char **pp)
 {
-  while (**p == ' ')
-    (*p)++;
+  while (**pp == ' ')
+    (*pp)++;
 }
 
 int main(void)
@@ -222,19 +234,105 @@ int main(void)
 
 <div style="flex:1;font-size:0.66em;">
 
-`char **p` 表示 p 指向一个 `char *` 变量.
+`char **pp` 表示 pp 指向一个 `char *` 变量.
 
-实参是 `&p`, 类型为 `char **`; 形参 `p` 保存调用者指针变量的地址.
+实参是 `&p`, 类型为 `char **`; 形参 `pp` 保存调用者指针变量 `p` 的地址.
 
-`*p` 就是调用者的 `p`; `(*p)++` 让它指向下一个字符.
+`*pp` 就是调用者的 `p`; `(*pp)++` 让它指向下一个字符.
 
 因此函数返回后, 调用者的 `p` 已经指向 `hello` 的首字符.
 
-括号不能省略: `*p++` 等价于 `*(p++)`, 移动的是形参 p 本身, 而不是调用者的指针.
+括号不能省略: `*pp++` 等价于 `*(pp++)`, 移动的是形参 `pp` 本身, 而不是调用者的指针.
 
 </div>
 
 </div>
+
+<!-- slide data-notes="" -->
+
+##### char ** 关系图: 每个变量里存什么
+
+---
+
+<div style="font-size:0.68em;line-height:1.45;text-align:left;">
+
+<div style="padding:5px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.85em;line-height:1.35;">
+<b>例:</b> <code style="white-space:pre">char str[] = "   hello";</code> <code>char *p = str;</code> <code>char **pp = &amp;p;</code>
+</div>
+
+<div style="margin-top:7px;padding:3px 5px;background:#fdf6e3;border:1px solid #e7e0c9;border-radius:8px;">
+<svg viewBox="0 0 1120 190" width="100%" style="display:block;font-family:-apple-system,'PingFang SC',sans-serif;">
+<defs>
+<marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+<path d="M0,0 L0,6 L9,3 z" fill="#586e75"/>
+</marker>
+</defs>
+
+<text x="40" y="25" font-size="20" font-weight="700" fill="#073642">pp <tspan font-size="14" font-weight="400" fill="#586e75">(char **)</tspan></text>
+<text x="300" y="25" font-size="20" font-weight="700" fill="#073642">p <tspan font-size="14" font-weight="400" fill="#586e75">(char *)</tspan></text>
+<text x="580" y="25" font-size="20" font-weight="700" fill="#073642">str[] <tspan font-size="14" font-weight="400" fill="#586e75">(char[9])</tspan></text>
+<text x="300" y="47" font-size="15" fill="#dc322f">&amp;p = 0x2000（p 的门牌号）</text>
+<text x="580" y="47" font-size="15" fill="#dc322f">&amp;str[0] = 0x1000</text>
+
+<rect x="40" y="60" width="170" height="54" rx="8" fill="#eef4e6" stroke="#859900" stroke-width="2"/>
+<text x="125" y="94" text-anchor="middle" font-family="Menlo,monospace" font-size="21" fill="#073642">0x2000</text>
+<text x="125" y="132" text-anchor="middle" font-size="15" fill="#586e75">= &amp;p</text>
+
+<rect x="300" y="60" width="170" height="54" rx="8" fill="#f7f9fc" stroke="#268bd2" stroke-width="2"/>
+<text x="385" y="94" text-anchor="middle" font-family="Menlo,monospace" font-size="21" fill="#073642">0x1000</text>
+<text x="385" y="132" text-anchor="middle" font-size="15" fill="#586e75">= &amp;str[0]</text>
+
+<g font-family="Menlo,monospace" font-size="21" text-anchor="middle">
+<rect x="580" y="60" width="52" height="54" fill="#fff4f2" stroke="#dc322f" stroke-width="2"/>
+<text x="606" y="94" fill="#073642">␣</text>
+<rect x="634" y="60" width="52" height="54" fill="#f7f9fc" stroke="#93a1a1"/>
+<text x="660" y="94" fill="#073642">␣</text>
+<rect x="688" y="60" width="52" height="54" fill="#f7f9fc" stroke="#93a1a1"/>
+<text x="714" y="94" fill="#073642">␣</text>
+<rect x="742" y="60" width="52" height="54" fill="#f7f9fc" stroke="#93a1a1"/>
+<text x="768" y="94" fill="#073642">h</text>
+<rect x="796" y="60" width="52" height="54" fill="#f7f9fc" stroke="#93a1a1"/>
+<text x="822" y="94" fill="#073642">e</text>
+<rect x="850" y="60" width="52" height="54" fill="#f7f9fc" stroke="#93a1a1"/>
+<text x="876" y="94" fill="#073642">l</text>
+<rect x="904" y="60" width="52" height="54" fill="#f7f9fc" stroke="#93a1a1"/>
+<text x="930" y="94" fill="#073642">l</text>
+<rect x="958" y="60" width="52" height="54" fill="#f7f9fc" stroke="#93a1a1"/>
+<text x="984" y="94" fill="#073642">o</text>
+<rect x="1012" y="60" width="52" height="54" fill="#f2f4f0" stroke="#93a1a1"/>
+<text x="1038" y="94" fill="#586e75">\0</text>
+</g>
+
+<line x1="210" y1="87" x2="292" y2="87" stroke="#586e75" stroke-width="2" marker-end="url(#arr)"/>
+<text x="251" y="78" text-anchor="middle" font-size="14" fill="#586e75">存 &amp;p</text>
+<line x1="470" y1="87" x2="572" y2="87" stroke="#586e75" stroke-width="2" marker-end="url(#arr)"/>
+<text x="521" y="78" text-anchor="middle" font-size="14" fill="#586e75">存 &amp;str[0]</text>
+
+<text x="606" y="132" text-anchor="middle" font-size="15" fill="#dc322f">str[0]</text>
+<text x="580" y="170" font-size="15" fill="#586e75">␣ = 空格；<tspan font-size="15" fill="#073642">pp</tspan> 存 p 的地址，<tspan font-size="15" fill="#073642">p</tspan> 存 str[0] 的地址</text>
+</svg>
+</div>
+
+<table style="width:100%;margin-top:6px;border-collapse:collapse;font-size:0.78em;">
+<tr style="color:#586e75;">
+<th style="text-align:left;padding:2px 5px;border-bottom:1px solid #d6d6c8;width:13%;">表达式</th>
+<th style="text-align:left;padding:2px 5px;border-bottom:1px solid #d6d6c8;width:14%;">类型</th>
+<th style="text-align:left;padding:2px 5px;border-bottom:1px solid #d6d6c8;">里面存什么</th>
+</tr>
+<tr><td style="padding:2px 5px;"><code>p</code></td><td style="padding:2px 5px;"><code>char *</code></td><td style="padding:2px 5px;"><code>0x1000</code>，即 <code>&amp;str[0]</code>（首字符地址）</td></tr>
+<tr><td style="padding:2px 5px;"><code>&amp;p</code></td><td style="padding:2px 5px;"><code>char **</code></td><td style="padding:2px 5px;"><code>0x2000</code>，p 变量自己的地址（门牌号）</td></tr>
+<tr><td style="padding:2px 5px;"><code>pp</code></td><td style="padding:2px 5px;"><code>char **</code></td><td style="padding:2px 5px;"><code>0x2000</code>，即 <code>&amp;p</code></td></tr>
+<tr><td style="padding:2px 5px;"><code>*pp</code></td><td style="padding:2px 5px;"><code>char *</code></td><td style="padding:2px 5px;">就是 <code>p</code>，值为 <code>0x1000</code></td></tr>
+<tr><td style="padding:2px 5px;"><code>**pp</code></td><td style="padding:2px 5px;"><code>char</code></td><td style="padding:2px 5px;"><code>str[0]</code>（这里是空格）</td></tr>
+</table>
+
+<div style="margin-top:6px;padding:4px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.82em;">
+调用 <code>(*pp)++</code> 后 p: <code>0x1000</code> → <code>0x1001</code>；pp 仍存 <code>&amp;p</code>。
+</div>
+
+</div>
+
+---
 
 <!-- slide data-notes="" -->
 
@@ -243,34 +341,57 @@ int main(void)
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;">
+<div style="display:flex;align-items:flex-start;gap:24px;text-align:left;">
 
-<div style="flex:1.3;font-size:0.6em;">
+<div style="flex:1.25;font-size:0.64em;">
 
-```C
-double integrate(double (*f)(double), double a, double b);
-```
+<div class="col-label">具体例子: 用函数指针调用 square</div>
 
 ```C
-double integrate(double f(double), double a, double b);
+#include <stdio.h>
+
+double square(double x) { return x * x; }
+
+int main(void)
+{
+  double (*f)(double) = square;  /* 函数名就是地址 */
+  printf("%.2f\n", (*f)(3.0));   /* 9.00 */
+  printf("%.2f\n", (*f)(4.0));   /* 16.00 */
+  return 0;
+}
 ```
 
-</div>
-
-<div style="flex:1;font-size:0.6em;">
-
-C 不要求指针只指向数据; 也可以有指向函数的指针.
-
-函数占用内存单元, 因此每个函数都有一个地址.
-
-可以像使用指向数据的指针一样使用函数指针.
-
-将函数指针作为参数传递是相当普遍的.
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/function-pointer-demo.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 function-pointer-demo.c</a>
 
 </div>
 
+<div style="flex:0.75;font-size:0.68em;">
+
+<div class="col-label">运行结果</div>
+
+```text
+9.00
+16.00
+```
+
+- `f` 保存 `square` 的地址，本身就是函数指针
+- `f(3.0)` 可直接调用；`(*f)(3.0)` 也等价
+- `(*f)` 先得到函数，函数在调用时又转回函数指针
+- `square` 与 `&square` 都表示函数地址
+
+<div style="margin-top:12px;padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.62em;line-height:1.35;">
+<b>用途:</b> 把“做什么”作为参数传给 <code>integrate</code>/<code>qsort</code>，同一套代码处理不同函数。
 </div>
 
+</div>
+
+</div>
+
+<div style="margin-top:12px;padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.7em;line-height:1.45;text-align:left;">
+<b>要点:</b> <code>f</code> 已是指针，<code>f(3.0)</code> 可直接调用；<code>(*f)(3.0)</code> 先得到函数，函数在调用时又转回指针，所以两者等价。作为参数时 <code>double f(double)</code> 也会转成 <code>double (*f)(double)</code>。
+</div>
+
+---
 <!-- slide data-notes="" -->
 
 ##### integrate: 把函数作为参数
@@ -347,7 +468,7 @@ void apply(int a[], int n, int (*f)(int))
 ```
 
 <div style="margin-top:8px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-apply.c" style="display:inline-block;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:1em;text-decoration:none;">⚡ 在 VS Code 中打开 task-apply.c (骨架)</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-apply.c" style="display:inline-block;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 task-apply.c (骨架)</a>
 </div>
 
 </div>
@@ -361,8 +482,8 @@ void apply(int a[], int n, int (*f)(int))
 <div>· 同一个 apply 分别传入 square、negate，得到两组结果</div>
 </div>
 
-<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
-<b>想一想:</b> 为什么 <code>main</code> 只改传入的函数，就能改变 apply 的行为？<code>f</code> 的类型为什么是 <code>int (*)(int)</code>？
+<div style="margin-top:8px;padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.9em;">
+写完后对照下一页参考实现，重点看 <code>apply</code> 是否只通过 <code>f(a[i])</code> 调用。
 </div>
 
 </div>
@@ -376,55 +497,121 @@ void apply(int a[], int n, int (*f)(int))
 
 <!-- slide data-notes="" -->
 
+##### apply: 参考实现
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
+
+<div style="flex:1.2;">
+
+<div class="col-label">apply</div>
+
+```C{.line-numbers}
+void apply(int a[], int n, int (*f)(int))
+{
+  for (int i = 0; i < n; i++)
+    a[i] = f(a[i]);
+}
+```
+
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/apply-impl.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 apply-impl.c</a>
+
+<div style="margin-top:10px;padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.9em;">
+<b>main 中:</b> <code>apply(a, 5, square);</code> <code>apply(a, 5, negate);</code>
+</div>
+
+</div>
+
+<div style="flex:1;">
+
+- `apply` 不知道具体函数，只通过 `f` 调用
+- `f(a[i])` 把“做什么”变成参数
+- 同一个 `apply` 换成 `square`/`negate` 就换行为
+- 原地修改数组，不复制整个数组
+- 传函数名就是传函数地址
+
+<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>输出:</b> <code>square</code> → <code>1 4 9 16 25</code>；<code>negate</code> → <code>-1 -4 -9 -16 -25</code>
+</div>
+
+</div>
+
+</div>
+
+---
+<!-- slide data-notes="" -->
 
 ##### qsort: 用比较函数排序
 
 ---
 
-**一句话**: qsort 不知道元素怎么比, 由比较函数告诉它.
+<div style="font-size:0.68em;line-height:1.45;text-align:left;">
 
-<div style="display:flex;align-items:flex-start;gap:24px;">
+<div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>一句话:</b> qsort 不知道元素怎么比，由比较函数告诉它。
+</div>
 
-<div style="flex:1.4;font-size:0.62em;">
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:12px;">
+
+<div style="flex:1.15;">
+
+<div class="col-label">函数原型</div>
 
 ```C
+#include <stdlib.h>
+
 void qsort(void *base, size_t nmemb, size_t size,
-           int (*compar)(const void *, const void *));
+           int (*compar)(const void *,
+                         const void *));
 ```
 
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+比较函数由调用者提供；qsort 只负责排序过程。
 </div>
 
-<div style="flex:1;font-size:0.64em;">
+<div style="margin-top:10px;">
+<div class="col-label">调用</div>
 
-C 库中一些功能强大的函数要求把函数指针作为参数.
+```C
+int a[] = {3, 1, 2};
+qsort(a, 3, sizeof(a[0]), cmp_int);
+```
 
-其中之一是 qsort, 原型在 `<stdlib.h>` 里。
-
-qsort 是一个通用的排序函数, 能够对任何数组进行排序.
-
-必须告诉 qsort 如何确定两个数组元素中的哪个"更小".
-
-做法: 给 qsort 传一个==指向比较函数的指针==.
-
-base 必须指向数组中的第一个元素 (或要排序的部分中的第一个元素).
-
-nmemb 是要排序的元素数.
-
-size 是每个数组元素的大小, 以字节为单位.
-
-compar 是指向比较函数的指针.
-
+<div style="font-size:0.85em;color:#586e75;">下一 页实现 <code>cmp_int</code>。</div>
 </div>
 
 </div>
 
+<div style="flex:1;">
+
+<div class="col-label">四个参数</div>
+
+<table style="width:100%;border-collapse:collapse;">
+<tr><td style="padding:3px 5px;"><code>base</code></td><td style="padding:3px 5px;">数组首元素地址</td></tr>
+<tr><td style="padding:3px 5px;"><code>nmemb</code></td><td style="padding:3px 5px;">元素个数</td></tr>
+<tr><td style="padding:3px 5px;"><code>size</code></td><td style="padding:3px 5px;">每个元素的字节数</td></tr>
+<tr><td style="padding:3px 5px;"><code>compar</code></td><td style="padding:3px 5px;">比较函数指针</td></tr>
+</table>
+
+<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+qsort 内部反复调用 <code>compar(p, q)</code>，用返回值决定谁排在前面。
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+---
 <!-- slide data-notes="" -->
 
 ##### qsort: 比较函数怎么写
 
 ---
 
-<div style="font-size:0.92em;">
+<div style="font-size:0.72em;line-height:1.5;">
 
 比较函数拿到两个元素的指针 p、q, 返回一个整数:
 
@@ -450,20 +637,19 @@ int cmp_int(const void *p, const void *q)
 
 <!-- slide data-notes="" -->
 
-##### 接下来：演示与自学内容
+##### 接下来：演示与练习（不占主线）
 
 ---
 
 以下内容用于扩展视野和练习，不占用核心讲解时间：
 
-- 命令行参数与 `main`
-- 函数指针的其他用途
-- 用函数指针列三角函数表
+- 命令行参数: `argc` 与 `argv`
+- 函数指针数组: 用编号选择函数
+- 三角函数表: 函数指针作参数
 - 复杂指针声明的阅读练习
 
-<div class="tip">
-<span class="label">课堂建议</span>
-核心内容完成后，可选择三角函数表或声明阅读现场演示；其余留给课后。
+<div style="margin-top:12px;padding:7px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.72em;line-height:1.45;text-align:left;">
+<b>课堂建议:</b> 核心内容完成后，可选择函数指针数组或三角函数表现场演示；声明阅读留作课后练习。
 </div>
 
 ---
@@ -471,67 +657,54 @@ int cmp_int(const void *p, const void *q)
 
 <!-- slide data-notes="" -->
 
-
-##### 命令行参数: 带参数的 main（演示/选学）
+##### 命令行参数: argc 与 argv（演示）
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;">
+<div style="font-size:0.7em;line-height:1.5;text-align:left;">
 
-<div style="flex:1.4;font-size:0.62em;">
+<div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>例:</b> <code>./demo names.dat dates.dat</code> —— main 收到 3 个参数（含程序名）。
+</div>
 
-```
-ls
-ls -l
-ls -l remind.c
-```
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:12px;">
+
+<div style="flex:1;">
+
+<div class="col-label">main 的参数</div>
 
 ```C
 int main(int argc, char *argv[])
 {
-  …
+  /* argc: 参数个数; argv: 参数字符串数组 */
 }
 ```
 
-</div>
-
-<div style="flex:1;font-size:0.64em;">
-
-运行程序时, 经常需要提供一些信息.
-
-这可能包括文件名或修改程序行为的开关.
-
-UNIX `ls` 命令的示例:
-
-命令行信息对所有程序都是可用的, 不仅仅是操作系统命令.
-
-要用==命令行参数==, main 必须带两个参数:
-
-命令行参数在 C 标准中称为 ==程序参数==.
-
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+<code>argv</code> 是字符指针数组；<code>argv[argc]</code> 是空指针 <code>NULL</code>。
 </div>
 
 </div>
 
-<!-- slide data-notes="" -->
+<div style="flex:1;">
 
-##### 命令行参数: 带参数的 main（续，演示/选学）
+<div class="col-label">以 ./demo names.dat dates.dat 为例</div>
+
+<table style="width:100%;border-collapse:collapse;">
+<tr><td style="padding:3px 5px;"><code>argc</code></td><td style="padding:3px 5px;"><code>3</code>（含程序名）</td></tr>
+<tr><td style="padding:3px 5px;"><code>argv[0]</code></td><td style="padding:3px 5px;"><code>"./demo"</code></td></tr>
+<tr><td style="padding:3px 5px;"><code>argv[1]</code></td><td style="padding:3px 5px;"><code>"names.dat"</code></td></tr>
+<tr><td style="padding:3px 5px;"><code>argv[2]</code></td><td style="padding:3px 5px;"><code>"dates.dat"</code></td></tr>
+<tr><td style="padding:3px 5px;"><code>argv[3]</code></td><td style="padding:3px 5px;"><code>NULL</code></td></tr>
+</table>
+
+</div>
+
+</div>
+
+</div>
 
 ---
-
-`argc` 与 `argv` 的含义:
-
-| 表达式 | 含义 |
-| ---- | ---- |
-| `argc` | 命令行参数的数量 (含程序名) |
-| `argv[0]` | 程序名 |
-| `argv[1]` … `argv[argc-1]` | 其余命令行参数 |
-| `argv[argc]` | 空指针 NULL |
-
-以 `./demo names.dat dates.dat` 为例, `argc` 为 3: `argv[0]` = `"./demo"`, `argv[1]` = `"names.dat"`, `argv[2]` = `"dates.dat"`, `argv[3]` = `NULL`.
-
-`argv` 是一个==指针数组==: 元素类型是 `char *`, 分别指向一个参数字符串. 类似地, `int *pa[5]` 是含 5 个 `int *` 元素的数组, `pa[0]` 的类型是 `int *`.
-
 <!-- slide data-notes="" -->
 
 ##### 函数指针数组: 用编号选择函数（演示）
@@ -597,7 +770,7 @@ ops[1](i);   /* 调用 g(i) */
 
 <span class="blue">:fa-lightbulb-o:</span> 提示: 同一个循环跑三次, 每次换一个数学函数——怎么把"函数"当作参数传进去?
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/skeleton.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 skeleton.c</a>
+<div style="text-align:left;margin-top:8px;"><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/skeleton.c" style="display:inline-block;width:fit-content;max-width:640px;padding:4px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:15px;text-decoration:none;">⚡ 打开 skeleton.c (框架)</a></div>
 
 
 <!-- slide data-notes="" -->
