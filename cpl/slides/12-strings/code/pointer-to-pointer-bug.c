@@ -1,11 +1,11 @@
 /* pointer-to-pointer-bug.c: 按值传递指针的局限 */
 #include <stdio.h>
 
-void skip_spaces(char *p)
+void skip_spaces(char *q)
 {
-  while (*p == ' ')
-    p++;
-  printf("%s\n", p);
+  while (*q == ' ')
+    q++;
+  printf("%s\n", q);
 }
 
 int main(void)

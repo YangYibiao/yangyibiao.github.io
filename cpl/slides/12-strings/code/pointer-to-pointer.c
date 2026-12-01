@@ -1,10 +1,10 @@
 /* pointer-to-pointer.c: 用 char ** 修改调用者的指针 */
 #include <stdio.h>
 
-void skip_spaces(char **p)
+void skip_spaces(char **pp)
 {
-  while (**p == ' ')
-    (*p)++;
+  while (**pp == ' ')
+    (*pp)++;
 }
 
 int main(void)
