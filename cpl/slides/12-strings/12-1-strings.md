@@ -298,6 +298,12 @@ printf("%c\\n", ch + 1);     /* B */
 
 </div>
 
+
+
+<div style="margin-top:10px;padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.78em;line-height:1.4;">
+<b>为什么用 `'\0'` 结尾？</b> C 的字符串函数通常只拿到首地址，没有单独的长度参数；于是约定扫描到值为 0 的字节就停止。这是 C 字符串的==表示约定/接口契约==，不是网络协议。代价：字符串不能含 0 字节；求长度要扫描；数组必须多留 1 个字节。
+</div>
+
 ---
 
 
