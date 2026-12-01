@@ -188,11 +188,11 @@ printf("%c\\n", ch + 1);     /* B */
 
 <!-- slide data-notes="" -->
 
-##### 字符串字面量: 定义与转义
+##### 字符串字面量: 双引号 + '\0'
 
 ---
 
-<div style="font-size:0.7em;line-height:1.45;text-align:left;">
+<div style="font-size:0.74em;line-height:1.45;text-align:left;">
 
 **定义**: ==字符串字面量==就是双引号括起来的字符序列。
 
@@ -221,47 +221,23 @@ printf("%c\\n", ch + 1);     /* B */
 
 <div style="flex:1;">
 
-**转义序列**
+**只强调 `'\0'`**
 
-- `\n`: 换行
-- `\t`: 制表
-- `\"`: 双引号本身
-- `\\`: 一个反斜杠
-- `\0`: 空字符, ASCII 编码 ==0==; 字符串结束标记
+- `'\0'` 是一个字符，ASCII 编码 ==0==
+- 它是字符串的==结束标记==
+- 不要和字符 `'0'`（编码 48）或整数 `0` 混淆
+- `\n`、`\t`、`\"`、`\\` 等转义之前已经学过，这里不再展开
 
-<div style="margin-top:6px;color:#586e75;font-size:0.9em;">
-`\n` 写成两个符号，但只表示==一个字符==。
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+`'\0'` 不显示在屏幕上，但它决定了字符串在哪里结束。
 </div>
 
 </div>
 
 </div>
 
-<div style="display:flex;align-items:flex-start;gap:24px;margin-top:12px;margin-left:32px;margin-right:32px;padding:8px 10px;background:#f7f9fc;border:1px solid #d6e2ea;border-radius:6px;">
-
-<div style="flex:1;">
-
-<div class="col-label">示例代码</div>
-
-```C
-printf("one\\ntwo\\n");
-```
-
-</div>
-
-<div style="flex:1;">
-
-<div class="col-label">运行结果</div>
-
-输出两行：
-
-```text
-one
-two
-```
-
-</div>
-
+<div style="margin-top:12px;padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.85em;">
+<b>一句话:</b> 字符串字面量是只读字符数组，字符个数之外还要多留一个 `'\0'`。
 </div>
 
 </div>
