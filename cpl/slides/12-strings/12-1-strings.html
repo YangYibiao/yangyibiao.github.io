@@ -150,7 +150,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </li>
 </ul>
 <hr>
-</section><section data-notes="" lineno="80" class="slide " data-source-line="80" data-h="2" data-v="0"><h5 id="本讲分层-核心-演示与自学">本讲分层：核心、演示与自学 </h5>
+</section><section data-notes="" lineno="80" class="slide " data-source-line="80" data-h="2" data-v="0"><h5 id="本讲分层-核心-机动与自学">本讲分层：核心、机动与自学 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:28px;font-size:0.8em;line-height:1.55;text-align:left;">
 <div style="flex:1;">
@@ -187,18 +187,18 @@ document.addEventListener("DOMContentLoaded", function () {
 </ul>
 </div>
 <div style="flex:1;">
-<div style="font-weight:700;color:#859900;margin-bottom:4px;">演示 / 自学（课后消化）</div>
+<div style="font-weight:700;color:#859900;margin-bottom:4px;">机动 / 自学（不占主线）</div>
 <ul>
+<li>
+<p><strong>机动</strong>: <code>strcat</code> / <code>strcmp</code> 任务（当堂或课后）</p>
+
+</li>
 <li>
 <p>现场演示: 字面量、初始化、数组 vs 指针</p>
 
 </li>
 <li>
 <p><code>gets</code> / <code>fgets</code> 读整行（自学）</p>
-
-</li>
-<li>
-<p><code>strcat</code> / <code>strcmp</code> 任务与参考实现（课后）</p>
 
 </li>
 <li>
@@ -217,7 +217,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 </div>
 <div style="margin-top:10px;padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.75em;line-height:1.45;">
-<b>取舍:</b> 先保证核心概念和 <code>strcpy</code>/<code>strlen</code> 任务；<code>strcat</code>/<code>strcmp</code> 与演示页留作课后。
+<b>取舍:</b> 先保证核心概念和 <code>strcpy</code>/<code>strlen</code> 任务；<code>strcat</code>/<code>strcmp</code> 作为机动任务，当堂有余量就当堂写，没有就课后完成。
 </div>
 <hr>
 </section><section data-notes="" lineno="94" class="slide " data-source-line="94" data-h="3" data-v="0"><h5 id="先回忆--字符-编码与-ascii">先回忆: 字符、编码与 ASCII </h5>
@@ -244,8 +244,8 @@ document.addEventListener("DOMContentLoaded", function () {
 <div style="flex:1;">
 <p><strong>代码验证</strong></p>
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-char">char</span> ch <span class="token operator">=</span> <span class="token string">'A'</span><span class="token punctuation">;</span>
-<span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%c %d\\n"</span><span class="token punctuation">,</span> ch<span class="token punctuation">,</span> ch<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">/* A 65 */</span>
-<span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%c\\n"</span><span class="token punctuation">,</span> ch <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">/* B */</span></code></pre>
+<span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%c %d\n"</span><span class="token punctuation">,</span> ch<span class="token punctuation">,</span> ch<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">/* A 65 */</span>
+<span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%c\n"</span><span class="token punctuation">,</span> ch <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">/* B */</span></code></pre>
 <div style="margin-top:6px;">
 <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/char-ascii-demo.c" style="display:inline-block;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 char-ascii-demo.c</a>
 </div>
@@ -637,7 +637,7 @@ date3 as string<span class="token operator">:</span> June <span class="token num
 </ul>
 </div>
 </div>
-<table style="width:100%;margin-top:8px;border-collapse:collapse;font-size:0.85em;">
+<table style="width:100%;margin:4px 0 0;border-collapse:collapse;font-size:0.85em;">
 <tr style="color:#586e75;">
 <th style="text-align:left;padding:4px 7px;border-bottom:1px solid #d6d6c8;">对比</th>
 <th style="text-align:left;padding:4px 7px;border-bottom:1px solid #d6d6c8;"><code>char a[] = "abc"</code></th>
@@ -648,8 +648,9 @@ date3 as string<span class="token operator">:</span> June <span class="token num
 <tr><td style="padding:4px 7px;">整体重新赋值</td><td style="padding:4px 7px;color:#dc322f;"><code>a = "xyz"</code> 不行</td><td style="padding:4px 7px;color:#859900;"><code>p = "xyz"</code> 可以</td></tr>
 <tr><td style="padding:4px 7px;"><code>sizeof</code></td><td style="padding:4px 7px;">4</td><td style="padding:4px 7px;">指针大小（常见 8）</td></tr>
 </table>
-<div style="margin-top:6px;padding:5px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.95em;">
-<p>要在声明之后复制字符串，不能写 <code>a = "xyz";</code>，应使用 <code>strcpy(a, "xyz");</code>。</p>
+<div style="margin-top:6px;display:flex;align-items:center;gap:10px;padding:5px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.88em;line-height:1.35;">
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/string-array-vs-pointer.c" style="display:inline-block;padding:4px 11px;background:#268bd2;color:#fff;border-radius:6px;font-size:16px;text-decoration:none;white-space:nowrap;">⚡ 现场演示: 复制 vs 指向</a>
+<span>整体复制用 <code>strcpy(a, "xyz")</code>；演示先改 <code>a[0]</code>，再改 <code>p</code> 的指向。</span>
 </div>
 </div>
 <hr>
@@ -839,7 +840,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 <div style="flex:1;padding:8px 12px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:5px;">
 <b>输入缓冲区</b>
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code>输入<span class="token operator">:</span> <span class="token number">10</span> <span class="token number">20</span>↵
-缓冲区<span class="token operator">:</span> <span class="token string">'1'</span> <span class="token string">'0'</span> <span class="token string">' '</span> <span class="token string">'2'</span> <span class="token string">'0'</span> <span class="token string">'\\n'</span></code></pre>
+缓冲区<span class="token operator">:</span> <span class="token string">'1'</span> <span class="token string">'0'</span> <span class="token string">' '</span> <span class="token string">'2'</span> <span class="token string">'0'</span> <span class="token string">'\n'</span></code></pre>
 <ul>
 <li>
 <p>第一个 <code>scanf</code> 拿走 <code>10</code>，留下空格和 <code>20</code></p>
@@ -850,48 +851,48 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 
 </li>
 <li>
-<p><code>%c</code> 不跳过空白，会读到上面的 <code>'\\n'</code></p>
+<p><code>%c</code> 不跳过空白，会读到上面的 <code>'\n'</code></p>
 
 </li>
 </ul>
 </div>
 </div>
 <div style="margin-top:10px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.9em;">
-<p>读整行需要 <code>fgets</code>；它和已废弃的 <code>gets</code> 放在选学页，不占课堂主线。</p>
+<p>读整行需要 <code>fgets</code>；它和已废弃的 <code>gets</code> 放在选学页。</p>
 </div>
 </div>
 <hr>
 </section><section data-notes="" lineno="262" class="slide " data-source-line="262" data-h="15" data-v="0"><h5 id="课堂编码--实现-read_line">课堂编码: 实现 read_line </h5>
 <hr>
-<div id="task-read-line" style="font-size:0.6em;line-height:1.4;text-align:left;">
-<style>#task-read-line pre code{font-size:13px!important;line-height:1.2!important;}</style>
-<p><strong>函数</strong>: <code>int read_line(char str[], int n);</code></p>
-<p><strong>任务</strong>: 逐字符读一行到 <code>str</code>；不跳过开头空白；换行/EOF 停止且不存换行；最多存 <code>n-1</code> 个字符，多余丢弃；末尾补 <code>'\0'</code>；返回实际字符数。</p>
-<p>样例:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>输入<span class="token operator">:</span> hello world
-str <span class="token operator">=</span> <span class="token string">"hello world"</span><span class="token punctuation">,</span> 返回 <span class="token number">11</span>
-输入<span class="token operator">:</span> <span class="token function">abcdefghij</span>  <span class="token punctuation">(</span>n <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">)</span>
-str <span class="token operator">=</span> <span class="token string">"abcdefghi"</span><span class="token punctuation">,</span> 返回 <span class="token number">9</span></code></pre>
-<div style="display:flex;align-items:flex-start;gap:24px;margin-top:8px;">
-<div style="flex:1;">
-<div class="col-label">函数框架</div>
+<div id="task-read-line" style="font-size:0.68em;line-height:1.4;text-align:left;">
+<style>#task-read-line pre code{font-size:0.88em!important;line-height:1.3!important;}#task-read-line .col-label{font-size:0.84em;font-weight:700;}</style>
+<div style="padding:7px 12px;background:#eef4e6;border-left:5px solid #859900;border-radius:6px;">
+<b>函数:</b> <code>int read_line(char str[], int n);</code><br>
+<b>任务:</b> 逐字符读一行到 <code>str</code>；不跳过开头空白；换行/EOF 停止且不存换行；最多存 <code>n-1</code> 个字符，多余丢弃；末尾补 <code>'\0'</code>；返回实际字符数。
+</div>
+<div style="margin-top:7px;padding:5px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>EOF:</b> 输入结束标记（End Of File）；Ctrl-D / Ctrl-Z 产生，<code>getchar()</code> 返回它（<code>int</code>）。
+</div>
+<div style="display:flex;align-items:flex-start;gap:26px;margin-top:10px;">
+<div style="flex:1.08;">
+<div class="col-label">样例</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>输入 <span class="token string">"hello world"</span> <span class="token operator">-&gt;</span> 返回 <span class="token number">11</span>
+输入 <span class="token string">"abcdefghij"</span> <span class="token punctuation">(</span>n <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">)</span> <span class="token operator">-&gt;</span> <span class="token string">"abcdefghi"</span><span class="token punctuation">,</span> 返回 <span class="token number">9</span></code></pre>
+<div class="col-label" style="margin-top:8px;">函数框架</div>
 <pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-int">int</span> <span class="token function">read_line</span><span class="token punctuation">(</span><span class="token keyword keyword-char">char</span> str<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> n<span class="token punctuation">)</span>
 <span class="token punctuation">{</span>
   <span class="token comment">/* TODO: 逐字符读入, 控制长度和结尾 */</span>
   <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-read-line.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-read-line.c (骨架)</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-read-line.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.86em;text-decoration:none;">⚡ 打开 task-read-line.c (骨架)</a>
 </div>
-<div style="flex:1;">
-<div style="padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<div style="flex:0.92;">
+<div style="padding:8px 12px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
 <b>完成标准:</b>
 <div>· 换行/EOF 时停止，换行不存入</div>
-<div>· 最多存 n-1 个字符，最后补 '\0'</div>
+<div>· 最多存 <code>n-1</code> 个字符，最后补 <code>'\0'</code></div>
 <div>· 超长输入的多余字符被丢弃</div>
 <div>· 返回实际存入的字符数</div>
-</div>
-<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
-<b>想一想:</b> 为什么循环里要判断 <code>i &lt; n - 1</code>，而不是 <code>i &lt; n</code>？
 </div>
 </div>
 </div>
@@ -961,9 +962,6 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 <div>· 下标版用 <code>s[i]</code> 遍历</div>
 <div>· 指针版用 <code>*s</code> 遍历</div>
 <div>· 两版结果一致，都不调用库函数</div>
-</div>
-<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
-<b>想一想:</b> 两版循环分别在什么时候让下标/指针前进？为什么都能停在 <code>'\0'</code>？
 </div>
 </div>
 </div>
@@ -1044,9 +1042,6 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 <div>· 不调用库函数 <code>strcpy</code></div>
 <div>· 循环到 <code>'\0'</code> 被复制为止</div>
 <div>· 返回 dest，能处理空串</div>
-</div>
-<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
-<b>想一想:</b> 为什么循环条件不能只写到 <code>src[i] != '\0'</code> 就结束？
 </div>
 </div>
 </div>
@@ -1161,12 +1156,12 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="374" class="slide " data-source-line="374" data-h="23" data-v="0"><h5 id="接下来-演示与选学内容">接下来：演示与选学内容 </h5>
+</section><section data-notes="" lineno="374" class="slide " data-source-line="374" data-h="23" data-v="0"><h5 id="接下来-机动任务与选学内容">接下来：机动任务与选学内容 </h5>
 <hr>
-<p>下面几页是选学内容，课堂可按时间选讲：</p>
+<p>下面几页不占主线，课堂可按时间安排：</p>
 <ul>
 <li>
-<p><code>strcat</code> / <code>strcmp</code> 任务与参考实现</p>
+<p><strong>机动任务</strong>: <code>strcat</code> / <code>strcmp</code> 任务与参考实现（当堂有余量就当堂写，否则课后完成）</p>
 
 </li>
 <li>
@@ -1184,7 +1179,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </ul>
 <div class="tip">
 <span class="label">课堂建议</span>
-<p>核心内容和课堂小测优先；这些页面可以现场演示，也可以直接布置为课后阅读。</p>
+<p><code>strcat</code> / <code>strcmp</code> 不要求当堂讲完：有时间就当堂写，没时间就课后完成；其余页面可演示或课后阅读。</p>
 </div>
 <hr>
 </section><section data-notes="" lineno="388" class="slide " data-source-line="388" data-h="24" data-v="0"><h5 id="读整行--gets-与-fgets-自学-选学">读整行: gets 与 fgets（自学/选学） </h5>
@@ -1226,7 +1221,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 
 </li>
 <li>
-<p>读完整行后需要手动去掉 <code>'\\n'</code></p>
+<p>读完整行后需要手动去掉 <code>'\n'</code></p>
 
 </li>
 </ul>
@@ -1235,13 +1230,13 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 <div style="margin-top:10px;padding:7px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:5px;">
 <p>去掉末尾换行：</p>
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code>size_t len <span class="token operator">=</span> <span class="token function">strlen</span><span class="token punctuation">(</span>line<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>len <span class="token operator">></span> <span class="token number">0</span> <span class="token operator">&amp;&amp;</span> line<span class="token punctuation">[</span>len <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">==</span> <span class="token string">'\\n'</span><span class="token punctuation">)</span>
-  line<span class="token punctuation">[</span>len <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">'\\0'</span><span class="token punctuation">;</span></code></pre>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>len <span class="token operator">></span> <span class="token number">0</span> <span class="token operator">&amp;&amp;</span> line<span class="token punctuation">[</span>len <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">==</span> <span class="token string">'\n'</span><span class="token punctuation">)</span>
+  line<span class="token punctuation">[</span>len <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">'\0'</span><span class="token punctuation">;</span></code></pre>
 <p>需要 <code>#include &lt;string.h&gt;</code>；<code>strlen</code> 的返回值是 <code>size_t</code>。</p>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="402" class="slide " data-source-line="402" data-h="25" data-v="0"><h5 id="课堂编码-3-4--strcat-选做-课后">课堂编码 3/4: strcat（选做/课后） </h5>
+</section><section data-notes="" lineno="402" class="slide " data-source-line="402" data-h="25" data-v="0"><h5 id="课堂编码-3-4--strcat-机动">课堂编码 3/4: strcat（机动） </h5>
 <hr>
 <div id="task-strcat" style="font-size:0.65em;line-height:1.5;text-align:left;">
 <style>#task-strcat pre code{font-size:14px!important;line-height:1.25!important;}</style>
@@ -1271,7 +1266,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="416" class="slide " data-source-line="416" data-h="26" data-v="0"><h5 id="strcat--参考实现-选做-课后">strcat: 参考实现（选做/课后） </h5>
+</section><section data-notes="" lineno="416" class="slide " data-source-line="416" data-h="26" data-v="0"><h5 id="strcat--参考实现">strcat: 参考实现 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
 <div style="flex:1.15;">
@@ -1310,7 +1305,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="430" class="slide " data-source-line="430" data-h="27" data-v="0"><h5 id="课堂编码-4-4--strcmp-选做-课后">课堂编码 4/4: strcmp（选做/课后） </h5>
+</section><section data-notes="" lineno="430" class="slide " data-source-line="430" data-h="27" data-v="0"><h5 id="课堂编码-4-4--strcmp-机动">课堂编码 4/4: strcmp（机动） </h5>
 <hr>
 <div id="task-strcmp" style="font-size:0.65em;line-height:1.5;text-align:left;">
 <style>#task-strcmp pre code{font-size:14px!important;line-height:1.25!important;}</style>
@@ -1341,7 +1336,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="444" class="slide " data-source-line="444" data-h="28" data-v="0"><h5 id="strcmp--参考实现-选做-课后">strcmp: 参考实现（选做/课后） </h5>
+</section><section data-notes="" lineno="444" class="slide " data-source-line="444" data-h="28" data-v="0"><h5 id="strcmp--参考实现">strcmp: 参考实现 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
 <div style="flex:1.15;">
