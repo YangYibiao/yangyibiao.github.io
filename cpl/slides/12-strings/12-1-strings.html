@@ -377,30 +377,67 @@ ch <span class="token operator">=</span> <span class="token string">"abc"</span>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="字符串字面量与字符常量">字符串字面量与字符常量 </h5>
+</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="字符串字面量-vs-字符常量---a--与--a">字符串字面量 vs 字符常量: "a" 与 'a' </h5>
 <hr>
-<div style="margin-bottom:10px;padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.5em;line-height:1.4;">
-<b>承接上一页:</b> <code>p = "abc"</code> 只是让 p 指向首字符，<code>"abc"[1]</code> 只是下标；字面量本身仍是数组。
+<div style="font-size:0.7em;line-height:1.45;text-align:left;">
+<div style="margin-bottom:8px;color:#586e75;font-size:0.9em;">
+<p>上一页的 <code>p = "abc"</code> 说明指针可以指向字面量；这一页只比较单个字符的两种写法。</p>
 </div>
-<p>包含单个字符的字符串字面量与字符常量不同.</p>
+<div style="display:flex;align-items:stretch;gap:20px;margin-left:32px;margin-right:32px;">
+<div style="flex:1;padding:10px 14px;background:#dceaf5;border-left:6px solid #268bd2;border-radius:7px;">
+<div style="font-size:1.15em;font-weight:700;color:#075985;margin-bottom:4px;"><code>"a"</code> 字符串字面量</div>
+<div style="display:flex;gap:3px;align-items:flex-end;margin:8px 0;font-family:Menlo,monospace;">
+<span style="padding:4px 9px;background:#fff;border:1px solid #268bd2;border-radius:3px;">a</span>
+<span style="padding:4px 9px;background:#f5e7c8;border:1px solid #b58900;border-radius:3px;color:#8a5a00;">\0</span>
+</div>
 <ul>
 <li>
-<p><code>"a"</code> 是<mark>字符串字面量</mark>（也常叫<mark>字符串常量</mark>），类型是 <mark><code>char[2]</code></mark>: 存 <code>'a'</code> 和结尾的 <code>'\0'</code>；它是数组对象，不是指针变量.</p>
+<p>类型：<mark><code>char[2]</code></mark></p>
 
 </li>
 <li>
-<p>在大多数表达式里, 数组会转换成指向首字符的 <mark><code>char *</code></mark>；<code>sizeof("a")</code> 仍是 2, 说明它本身不是指针.</p>
+<p>内容：<code>'a'</code> + <code>'\0'</code></p>
 
 </li>
 <li>
-<p><code>'a'</code> 是<mark>字符常量</mark>, C 中它的值是整数 97.</p>
+<p><code>sizeof("a")</code> = <mark>2</mark></p>
+
+</li>
+<li>
+<p>在表达式里转换成 <code>char *</code></p>
 
 </li>
 </ul>
-<p>合法调用:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
-<p>非法调用:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">'\n'</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">/*** 错误的 ***/</span></code></pre>
+</div>
+<div style="flex:1;padding:10px 14px;background:#f5e7c8;border-left:6px solid #b58900;border-radius:7px;">
+<div style="font-size:1.15em;font-weight:700;color:#8a5a00;margin-bottom:4px;"><code>'a'</code> 字符常量</div>
+<div style="margin:8px 0;font-family:Menlo,monospace;font-size:1.4em;font-weight:700;color:#073642;">
+<p>'a' = 97</p>
+</div>
+<ul>
+<li>
+<p>类型：<mark><code>int</code></mark></p>
+
+</li>
+<li>
+<p>值：<mark>97</mark>（ASCII 编码）</p>
+
+</li>
+<li>
+<p><code>sizeof('a')</code> = <code>sizeof(int)</code>，不是 1</p>
+
+</li>
+<li>
+<p>它只是一个整数，<mark>不是字符串</mark></p>
+
+</li>
+</ul>
+</div>
+</div>
+<div style="margin-top:8px;margin-left:32px;margin-right:32px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.9em;">
+<code>printf("%s", "a");</code> 合法；<code>printf("%c", 'a');</code> 合法；<code>printf("%s", 'a');</code> 错误——<code>%s</code> 需要 <code>char *</code>，而 <code>'a'</code> 是整数。
+</div>
+</div>
 <hr>
 </section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="字符串字面量--sizeof-与-strlen-现场演示">字符串字面量: sizeof 与 strlen 现场演示 </h5>
 <hr>
@@ -457,45 +494,10 @@ two</code></pre>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="178" class="slide " data-source-line="178" data-h="9" data-v="0"><h5 id="字符串变量--字符数组">字符串变量: 字符数组 </h5>
-<hr>
-<div class="split-rule" style="display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:start;">
-<div style="font-size:0.68em;">
-<div class="col-label">代码</div>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> STR_LEN 80</span>
-
-<span class="token keyword keyword-char">char</span> str<span class="token punctuation">[</span>STR_LEN <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>str<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">'H'</span><span class="token punctuation">;</span>
-str<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">'i'</span><span class="token punctuation">;</span>
-str<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">'\0'</span><span class="token punctuation">;</span>   <span class="token comment">/* 现在 str 是字符串 "Hi" */</span></code></pre>
-</div>
-<div style="font-size:0.8em;">
-<div class="col-label">说明</div>
-<p>任何一维字符数组都可以用来存储字符串, 但必须以空字符 <code>'\0'</code> 结尾.</p>
-<p>要存 80 个字符, 数组必须声明为 81: 多出的 1 个字节留给空字符; 先 <code>#define STR_LEN 80</code> 再加 1 是<mark>惯用法</mark>.</p>
-<p>用数组存字符串的难点:</p>
-<ul>
-<li>
-<p>很难判断一个字符数组是否被当作字符串;</p>
-
-</li>
-<li>
-<p>字符串处理函数必须小心处理空字符;</p>
-
-</li>
-<li>
-<p>确定字符串长度需要搜索空字符.</p>
-
-</li>
-</ul>
-</div>
-</div>
-<p><code>STR_LEN + 1</code> 的数组可保存长度 0 ~ <code>STR_LEN</code> 的字符串; <mark>实际长度取决于空字符的位置</mark>. 不留空字符空间, 程序执行时可能得到不可预知的结果.</p>
-<hr>
-</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="初始化字符串变量--恰好-过短-过长">初始化字符串变量: 恰好、过短、过长 </h5>
+</section><section data-notes="" lineno="178" class="slide " data-source-line="178" data-h="9" data-v="0"><h5 id="初始化字符串变量--恰好-过短-过长">初始化字符串变量: 恰好、过短、过长 </h5>
 <hr>
 <div style="font-size:0.8em;">
-<p>声明时可以直接用字符串初始化. 编译器把 <code>"June 14"</code> 当作<mark>字符数组初始化式</mark>的缩写, 并自动补上空字符.</p>
+<p>字符数组容量 = 最大字符数 + 1，多出的 1 个字节留给 <code>'\0'</code>。<br><br> 声明时可以直接用字符串初始化. 编译器把 <code>"June 14"</code> 当作<mark>字符数组初始化式</mark>的缩写, 并自动补上空字符.</p>
 </div>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:start;margin:0 2rem;">
 <div>
@@ -524,7 +526,7 @@ str<span class="token punctuation">[</span><span class="token number">2</span><s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="char-date3-7-----june-14--不是字符串--现场演示">char date3[7] = "June 14" 不是字符串: 现场演示 </h5>
+</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="char-date3-7-----june-14--不是字符串--现场演示">char date3[7] = "June 14" 不是字符串: 现场演示 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
 <div style="flex:1.15;">
@@ -593,7 +595,7 @@ date3 as string<span class="token operator">:</span> June <span class="token num
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="字符数组-vs-字符指针--复制还是指向">字符数组 vs 字符指针: 复制还是指向 </h5>
+</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="字符数组-vs-字符指针--复制还是指向">字符数组 vs 字符指针: 复制还是指向 </h5>
 <hr>
 <div style="font-size:0.74em;line-height:1.45;text-align:left;">
 <div style="display:flex;align-items:flex-start;gap:24px;">
@@ -650,7 +652,7 @@ date3 as string<span class="token operator">:</span> June <span class="token num
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="234" class="slide " data-source-line="234" data-h="13" data-v="0"><h5 id="字符数组-vs-字符指针--运行结果对比">字符数组 vs 字符指针: 运行结果对比 </h5>
+</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="字符数组-vs-字符指针--运行结果对比">字符数组 vs 字符指针: 运行结果对比 </h5>
 <hr>
 <p><strong>本页对比</strong>: 数组内容可以改; 指针指向字面量时不能改内容.</p>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
@@ -710,7 +712,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="248" class="slide " data-source-line="248" data-h="14" data-v="0"><h5 id="写字符串--printf-与-puts">写字符串: printf 与 puts </h5>
+</section><section data-notes="" lineno="234" class="slide " data-source-line="234" data-h="13" data-v="0"><h5 id="写字符串--printf-与-puts">写字符串: printf 与 puts </h5>
 <hr>
 <div style="font-size:0.8em;line-height:1.5;text-align:left;">
 <style>#write-str pre code{font-size:17px!important;line-height:1.35!important;}</style>
@@ -752,7 +754,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="262" class="slide " data-source-line="262" data-h="15" data-v="0"><h5 id="写字符串--字段宽度">写字符串: 字段宽度 </h5>
+</section><section data-notes="" lineno="248" class="slide " data-source-line="248" data-h="14" data-v="0"><h5 id="写字符串--字段宽度">写字符串: 字段宽度 </h5>
 <hr>
 <p>转换说明 <mark>%ms</mark> 将在大小为 <mark>m</mark> 的字段内打印字符串.</p>
 <p>如果字符串少于 <mark>m</mark> 个字符, 则会在字段内右对齐输出.</p>
@@ -763,7 +765,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%10.6s|\n"</span><span class="token punctuation">,</span> str<span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">/* 字段宽 10, 取前 6 个字符, 右对齐 */</span>
 <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%-10.6s|\n"</span><span class="token punctuation">,</span> str<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">/* 左对齐 */</span></code></pre>
 <hr>
-</section><section data-notes="" lineno="276" class="slide " data-source-line="276" data-h="16" data-v="0"><h5 id="读字符串--scanf">读字符串: scanf </h5>
+</section><section data-notes="" lineno="262" class="slide " data-source-line="262" data-h="15" data-v="0"><h5 id="读字符串--scanf">读字符串: scanf </h5>
 <hr>
 <div style="display:grid;grid-template-columns:1.08fr 1fr;gap:24px;align-items:start;">
 <div style="font-size:0.88em;">
@@ -802,7 +804,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="290" class="slide " data-source-line="290" data-h="17" data-v="0"><h5 id="读字符串--为什么不用-gets">读字符串: 为什么不用 gets </h5>
+</section><section data-notes="" lineno="276" class="slide " data-source-line="276" data-h="16" data-v="0"><h5 id="读字符串--为什么不用-gets">读字符串: 为什么不用 gets </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div style="flex:1.25;font-size:0.62em;">
@@ -831,7 +833,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="304" class="slide " data-source-line="304" data-h="18" data-v="0"><h5 id="逐个字符读字符串--三个设计问题">逐个字符读字符串: 三个设计问题 </h5>
+</section><section data-notes="" lineno="290" class="slide " data-source-line="290" data-h="17" data-v="0"><h5 id="逐个字符读字符串--三个设计问题">逐个字符读字符串: 三个设计问题 </h5>
 <hr>
 <p><strong>本页任务</strong>: 设计一个逐字符读取字符串的函数.</p>
 <div style="display:flex;align-items:flex-start;gap:24px;">
@@ -857,7 +859,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="318" class="slide " data-source-line="318" data-h="19" data-v="0"><h5 id="逐个字符读字符串--函数实现">逐个字符读字符串: 函数实现 </h5>
+</section><section data-notes="" lineno="304" class="slide " data-source-line="304" data-h="18" data-v="0"><h5 id="逐个字符读字符串--函数实现">逐个字符读字符串: 函数实现 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;" class="split-rule">
 <div style="flex:1.3;font-size:0.62em;">
@@ -897,7 +899,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="332" class="slide " data-source-line="332" data-h="20" data-v="0"><h5 id="访问字符串中的字符">访问字符串中的字符 </h5>
+</section><section data-notes="" lineno="318" class="slide " data-source-line="318" data-h="19" data-v="0"><h5 id="访问字符串中的字符">访问字符串中的字符 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div style="flex:1.3;font-size:0.6em;">
@@ -929,7 +931,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="346" class="slide " data-source-line="346" data-h="21" data-v="0"><h5 id="课堂编码-1-4--strcpy">课堂编码 1/4: strcpy </h5>
+</section><section data-notes="" lineno="332" class="slide " data-source-line="332" data-h="20" data-v="0"><h5 id="课堂编码-1-4--strcpy">课堂编码 1/4: strcpy </h5>
 <hr>
 <div id="task-strcpy" style="font-size:0.65em;line-height:1.5;text-align:left;">
 <style>#task-strcpy pre code{font-size:14px!important;line-height:1.25!important;}</style>
@@ -962,7 +964,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="360" class="slide " data-source-line="360" data-h="22" data-v="0"><h5 id="strcpy--参考实现">strcpy: 参考实现 </h5>
+</section><section data-notes="" lineno="346" class="slide " data-source-line="346" data-h="21" data-v="0"><h5 id="strcpy--参考实现">strcpy: 参考实现 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
 <div style="flex:1.15;">
@@ -999,7 +1001,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="374" class="slide " data-source-line="374" data-h="23" data-v="0"><h5 id="课堂编码-2-4--strlen">课堂编码 2/4: strlen </h5>
+</section><section data-notes="" lineno="360" class="slide " data-source-line="360" data-h="22" data-v="0"><h5 id="课堂编码-2-4--strlen">课堂编码 2/4: strlen </h5>
 <hr>
 <div id="task-strlen" style="font-size:0.65em;line-height:1.5;text-align:left;">
 <style>#task-strlen pre code{font-size:14px!important;line-height:1.25!important;}</style>
@@ -1027,7 +1029,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="388" class="slide " data-source-line="388" data-h="24" data-v="0"><h5 id="strlen--参考实现">strlen: 参考实现 </h5>
+</section><section data-notes="" lineno="374" class="slide " data-source-line="374" data-h="23" data-v="0"><h5 id="strlen--参考实现">strlen: 参考实现 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
 <div style="flex:1.15;">
@@ -1071,7 +1073,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="402" class="slide " data-source-line="402" data-h="25" data-v="0"><h5 id="接下来-演示与选学内容">接下来：演示与选学内容 </h5>
+</section><section data-notes="" lineno="388" class="slide " data-source-line="388" data-h="24" data-v="0"><h5 id="接下来-演示与选学内容">接下来：演示与选学内容 </h5>
 <hr>
 <p>下面几页是选学内容，课堂可按时间选讲：</p>
 <ul>
@@ -1097,7 +1099,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 <p>核心内容和课堂小测优先；这些页面可以现场演示，也可以直接布置为课后阅读。</p>
 </div>
 <hr>
-</section><section data-notes="" lineno="416" class="slide " data-source-line="416" data-h="26" data-v="0"><h5 id="课堂编码-3-4--strcat-选做-课后">课堂编码 3/4: strcat（选做/课后） </h5>
+</section><section data-notes="" lineno="402" class="slide " data-source-line="402" data-h="25" data-v="0"><h5 id="课堂编码-3-4--strcat-选做-课后">课堂编码 3/4: strcat（选做/课后） </h5>
 <hr>
 <div id="task-strcat" style="font-size:0.65em;line-height:1.5;text-align:left;">
 <style>#task-strcat pre code{font-size:14px!important;line-height:1.25!important;}</style>
@@ -1127,7 +1129,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="430" class="slide " data-source-line="430" data-h="27" data-v="0"><h5 id="strcat--参考实现-选做-课后">strcat: 参考实现（选做/课后） </h5>
+</section><section data-notes="" lineno="416" class="slide " data-source-line="416" data-h="26" data-v="0"><h5 id="strcat--参考实现-选做-课后">strcat: 参考实现（选做/课后） </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
 <div style="flex:1.15;">
@@ -1166,7 +1168,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="444" class="slide " data-source-line="444" data-h="28" data-v="0"><h5 id="课堂编码-4-4--strcmp-选做-课后">课堂编码 4/4: strcmp（选做/课后） </h5>
+</section><section data-notes="" lineno="430" class="slide " data-source-line="430" data-h="27" data-v="0"><h5 id="课堂编码-4-4--strcmp-选做-课后">课堂编码 4/4: strcmp（选做/课后） </h5>
 <hr>
 <div id="task-strcmp" style="font-size:0.65em;line-height:1.5;text-align:left;">
 <style>#task-strcmp pre code{font-size:14px!important;line-height:1.25!important;}</style>
@@ -1197,7 +1199,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="458" class="slide " data-source-line="458" data-h="29" data-v="0"><h5 id="strcmp--参考实现-选做-课后">strcmp: 参考实现（选做/课后） </h5>
+</section><section data-notes="" lineno="444" class="slide " data-source-line="444" data-h="28" data-v="0"><h5 id="strcmp--参考实现-选做-课后">strcmp: 参考实现（选做/课后） </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
 <div style="flex:1.15;">
@@ -1234,7 +1236,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="472" class="slide " data-source-line="472" data-h="30" data-v="0"><h5 id="remind-c--按月维护提醒列表-演示">remind.c: 按月维护提醒列表（演示） </h5>
+</section><section data-notes="" lineno="458" class="slide " data-source-line="458" data-h="29" data-v="0"><h5 id="remind-c--按月维护提醒列表-演示">remind.c: 按月维护提醒列表（演示） </h5>
 <hr>
 <div style="display:grid;grid-template-columns:1.12fr 1fr;gap:22px;align-items:start;">
 <div style="font-size:0.55em;">
@@ -1277,7 +1279,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="486" class="slide " data-source-line="486" data-h="31" data-v="0"><h5 id="remind-c--插入排序实现-演示参考">remind.c: 插入排序实现（演示参考） </h5>
+</section><section data-notes="" lineno="472" class="slide " data-source-line="472" data-h="30" data-v="0"><h5 id="remind-c--插入排序实现-演示参考">remind.c: 插入排序实现（演示参考） </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div class="small-code" style="flex:1.42;min-width:0;font-size:0.54em;">
@@ -1330,7 +1332,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="500" class="slide " data-source-line="500" data-h="32" data-v="0"><h5 id="字符串惯用法--搜索结尾与复制-选学">字符串惯用法: 搜索结尾与复制（选学） </h5>
+</section><section data-notes="" lineno="486" class="slide " data-source-line="486" data-h="31" data-v="0"><h5 id="字符串惯用法--搜索结尾与复制-选学">字符串惯用法: 搜索结尾与复制（选学） </h5>
 <hr>
 <p><strong>两个惯用法</strong>: 一直走到 <code>'\0'</code>; 边走边复制.</p>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
@@ -1384,7 +1386,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="514" class="slide " data-source-line="514" data-h="33" data-v="0"><h5 id="字符串数组--二维数组-vs-指针数组-选学">字符串数组: 二维数组 vs 指针数组（选学） </h5>
+</section><section data-notes="" lineno="500" class="slide " data-source-line="500" data-h="32" data-v="0"><h5 id="字符串数组--二维数组-vs-指针数组-选学">字符串数组: 二维数组 vs 指针数组（选学） </h5>
 <hr>
 <p><strong>两种组织方式</strong>: 二维字符数组 vs 字符指针数组.</p>
 <div style="display:grid;grid-template-columns:1.12fr 1fr;gap:22px;align-items:start;">
@@ -1408,7 +1410,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="528" class="slide " data-source-line="528" data-h="34" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
+</section><section data-notes="" lineno="514" class="slide " data-source-line="514" data-h="33" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
 <hr>
 <p style="margin:0.25rem 2rem;"><strong>1. 概念：</strong> <code>"abc"</code> 和 <code>'a'</code> 的区别是什么？<code>"abc"</code> 在内存里占几个字节？</p>
 <p style="margin:0.25rem 2rem;"><strong>2. 概念：</strong> <code>char s[] = "hello";</code> 与 <code>char *p = "hello";</code> 有什么区别？</p>
@@ -1428,7 +1430,7 @@ p 的值   <span class="token operator">=</span> <span class="token number">0</s
 <span class="token function">strcpy</span><span class="token punctuation">(</span>p<span class="token punctuation">,</span> <span class="token string">"hi"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 </div>
 <hr>
-</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="35" data-v="0"><hr>
+</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="34" data-v="0"><hr>
 <div class="bottom20"></div>
 <hr class="width50 center">
 <h2 id="未完待续">未完待续 </h2>
