@@ -284,6 +284,64 @@ printf('\n'); /*** 错误的 ***/
 ---
 
 
+<!-- slide data-notes="" -->
+
+##### 字符、编码与 ASCII: 数字和符号怎么对应
+
+---
+
+<div style="font-size:0.72em;line-height:1.5;text-align:left;">
+
+**一句话**: 字符是给人看的符号；计算机里只能存整数；ASCII 就是“符号 ↔ 整数”的对照表。
+
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:10px;">
+
+<div style="flex:1.05;">
+
+**`char` 存的是编码，不是图形**
+
+```C
+char ch = 'A';
+printf("%c %d\n", ch, ch);  /* A 65 */
+printf("%c\n", ch + 1);     /* B */
+```
+
+- `'A'` 是字符常量，在 C 中的值是整数 65
+- `ch` 是 `char`，内部保存的也是 65
+- `%c` 把 65 当成字符打印；`%d` 直接把 65 打印出来
+- `'0'` 是字符，值是 48；整数 `0` 的值是 0，两者不同
+
+</div>
+
+<div style="flex:1;">
+
+**常用 ASCII 范围**
+
+<table style="width:100%;border-collapse:collapse;font-size:0.9em;">
+<tr style="color:#586e75;"><th style="text-align:left;padding:3px 6px;border-bottom:1px solid #d6d6c8;">字符</th><th style="text-align:left;padding:3px 6px;border-bottom:1px solid #d6d6c8;">编码</th></tr>
+<tr><td style="padding:3px 6px;">空格</td><td style="padding:3px 6px;">32</td></tr>
+<tr><td style="padding:3px 6px;"><code>'0'</code> ~ <code>'9'</code></td><td style="padding:3px 6px;">48 ~ 57</td></tr>
+<tr><td style="padding:3px 6px;"><code>'A'</code> ~ <code>'Z'</code></td><td style="padding:3px 6px;">65 ~ 90</td></tr>
+<tr><td style="padding:3px 6px;"><code>'a'</code> ~ <code>'z'</code></td><td style="padding:3px 6px;">97 ~ 122</td></tr>
+</table>
+
+- 数字字符、字母都是连续编码
+- `ch - '0'` 把数字字符转成数值
+- 小写字母比对应大写字母大 32
+
+</div>
+
+</div>
+
+<div style="margin-top:10px;padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.9em;">
+所以 `'A'`、`65`、`char ch = 'A'` 说的是同一件事的不同层面：**符号 → 编码 → 存进 char 的整数**。
+</div>
+
+</div>
+
+---
+
+
 <!-- slide data-notes="" -->##### 字符串字面量: 现场演示
 
 ---
