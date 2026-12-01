@@ -87,7 +87,7 @@ presentation:
 
 <div style="flex:1;">
 
-<div style="font-weight:700;color:#859900;margin-bottom:4px;">演示 / 练习（不占主线）</div>
+<div style="font-weight:700;color:#859900;margin-bottom:4px;">演示 / 练习</div>
 
 - 命令行参数
 - 函数指针数组
@@ -99,7 +99,7 @@ presentation:
 </div>
 
 <div style="margin-top:10px;padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.75em;line-height:1.45;">
-<b>取舍:</b> 先完成核心内容和 `apply` 任务；演示与练习按时间选讲，声明阅读作为课后练习。
+<b>取舍:</b> 先完成核心内容和 `apply` 任务；演示与练习按课堂时间安排，声明阅读作为课后练习。
 </div>
 
 ---
@@ -400,7 +400,7 @@ int main(void)
 
 <div style="display:grid;grid-template-columns:1.08fr 1fr;gap:24px;align-items:start;">
 
-<div class="left-justify" style="font-size:0.84em;text-align:left;">
+<div class="left-justify" style="font-size:0.76em;text-align:left;">
 
 integrate 求函数 f 在 a 到 b 之间的积分; 把 f 作为参数, 同一个 integrate 就能处理不同函数.
 
@@ -418,7 +418,7 @@ double result = integrate(sin, 0.0, PI/2);
 
 </div>
 
-<div class="left-justify" style="font-size:0.84em;text-align:left;">
+<div class="left-justify" style="font-size:0.76em;text-align:left;">
 
 在 integrate 函数体里, 可以调用 f 指向的函数:
 
@@ -432,6 +432,12 @@ double y = (*f)(x);   /* 等价于 f(x) */
 
 </div>
 
+</div>
+
+
+<div style="margin-top:8px;padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.68em;line-height:1.4;text-align:left;">
+<b>现场演示:</b> 同一个 <code>integrate</code>，传入 <code>square</code>/<code>cube</code>；预期 <code>0.3333</code>/<code>0.2500</code>。
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/integrate-demo.c" style="display:inline-block;margin-left:8px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:6px;font-size:15px;text-decoration:none;">⚡ 打开 integrate-demo.c</a>
 </div>
 
 <!-- slide data-notes="" -->
@@ -625,6 +631,7 @@ qsort 内部反复调用 <code>compar(p, q)</code>，用返回值决定谁排在
 int cmp_int(const void *p, const void *q)
 {
   int a = *(const int *)p, b = *(const int *)q;
+  /* 直白版: if (a < b) return -1; if (a > b) return 1; return 0; */
   return (a > b) - (a < b);
 }
 ```
@@ -633,24 +640,68 @@ int cmp_int(const void *p, const void *q)
 
 `qsort(a, n, sizeof(a[0]), cmp_int);`
 
+<div style="margin-top:10px;font-size:0.9em;color:#586e75;">下一页: 同一组数据分别传升序/降序比较函数。</div>
+
 </div>
 
 <!-- slide data-notes="" -->
 
-##### 接下来：演示与练习（不占主线）
+##### qsort 演示: 同一组数据，升序与降序
 
 ---
 
-以下内容用于扩展视野和练习，不占用核心讲解时间：
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
+
+<div style="flex:1.1;">
+
+<div class="col-label">main</div>
+
+```C
+int a[] = {5, 2, 9, 1, 8, 3};
+int n = sizeof(a) / sizeof(a[0]);
+
+qsort(a, n, sizeof(a[0]), cmp_asc);
+print_array(a, n);
+
+qsort(a, n, sizeof(a[0]), cmp_desc);
+print_array(a, n);
+```
+
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/qsort-demo.c" style="display:inline-block;margin-top:6px;padding:4px 11px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 qsort-demo.c</a>
+
+</div>
+
+<div style="flex:0.9;">
+
+<div class="col-label">运行结果</div>
+
+```text
+原数组: 5 2 9 1 8 3
+升序:   1 2 3 5 8 9
+降序:   9 8 5 3 2 1
+```
+
+<div style="margin-top:8px;padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.9em;">
+同一个 <code>qsort</code>；只换第四个参数 <code>cmp_asc</code> / <code>cmp_desc</code>。
+</div>
+
+</div>
+
+</div>
+
+---
+<!-- slide data-notes="" -->
+
+##### 接下来：演示与练习
+
+---
 
 - 命令行参数: `argc` 与 `argv`
 - 函数指针数组: 用编号选择函数
 - 三角函数表: 函数指针作参数
 - 复杂指针声明的阅读练习
 
-<div style="margin-top:12px;padding:7px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.72em;line-height:1.45;text-align:left;">
-<b>课堂建议:</b> 核心内容完成后，可选择函数指针数组或三角函数表现场演示；声明阅读留作课后练习。
-</div>
+
 
 ---
 
@@ -664,7 +715,8 @@ int cmp_int(const void *p, const void *q)
 <div style="font-size:0.7em;line-height:1.5;text-align:left;">
 
 <div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-<b>例:</b> <code>./demo names.dat dates.dat</code> —— main 收到 3 个参数（含程序名）。
+<b>运行:</b> <code>./demo names.dat dates.dat</code><br>
+<code>argc = 3</code>：程序名 + 2 个用户参数。
 </div>
 
 <div style="display:flex;align-items:flex-start;gap:24px;margin-top:12px;">
@@ -681,7 +733,7 @@ int main(int argc, char *argv[])
 ```
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
-<code>argv</code> 是字符指针数组；<code>argv[argc]</code> 是空指针 <code>NULL</code>。
+<code>argv</code> 是字符指针数组，元素类型是 <code>char *</code>。
 </div>
 
 </div>
@@ -695,7 +747,6 @@ int main(int argc, char *argv[])
 <tr><td style="padding:3px 5px;"><code>argv[0]</code></td><td style="padding:3px 5px;"><code>"./demo"</code></td></tr>
 <tr><td style="padding:3px 5px;"><code>argv[1]</code></td><td style="padding:3px 5px;"><code>"names.dat"</code></td></tr>
 <tr><td style="padding:3px 5px;"><code>argv[2]</code></td><td style="padding:3px 5px;"><code>"dates.dat"</code></td></tr>
-<tr><td style="padding:3px 5px;"><code>argv[3]</code></td><td style="padding:3px 5px;"><code>NULL</code></td></tr>
 </table>
 
 </div>
@@ -705,6 +756,13 @@ int main(int argc, char *argv[])
 </div>
 
 ---
+
+
+<div style="margin-top:10px;padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.72em;line-height:1.45;text-align:left;">
+<b>现场演示:</b> 在终端运行 <code>./argv-demo names.dat dates.dat</code>，观察 <code>argc</code> 和各个 <code>argv[i]</code>。
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/argv-demo.c" style="display:inline-block;margin-left:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 argv-demo.c</a>
+</div>
+
 <!-- slide data-notes="" -->
 
 ##### 函数指针数组: 用编号选择函数（演示）
@@ -719,12 +777,12 @@ int main(int argc, char *argv[])
 
 ```C
 void (*pf)(int);   /* 指向 "参数 int、返回 void" 的函数 */
-pf = f;            /* 让 pf 指向 f */
-pf(i);             /* 调用 f(i), 等价于 (*pf)(i) */
+pf = square;       /* 让 pf 指向 square */
+pf(3);             /* 调用 square(3), 等价于 (*pf)(3) */
 ```
 
 - `pf` 是一个变量, 保存函数的地址;
-- `pf(i)` 与 `(*pf)(i)` 等价.
+- `pf(3)` 与 `(*pf)(3)` 等价.
 
 </div>
 
@@ -733,15 +791,23 @@ pf(i);             /* 调用 f(i), 等价于 (*pf)(i) */
 函数指针数组可以按编号选择要调用的函数:
 
 ```C
-void (*ops[2])(int) = {f, g};
-ops[0](i);   /* 调用 f(i) */
-ops[1](i);   /* 调用 g(i) */
+void (*ops[3])(int) = {square, negate, twice};
+ops[0](3);   /* square(3) */
+ops[1](3);   /* negate(3) */
+ops[2](3);   /* twice(3) */
 ```
 
 把"做什么"变成数据, 常用于命令表和回调.
 
 </div>
 
+</div>
+
+
+<div style="margin-top:10px;padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.72em;line-height:1.45;text-align:left;">
+<b>现场演示:</b> 用编号依次调用 <code>ops[0]</code>、<code>ops[1]</code>、<code>ops[2]</code>。
+<span style="color:#586e75;">输出: <code>9</code>、<code>-3</code>、<code>6</code>。</span>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/function-pointer-array-demo.c" style="display:inline-block;margin-left:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 function-pointer-array-demo.c</a>
 </div>
 
 <!-- slide data-notes="" -->
