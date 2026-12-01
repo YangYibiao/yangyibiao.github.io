@@ -86,6 +86,7 @@ presentation:
 - 字符数组 vs 字符指针
 - `printf`/`puts`/`scanf`/`getchar`
 - 小任务: `read_line`
+- 小任务: `count_spaces`
 - `strcpy`/`strlen`（课堂）
 - 任务: 自己实现 `strcpy` / `strlen`
 
@@ -977,56 +978,107 @@ int read_line(char str[], int n)
 
 <!-- slide data-notes="" -->
 
-
-##### 访问字符串中的字符: 下标与指针两种写法
+##### 课堂编码: 统计字符串中的空格
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;">
+<div id="task-count-spaces" style="font-size:0.66em;line-height:1.45;text-align:left;">
 
-<div style="flex:1.3;font-size:0.6em;">
+<style>#task-count-spaces pre code{font-size:14px!important;line-height:1.25!important;}</style>
+
+**函数**: `int count_spaces_index(const char s[]);`（下标版）和 `int count_spaces_pointer(const char *s);`（指针版）。
+
+**任务**: 分别用下标和指针统计字符串中的空格数；不得调用库函数。
+
+样例: `"a b c"` → 2；`"hello"` → 0；`""` → 0。
+
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:10px;">
+
+<div style="flex:1;">
+
+<div class="col-label">函数框架</div>
 
 ```C{.line-numbers}
-int count_spaces(const char s[])
-{
-  int count = 0;
-  for (int i = 0; s[i] != '\0'; i++) {
-    if (s[i] == ' ')
-      count++;
-  }
-  return count;
-}
+int count_spaces_index(const char s[]);
+int count_spaces_pointer(const char *s);
 ```
 
-```C{.line-numbers}
-int count_spaces(const char *s)
-{
-  int count = 0;
-  for (; *s != '\0'; s++) {
-    if (*s == ' ')
-      count++;
-  }
-  return count;
-}
-```
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-count-spaces.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-count-spaces.c (骨架)</a>
 
 </div>
 
 <div style="flex:1;">
 
-由于字符串是以数组的方式存储的, 可以使用下标来访问字符串中的字符.
+<div style="padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>完成标准:</b>
+<div>· 下标版用 <code>s[i]</code> 遍历</div>
+<div>· 指针版用 <code>*s</code> 遍历</div>
+<div>· 两版结果一致，都不调用库函数</div>
+</div>
 
-要处理字符串 s 中的每个字符, 可以设置一个循环来对计数器 i 进行自增并通过表达式 s[i] 选择字符.
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+<b>想一想:</b> 两版循环分别在什么时候让下标/指针前进？为什么都能停在 <code>'\0'</code>？
+</div>
+
+</div>
+
+</div>
+
+</div>
 
 ---
 
-计算字符串中空格数的函数:
 
-用指针运算代替下标:
+<!-- slide data-notes="" -->
+
+##### count_spaces: 参考实现
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
+
+<div style="flex:1.15;">
+
+<div class="col-label">两种版本</div>
+
+```C{.line-numbers}
+int count_spaces_index(const char s[])
+{
+  int count = 0;
+  for (int i = 0; s[i] != '\0'; i++)
+    if (s[i] == ' ')
+      count++;
+  return count;
+}
+
+int count_spaces_pointer(const char *s)
+{
+  int count = 0;
+  for (; *s != '\0'; s++)
+    if (*s == ' ')
+      count++;
+  return count;
+}
+```
+
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/count-spaces-impl.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 count-spaces-impl.c</a>
+
+</div>
+
+<div style="flex:1;">
+
+- 下标版：`s[i]` 取字符，`i++` 前进
+- 指针版：`*s` 取字符，`s++` 前进
+- 两版都以 `'\0'` 为结束条件
+- `const char *` 表示不修改原字符串
+- 指针版少一个下标变量，本质仍是逐字符扫描
 
 </div>
 
 </div>
+
+---
+
 
 <!-- slide data-notes="" -->
 

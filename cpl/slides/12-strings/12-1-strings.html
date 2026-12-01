@@ -173,6 +173,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </li>
 <li>
+<p>小任务: <code>count_spaces</code></p>
+
+</li>
+<li>
 <p><code>strcpy</code>/<code>strlen</code>（课堂）</p>
 
 </li>
@@ -937,39 +941,85 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="290" class="slide " data-source-line="290" data-h="17" data-v="0"><h5 id="访问字符串中的字符--下标与指针两种写法">访问字符串中的字符: 下标与指针两种写法 </h5>
+</section><section data-notes="" lineno="290" class="slide " data-source-line="290" data-h="17" data-v="0"><h5 id="课堂编码--统计字符串中的空格">课堂编码: 统计字符串中的空格 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.3;font-size:0.6em;">
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-int">int</span> <span class="token function">count_spaces</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> s<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
-<span class="token punctuation">{</span>
-  <span class="token keyword keyword-int">int</span> count <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
-  <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> s<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">!=</span> <span class="token string">'\0'</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>s<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">==</span> <span class="token string">' '</span><span class="token punctuation">)</span>
-      count<span class="token operator">++</span><span class="token punctuation">;</span>
-  <span class="token punctuation">}</span>
-  <span class="token keyword keyword-return">return</span> count<span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre>
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-int">int</span> <span class="token function">count_spaces</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>s<span class="token punctuation">)</span>
-<span class="token punctuation">{</span>
-  <span class="token keyword keyword-int">int</span> count <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
-  <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token punctuation">;</span> <span class="token operator">*</span>s <span class="token operator">!=</span> <span class="token string">'\0'</span><span class="token punctuation">;</span> s<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">*</span>s <span class="token operator">==</span> <span class="token string">' '</span><span class="token punctuation">)</span>
-      count<span class="token operator">++</span><span class="token punctuation">;</span>
-  <span class="token punctuation">}</span>
-  <span class="token keyword keyword-return">return</span> count<span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre>
+<div id="task-count-spaces" style="font-size:0.66em;line-height:1.45;text-align:left;">
+<style>#task-count-spaces pre code{font-size:14px!important;line-height:1.25!important;}</style>
+<p><strong>函数</strong>: <code>int count_spaces_index(const char s[]);</code>（下标版）和 <code>int count_spaces_pointer(const char *s);</code>（指针版）。</p>
+<p><strong>任务</strong>: 分别用下标和指针统计字符串中的空格数；不得调用库函数。</p>
+<p>样例: <code>"a b c"</code> → 2；<code>"hello"</code> → 0；<code>""</code> → 0。</p>
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:10px;">
+<div style="flex:1;">
+<div class="col-label">函数框架</div>
+<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-int">int</span> <span class="token function">count_spaces_index</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> s<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">count_spaces_pointer</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>s<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-count-spaces.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-count-spaces.c (骨架)</a>
 </div>
 <div style="flex:1;">
-<p>由于字符串是以数组的方式存储的, 可以使用下标来访问字符串中的字符.</p>
-<p>要处理字符串 s 中的每个字符, 可以设置一个循环来对计数器 i 进行自增并通过表达式 s[i] 选择字符.</p>
-<hr>
-<p>计算字符串中空格数的函数:</p>
-<p>用指针运算代替下标:</p>
+<div style="padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>完成标准:</b>
+<div>· 下标版用 <code>s[i]</code> 遍历</div>
+<div>· 指针版用 <code>*s</code> 遍历</div>
+<div>· 两版结果一致，都不调用库函数</div>
+</div>
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+<b>想一想:</b> 两版循环分别在什么时候让下标/指针前进？为什么都能停在 <code>'\0'</code>？
+</div>
+</div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="304" class="slide " data-source-line="304" data-h="18" data-v="0"><h5 id="课堂编码-1-4--strcpy">课堂编码 1/4: strcpy </h5>
+</section><section data-notes="" lineno="304" class="slide " data-source-line="304" data-h="18" data-v="0"><h5 id="count_spaces--参考实现">count_spaces: 参考实现 </h5>
+<hr>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
+<div style="flex:1.15;">
+<div class="col-label">两种版本</div>
+<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-int">int</span> <span class="token function">count_spaces_index</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> s<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token keyword keyword-int">int</span> count <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> s<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">!=</span> <span class="token string">'\0'</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>s<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">==</span> <span class="token string">' '</span><span class="token punctuation">)</span>
+      count<span class="token operator">++</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-return">return</span> count<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-int">int</span> <span class="token function">count_spaces_pointer</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>s<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token keyword keyword-int">int</span> count <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token punctuation">;</span> <span class="token operator">*</span>s <span class="token operator">!=</span> <span class="token string">'\0'</span><span class="token punctuation">;</span> s<span class="token operator">++</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">*</span>s <span class="token operator">==</span> <span class="token string">' '</span><span class="token punctuation">)</span>
+      count<span class="token operator">++</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-return">return</span> count<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/count-spaces-impl.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 count-spaces-impl.c</a>
+</div>
+<div style="flex:1;">
+<ul>
+<li>
+<p>下标版：<code>s[i]</code> 取字符，<code>i++</code> 前进</p>
+
+</li>
+<li>
+<p>指针版：<code>*s</code> 取字符，<code>s++</code> 前进</p>
+
+</li>
+<li>
+<p>两版都以 <code>'\0'</code> 为结束条件</p>
+
+</li>
+<li>
+<p><code>const char *</code> 表示不修改原字符串</p>
+
+</li>
+<li>
+<p>指针版少一个下标变量，本质仍是逐字符扫描</p>
+
+</li>
+</ul>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="318" class="slide " data-source-line="318" data-h="19" data-v="0"><h5 id="课堂编码-1-4--strcpy">课堂编码 1/4: strcpy </h5>
 <hr>
 <div id="task-strcpy" style="font-size:0.65em;line-height:1.5;text-align:left;">
 <style>#task-strcpy pre code{font-size:14px!important;line-height:1.25!important;}</style>
@@ -1002,7 +1052,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="318" class="slide " data-source-line="318" data-h="19" data-v="0"><h5 id="strcpy--参考实现">strcpy: 参考实现 </h5>
+</section><section data-notes="" lineno="332" class="slide " data-source-line="332" data-h="20" data-v="0"><h5 id="strcpy--参考实现">strcpy: 参考实现 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
 <div style="flex:1.15;">
@@ -1039,7 +1089,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="332" class="slide " data-source-line="332" data-h="20" data-v="0"><h5 id="课堂编码-2-4--strlen">课堂编码 2/4: strlen </h5>
+</section><section data-notes="" lineno="346" class="slide " data-source-line="346" data-h="21" data-v="0"><h5 id="课堂编码-2-4--strlen">课堂编码 2/4: strlen </h5>
 <hr>
 <div id="task-strlen" style="font-size:0.65em;line-height:1.5;text-align:left;">
 <style>#task-strlen pre code{font-size:14px!important;line-height:1.25!important;}</style>
@@ -1067,7 +1117,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="346" class="slide " data-source-line="346" data-h="21" data-v="0"><h5 id="strlen--参考实现">strlen: 参考实现 </h5>
+</section><section data-notes="" lineno="360" class="slide " data-source-line="360" data-h="22" data-v="0"><h5 id="strlen--参考实现">strlen: 参考实现 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
 <div style="flex:1.15;">
@@ -1111,7 +1161,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="360" class="slide " data-source-line="360" data-h="22" data-v="0"><h5 id="接下来-演示与选学内容">接下来：演示与选学内容 </h5>
+</section><section data-notes="" lineno="374" class="slide " data-source-line="374" data-h="23" data-v="0"><h5 id="接下来-演示与选学内容">接下来：演示与选学内容 </h5>
 <hr>
 <p>下面几页是选学内容，课堂可按时间选讲：</p>
 <ul>
@@ -1137,7 +1187,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 <p>核心内容和课堂小测优先；这些页面可以现场演示，也可以直接布置为课后阅读。</p>
 </div>
 <hr>
-</section><section data-notes="" lineno="374" class="slide " data-source-line="374" data-h="23" data-v="0"><h5 id="读整行--gets-与-fgets-自学-选学">读整行: gets 与 fgets（自学/选学） </h5>
+</section><section data-notes="" lineno="388" class="slide " data-source-line="388" data-h="24" data-v="0"><h5 id="读整行--gets-与-fgets-自学-选学">读整行: gets 与 fgets（自学/选学） </h5>
 <hr>
 <div style="font-size:0.75em;line-height:1.5;text-align:left;">
 <div style="padding:8px 12px;background:#fff4f2;border-left:5px solid #dc322f;border-radius:6px;">
@@ -1191,7 +1241,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="388" class="slide " data-source-line="388" data-h="24" data-v="0"><h5 id="课堂编码-3-4--strcat-选做-课后">课堂编码 3/4: strcat（选做/课后） </h5>
+</section><section data-notes="" lineno="402" class="slide " data-source-line="402" data-h="25" data-v="0"><h5 id="课堂编码-3-4--strcat-选做-课后">课堂编码 3/4: strcat（选做/课后） </h5>
 <hr>
 <div id="task-strcat" style="font-size:0.65em;line-height:1.5;text-align:left;">
 <style>#task-strcat pre code{font-size:14px!important;line-height:1.25!important;}</style>
@@ -1221,7 +1271,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="402" class="slide " data-source-line="402" data-h="25" data-v="0"><h5 id="strcat--参考实现-选做-课后">strcat: 参考实现（选做/课后） </h5>
+</section><section data-notes="" lineno="416" class="slide " data-source-line="416" data-h="26" data-v="0"><h5 id="strcat--参考实现-选做-课后">strcat: 参考实现（选做/课后） </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
 <div style="flex:1.15;">
@@ -1260,7 +1310,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="416" class="slide " data-source-line="416" data-h="26" data-v="0"><h5 id="课堂编码-4-4--strcmp-选做-课后">课堂编码 4/4: strcmp（选做/课后） </h5>
+</section><section data-notes="" lineno="430" class="slide " data-source-line="430" data-h="27" data-v="0"><h5 id="课堂编码-4-4--strcmp-选做-课后">课堂编码 4/4: strcmp（选做/课后） </h5>
 <hr>
 <div id="task-strcmp" style="font-size:0.65em;line-height:1.5;text-align:left;">
 <style>#task-strcmp pre code{font-size:14px!important;line-height:1.25!important;}</style>
@@ -1291,7 +1341,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="430" class="slide " data-source-line="430" data-h="27" data-v="0"><h5 id="strcmp--参考实现-选做-课后">strcmp: 参考实现（选做/课后） </h5>
+</section><section data-notes="" lineno="444" class="slide " data-source-line="444" data-h="28" data-v="0"><h5 id="strcmp--参考实现-选做-课后">strcmp: 参考实现（选做/课后） </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.65em;line-height:1.5;text-align:left;">
 <div style="flex:1.15;">
@@ -1328,7 +1378,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="444" class="slide " data-source-line="444" data-h="28" data-v="0"><h5 id="remind-c--按月维护提醒列表-演示">remind.c: 按月维护提醒列表（演示） </h5>
+</section><section data-notes="" lineno="458" class="slide " data-source-line="458" data-h="29" data-v="0"><h5 id="remind-c--按月维护提醒列表-演示">remind.c: 按月维护提醒列表（演示） </h5>
 <hr>
 <div style="display:grid;grid-template-columns:1.12fr 1fr;gap:22px;align-items:start;">
 <div style="font-size:0.55em;">
@@ -1371,7 +1421,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="458" class="slide " data-source-line="458" data-h="29" data-v="0"><h5 id="remind-c--插入排序实现-演示参考">remind.c: 插入排序实现（演示参考） </h5>
+</section><section data-notes="" lineno="472" class="slide " data-source-line="472" data-h="30" data-v="0"><h5 id="remind-c--插入排序实现-演示参考">remind.c: 插入排序实现（演示参考） </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div class="small-code" style="flex:1.42;min-width:0;font-size:0.54em;">
@@ -1424,7 +1474,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="472" class="slide " data-source-line="472" data-h="30" data-v="0"><h5 id="字符串惯用法--搜索结尾与复制-选学">字符串惯用法: 搜索结尾与复制（选学） </h5>
+</section><section data-notes="" lineno="486" class="slide " data-source-line="486" data-h="31" data-v="0"><h5 id="字符串惯用法--搜索结尾与复制-选学">字符串惯用法: 搜索结尾与复制（选学） </h5>
 <hr>
 <p><strong>两个惯用法</strong>: 一直走到 <code>'\0'</code>; 边走边复制.</p>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
@@ -1478,7 +1528,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="486" class="slide " data-source-line="486" data-h="31" data-v="0"><h5 id="字符串数组--二维数组-vs-指针数组-选学">字符串数组: 二维数组 vs 指针数组（选学） </h5>
+</section><section data-notes="" lineno="500" class="slide " data-source-line="500" data-h="32" data-v="0"><h5 id="字符串数组--二维数组-vs-指针数组-选学">字符串数组: 二维数组 vs 指针数组（选学） </h5>
 <hr>
 <p><strong>两种组织方式</strong>: 二维字符数组 vs 字符指针数组.</p>
 <div style="display:grid;grid-template-columns:1.12fr 1fr;gap:22px;align-items:start;">
@@ -1502,7 +1552,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="500" class="slide " data-source-line="500" data-h="32" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
+</section><section data-notes="" lineno="514" class="slide " data-source-line="514" data-h="33" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
 <hr>
 <p style="margin:0.25rem 2rem;"><strong>1. 概念：</strong> <code>"abc"</code> 和 <code>'a'</code> 的区别是什么？<code>"abc"</code> 在内存里占几个字节？</p>
 <p style="margin:0.25rem 2rem;"><strong>2. 概念：</strong> <code>char s[] = "hello";</code> 与 <code>char *p = "hello";</code> 有什么区别？</p>
@@ -1522,7 +1572,7 @@ str <span class="token operator">=</span> <span class="token string">"abcdefghi"
 <span class="token function">strcpy</span><span class="token punctuation">(</span>p<span class="token punctuation">,</span> <span class="token string">"hi"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 </div>
 <hr>
-</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="33" data-v="0"><hr>
+</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="34" data-v="0"><hr>
 <div class="bottom20"></div>
 <hr class="width50 center">
 <h2 id="未完待续">未完待续 </h2>
