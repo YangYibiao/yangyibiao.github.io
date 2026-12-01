@@ -72,7 +72,7 @@ presentation:
 
 <!-- slide data-notes="" -->
 
-##### 本讲分层：核心、演示与自学
+##### 本讲分层：核心、机动与自学
 
 ---
 
@@ -94,11 +94,11 @@ presentation:
 
 <div style="flex:1;">
 
-<div style="font-weight:700;color:#859900;margin-bottom:4px;">演示 / 自学（课后消化）</div>
+<div style="font-weight:700;color:#859900;margin-bottom:4px;">机动 / 自学（不占主线）</div>
 
+- **机动**: `strcat` / `strcmp` 任务（当堂或课后）
 - 现场演示: 字面量、初始化、数组 vs 指针
 - `gets` / `fgets` 读整行（自学）
-- `strcat` / `strcmp` 任务与参考实现（课后）
 - `remind.c`: 一个月的提醒列表
 - 字符串惯用法: 搜索结尾与复制
 - 字符串数组
@@ -108,7 +108,7 @@ presentation:
 </div>
 
 <div style="margin-top:10px;padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.75em;line-height:1.45;">
-<b>取舍:</b> 先保证核心概念和 `strcpy`/`strlen` 任务；`strcat`/`strcmp` 与演示页留作课后。
+<b>取舍:</b> 先保证核心概念和 `strcpy`/`strlen` 任务；`strcat`/`strcmp` 作为机动任务，当堂有余量就当堂写，没有就课后完成。
 </div>
 
 ---
@@ -155,8 +155,8 @@ presentation:
 
 ```C
 char ch = 'A';
-printf("%c %d\\n", ch, ch);  /* A 65 */
-printf("%c\\n", ch + 1);     /* B */
+printf("%c %d\n", ch, ch);  /* A 65 */
+printf("%c\n", ch + 1);     /* B */
 ```
 
 <div style="margin-top:6px;">
@@ -610,7 +610,7 @@ char *p = "abc";    /* p 指向 'a' */
 
 </div>
 
-<table style="width:100%;margin-top:8px;border-collapse:collapse;font-size:0.85em;">
+<table style="width:100%;margin:4px 0 0;border-collapse:collapse;font-size:0.85em;">
 <tr style="color:#586e75;">
 <th style="text-align:left;padding:4px 7px;border-bottom:1px solid #d6d6c8;">对比</th>
 <th style="text-align:left;padding:4px 7px;border-bottom:1px solid #d6d6c8;"><code>char a[] = "abc"</code></th>
@@ -622,8 +622,9 @@ char *p = "abc";    /* p 指向 'a' */
 <tr><td style="padding:4px 7px;"><code>sizeof</code></td><td style="padding:4px 7px;">4</td><td style="padding:4px 7px;">指针大小（常见 8）</td></tr>
 </table>
 
-<div style="margin-top:6px;padding:5px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.95em;">
-要在声明之后复制字符串，不能写 <code>a = "xyz";</code>，应使用 <code>strcpy(a, "xyz");</code>。
+<div style="margin-top:6px;display:flex;align-items:center;gap:10px;padding:5px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.88em;line-height:1.35;">
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/string-array-vs-pointer.c" style="display:inline-block;padding:4px 11px;background:#268bd2;color:#fff;border-radius:6px;font-size:16px;text-decoration:none;white-space:nowrap;">⚡ 现场演示: 复制 vs 指向</a>
+<span>整体复制用 <code>strcpy(a, "xyz")</code>；演示先改 <code>a[0]</code>，再改 <code>p</code> 的指向。</span>
 </div>
 
 </div>
@@ -847,19 +848,19 @@ scanf("%19s", str);   /* 加上限: 最多19字符 */
 
 ```text
 输入: 10 20↵
-缓冲区: '1' '0' ' ' '2' '0' '\\n'
+缓冲区: '1' '0' ' ' '2' '0' '\n'
 ```
 
 - 第一个 `scanf` 拿走 `10`，留下空格和 `20`
 - 第二个 `scanf` 跳过空格，接着读 `20`
-- `%c` 不跳过空白，会读到上面的 `'\\n'`
+- `%c` 不跳过空白，会读到上面的 `'\n'`
 
 </div>
 
 </div>
 
 <div style="margin-top:10px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.9em;">
-读整行需要 <code>fgets</code>；它和已废弃的 <code>gets</code> 放在选学页，不占课堂主线。
+读整行需要 <code>fgets</code>；它和已废弃的 <code>gets</code> 放在选学页。
 </div>
 
 </div>
@@ -873,28 +874,31 @@ scanf("%19s", str);   /* 加上限: 最多19字符 */
 
 ---
 
-<div id="task-read-line" style="font-size:0.6em;line-height:1.4;text-align:left;">
+<div id="task-read-line" style="font-size:0.68em;line-height:1.4;text-align:left;">
 
-<style>#task-read-line pre code{font-size:13px!important;line-height:1.2!important;}</style>
+<style>#task-read-line pre code{font-size:0.88em!important;line-height:1.3!important;}#task-read-line .col-label{font-size:0.84em;font-weight:700;}</style>
 
-**函数**: `int read_line(char str[], int n);`
+<div style="padding:7px 12px;background:#eef4e6;border-left:5px solid #859900;border-radius:6px;">
+<b>函数:</b> <code>int read_line(char str[], int n);</code><br>
+<b>任务:</b> 逐字符读一行到 <code>str</code>；不跳过开头空白；换行/EOF 停止且不存换行；最多存 <code>n-1</code> 个字符，多余丢弃；末尾补 <code>'\0'</code>；返回实际字符数。
+</div>
 
-**任务**: 逐字符读一行到 `str`；不跳过开头空白；换行/EOF 停止且不存换行；最多存 `n-1` 个字符，多余丢弃；末尾补 `'\0'`；返回实际字符数。
+<div style="margin-top:7px;padding:5px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>EOF:</b> 输入结束标记（End Of File）；Ctrl-D / Ctrl-Z 产生，<code>getchar()</code> 返回它（<code>int</code>）。
+</div>
 
-样例:
+<div style="display:flex;align-items:flex-start;gap:26px;margin-top:10px;">
+
+<div style="flex:1.08;">
+
+<div class="col-label">样例</div>
 
 ```text
-输入: hello world
-str = "hello world", 返回 11
-输入: abcdefghij  (n = 10)
-str = "abcdefghi", 返回 9
+输入 "hello world" -> 返回 11
+输入 "abcdefghij" (n = 10) -> "abcdefghi", 返回 9
 ```
 
-<div style="display:flex;align-items:flex-start;gap:24px;margin-top:8px;">
-
-<div style="flex:1;">
-
-<div class="col-label">函数框架</div>
+<div class="col-label" style="margin-top:8px;">函数框架</div>
 
 ```C{.line-numbers}
 int read_line(char str[], int n)
@@ -904,22 +908,18 @@ int read_line(char str[], int n)
 }
 ```
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-read-line.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-read-line.c (骨架)</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-read-line.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.86em;text-decoration:none;">⚡ 打开 task-read-line.c (骨架)</a>
 
 </div>
 
-<div style="flex:1;">
+<div style="flex:0.92;">
 
-<div style="padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<div style="padding:8px 12px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
 <b>完成标准:</b>
 <div>· 换行/EOF 时停止，换行不存入</div>
-<div>· 最多存 n-1 个字符，最后补 '\0'</div>
+<div>· 最多存 <code>n-1</code> 个字符，最后补 <code>'\0'</code></div>
 <div>· 超长输入的多余字符被丢弃</div>
 <div>· 返回实际存入的字符数</div>
-</div>
-
-<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
-<b>想一想:</b> 为什么循环里要判断 <code>i &lt; n - 1</code>，而不是 <code>i &lt; n</code>？
 </div>
 
 </div>
@@ -1014,10 +1014,6 @@ int count_spaces_pointer(const char *s);
 <div>· 下标版用 <code>s[i]</code> 遍历</div>
 <div>· 指针版用 <code>*s</code> 遍历</div>
 <div>· 两版结果一致，都不调用库函数</div>
-</div>
-
-<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
-<b>想一想:</b> 两版循环分别在什么时候让下标/指针前进？为什么都能停在 <code>'\0'</code>？
 </div>
 
 </div>
@@ -1126,10 +1122,6 @@ char *my_strcpy(char *dest, const char *src)
 <div>· 不调用库函数 <code>strcpy</code></div>
 <div>· 循环到 <code>'\0'</code> 被复制为止</div>
 <div>· 返回 dest，能处理空串</div>
-</div>
-
-<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
-<b>想一想:</b> 为什么循环条件不能只写到 <code>src[i] != '\0'</code> 就结束？
 </div>
 
 </div>
@@ -1287,20 +1279,20 @@ int my_strlen_pointer(const char *s)
 
 <!-- slide data-notes="" -->
 
-##### 接下来：演示与选学内容
+##### 接下来：机动任务与选学内容
 
 ---
 
-下面几页是选学内容，课堂可按时间选讲：
+下面几页不占主线，课堂可按时间安排：
 
-- `strcat` / `strcmp` 任务与参考实现
+- **机动任务**: `strcat` / `strcmp` 任务与参考实现（当堂有余量就当堂写，否则课后完成）
 - `remind.c`: 结构化的提醒列表
 - 字符串惯用法: 搜索结尾与复制
 - 字符串数组
 
 <div class="tip">
 <span class="label">课堂建议</span>
-核心内容和课堂小测优先；这些页面可以现场演示，也可以直接布置为课后阅读。
+`strcat` / `strcmp` 不要求当堂讲完：有时间就当堂写，没时间就课后完成；其余页面可演示或课后阅读。
 </div>
 
 ---
@@ -1345,7 +1337,7 @@ fgets(line, sizeof(line), stdin);
 
 - 最多读 `sizeof(line)-1` 个字符
 - 读入换行符时，换行符也会存入
-- 读完整行后需要手动去掉 `'\\n'`
+- 读完整行后需要手动去掉 `'\n'`
 
 </div>
 
@@ -1357,8 +1349,8 @@ fgets(line, sizeof(line), stdin);
 
 ```C
 size_t len = strlen(line);
-if (len > 0 && line[len - 1] == '\\n')
-  line[len - 1] = '\\0';
+if (len > 0 && line[len - 1] == '\n')
+  line[len - 1] = '\0';
 ```
 
 需要 `#include <string.h>`；`strlen` 的返回值是 `size_t`。
@@ -1372,7 +1364,7 @@ if (len > 0 && line[len - 1] == '\\n')
 
 <!-- slide data-notes="" -->
 
-##### 课堂编码 3/4: strcat（选做/课后）
+##### 课堂编码 3/4: strcat（机动）
 
 ---
 
@@ -1429,7 +1421,7 @@ char *my_strcat(char *dest, const char *src)
 
 <!-- slide data-notes="" -->
 
-##### strcat: 参考实现（选做/课后）
+##### strcat: 参考实现
 
 ---
 
@@ -1472,7 +1464,7 @@ char *my_strcat(char *dest, const char *src)
 
 <!-- slide data-notes="" -->
 
-##### 课堂编码 4/4: strcmp（选做/课后）
+##### 课堂编码 4/4: strcmp（机动）
 
 ---
 
@@ -1530,7 +1522,7 @@ int my_strcmp(const char *s1, const char *s2)
 
 <!-- slide data-notes="" -->
 
-##### strcmp: 参考实现（选做/课后）
+##### strcmp: 参考实现
 
 ---
 
