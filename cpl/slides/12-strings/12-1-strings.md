@@ -247,38 +247,49 @@ printf("%c\\n", ch + 1);     /* B */
 
 <!-- slide data-notes="" -->
 
-
-##### 字符串字面量: 存成 n+1 个字节
+##### 字符串字面量: n 个字符占 n+1 字节
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;">
+<div style="font-size:0.74em;line-height:1.45;text-align:left;">
 
-<div style="flex:1.3;font-size:0.65em;">
+<div style="margin-left:32px;margin-right:32px;padding:8px 12px;background:#eef4e6;border-left:5px solid #859900;border-radius:6px;font-size:1.1em;">
+长度 <b>n</b> 的字符串字面量，编译器分配 <b>n+1</b> 个字节：n 个字符 + 一个结尾空字符 <code>'\0'</code>。
+</div>
 
-当C编译器在程序中遇到长度为 ==$n$== 的字符串字面量时, 它会为该字符串分配 ==$n + 1$== 个字节的内存. 
+<div style="display:flex;align-items:stretch;gap:24px;margin-top:14px;margin-left:32px;margin-right:32px;">
 
-这块空间存字符串的字符, 外加一个额外字符: 
-==空字符== 标记字符串的结尾. 
+<div style="flex:1;padding:10px 14px;background:#f7f9fc;border-left:5px solid #268bd2;border-radius:7px;">
 
-空字符是所有位都为0的字节, 因此它用转义序列 =='\0'== 表示.
+<div style="font-size:1.1em;font-weight:700;color:#075985;margin-bottom:6px;"><code>"abc"</code>：3 个字符，占 4 字节</div>
+
+<div style="display:flex;gap:3px;align-items:flex-end;font-family:Menlo,monospace;">
+<span style="padding:4px 10px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">a</span>
+<span style="padding:4px 10px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">b</span>
+<span style="padding:4px 10px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">c</span>
+<span style="padding:4px 10px;background:#f5e7c8;border:1px solid #b58900;border-radius:3px;color:#8a5a00;">\0</span>
+</div>
+
+<div style="margin-top:6px;">`sizeof("abc")` = ==4==</div>
 
 </div>
 
-<div style="flex:1;font-size:0.62em;">
+<div style="flex:1;padding:10px 14px;background:#fafaf7;border-left:5px solid #93a1a1;border-radius:7px;">
 
-字符串字面量 "abc" 存储成 4 个字符的数组:
+<div style="font-size:1.1em;font-weight:700;color:#586e75;margin-bottom:6px;"><code>""</code>：0 个字符，占 1 字节</div>
 
-<div class="top-2">
-  <img src="figs/14-1.png" height=70px>
+<div style="display:flex;gap:3px;align-items:flex-end;font-family:Menlo,monospace;">
+<span style="padding:4px 10px;background:#f5e7c8;border:1px solid #b58900;border-radius:3px;color:#8a5a00;">\0</span>
 </div>
 
-空串 "" 只存一个空字符:
+<div style="margin-top:6px;">`sizeof("")` = ==1==</div>
 
-<div class="top-2">
-  <img src="figs/14-2.png" height=60px>
 </div>
 
+</div>
+
+<div style="margin-top:10px;margin-left:32px;margin-right:32px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;font-size:0.95em;">
+`'\0'` 是所有位都为 0 的字节；它是字符串的结尾标记，不显示在屏幕上。
 </div>
 
 </div>
