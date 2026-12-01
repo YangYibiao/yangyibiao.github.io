@@ -85,6 +85,7 @@ presentation:
 - 先回忆字符与 ASCII；字符串字面量、存储
 - 字符数组 vs 字符指针
 - `printf`/`puts`/`scanf`/`getchar`
+- 小任务: `read_line`
 - `strcpy`/`strlen`（课堂）
 - 任务: 自己实现 `strcpy` / `strlen`
 
@@ -95,6 +96,7 @@ presentation:
 <div style="font-weight:700;color:#859900;margin-bottom:4px;">演示 / 自学（课后消化）</div>
 
 - 现场演示: 字面量、初始化、数组 vs 指针
+- `gets` / `fgets` 读整行（自学）
 - `strcat` / `strcmp` 任务与参考实现（课后）
 - `remind.c`: 一个月的提醒列表
 - 字符串惯用法: 搜索结尾与复制
@@ -810,79 +812,53 @@ printf("|%10.6s|", str);
 
 <!-- slide data-notes="" -->
 
-##### 读字符串: scanf
+##### 读字符串: scanf 的边界
 
 ---
 
-<div style="display:grid;grid-template-columns:1.08fr 1fr;gap:24px;align-items:start;">
+<div style="font-size:0.8em;line-height:1.5;text-align:left;">
 
-<div style="font-size:0.88em;">
+<div style="padding:8px 12px;background:#eef4e6;border-left:5px solid #859900;border-radius:6px;">
+<b>结论:</b> <code>scanf("%s")</code> 会跳过前导空白，读到下一个空白为止。它适合读==一个单词==，不适合读整行。
+</div>
 
-转换说明 `%s` 允许 scanf 把字符串读入字符数组:
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:14px;">
+
+<div style="flex:1;">
 
 ```C
 char str[20];
-scanf("%s", str);   /* str 是数组名, 无需 & */
+
+scanf("%s", str);     /* 读到空白为止 */
+scanf("%19s", str);   /* 加上限: 最多19字符 */
 ```
 
-- scanf 先==跳过空白字符==, 再读入字符, 直到遇到空白;
-- 空格、制表符、换行符都会让它停止;
-- 它在末尾自动存储一个空字符.
-
-因此 scanf 通常==读不到整行==.
-
-</div>
-
-<div style="font-size:0.88em;">
-
-要读取整行, 历史上常用 `gets`, 它的特点是:
-
-- 不跳过开头的空白字符, 一直读到<u>换行符</u>才停止;
-- 丢弃换行符, 用空字符代替.
-
-但 gets 有严重缺陷, 下一页细讲; 现在应改用 `fgets`.
+- 空格、制表、换行都会让它停止
+- 末尾自动写入 `'\0'`
+- `%s` 不检查目标数组大小；要写宽度 `%19s`
+- 读不了 `"hello world"` 这样的整行
 
 </div>
 
-</div>
+<div style="flex:1;padding:8px 12px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:5px;">
 
-<!-- slide data-notes="" -->
+<b>输入缓冲区</b>
 
-##### 读字符串: 为什么不用 gets
-
----
-
-<div style="display:flex;align-items:flex-start;gap:24px;">
-
-<div style="flex:1.25;font-size:0.62em;">
-
-不要使用 ==gets== 读取字符串:
-
-- gets ==不检查缓冲区大小==, 输入过长会溢出 (缓冲区溢出漏洞的经典来源)
-
-- ==C11 标准已把 gets 从语言中移除==; OJ 平台上的老题也要改用 fgets
-
-==fgets== 会连换行符一起读入 (和 gets 不同), 需要时手工去掉末尾的 `\n`.
-
-去掉换行符的写法 (`strlen` 声明在 `<string.h>` 中).
-
-</div>
-
-<div style="flex:1;font-size:0.62em;">
-
-```C
-char line[100];
-
-/* Wrong: gets(line);  —— 危险且已移除 */
-fgets(line, sizeof(line), stdin);   /* 正确: 带上限长度 */
+```text
+输入: 10 20↵
+缓冲区: '1' '0' ' ' '2' '0' '\\n'
 ```
 
-```C
-size_t l = strlen(line);
-if (l > 0 && line[l - 1] == '\n')
-  line[l - 1] = '\0';
-```
+- 第一个 `scanf` 拿走 `10`，留下空格和 `20`
+- 第二个 `scanf` 跳过空格，接着读 `20`
+- `%c` 不跳过空白，会读到上面的 `'\\n'`
 
+</div>
+
+</div>
+
+<div style="margin-top:10px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.9em;">
+读整行需要 <code>fgets</code>；它和已废弃的 <code>gets</code> 放在选学页，不占课堂主线。
 </div>
 
 </div>
@@ -892,44 +868,79 @@ if (l > 0 && line[l - 1] == '\n')
 
 <!-- slide data-notes="" -->
 
-##### 逐个字符读字符串: 三个设计问题
+##### 课堂编码: 实现 read_line
 
 ---
 
-**本页任务**: 设计一个逐字符读取字符串的函数.
+<div id="task-read-line" style="font-size:0.6em;line-height:1.4;text-align:left;">
 
-<div style="display:flex;align-items:flex-start;gap:24px;">
+<style>#task-read-line pre code{font-size:13px!important;line-height:1.2!important;}</style>
 
-<div style="flex:1;font-size:0.9em;">
+**函数**: `int read_line(char str[], int n);`
 
-程序员经常自己编写输入函数. 设计时要考虑:
+**任务**: 逐字符读一行到 `str`；不跳过开头空白；换行/EOF 停止且不存换行；最多存 `n-1` 个字符，多余丢弃；末尾补 `'\0'`；返回实际字符数。
 
-- 是否在存储前==跳过空白字符==?
-- 什么字符让函数==停止读取== (换行/任意空白/其他)? 这个字符存不存?
-- 输入太长无法存储时, ==丢弃多余字符==还是留给下一次输入?
+样例:
 
-假设需要这样一个函数: 不跳过空白, 在第一个换行符处停止 (不存储), 并丢弃多余字符.
+```text
+输入: hello world
+str = "hello world", 返回 11
+输入: abcdefghij  (n = 10)
+str = "abcdefghi", 返回 9
+```
 
-函数原型: `int read_line(char str[], int n);`
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:8px;">
 
-若输入行超过 n-1 个字符, 多出的字符被丢弃; 函数返回==实际存入的字符数==.
+<div style="flex:1;">
+
+<div class="col-label">函数框架</div>
+
+```C{.line-numbers}
+int read_line(char str[], int n)
+{
+  /* TODO: 逐字符读入, 控制长度和结尾 */
+  return 0;
+}
+```
+
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/task-read-line.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 task-read-line.c (骨架)</a>
+
+</div>
+
+<div style="flex:1;">
+
+<div style="padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>完成标准:</b>
+<div>· 换行/EOF 时停止，换行不存入</div>
+<div>· 最多存 n-1 个字符，最后补 '\0'</div>
+<div>· 超长输入的多余字符被丢弃</div>
+<div>· 返回实际存入的字符数</div>
+</div>
+
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+<b>想一想:</b> 为什么循环里要判断 <code>i &lt; n - 1</code>，而不是 <code>i &lt; n</code>？
+</div>
+
+</div>
 
 </div>
 
 </div>
+
+---
+
 
 <!-- slide data-notes="" -->
 
-##### 逐个字符读字符串: 函数实现
+##### read_line: 参考实现
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;" class="split-rule">
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
 
-<div style="flex:1.3;font-size:0.62em;">
+<div style="flex:1.15;">
 
-<div class="col-label">代码</div>
-
+<div class="col-label">read_line</div>
 
 ```C{.line-numbers}
 int read_line(char str[], int n)
@@ -945,21 +956,24 @@ int read_line(char str[], int n)
 }
 ```
 
-</div>
-
-<div style="flex:1;font-size:0.82em;">
-
-<div class="col-label">要点</div>
-
-
-- `getchar` 每次读入一个字符;
-- 循环在换行符或 EOF 处停止, 换行符不存入数组;
-- `i < n - 1` 给空字符留位置, 超出的字符读入后直接丢弃;
-- 循环后补 `'\0'`, 返回实际存储的字符数 (输入过长时返回 n-1).
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/read-line-impl.c" style="display:inline-block;margin-top:6px;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 在 VS Code 中打开 read-line-impl.c</a>
 
 </div>
 
+<div style="flex:1;">
+
+- `getchar` 每次读一个字符
+- 换行或 EOF 停止循环；换行符不存入
+- `i < n - 1` 给结尾 `'\0'` 留位置
+- 超出容量的字符读入后直接丢弃
+- 循环结束补 `'\0'`，返回实际存储字符数
+
 </div>
+
+</div>
+
+---
+
 
 <!-- slide data-notes="" -->
 
@@ -1235,6 +1249,70 @@ int my_strlen_pointer(const char *s)
 <div class="tip">
 <span class="label">课堂建议</span>
 核心内容和课堂小测优先；这些页面可以现场演示，也可以直接布置为课后阅读。
+</div>
+
+---
+
+
+<!-- slide data-notes="" -->
+
+##### 读整行: gets 与 fgets（自学/选学）
+
+---
+
+<div style="font-size:0.75em;line-height:1.5;text-align:left;">
+
+<div style="padding:8px 12px;background:#fff4f2;border-left:5px solid #dc322f;border-radius:6px;">
+<b>结论:</b> 不要用 <code>gets</code>——不检查缓冲区大小，C11 已从标准中移除。读整行用 <code>fgets</code>。
+</div>
+
+<div style="display:flex;align-items:stretch;gap:20px;margin-top:12px;">
+
+<div style="flex:1;padding:8px 12px;background:#fff4f2;border-left:5px solid #dc322f;border-radius:6px;">
+
+<div style="font-weight:700;color:#dc322f;margin-bottom:5px;">gets: 危险</div>
+
+```C
+char line[100];
+gets(line);   /* 已废弃 */
+```
+
+- 不检查数组大小，输入过长会溢出
+- 会丢弃换行符
+- 不要在新代码中使用
+
+</div>
+
+<div style="flex:1;padding:8px 12px;background:#eef4e6;border-left:5px solid #859900;border-radius:6px;">
+
+<div style="font-weight:700;color:#4d6b00;margin-bottom:5px;">fgets: 带上限</div>
+
+```C
+fgets(line, sizeof(line), stdin);
+```
+
+- 最多读 `sizeof(line)-1` 个字符
+- 读入换行符时，换行符也会存入
+- 读完整行后需要手动去掉 `'\\n'`
+
+</div>
+
+</div>
+
+<div style="margin-top:10px;padding:7px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:5px;">
+
+去掉末尾换行：
+
+```C
+size_t len = strlen(line);
+if (len > 0 && line[len - 1] == '\\n')
+  line[len - 1] = '\\0';
+```
+
+需要 `#include <string.h>`；`strlen` 的返回值是 `size_t`。
+
+</div>
+
 </div>
 
 ---
