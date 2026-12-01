@@ -303,46 +303,58 @@ printf("%c\\n", ch + 1);     /* B */
 
 ---
 
-凡是能用 `char *` 指针的地方, 都能直接用字符串字面量; 字面量也可以像数组一样取下标.
+<div style="font-size:0.76em;line-height:1.5;text-align:left;">
 
-<div style="display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:start;">
+<div style="margin-left:32px;margin-right:32px;padding:8px 12px;background:#eef4e6;border-left:5px solid #859900;border-radius:6px;">
+<b>本页结论:</b> 字符串字面量本身是字符数组；在表达式里它会转换成指向首字符的 <code>char *</code>，所以既能赋给指针，也能取下标。
+</div>
 
-<div style="font-size:0.86em;">
+<div style="display:flex;align-items:stretch;gap:24px;margin-top:14px;margin-left:32px;margin-right:32px;">
+
+<div style="flex:1;padding:10px 14px;background:#f7f9fc;border-left:5px solid #268bd2;border-radius:7px;">
+
+<div style="font-size:1.12em;font-weight:700;color:#075985;margin-bottom:6px;">当指针用</div>
 
 ```C
-char *p;
-p = "abc";          /* p 指向 'a' */
-
-char ch;
-ch = "abc"[1];      /* ch = 'b' */
+char *p = "abc";   /* p 指向 'a' */
+printf("%s", p);   /* abc */
 ```
 
-赋值让 p 指向字符串的==第一个字符==; `"abc"[1]` 就是字符 `'b'`.
+- `p` 保存首字符地址
+- `p + 1` 指向 `'b'`
+- `p[i]` 等价于 `*(p + i)`
 
 </div>
 
-<div style="font-size:0.86em;">
+<div style="flex:1;padding:10px 14px;background:#f5e7c8;border-left:5px solid #b58900;border-radius:7px;">
 
-把 0 ~ 15 的数字转成十六进制字符:
+<div style="font-size:1.12em;font-weight:700;color:#8a5a00;margin-bottom:6px;">当数组用</div>
 
 ```C
-char digit_to_hex_char(int digit)
-{
-  return "0123456789ABCDEF"[digit];
-}
+char ch = "abc"[1];      /* 'b' */
+printf("%c", "abc"[2]);  /* c */
 ```
 
-这里把字符串字面量当作==只读数组==: `digit` 是下标, 返回值是对应字符.
-
-<div style="margin-top:8px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/digit-to-hex.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:1.0em;text-decoration:none;">⚡ 在 VS Code 中打开 digit-to-hex.c (现场演示)</a>
-</div>
-
-<div style="margin-top:6px;font-size:0.9em;color:#586e75;">运行结果: 0→0, 9→9, 10→A, …, 15→F.</div>
+- `"abc"[i]` 等价于 `*("abc" + i)`
+- 字面量本身不需要先赋给变量
+- 下标从 0 开始
 
 </div>
 
 </div>
+
+<div style="margin-top:12px;margin-left:32px;margin-right:32px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;font-size:0.95em;">
+==只读==: 字面量通常放在只读区；`p[0] = 'A'` 或 `"abc"[0] = 'A'` 都是未定义行为。
+</div>
+
+<div style="margin-top:8px;margin-left:32px;margin-right:32px;font-size:0.85em;color:#586e75;">
+课后选看: <code>"0123456789ABCDEF"[digit]</code> 可以把数字转成十六进制字符，见 <code>digit-to-hex.c</code>。
+</div>
+
+</div>
+
+---
+
 
 <!-- slide data-notes="" -->
 
