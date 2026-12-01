@@ -272,7 +272,7 @@ two
 <!-- slide data-notes="" -->
 
 
-##### 字符串字面量的存储
+##### 字符串字面量: 存成 n+1 个字节
 
 ---
 
@@ -312,7 +312,7 @@ two
 
 <!-- slide data-notes="" -->
 
-##### 对字符串字面量的操作
+##### 字符串字面量: 指针和数组都能用
 
 ---
 
@@ -387,9 +387,11 @@ printf('\n'); /*** 错误的 ***/
 ---
 
 
-<!-- slide data-notes="" -->##### 字符串字面量: 现场演示
+<!-- slide data-notes="" -->##### 字符串字面量: sizeof 与 strlen 现场演示
 
 ---
+
+**本页验证**: `sizeof` 数字节, `strlen` 数字符——两者不相等.
 
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
 
@@ -634,7 +636,7 @@ date3 as string: June 14k
 ---
 <!-- slide data-notes="" -->
 
-##### 字符数组与字符指针
+##### 字符数组 vs 字符指针: 复制还是指向
 
 ---
 
@@ -693,9 +695,11 @@ char *p = "abc";    /* p 指向 'a' */
 ---
 
 
-<!-- slide data-notes="" -->##### 字符数组 vs 字符指针: 现场演示
+<!-- slide data-notes="" -->##### 字符数组 vs 字符指针: 运行结果对比
 
 ---
+
+**本页对比**: 数组内容可以改; 指针指向字面量时不能改内容.
 
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
 
@@ -924,9 +928,11 @@ if (l > 0 && line[l - 1] == '\n')
 
 <!-- slide data-notes="" -->
 
-##### 逐个字符读字符串
+##### 逐个字符读字符串: 三个设计问题
 
 ---
+
+**本页任务**: 设计一个逐字符读取字符串的函数.
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
@@ -950,7 +956,7 @@ if (l > 0 && line[l - 1] == '\n')
 
 <!-- slide data-notes="" -->
 
-##### 逐个字符读字符串 (实现)
+##### 逐个字符读字符串: 函数实现
 
 ---
 
@@ -1471,7 +1477,7 @@ int my_strcmp(const char *s1, const char *s2)
 
 <!-- slide data-notes="" -->
 
-##### 程序: 打印一个月的提醒列表（演示）
+##### remind.c: 按月维护提醒列表（演示）
 
 ---
 
@@ -1519,7 +1525,7 @@ int my_strcmp(const char *s1, const char *s2)
 
 <!-- slide data-notes="" -->
 
-##### 程序: 打印一个月的提醒列表（演示参考）
+##### remind.c: 插入排序实现（演示参考）
 
 ---
 
@@ -1575,64 +1581,63 @@ for (;;) {
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;">
+**两个惯用法**: 一直走到 `'\0'`; 边走边复制.
 
-<div style="flex:1.3;font-size:0.62em;">
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
 
-```C{.line-numbers}
-size_t strlen(const char *s)
-{
-  size_t n = 0;
+<div style="flex:1.1;">
 
-  for (; *s != '\0'; s++) {
-    n++;
-  }
-
-  return n;
-}
-```
+<div class="col-label">1. 搜索结尾: strlen 的写法</div>
 
 ```C{.line-numbers}
 size_t strlen(const char *s)
 {
   size_t n = 0;
 
-  for (; *s; s++) {
+  for (; *s; s++)
     n++;
-  }
 
   return n;
 }
 ```
+
+- `*s != '\0'`、`*s != 0`、`*s` 三种条件等价
+- `n` 直接在声明时初始化为 0
+- 循环结束时 `s` 走过整个字符串
 
 </div>
 
 <div style="flex:1;">
 
-n的初始化移到它的声明中:
-
-条件`*s != '\0'`与`*s != 0`相同, 这又与`*s`相同. 
-
-使用这些观察的strlen版本:
-
-字符串复制的惯用法:
+<div class="col-label">2. 边走边复制: strcpy 的写法</div>
 
 ```C
 while ((*s1++ = *s2++))
   ;
 ```
 
-先把 `*s2` 赋给 `*s1`, 再让两个指针后移; 赋值为空字符时循环结束.
+- `*s2` 赋给 `*s1`，然后两个指针后移
+- 赋值结果就是刚复制的字符
+- 复制到 `'\0'` 时循环结束，`'\0'` 也已经写入
 
+<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+这两个惯用法就是前面自己实现 strlen / strcpy 的“最短版本”。
 </div>
 
 </div>
+
+</div>
+
+---
+
 
 <!-- slide data-notes="" -->
 
-##### 字符串数组（选学）
+##### 字符串数组: 二维数组 vs 指针数组（选学）
 
 ---
+
+**两种组织方式**: 二维字符数组 vs 字符指针数组.
 
 <div style="display:grid;grid-template-columns:1.12fr 1fr;gap:22px;align-items:start;">
 
