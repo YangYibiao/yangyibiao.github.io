@@ -121,47 +121,64 @@ presentation:
 
 **一句话**: 字符是给人看的符号；计算机里只能存整数；ASCII 就是“符号 ↔ 整数”的对照表。
 
-<div style="display:flex;align-items:flex-start;gap:24px;margin-top:10px;">
+<div style="display:flex;justify-content:center;align-items:stretch;gap:12px;margin-top:12px;text-align:center;">
 
-<div style="flex:1.05;">
+<div style="flex:1;padding:9px 10px;background:#dceaf5;border-left:5px solid #268bd2;border-radius:7px;">
+<div style="color:#586e75;font-size:0.85em;">写的字符</div>
+<div style="font-family:Menlo,monospace;font-size:1.5em;font-weight:700;color:#073642;">'A'</div>
+</div>
 
-**`char` 存的是编码，不是图形**
+<div style="align-self:center;color:#268bd2;font-size:1.5em;">→</div>
+
+<div style="flex:1;padding:9px 10px;background:#f5e7c8;border-left:5px solid #b58900;border-radius:7px;">
+<div style="color:#586e75;font-size:0.85em;">ASCII 编码</div>
+<div style="font-family:Menlo,monospace;font-size:1.5em;font-weight:700;color:#073642;">65</div>
+</div>
+
+<div style="align-self:center;color:#b58900;font-size:1.5em;">→</div>
+
+<div style="flex:1;padding:9px 10px;background:#e4f0d9;border-left:5px solid #859900;border-radius:7px;">
+<div style="color:#586e75;font-size:0.85em;">char 里存的</div>
+<div style="font-family:Menlo,monospace;font-size:1.5em;font-weight:700;color:#073642;">65</div>
+</div>
+
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:14px;">
+
+<div style="flex:1;">
+
+**代码验证**
 
 ```C
 char ch = 'A';
-printf("%c %d\n", ch, ch);  /* A 65 */
-printf("%c\n", ch + 1);     /* B */
+printf("%c %d\\n", ch, ch);  /* A 65 */
+printf("%c\\n", ch + 1);     /* B */
 ```
 
-- `'A'` 是字符常量，在 C 中的值是整数 65
-- `ch` 是 `char`，内部保存的也是 65
-- `%c` 把 65 当成字符打印；`%d` 直接把 65 打印出来
-- `'0'` 是字符，值是 48；整数 `0` 的值是 0，两者不同
+- `'A'` 是字符常量，值是整数 65
+- `%c` 把 65 当字符打印；`%d` 直接打印 65
+- `'0'` 是字符，值是 48；整数 `0` 是 0
 
 </div>
 
 <div style="flex:1;">
 
-**常用 ASCII 范围**
+**ASCII 规律**
 
-<table style="width:100%;border-collapse:collapse;font-size:0.9em;">
-<tr style="color:#586e75;"><th style="text-align:left;padding:3px 6px;border-bottom:1px solid #d6d6c8;">字符</th><th style="text-align:left;padding:3px 6px;border-bottom:1px solid #d6d6c8;">编码</th></tr>
-<tr><td style="padding:3px 6px;">空格</td><td style="padding:3px 6px;">32</td></tr>
-<tr><td style="padding:3px 6px;"><code>'0'</code> ~ <code>'9'</code></td><td style="padding:3px 6px;">48 ~ 57</td></tr>
-<tr><td style="padding:3px 6px;"><code>'A'</code> ~ <code>'Z'</code></td><td style="padding:3px 6px;">65 ~ 90</td></tr>
-<tr><td style="padding:3px 6px;"><code>'a'</code> ~ <code>'z'</code></td><td style="padding:3px 6px;">97 ~ 122</td></tr>
+<table style="width:100%;border-collapse:collapse;font-size:0.92em;">
+<tr style="color:#586e75;"><th style="text-align:left;padding:2px 5px;border-bottom:1px solid #d6d6c8;">字符</th><th style="text-align:left;padding:2px 5px;border-bottom:1px solid #d6d6c8;">编码</th></tr>
+<tr><td style="padding:2px 5px;">空格</td><td style="padding:2px 5px;">32</td></tr>
+<tr><td style="padding:2px 5px;"><code>'0'</code> ~ <code>'9'</code></td><td style="padding:2px 5px;">48 ~ 57</td></tr>
+<tr><td style="padding:2px 5px;"><code>'A'</code> ~ <code>'Z'</code></td><td style="padding:2px 5px;">65 ~ 90</td></tr>
+<tr><td style="padding:2px 5px;"><code>'a'</code> ~ <code>'z'</code></td><td style="padding:2px 5px;">97 ~ 122</td></tr>
 </table>
 
-- 数字字符、字母都是连续编码
-- `ch - '0'` 把数字字符转成数值
-- 小写字母比对应大写字母大 32
+- 数字、字母都是连续编码
+- 小写字母比大写字母大 32
 
 </div>
 
-</div>
-
-<div style="margin-top:10px;padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.9em;">
-所以 `'A'`、`65`、`char ch = 'A'` 说的是同一件事的不同层面：**符号 → 编码 → 存进 char 的整数**。
 </div>
 
 </div>
@@ -175,25 +192,36 @@ printf("%c\n", ch + 1);     /* B */
 
 ---
 
-<div style="font-size:0.62em;line-height:1.35;text-align:left;">
+<div style="font-size:0.7em;line-height:1.45;text-align:left;">
 
 **定义**: ==字符串字面量==就是双引号括起来的字符序列。
 
-```C
-"hello"      "CS 101"      ""
-```
+<div style="display:flex;align-items:stretch;gap:24px;margin-top:10px;">
 
-- `"hello"` 是 5 个字符，末尾自动补 `'\0'`。
-- `""` 是空字符串：没有任何字符，但仍然以 `'\0'` 结尾。
-- 字符串字面量是常量，不能修改其中的字符。
+<div style="flex:1.15;">
+
+**一个字符串 = 字符数组 + `'\0'`**
+
+<div style="margin-top:6px;margin-left:32px;font-family:Menlo,monospace;font-size:0.95em;">
+<div style="display:flex;gap:3px;align-items:flex-end;">
+<span style="padding:4px 8px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">h</span>
+<span style="padding:4px 8px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">e</span>
+<span style="padding:4px 8px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">l</span>
+<span style="padding:4px 8px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">l</span>
+<span style="padding:4px 8px;background:#dceaf5;border:1px solid #268bd2;border-radius:3px;">o</span>
+<span style="padding:4px 8px;background:#f5e7c8;border:1px solid #b58900;border-radius:3px;color:#8a5a00;">\0</span>
+</div>
+<div style="margin-top:3px;color:#586e75;font-size:0.8em;">"hello": 5 个字符 + 1 个结尾空字符, sizeof = 6</div>
+</div>
+
+- `""` 是空字符串：0 个字符，但仍然有一个 `'\0'`
+- 字符串字面量是常量，不能修改其中的字符
 
 </div>
 
-<div style="display:flex;align-items:flex-start;gap:28px;margin-top:12px;font-size:0.78em;line-height:1.5;text-align:left;">
-
 <div style="flex:1;">
 
-**转义序列**: 反斜杠 `\` 把后面的字符变成特殊含义；`\n` 虽然写成两个符号，只表示==一个字符==。
+**转义序列**
 
 - `\n`: 换行
 - `\t`: 制表
@@ -201,13 +229,29 @@ printf("%c\n", ch + 1);     /* B */
 - `\\`: 一个反斜杠
 - `\0`: 空字符, ASCII 编码 ==0==; 字符串结束标记
 
+<div style="margin-top:6px;color:#586e75;font-size:0.9em;">
+`\n` 写成两个符号，但只表示==一个字符==。
+</div>
+
+</div>
+
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:12px;margin-left:32px;margin-right:32px;padding:8px 10px;background:#f7f9fc;border:1px solid #d6e2ea;border-radius:6px;">
+
+<div style="flex:1;">
+
+<div class="col-label">示例代码</div>
+
+```C
+printf("one\\ntwo\\n");
+```
+
 </div>
 
 <div style="flex:1;">
 
-```C
-printf("one\ntwo\n");
-```
+<div class="col-label">运行结果</div>
 
 输出两行：
 
@@ -220,11 +264,7 @@ two
 
 </div>
 
-
-
-
-
-
+</div>
 
 ---
 
