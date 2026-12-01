@@ -1266,7 +1266,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 <ul>
 <li>
-<p><mark>① 划分</mark>: 选基准 5, 小的放左、大的放右——5 的位置就此<mark>一次到位</mark></p>
+<p><mark>① 划分</mark>: 选基准 5, 小的放左、大的放右——5 的位置就此<mark>一次到位</mark>；下一页先看 quicksort 整体，再拆划分细节</p>
 
 </li>
 <li>
@@ -1305,7 +1305,94 @@ document.addEventListener("DOMContentLoaded", function () {
 </li>
 </ul>
 <hr>
-</section><section data-notes="" lineno="486" class="slide " data-source-line="486" data-h="31" data-v="0"><h5 id="快速排序--划分函数-split">快速排序: 划分函数 split </h5>
+</section><section data-notes="" lineno="486" class="slide " data-source-line="486" data-h="31" data-v="0"><h5 id="快速排序--一趟划分怎么做">快速排序: 一趟划分怎么做 </h5>
+<hr>
+<div style="font-size:0.68em;line-height:1.45;text-align:left;">
+<div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>目标:</b> 以 <code>5</code> 为基准，一趟扫描后让 5 左边都 <code>&lt; 5</code>，右边都 <code>&gt; 5</code>。例子: <code>{5, 2, 9, 1, 8, 3}</code>。
+</div>
+<div style="display:flex;align-items:flex-start;gap:20px;margin-top:8px;">
+<div style="flex:1.55;padding:2px;background:#fdf6e3;border:1px solid #e7e0c9;border-radius:8px;">
+<svg viewBox="0 0 760 350" width="100%" style="display:block;font-family:'LXGWWenKai','Noto Sans SC',sans-serif;">
+<text x="10" y="42" font-size="13" font-weight="700" fill="#586e75">① 取基准</text>
+<text x="10" y="102" font-size="13" font-weight="700" fill="#586e75">② high 找小数</text>
+<text x="10" y="162" font-size="13" font-weight="700" fill="#586e75">③ low 找大数</text>
+<text x="10" y="222" font-size="13" font-weight="700" fill="#586e75">④ high 找小数</text>
+<text x="10" y="282" font-size="13" font-weight="700" fill="#586e75">⑤ 基准归位</text>
+<g font-family="Menlo,monospace" font-size="15" text-anchor="middle">
+<!-- row 0 -->
+<rect x="120" y="20" width="50" height="36" fill="#f5e7c8" stroke="#b58900" stroke-width="2"/><text x="145" y="43" fill="#073642">5</text>
+<rect x="174" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="199" y="43" fill="#073642">2</text>
+<rect x="228" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="253" y="43" fill="#073642">9</text>
+<rect x="282" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="307" y="43" fill="#073642">1</text>
+<rect x="336" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="361" y="43" fill="#073642">8</text>
+<rect x="390" y="20" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="415" y="43" fill="#073642">3</text>
+<text x="452" y="12" font-size="12" fill="#b58900">pivot = 5 先存起来</text>
+<text x="145" y="75" font-size="11" fill="#268bd2" text-anchor="middle">↑ low</text>
+<text x="415" y="75" font-size="11" fill="#859900" text-anchor="middle">↑ high</text>
+<!-- row 1 -->
+<rect x="120" y="80" width="50" height="36" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/><text x="145" y="103" fill="#073642">3</text>
+<rect x="174" y="80" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="199" y="103" fill="#073642">2</text>
+<rect x="228" y="80" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="253" y="103" fill="#073642">9</text>
+<rect x="282" y="80" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="307" y="103" fill="#073642">1</text>
+<rect x="336" y="80" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="361" y="103" fill="#073642">8</text>
+<rect x="390" y="80" width="50" height="36" fill="#fff4f2" stroke="#dc322f" stroke-width="2" stroke-dasharray="5,3"/><text x="415" y="103" fill="#dc322f" font-size="12">洞</text>
+<text x="145" y="135" font-size="11" fill="#268bd2" text-anchor="middle">↑ low</text>
+<text x="415" y="135" font-size="11" fill="#859900" text-anchor="middle">↑ high</text>
+<!-- row 2 -->
+<rect x="120" y="140" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="145" y="163" fill="#073642">3</text>
+<rect x="174" y="140" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="199" y="163" fill="#073642">2</text>
+<rect x="228" y="140" width="50" height="36" fill="#fff4f2" stroke="#dc322f" stroke-width="2" stroke-dasharray="5,3"/><text x="253" y="163" fill="#dc322f" font-size="12">洞</text>
+<rect x="282" y="140" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="307" y="163" fill="#073642">1</text>
+<rect x="336" y="140" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="361" y="163" fill="#073642">8</text>
+<rect x="390" y="140" width="50" height="36" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/><text x="415" y="163" fill="#073642">9</text>
+<text x="253" y="195" font-size="11" fill="#268bd2" text-anchor="middle">↑ low</text>
+<text x="361" y="195" font-size="11" fill="#859900" text-anchor="middle">↑ high</text>
+<!-- row 3 -->
+<rect x="120" y="200" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="145" y="223" fill="#073642">3</text>
+<rect x="174" y="200" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="199" y="223" fill="#073642">2</text>
+<rect x="228" y="200" width="50" height="36" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/><text x="253" y="223" fill="#073642">1</text>
+<rect x="282" y="200" width="50" height="36" fill="#fff4f2" stroke="#dc322f" stroke-width="2" stroke-dasharray="5,3"/><text x="307" y="223" fill="#dc322f" font-size="12">洞</text>
+<rect x="336" y="200" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="361" y="223" fill="#073642">8</text>
+<rect x="390" y="200" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="415" y="223" fill="#073642">9</text>
+<text x="307" y="255" font-size="11" fill="#dc322f" text-anchor="middle">↑ low = high</text>
+<!-- row 4 -->
+<rect x="120" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="145" y="283" fill="#073642">3</text>
+<rect x="174" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="199" y="283" fill="#073642">2</text>
+<rect x="228" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="253" y="283" fill="#073642">1</text>
+<rect x="282" y="260" width="50" height="36" fill="#f5e7c8" stroke="#b58900" stroke-width="2"/><text x="307" y="283" fill="#073642">5</text>
+<rect x="336" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="361" y="283" fill="#073642">8</text>
+<rect x="390" y="260" width="50" height="36" fill="#fdf6e3" stroke="#93a1a1"/><text x="415" y="283" fill="#073642">9</text>
+<text x="307" y="315" font-size="13" fill="#b58900" text-anchor="middle">pivot 归位</text>
+</g>
+<text x="120" y="335" font-size="12" fill="#586e75">左段全部 &lt; 5</text>
+<text x="390" y="335" font-size="12" fill="#586e75" text-anchor="end">右段全部 &gt; 5</text>
+</svg>
+</div>
+<div style="flex:1;font-size:0.82em;line-height:1.5;">
+<div class="col-label">填洞规则</div>
+<div style="padding:7px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<ol>
+<li>先存 <code>pivot = a[low]</code>，<code>low</code> 位置变成洞<br>
+</li>
+<li><code>high</code> 从右往左找 <code>&lt; pivot</code>，填到左洞<br>
+</li>
+<li><code>low</code> 从左往右找 <code>&gt; pivot</code>，填到右洞<br>
+</li>
+<li>重复，直到 <code>low == high</code><br>
+</li>
+<li>把 <code>pivot</code> 填进相遇处
+</li>
+</ol>
+</div>
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<p>洞在左右之间移动；相遇处就是基准的最终位置。<br><br> 下一 页的 <code>split</code> 就是这段过程。</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="500" class="slide " data-source-line="500" data-h="32" data-v="0"><h5 id="快速排序--划分函数-split">快速排序: 划分函数 split </h5>
 <hr>
 <style>#split-code pre{padding:0.35em 0.6em!important;margin:0.2rem 0!important}#split-code pre code{font-size:17px!important;line-height:1.2!important;padding:0!important;max-height:none!important}</style>
 <div style="display:flex;align-items:flex-start;gap:24px;">
@@ -1342,7 +1429,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="500" class="slide " data-source-line="500" data-h="32" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
+</section><section data-notes="" lineno="514" class="slide " data-source-line="514" data-h="33" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
 <hr>
 <ol>
 <li>概念: 函数调用时栈上发生了什么? 局部变量在函数返回后会怎样?
@@ -1357,7 +1444,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </li>
 </ol>
 <hr>
-</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="33" data-v="0"><hr>
+</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="34" data-v="0"><hr>
 <div class="bottom20"></div>
 <hr class="width50 center">
 <h2 id="未完待续">未完待续 </h2>
