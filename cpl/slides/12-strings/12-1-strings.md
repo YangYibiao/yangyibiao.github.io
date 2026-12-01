@@ -373,7 +373,7 @@ char digit_to_hex_char(int digit)
 
 - 类型：==`int`==
 - 值：==97==（ASCII 编码）
-- `sizeof('a')` = `sizeof(int)`，常见为 ==4==，不是 1
+- `sizeof('a')` = `sizeof(int)`，常见为 ==4==；`char ch = 'a'; sizeof(ch)` 才是 1
 - 它只是一个整数，==不是字符串==
 
 </div>
