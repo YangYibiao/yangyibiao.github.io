@@ -157,7 +157,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <div style="font-weight:700;color:#268bd2;margin-bottom:4px;">核心（课堂必讲）</div>
 <ul>
 <li>
-<p>字符串字面量、存储与字符常量</p>
+<p>先回忆字符与 ASCII；字符串字面量、存储</p>
 
 </li>
 <li>
@@ -208,128 +208,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <b>取舍:</b> 先保证核心概念和 <code>strcpy</code>/<code>strlen</code> 任务；<code>strcat</code>/<code>strcmp</code> 与演示页留作课后。
 </div>
 <hr>
-</section><section data-notes="" lineno="94" class="slide " data-source-line="94" data-h="3" data-v="0"><h5 id="字符串字面量--定义与转义">字符串字面量: 定义与转义 </h5>
-<hr>
-<div style="font-size:0.78em;line-height:1.5;text-align:left;">
-<p><strong>定义</strong>: <mark>字符串字面量</mark>就是双引号括起来的字符序列。</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token string">"hello"</span>      <span class="token string">"CS 101"</span>      <span class="token string">""</span></code></pre>
-<ul>
-<li>
-<p><code>"hello"</code> 是 5 个字符，末尾自动补 <code>'\0'</code>。</p>
-
-</li>
-<li>
-<p><code>""</code> 是空字符串：没有任何字符，但仍然以 <code>'\0'</code> 结尾。</p>
-
-</li>
-<li>
-<p>字符串字面量是常量，不能修改其中的字符。</p>
-
-</li>
-</ul>
-</div>
-<div style="display:flex;align-items:flex-start;gap:28px;margin-top:12px;font-size:0.78em;line-height:1.5;text-align:left;">
-<div style="flex:1;">
-<p><strong>转义序列</strong>: 反斜杠 <code>\</code> 把后面的字符变成特殊含义；<code>\n</code> 虽然写成两个符号，只表示<mark>一个字符</mark>。</p>
-<ul>
-<li>
-<p><code>\n</code>: 换行</p>
-
-</li>
-<li>
-<p><code>\t</code>: 制表</p>
-
-</li>
-<li>
-<p><code>\"</code>: 双引号本身</p>
-
-</li>
-<li>
-<p><code>\\</code>: 一个反斜杠</p>
-
-</li>
-</ul>
-</div>
-<div style="flex:1;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"one\ntwo\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
-<p>输出两行：</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>one
-two</code></pre>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="108" class="slide " data-source-line="108" data-h="4" data-v="0"><h5 id="字符串字面量的存储">字符串字面量的存储 </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.3;font-size:0.65em;">
-<p>当C编译器在程序中遇到长度为 <mark>\(n\)</mark> 的字符串字面量时, 它会为该字符串分配 <mark>\(n + 1\)</mark> 个字节的内存.</p>
-<p>这块空间存字符串的字符, 外加一个额外字符: <mark>空字符</mark> 标记字符串的结尾.</p>
-<p>空字符是所有位都为0的字节, 因此它用转义序列 <mark>'\0'</mark> 表示.</p>
-</div>
-<div style="flex:1;font-size:0.62em;">
-<p>字符串字面量 "abc" 存储成 4 个字符的数组:</p>
-<div class="top-2">
-  <img src="figs/14-1.png" height=70px>
-</div>
-<p>空串 "" 只存一个空字符:</p>
-<div class="top-2">
-  <img src="figs/14-2.png" height=60px>
-</div>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="对字符串字面量的操作">对字符串字面量的操作 </h5>
-<hr>
-<p>凡是能用 <code>char *</code> 指针的地方, 都能直接用字符串字面量; 字面量也可以像数组一样取下标.</p>
-<div style="display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:start;">
-<div style="font-size:0.86em;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-char">char</span> <span class="token operator">*</span>p<span class="token punctuation">;</span>
-p <span class="token operator">=</span> <span class="token string">"abc"</span><span class="token punctuation">;</span>          <span class="token comment">/* p 指向 'a' */</span>
-
-<span class="token keyword keyword-char">char</span> ch<span class="token punctuation">;</span>
-ch <span class="token operator">=</span> <span class="token string">"abc"</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>      <span class="token comment">/* ch = 'b' */</span></code></pre>
-<p>赋值让 p 指向字符串的<mark>第一个字符</mark>; <code>"abc"[1]</code> 就是字符 <code>'b'</code>.</p>
-</div>
-<div style="font-size:0.86em;">
-<p>把 0 ~ 15 的数字转成十六进制字符:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-char">char</span> <span class="token function">digit_to_hex_char</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> digit<span class="token punctuation">)</span>
-<span class="token punctuation">{</span>
-  <span class="token keyword keyword-return">return</span> <span class="token string">"0123456789ABCDEF"</span><span class="token punctuation">[</span>digit<span class="token punctuation">]</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre>
-<p>这里把字符串字面量当作<mark>只读数组</mark>: <code>digit</code> 是下标, 返回值是对应字符.</p>
-<div style="margin-top:8px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/digit-to-hex.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:1.0em;text-decoration:none;">⚡ 在 VS Code 中打开 digit-to-hex.c (现场演示)</a>
-</div>
-<div style="margin-top:6px;font-size:0.9em;color:#586e75;">运行结果: 0→0, 9→9, 10→A, …, 15→F.</div>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="字符串字面量与字符常量">字符串字面量与字符常量 </h5>
-<hr>
-<div style="margin-bottom:10px;padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.5em;line-height:1.4;">
-<b>承接上一页:</b> <code>p = "abc"</code> 只是让 p 指向首字符，<code>"abc"[1]</code> 只是下标；字面量本身仍是数组。
-</div>
-<p>包含单个字符的字符串字面量与字符常量不同.</p>
-<ul>
-<li>
-<p><code>"a"</code> 是<mark>字符串字面量</mark>（也常叫<mark>字符串常量</mark>），类型是 <mark><code>char[2]</code></mark>: 存 <code>'a'</code> 和结尾的 <code>'\0'</code>；它是数组对象，不是指针变量.</p>
-
-</li>
-<li>
-<p>在大多数表达式里, 数组会转换成指向首字符的 <mark><code>char *</code></mark>；<code>sizeof("a")</code> 仍是 2, 说明它本身不是指针.</p>
-
-</li>
-<li>
-<p><code>'a'</code> 是<mark>字符常量</mark>, C 中它的值是整数 97.</p>
-
-</li>
-</ul>
-<p>合法调用:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
-<p>非法调用:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">'\n'</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">/*** 错误的 ***/</span></code></pre>
-<hr>
-</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="字符-编码与-ascii--数字和符号怎么对应">字符、编码与 ASCII: 数字和符号怎么对应 </h5>
+</section><section data-notes="" lineno="94" class="slide " data-source-line="94" data-h="3" data-v="0"><h5 id="先回忆--字符-编码与-ascii">先回忆: 字符、编码与 ASCII </h5>
 <hr>
 <div style="font-size:0.72em;line-height:1.5;text-align:left;">
 <p><strong>一句话</strong>: 字符是给人看的符号；计算机里只能存整数；ASCII 就是“符号 ↔ 整数”的对照表。</p>
@@ -387,6 +266,131 @@ ch <span class="token operator">=</span> <span class="token string">"abc"</span>
 <p>所以 <code>'A'</code>、<code>65</code>、<code>char ch = 'A'</code> 说的是同一件事的不同层面：<strong>符号 → 编码 → 存进 char 的整数</strong>。</p>
 </div>
 </div>
+<hr>
+</section><section data-notes="" lineno="108" class="slide " data-source-line="108" data-h="4" data-v="0"><h5 id="字符串字面量--定义与转义">字符串字面量: 定义与转义 </h5>
+<hr>
+<div style="font-size:0.62em;line-height:1.35;text-align:left;">
+<p><strong>定义</strong>: <mark>字符串字面量</mark>就是双引号括起来的字符序列。</p>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token string">"hello"</span>      <span class="token string">"CS 101"</span>      <span class="token string">""</span></code></pre>
+<ul>
+<li>
+<p><code>"hello"</code> 是 5 个字符，末尾自动补 <code>'\0'</code>。</p>
+
+</li>
+<li>
+<p><code>""</code> 是空字符串：没有任何字符，但仍然以 <code>'\0'</code> 结尾。</p>
+
+</li>
+<li>
+<p>字符串字面量是常量，不能修改其中的字符。</p>
+
+</li>
+</ul>
+</div>
+<div style="display:flex;align-items:flex-start;gap:28px;margin-top:12px;font-size:0.78em;line-height:1.5;text-align:left;">
+<div style="flex:1;">
+<p><strong>转义序列</strong>: 反斜杠 <code>\</code> 把后面的字符变成特殊含义；<code>\n</code> 虽然写成两个符号，只表示<mark>一个字符</mark>。</p>
+<ul>
+<li>
+<p><code>\n</code>: 换行</p>
+
+</li>
+<li>
+<p><code>\t</code>: 制表</p>
+
+</li>
+<li>
+<p><code>\"</code>: 双引号本身</p>
+
+</li>
+<li>
+<p><code>\\</code>: 一个反斜杠</p>
+
+</li>
+<li>
+<p><code>\0</code>: 空字符, ASCII 编码 <mark>0</mark>; 字符串结束标记</p>
+
+</li>
+</ul>
+</div>
+<div style="flex:1;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"one\ntwo\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>输出两行：</p>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>one
+two</code></pre>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="字符串字面量的存储">字符串字面量的存储 </h5>
+<hr>
+<div style="display:flex;align-items:flex-start;gap:24px;">
+<div style="flex:1.3;font-size:0.65em;">
+<p>当C编译器在程序中遇到长度为 <mark>\(n\)</mark> 的字符串字面量时, 它会为该字符串分配 <mark>\(n + 1\)</mark> 个字节的内存.</p>
+<p>这块空间存字符串的字符, 外加一个额外字符: <mark>空字符</mark> 标记字符串的结尾.</p>
+<p>空字符是所有位都为0的字节, 因此它用转义序列 <mark>'\0'</mark> 表示.</p>
+</div>
+<div style="flex:1;font-size:0.62em;">
+<p>字符串字面量 "abc" 存储成 4 个字符的数组:</p>
+<div class="top-2">
+  <img src="figs/14-1.png" height=70px>
+</div>
+<p>空串 "" 只存一个空字符:</p>
+<div class="top-2">
+  <img src="figs/14-2.png" height=60px>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="对字符串字面量的操作">对字符串字面量的操作 </h5>
+<hr>
+<p>凡是能用 <code>char *</code> 指针的地方, 都能直接用字符串字面量; 字面量也可以像数组一样取下标.</p>
+<div style="display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:start;">
+<div style="font-size:0.86em;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-char">char</span> <span class="token operator">*</span>p<span class="token punctuation">;</span>
+p <span class="token operator">=</span> <span class="token string">"abc"</span><span class="token punctuation">;</span>          <span class="token comment">/* p 指向 'a' */</span>
+
+<span class="token keyword keyword-char">char</span> ch<span class="token punctuation">;</span>
+ch <span class="token operator">=</span> <span class="token string">"abc"</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>      <span class="token comment">/* ch = 'b' */</span></code></pre>
+<p>赋值让 p 指向字符串的<mark>第一个字符</mark>; <code>"abc"[1]</code> 就是字符 <code>'b'</code>.</p>
+</div>
+<div style="font-size:0.86em;">
+<p>把 0 ~ 15 的数字转成十六进制字符:</p>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-char">char</span> <span class="token function">digit_to_hex_char</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> digit<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token keyword keyword-return">return</span> <span class="token string">"0123456789ABCDEF"</span><span class="token punctuation">[</span>digit<span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+<p>这里把字符串字面量当作<mark>只读数组</mark>: <code>digit</code> 是下标, 返回值是对应字符.</p>
+<div style="margin-top:8px;">
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/digit-to-hex.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:1.0em;text-decoration:none;">⚡ 在 VS Code 中打开 digit-to-hex.c (现场演示)</a>
+</div>
+<div style="margin-top:6px;font-size:0.9em;color:#586e75;">运行结果: 0→0, 9→9, 10→A, …, 15→F.</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="字符串字面量与字符常量">字符串字面量与字符常量 </h5>
+<hr>
+<div style="margin-bottom:10px;padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.5em;line-height:1.4;">
+<b>承接上一页:</b> <code>p = "abc"</code> 只是让 p 指向首字符，<code>"abc"[1]</code> 只是下标；字面量本身仍是数组。
+</div>
+<p>包含单个字符的字符串字面量与字符常量不同.</p>
+<ul>
+<li>
+<p><code>"a"</code> 是<mark>字符串字面量</mark>（也常叫<mark>字符串常量</mark>），类型是 <mark><code>char[2]</code></mark>: 存 <code>'a'</code> 和结尾的 <code>'\0'</code>；它是数组对象，不是指针变量.</p>
+
+</li>
+<li>
+<p>在大多数表达式里, 数组会转换成指向首字符的 <mark><code>char *</code></mark>；<code>sizeof("a")</code> 仍是 2, 说明它本身不是指针.</p>
+
+</li>
+<li>
+<p><code>'a'</code> 是<mark>字符常量</mark>, C 中它的值是整数 97.</p>
+
+</li>
+</ul>
+<p>合法调用:</p>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<p>非法调用:</p>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">'\n'</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">/*** 错误的 ***/</span></code></pre>
 <hr>
 </section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="字符串字面量--现场演示">字符串字面量: 现场演示 </h5>
 <hr>
