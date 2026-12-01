@@ -593,35 +593,60 @@ date3 as string: June 14k
 
 ---
 
-<div style="display:grid;grid-template-columns:1.02fr 1fr;gap:24px;align-items:start;">
+<div style="font-size:0.74em;line-height:1.45;text-align:left;">
 
-<div style="font-size:0.82em;">
+<div style="display:flex;align-items:flex-start;gap:24px;">
 
-```C
-char date[] = "June 14";   /* 数组 */
-char *date = "June 14";    /* 指针 */
-```
+<div style="flex:1;">
 
-两种声明都能当字符串用, 但:
-
-- 数组: date 是数组名, 内容==可以修改==, 存放的是自己的一份副本.
-- 指针: date 是变量, 可以改指向; 指向==不应修改==的字符串字面量.
-
-</div>
-
-<div style="font-size:0.82em;">
+**数组: 复制一份字符**
 
 ```C
-char *p;
-char str[STR_LEN + 1];
-p = str;        /* 让 p 指向字符数组 */
+char a[] = "abc";   /* 初始化, 不是赋值 */
 ```
 
-`char *p;` ==不会为字符串分配空间==. 使用 p 作为字符串前, 必须让它指向一个字符数组; 也可以指向以后动态分配的字符串.
+- `a` 是 `char[4]`，内容是 `'a','b','c','\0'`
+- `a[0] = 'A';` 合法
+- `a = "xyz";` ==非法==——数组不能整体赋值
+
+</div>
+
+<div style="flex:1;">
+
+**指针: 指向字面量**
+
+```C
+char *p = "abc";    /* p 指向 'a' */
+```
+
+- `p` 是指针变量，保存字面量首字符的地址
+- `p[0] = 'A';` ==未定义行为==——字面量通常只读
+- `p = "xyz";` 合法——改的是 p 的指向
 
 </div>
 
 </div>
+
+<table style="width:100%;margin-top:8px;border-collapse:collapse;font-size:0.85em;">
+<tr style="color:#586e75;">
+<th style="text-align:left;padding:4px 7px;border-bottom:1px solid #d6d6c8;">对比</th>
+<th style="text-align:left;padding:4px 7px;border-bottom:1px solid #d6d6c8;"><code>char a[] = "abc"</code></th>
+<th style="text-align:left;padding:4px 7px;border-bottom:1px solid #d6d6c8;"><code>char *p = "abc"</code></th>
+</tr>
+<tr><td style="padding:4px 7px;">存什么</td><td style="padding:4px 7px;">自己的 4 字节数组</td><td style="padding:4px 7px;">字面量首字符的地址</td></tr>
+<tr><td style="padding:4px 7px;">改内容</td><td style="padding:4px 7px;color:#859900;">可以</td><td style="padding:4px 7px;color:#dc322f;">不可（未定义行为）</td></tr>
+<tr><td style="padding:4px 7px;">整体重新赋值</td><td style="padding:4px 7px;color:#dc322f;"><code>a = "xyz"</code> 不行</td><td style="padding:4px 7px;color:#859900;"><code>p = "xyz"</code> 可以</td></tr>
+<tr><td style="padding:4px 7px;"><code>sizeof</code></td><td style="padding:4px 7px;">4</td><td style="padding:4px 7px;">指针大小（常见 8）</td></tr>
+</table>
+
+<div style="margin-top:6px;padding:5px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.95em;">
+要在声明之后复制字符串，不能写 <code>a = "xyz";</code>，应使用 <code>strcpy(a, "xyz");</code>。
+</div>
+
+</div>
+
+---
+
 
 <!-- slide data-notes="" -->##### 字符数组 vs 字符指针: 现场演示
 
