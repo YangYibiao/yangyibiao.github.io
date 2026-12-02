@@ -1,5 +1,4 @@
 ---
-password: "***REMOVED***"
 presentation:
   margin: 0
   center: false
