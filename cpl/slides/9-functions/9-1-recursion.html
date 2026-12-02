@@ -165,22 +165,22 @@ document.addEventListener("DOMContentLoaded", function () {
 <p>先想一个问题: 函数返回之后, 它里面的局部变量<mark>去了哪里</mark>? 下次再调用, 为什么又是全新的?</p>
 <div style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:16px;align-items:start;">
 <div style="text-align:center;">
-<svg viewBox="0 0 460 440" style="max-width:100%;height:320px;">
+<svg viewBox="0 180 300 240" style="max-width:100%;height:300px;">
 <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif" font-weight="700">
 <rect x="30" y="346" width="200" height="60" rx="8" fill="#fdf6e3" stroke="#93a1a1" stroke-width="2"/>
-<text x="130" y="364" font-size="18" fill="#073642" text-anchor="middle">main</text>
-<text x="130" y="381" font-size="11" fill="#586e75" text-anchor="middle">局部变量</text>
-<text x="130" y="396" font-size="11" fill="#586e75" text-anchor="middle">返回地址</text>
+<text x="130" y="364" font-size="22" fill="#073642" text-anchor="middle">main</text>
+<text x="130" y="381" font-size="14" fill="#586e75" text-anchor="middle">局部变量</text>
+<text x="130" y="396" font-size="14" fill="#586e75" text-anchor="middle">返回地址</text>
 <rect x="30" y="286" width="200" height="60" rx="8" fill="#fdf6e3" stroke="#93a1a1" stroke-width="2"/>
-<text x="130" y="304" font-size="18" fill="#073642" text-anchor="middle">f</text>
-<text x="130" y="321" font-size="11" fill="#586e75" text-anchor="middle">参数 · 局部变量</text>
-<text x="130" y="336" font-size="11" fill="#586e75" text-anchor="middle">返回地址</text>
+<text x="130" y="304" font-size="22" fill="#073642" text-anchor="middle">f</text>
+<text x="130" y="321" font-size="14" fill="#586e75" text-anchor="middle">参数 · 局部变量</text>
+<text x="130" y="336" font-size="14" fill="#586e75" text-anchor="middle">返回地址</text>
 <rect x="30" y="226" width="200" height="60" rx="8" fill="#dceaf5" stroke="#268bd2" stroke-width="3"/>
-<text x="130" y="244" font-size="18" fill="#073642" text-anchor="middle">g</text>
-<text x="130" y="261" font-size="11" fill="#586e75" text-anchor="middle">参数 · 局部变量</text>
-<text x="130" y="276" font-size="11" fill="#586e75" text-anchor="middle">返回地址</text>
+<text x="130" y="244" font-size="22" fill="#073642" text-anchor="middle">g</text>
+<text x="130" y="261" font-size="14" fill="#586e75" text-anchor="middle">参数 · 局部变量</text>
+<text x="130" y="276" font-size="14" fill="#586e75" text-anchor="middle">返回地址</text>
 <line x1="130" y1="226" x2="130" y2="206" stroke="#268bd2" stroke-width="2"/>
-<text x="130" y="199" font-size="14" fill="#268bd2" text-anchor="middle">栈顶: g 正在执行</text>
+<text x="130" y="199" font-size="17" fill="#268bd2" text-anchor="middle">栈顶: g 正在执行</text>
 </g>
 </svg>
 </div>
@@ -1437,13 +1437,42 @@ document.addEventListener("DOMContentLoaded", function () {
 </ol>
 </div>
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
-<p>洞在左右之间移动；相遇处就是基准的最终位置。<br><br> 下一 页的 <code>split</code> 就是这段过程。</p>
+<p>洞在左右之间移动；相遇处就是基准的最终位置。<br><br> 下一页先看 <code>split</code> 的伪代码，再对照 C 实现。</p>
 </div>
 </div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="500" class="slide " data-source-line="500" data-h="32" data-v="0"><h5 id="快速排序--划分函数-split">快速排序: 划分函数 split </h5>
+</section><section data-notes="" lineno="500" class="slide " data-source-line="500" data-h="32" data-v="0"><h5 id="split-的基本流程--伪代码">split 的基本流程: 伪代码 </h5>
+<hr>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.5;text-align:left;">
+<div style="flex:1.2;min-width:0;">
+<div class="col-label">伪代码</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">split</span><span class="token punctuation">(</span>a<span class="token punctuation">,</span> low<span class="token punctuation">,</span> high<span class="token punctuation">)</span><span class="token operator">:</span>
+    pivot <span class="token operator">=</span> a<span class="token punctuation">[</span>low<span class="token punctuation">]</span>
+    <span class="token keyword keyword-while">while</span> low <span class="token operator"><</span> high<span class="token operator">:</span>
+        <span class="token keyword keyword-while">while</span> low <span class="token operator"><</span> high and a<span class="token punctuation">[</span>high<span class="token punctuation">]</span> <span class="token operator">&gt;=</span> pivot<span class="token operator">:</span> high<span class="token operator">--</span>
+        <span class="token keyword keyword-if">if</span> low <span class="token operator"><</span> high<span class="token operator">:</span> a<span class="token punctuation">[</span>low<span class="token operator">++</span><span class="token punctuation">]</span> <span class="token operator">=</span> a<span class="token punctuation">[</span>high<span class="token punctuation">]</span>
+        <span class="token keyword keyword-while">while</span> low <span class="token operator"><</span> high and a<span class="token punctuation">[</span>low<span class="token punctuation">]</span> <span class="token operator">&lt;=</span> pivot<span class="token operator">:</span> low<span class="token operator">++</span>
+        <span class="token keyword keyword-if">if</span> low <span class="token operator"><</span> high<span class="token operator">:</span> a<span class="token punctuation">[</span>high<span class="token operator">--</span><span class="token punctuation">]</span> <span class="token operator">=</span> a<span class="token punctuation">[</span>low<span class="token punctuation">]</span>
+    a<span class="token punctuation">[</span>high<span class="token punctuation">]</span> <span class="token operator">=</span> pivot
+    <span class="token keyword keyword-return">return</span> high</code></pre>
+<div style="margin-top:8px;font-size:0.9em;color:#586e75;">省略了类型声明和 C 的花括号；下一页是完整实现。</div>
+</div>
+<div style="flex:0.8;min-width:0;">
+<div class="col-label">和动画对应</div>
+<div style="padding:7px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;line-height:1.9;">
+<b>①</b> 取基准 <code>pivot = a[low]</code>，low 成洞<br>
+<b>②</b> high 从右找 <code>&lt; pivot</code> 的数<br>
+<b>③</b> 填左洞，<code>a[low++] = a[high]</code><br>
+<b>④</b> low 从左找 <code>&gt; pivot</code> 的数<br>
+<b>⑤</b> 填右洞，<code>a[high--] = a[low]</code><br>
+<b>⑥</b> 相遇后 <code>a[high] = pivot</code>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="514" class="slide " data-source-line="514" data-h="33" data-v="0"><h5 id="快速排序--划分函数-split">快速排序: 划分函数 split </h5>
 <hr>
 <style>#split-code pre{padding:0.35em 0.6em!important;margin:0.2rem 0!important}#split-code pre code{font-size:16px!important;line-height:1.25!important;padding:0!important;max-height:none!important}</style>
 <div style="display:flex;align-items:flex-start;gap:24px;">
@@ -1476,12 +1505,12 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 <div style="flex:1;">
 <p><mark>split</mark>: 以 <code>a[low]</code> 为基准, 把小元素换到左边、大的换到右边, 返回基准的最终下标</p>
-<p>代码中的 ①–④ 对应上一页的划分过程.</p>
+<p>伪代码见上一页；代码中的 ①–④ 对应动画步骤.</p>
 <p>完整可运行程序: <a href="code/qsort-split.c">code/qsort-split.c</a> (无指针版, 全部用数组下标)</p>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="514" class="slide " data-source-line="514" data-h="33" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
+</section><section data-notes="" lineno="528" class="slide " data-source-line="528" data-h="34" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
 <hr>
 <ol>
 <li>概念: 函数调用时栈上发生了什么? 局部变量在函数返回后会怎样?
@@ -1496,7 +1525,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </li>
 </ol>
 <hr>
-</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="34" data-v="0"><hr>
+</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="35" data-v="0"><hr>
 <div class="bottom20"></div>
 <hr class="width50 center">
 <h2 id="未完待续">未完待续 </h2>

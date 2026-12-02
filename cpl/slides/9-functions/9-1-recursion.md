@@ -80,22 +80,22 @@ presentation:
 <div style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:16px;align-items:start;">
 
 <div style="text-align:center;">
-<svg viewBox="0 0 460 440" style="max-width:100%;height:320px;">
+<svg viewBox="0 180 300 240" style="max-width:100%;height:300px;">
 <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif" font-weight="700">
 <rect x="30" y="346" width="200" height="60" rx="8" fill="#fdf6e3" stroke="#93a1a1" stroke-width="2"/>
-<text x="130" y="364" font-size="18" fill="#073642" text-anchor="middle">main</text>
-<text x="130" y="381" font-size="11" fill="#586e75" text-anchor="middle">局部变量</text>
-<text x="130" y="396" font-size="11" fill="#586e75" text-anchor="middle">返回地址</text>
+<text x="130" y="364" font-size="22" fill="#073642" text-anchor="middle">main</text>
+<text x="130" y="381" font-size="14" fill="#586e75" text-anchor="middle">局部变量</text>
+<text x="130" y="396" font-size="14" fill="#586e75" text-anchor="middle">返回地址</text>
 <rect x="30" y="286" width="200" height="60" rx="8" fill="#fdf6e3" stroke="#93a1a1" stroke-width="2"/>
-<text x="130" y="304" font-size="18" fill="#073642" text-anchor="middle">f</text>
-<text x="130" y="321" font-size="11" fill="#586e75" text-anchor="middle">参数 · 局部变量</text>
-<text x="130" y="336" font-size="11" fill="#586e75" text-anchor="middle">返回地址</text>
+<text x="130" y="304" font-size="22" fill="#073642" text-anchor="middle">f</text>
+<text x="130" y="321" font-size="14" fill="#586e75" text-anchor="middle">参数 · 局部变量</text>
+<text x="130" y="336" font-size="14" fill="#586e75" text-anchor="middle">返回地址</text>
 <rect x="30" y="226" width="200" height="60" rx="8" fill="#dceaf5" stroke="#268bd2" stroke-width="3"/>
-<text x="130" y="244" font-size="18" fill="#073642" text-anchor="middle">g</text>
-<text x="130" y="261" font-size="11" fill="#586e75" text-anchor="middle">参数 · 局部变量</text>
-<text x="130" y="276" font-size="11" fill="#586e75" text-anchor="middle">返回地址</text>
+<text x="130" y="244" font-size="22" fill="#073642" text-anchor="middle">g</text>
+<text x="130" y="261" font-size="14" fill="#586e75" text-anchor="middle">参数 · 局部变量</text>
+<text x="130" y="276" font-size="14" fill="#586e75" text-anchor="middle">返回地址</text>
 <line x1="130" y1="226" x2="130" y2="206" stroke="#268bd2" stroke-width="2"/>
-<text x="130" y="199" font-size="14" fill="#268bd2" text-anchor="middle">栈顶: g 正在执行</text>
+<text x="130" y="199" font-size="17" fill="#268bd2" text-anchor="middle">栈顶: g 正在执行</text>
 </g>
 </svg>
 </div>
@@ -1595,7 +1595,7 @@ void quicksort(int a[], int low, int high)
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
 洞在左右之间移动；相遇处就是基准的最终位置。<br>
-下一 页的 <code>split</code> 就是这段过程。
+下一页先看 <code>split</code> 的伪代码，再对照 C 实现。
 </div>
 
 </div>
@@ -1606,6 +1606,52 @@ void quicksort(int a[], int low, int high)
 
 ---
 
+<!-- slide data-notes="" -->
+
+##### split 的基本流程: 伪代码
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.5;text-align:left;">
+
+<div style="flex:1.2;min-width:0;">
+
+<div class="col-label">伪代码</div>
+
+```text
+split(a, low, high):
+    pivot = a[low]
+    while low < high:
+        while low < high and a[high] >= pivot: high--
+        if low < high: a[low++] = a[high]
+        while low < high and a[low] <= pivot: low++
+        if low < high: a[high--] = a[low]
+    a[high] = pivot
+    return high
+```
+
+<div style="margin-top:8px;font-size:0.9em;color:#586e75;">省略了类型声明和 C 的花括号；下一页是完整实现。</div>
+
+</div>
+
+<div style="flex:0.8;min-width:0;">
+
+<div class="col-label">和动画对应</div>
+
+<div style="padding:7px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;line-height:1.9;">
+<b>①</b> 取基准 <code>pivot = a[low]</code>，low 成洞<br>
+<b>②</b> high 从右找 <code>&lt; pivot</code> 的数<br>
+<b>③</b> 填左洞，<code>a[low++] = a[high]</code><br>
+<b>④</b> low 从左找 <code>&gt; pivot</code> 的数<br>
+<b>⑤</b> 填右洞，<code>a[high--] = a[low]</code><br>
+<b>⑥</b> 相遇后 <code>a[high] = pivot</code>
+</div>
+
+</div>
+
+</div>
+
+---
 <!-- slide data-notes="" -->
 
 
@@ -1653,7 +1699,7 @@ int split(int a[], int low, int high)
 
 ==split==: 以 `a[low]` 为基准, 把小元素换到左边、大的换到右边, 返回基准的最终下标
 
-代码中的 ①–④ 对应上一页的划分过程.
+伪代码见上一页；代码中的 ①–④ 对应动画步骤.
 
 完整可运行程序: [code/qsort-split.c](code/qsort-split.c) (无指针版, 全部用数组下标)
 
