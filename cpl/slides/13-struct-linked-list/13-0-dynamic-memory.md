@@ -449,44 +449,52 @@ int main(void)
 ---
 <!-- slide data-notes="" -->
 
-##### 任务: 原地删除负数
+##### 任务: 动态数组自动扩容
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.4;text-align:left;">
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.45;text-align:left;">
 
-<div style="flex:1.1;">
+<div style="flex:1.05;">
 
-==任务==: 读入 `n`，用 `malloc` 申请 `n` 个 `int`，再读入 `n` 个整数；**原地删除所有负数**（不能新建数组），保持剩余元素相对顺序；输出剩余元素和个数，最后 `free`.
+==函数==: `int *read_until_zero(int *out_count);`
+
+==任务==: 读整数直到 0（0 不保存）；初始容量 4，容量满时 `malloc` 一个双倍大小的新数组，复制旧元素，`free` 旧数组，再继续追加。返回最终数组，并通过 `out_count` 返回元素个数。最终数组由 `main` `free`。
 
 样例:
 
 ```text
 输入:
-8
-3 -1 5 -2 -7 4 0 -3
+3 5 8 0
 
 输出:
-3 5 4 0
-count = 4
+3 5 8
+count = 3
 ```
+
+<div style="margin-top:8px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>硬约束:</b> 不使用 <code>realloc</code>；扩容失败要 <code>free</code> 旧数组并返回 <code>NULL</code>；最终由 <code>main</code> 统一释放.
+</div>
 
 </div>
 
-<div style="flex:0.9;">
+<div style="flex:0.95;">
 
-==关键==: 用 `read` 扫描原数组，用 `write` 指向下一个保留位置；遇到负数就跳过.
+<div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>这题练什么?</b><br>
+函数内 <code>malloc</code> → 容量不足 → 新 <code>malloc</code> + 复制 + <code>free</code> 旧数组 → 返回值交给 <code>main</code> → 最终 <code>free</code>.
+</div>
 
-<div class="task-criteria" style="margin:8px 0 0;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
 <b>完成标准:</b>
-<div>· 用 `malloc` 申请 n 个 int, 检查 `NULL`</div>
-<div>· 原地压缩, 不新建数组</div>
-<div>· 保持非负数的相对顺序</div>
-<div>· 输出前 `write` 个元素, 最后 `free`</div>
+<div>· 初始 malloc 4 个 int, 检查 NULL</div>
+<div>· 满时新 malloc、复制、free 旧数组</div>
+<div>· 返回数组和 count</div>
+<div>· main 使用后 free</div>
 </div>
 
 <div style="margin-top:10px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/task-filter-array.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 打开 task-filter-array.c (骨架)</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/task-grow-array.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 打开 task-grow-array.c (骨架)</a>
 </div>
 
 </div>
@@ -496,77 +504,68 @@ count = 4
 ---
 <!-- slide data-notes="" -->
 
-##### 任务参考: 原地删除负数
+##### 任务参考: 动态数组自动扩容
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.6em;line-height:1.45;text-align:left;">
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.62em;line-height:1.45;text-align:left;">
 
-<div style="flex:1.1;">
+<div style="flex:1.15;">
 
-<div class="col-label">参考实现 · filter-array.c</div>
-
-<style>.rev-code pre code{font-size:14.5px;line-height:1.2;max-height:none!important;overflow:visible!important;}</style>
-
-<div class="rev-code">
+<div class="col-label">read_until_zero · grow-array.c</div>
 
 ```C{.line-numbers}
-#include <stdio.h>
-#include <stdlib.h>
-
-int main(void)
+int *read_until_zero(int *out_count)
 {
-    int n;
+    int capacity = 4;
+    int count = 0;
+    int *a = malloc(capacity * sizeof(int));
+    if (a == NULL)
+        return NULL;
 
-    scanf("%d", &n);
+    int x;
+    while (scanf("%d", &x) == 1 && x != 0) {
+        if (count == capacity) {
+            int new_capacity = capacity * 2;
+            int *new_a = malloc(new_capacity * sizeof(int));
+            if (new_a == NULL) {
+                free(a);
+                return NULL;
+            }
 
-    int *a = malloc(n * sizeof(int));
-    if (a == NULL) {
-        printf("内存不足\n");
-        return 1;
+            for (int i = 0; i < count; i++)
+                new_a[i] = a[i];
+
+            free(a);                 /* 旧数组不再需要 */
+            a = new_a;
+            capacity = new_capacity;
+        }
+        a[count++] = x;
     }
 
-    for (int i = 0; i < n; i++)
-        scanf("%d", &a[i]);
-
-    int write = 0;
-    for (int read = 0; read < n; read++) {
-        if (a[read] >= 0)
-            a[write++] = a[read];
-    }
-
-    for (int i = 0; i < write; i++)
-        printf("%d ", a[i]);
-    printf("\ncount = %d\n", write);
-
-    free(a);
-    a = NULL;
-    return 0;
+    *out_count = count;
+    return a;                        /* 最终由 main free */
 }
 ```
 
-</div>
-
-<div style="margin-top:8px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/filter-array.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 打开 filter-array.c</a>
-</div>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/grow-array.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 grow-array.c</a>
 
 </div>
 
-<div style="flex:0.9;font-size:0.78em;line-height:1.45;">
+<div style="flex:0.85;">
 
 <div class="col-label">运行结果</div>
 
 ```text
-输入: 3 -1 5 -2 -7 4 0 -3
-输出: 3 5 4 0
-count = 4
+输入: 3 5 8 0
+输出: 3 5 8
+count = 3
 ```
 
-<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
-- `write` 只在前方写保留元素
-- 负数直接跳过, 不进入前 `write` 个位置
-- 最后输出 `0 .. write-1`，再 `free`
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+- 旧数组在扩容时 `free`
+- 新数组返回给 `main`
+- `main` 最后再 `free` 一次
 </div>
 
 </div>
@@ -590,7 +589,7 @@ count = 4
 
 </div>
 <div style="flex:1;">
-4. 动态数组逆序的关键步骤是什么？最后必须做什么？
+4. 扩容时为什么要先 `malloc` 新数组、复制旧元素，再 `free` 旧数组？最终由谁 `free`？
 
 5. 如果 `malloc` 返回 `NULL`，程序应该怎么处理？
 </div>
