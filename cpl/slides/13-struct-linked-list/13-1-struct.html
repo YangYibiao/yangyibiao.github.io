@@ -120,172 +120,215 @@ document.addEventListener("DOMContentLoaded", function () {
 <div class="bottom8"></div>
 <h3 id="计算机学院nbspnbsp杨已彪">计算机学院 &nbsp;&nbsp; 杨已彪 </h3>
 <h4 id="yangyibiaonjueducnmailtoyangyibiaonjueducn"><a href="mailto:yangyibiao@nju.edu.cn">yangyibiao@nju.edu.cn</a> </h4>
-</section><section data-notes="" lineno="66" class="slide " data-source-line="66" data-h="1" data-v="0"><h5 id="提纲">提纲 </h5>
+</section><section data-notes="" lineno="66" class="slide " data-source-line="66" data-h="1" data-v="0"><h5 id="本讲主线--从-打包数据-到-任务清单">本讲主线: 从“打包数据”到“任务清单” </h5>
 <hr>
+<div style="display:flex;align-items:stretch;gap:18px;font-size:0.72em;line-height:1.5;text-align:left;">
+<div style="flex:1;padding:10px 12px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:6px;">
+<div class="col-label">结构体基础</div>
 <ul>
 <li>
-<p>结构体变量: 把相关的数据打包</p>
+<p>变量与成员<br></p>
 
 </li>
 <li>
-<p>声明、初始化与操作</p>
+<p>内存布局<br></p>
 
 </li>
 <li>
-<p>结构体类型与 typedef</p>
+<p>初始化与访问<br></p>
 
 </li>
 <li>
-<p>枚举与 const</p>
-
-</li>
-<li>
-<p>结构体作为参数和返回值</p>
-
-</li>
-<li>
-<p>嵌套的结构体</p>
-
-</li>
-<li>
-<p>结构体数组与案例: 任务清单</p>
+<p>整体赋值</p>
 
 </li>
 </ul>
+</div>
+<div style="flex:1;padding:10px 12px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:6px;">
+<div class="col-label">类型工具</div>
+<ul>
+<li>
+<p><code>struct</code> 标记<br></p>
+
+</li>
+<li>
+<p><code>typedef</code><br></p>
+
+</li>
+<li>
+<p>枚举 <code>enum</code><br></p>
+
+</li>
+<li>
+<p><code>const</code></p>
+
+</li>
+</ul>
+</div>
+<div style="flex:1;padding:10px 12px;background:#eef4e6;border-left:4px solid #859900;border-radius:6px;">
+<div class="col-label">组合与应用</div>
+<ul>
+<li>
+<p>参数与返回值<br></p>
+
+</li>
+<li>
+<p>嵌套结构体<br></p>
+
+</li>
+<li>
+<p>结构体数组<br></p>
+
+</li>
+<li>
+<p>任务清单</p>
+
+</li>
+</ul>
+</div>
+</div>
+<div style="margin-top:14px;padding:7px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.76em;line-height:1.45;">
+<b>主线:</b> 先学会描述一个对象，再学会组织多个对象，最后用结构体数组完成一个小系统.
+</div>
 <hr>
-</section><section data-notes="" lineno="80" class="slide " data-source-line="80" data-h="2" data-v="0"><h5 id="结构体变量">结构体变量 </h5>
+</section><section data-notes="" lineno="80" class="slide " data-source-line="80" data-h="2" data-v="0"><h5 id="结构体--把一件事的字段打包">结构体: 把一件事的字段打包 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.2;font-size:0.6em;">
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-struct">struct</span> <span class="token punctuation">{</span>
+<div style="font-size:0.72em;line-height:1.5;text-align:left;">
+<div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>问题:</b> 数组只能存同类型元素；一个任务有编号、标题、优先级、完成状态，拆成多个数组后，信息就失联了。
+</div>
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:12px;">
+<div style="flex:1.05;">
+<div class="col-label">一个任务</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> <span class="token punctuation">{</span>
   <span class="token keyword keyword-int">int</span> id<span class="token punctuation">;</span>
   <span class="token keyword keyword-char">char</span> title<span class="token punctuation">[</span>TITLE_LEN<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
   <span class="token keyword keyword-int">int</span> priority<span class="token punctuation">;</span>
   <span class="token keyword keyword-int">int</span> done<span class="token punctuation">;</span>
 <span class="token punctuation">}</span> task1<span class="token punctuation">,</span> task2<span class="token punctuation">;</span></code></pre>
 </div>
-<div style="flex:1;font-size:0.6em;">
-<p>结构体与数组的特性不同.</p>
+<div style="flex:0.95;">
 <ul>
 <li>
-<p>结构体的元素(成员)不需要具有相同的类型.</p>
+<p>成员可以具有不同的类型</p>
 
 </li>
 <li>
-<p>成员有名字——访问时<mark>写名字</mark>, 不写位置。</p>
+<p>成员有名字，访问时写名字</p>
+
+</li>
+<li>
+<p>结构体把逻辑相关的数据打包成一个对象</p>
 
 </li>
 </ul>
-<p>在某些语言中, 结构体称为记录, 成员称为字段.</p>
-<p>一个任务有编号、标题、优先级和完成状态——数组只能存同类型, 拆成四个数组就互不关联了。<mark>结构体</mark>把一件事物的信息<mark>打包</mark>在一起:</p>
-<p>声明两个结构体变量, 存任务清单里的任务信息:</p>
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+<p>task1 和 task2 都是“任务”，每个都有自己的 id、title、priority、done.</p>
 </div>
 </div>
-<svg viewBox="0 0 400 125" style="display:block;width:900px;max-width:100%;height:auto;flex-shrink:0;margin:0 auto;" role="img" aria-label="三个平行数组与一个结构体的对比">
-  <defs>
-    <marker id="struct-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M0,0 L10,5 L0,10 Z" fill="#268bd2"/>
-    </marker>
-  </defs>
-  <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
-    <text x="8" y="14" font-size="10" fill="#dc322f">拆成多个数组</text>
-    <text x="210" y="14" font-size="10" fill="#268bd2">一个结构体 (打包)</text>
-    <rect x="8" y="24" width="120" height="30" rx="3" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.2"/>
-    <text x="14" y="43" font-size="8.5" fill="#073642">id: 1</text>
-    <rect x="8" y="54" width="120" height="30" rx="3" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.2"/>
-    <text x="14" y="73" font-size="8.5" fill="#073642">title: "复习指针"</text>
-    <rect x="8" y="84" width="120" height="30" rx="3" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.2"/>
-    <text x="14" y="103" font-size="8.5" fill="#073642">priority: 2</text>
-    <text x="134" y="64" font-size="8" fill="#dc322f" text-anchor="middle">各自独立</text>
-    <text x="134" y="76" font-size="8" fill="#dc322f" text-anchor="middle">独立内存</text>
-    <line x1="150" y1="69" x2="204" y2="69" stroke="#268bd2" stroke-width="1.6" marker-end="url(#struct-arrow)"/>
-    <text x="177" y="61" font-size="8.5" fill="#268bd2" text-anchor="middle">打包</text>
-    <rect x="210" y="24" width="150" height="90" rx="5" fill="#fdf6e3" stroke="#268bd2" stroke-width="2"/>
-    <line x1="210" y1="54" x2="360" y2="54" stroke="#93a1a1" stroke-width="1"/>
-    <line x1="210" y1="84" x2="360" y2="84" stroke="#93a1a1" stroke-width="1"/>
-    <text x="220" y="43" font-size="8.5" fill="#073642">id: 1</text>
-    <text x="220" y="73" font-size="8.5" fill="#073642">title: "复习指针"</text>
-    <text x="220" y="103" font-size="8.5" fill="#073642">priority: 2</text>
-    <path d="M366,24 L374,24 L374,114 L366,114" fill="none" stroke="#859900" stroke-width="1.3"/>
-    <text x="378" y="72" font-size="8" fill="#859900">连续</text>
-    <text x="8" y="122" font-size="8.5" fill="#586e75">数组只能存同类型; 结构体成员可不同类型, 按名字访问</text>
-  </g>
-</svg>
-<hr>
-</section><section data-notes="" lineno="94" class="slide " data-source-line="94" data-h="3" data-v="0"><h5 id="结构体变量--内存布局">结构体变量: 内存布局 </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1;font-size:0.6em;">
-<div style="text-align:center;">三个成员按<mark>声明顺序</mark>连续存放:</div>
 </div>
-<div style="flex:1.1;font-size:0.6em;">
-<ul>
-<li>
-<p>数组是一段连续内存——结构体内部同样是"一段连续内存, 成员依次排开"</p>
-
-</li>
-<li>
-<p>这也解释了结构体为什么能<mark>整体赋值</mark> (把整段内存复制过去)</p>
-
-</li>
-</ul>
+<div style="display:flex;align-items:stretch;gap:14px;margin-top:16px;">
+<div style="flex:1;padding:10px 12px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:6px;">
+<b>拆成多个数组</b><br>
+<code>id[]</code>　<code>title[]</code><br>
+<code>priority[]</code>　<code>done[]</code><br>
+<span style="color:#586e75;">只能靠下标“猜”它们属于同一任务</span>
+</div>
+<div style="align-self:center;font-size:1.6em;color:#268bd2;">→</div>
+<div style="flex:1;padding:10px 12px;background:#eef4e6;border-left:4px solid #859900;border-radius:6px;">
+<b>一个结构体</b><br>
+<code>task1 = { id, title, priority, done }</code><br>
+<span style="color:#586e75;">字段属于同一个对象，关系明确</span>
+</div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="108" class="slide " data-source-line="108" data-h="4" data-v="0"><h5 id="声明结构体变量">声明结构体变量 </h5>
+</section><section data-notes="" lineno="94" class="slide " data-source-line="94" data-h="3" data-v="0"><h5 id="先定义类型-再声明变量">先定义类型，再声明变量 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.2;font-size:0.6em;">
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-struct">struct</span> <span class="token punctuation">{</span>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
+<div style="flex:1.1;">
+<div class="col-label">1. 定义结构体类型</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> task <span class="token punctuation">{</span>
   <span class="token keyword keyword-int">int</span> id<span class="token punctuation">;</span>
   <span class="token keyword keyword-char">char</span> title<span class="token punctuation">[</span>TITLE_LEN<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
   <span class="token keyword keyword-int">int</span> priority<span class="token punctuation">;</span>
   <span class="token keyword keyword-int">int</span> done<span class="token punctuation">;</span>
-<span class="token punctuation">}</span> task1<span class="token punctuation">,</span> task2<span class="token punctuation">;</span>
-
-<span class="token keyword keyword-struct">struct</span> <span class="token punctuation">{</span>
-  <span class="token keyword keyword-char">char</span> name<span class="token punctuation">[</span>TITLE_LEN<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
-  <span class="token keyword keyword-int">int</span> id<span class="token punctuation">;</span>
-  <span class="token keyword keyword-char">char</span> sex<span class="token punctuation">;</span>
-<span class="token punctuation">}</span> employee1<span class="token punctuation">,</span> employee2<span class="token punctuation">;</span></code></pre>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+<div class="col-label" style="margin-top:10px;">2. 声明变量</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> task task1<span class="token punctuation">,</span> task2<span class="token punctuation">;</span></code></pre>
 </div>
-<div style="flex:1;font-size:0.58em;line-height:1.35;">
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1;">
-<p>假设:</p>
+<div style="flex:0.9;">
 <ul>
 <li>
-<p>task1位于地址2000.</p>
+<p><code>struct task</code> 是类型；<code>task</code> 是结构体标记（tag）</p>
 
 </li>
 <li>
-<p>整数占用4个字节.</p>
+<p>右大括号后的分号不能省</p>
 
 </li>
 <li>
-<p>TITLE_LEN的值为25.</p>
+<p><code>struct</code> 不能省略：<code>task task1;</code> 是错的</p>
 
 </li>
 <li>
-<p>成员之间没有间隙.</p>
+<p>标记有独立名字空间，可以与普通变量同名</p>
 
 </li>
 </ul>
-<p>结构体的抽象示意:</p>
-<p>成员的值将在稍后放入盒子中.</p>
-<p>每个结构体代表一种新的作用域.</p>
-<p>在该作用域内声明的任何名称都不会与程序中的其他名称冲突.</p>
-<p>每个结构体都为它的成员设置了独立的名字空间.</p>
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<p>也可以把“定义类型”和“声明变量”合并：</p>
+<div style="margin-top:4px;"><code>struct task { … } task1, task2;</code></div>
 </div>
 </div>
+</div>
+<hr>
+</section><section data-notes="" lineno="108" class="slide " data-source-line="108" data-h="4" data-v="0"><h5 id="结构体变量在内存里怎么放">结构体变量在内存里怎么放 </h5>
+<hr>
+<div style="font-size:0.7em;line-height:1.5;text-align:left;">
+<div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>成员按声明顺序排列，结构体整体是一段连续内存；实际编译器可能插入对齐填充.</p>
+</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> task task1<span class="token punctuation">;</span>   <span class="token comment">/* 假设从地址 2000 开始，TITLE_LEN = 25 */</span></code></pre>
+<div style="display:flex;align-items:stretch;gap:4px;margin-top:14px;">
+<div style="flex:0 0 9%;padding:12px 4px;background:#dceaf5;border:2px solid #268bd2;border-radius:5px;text-align:center;">
+<b>id</b><br><small>4B</small>
+</div>
+<div style="flex:0 0 42%;padding:12px 4px;background:#f5e7c8;border:2px solid #b58900;border-radius:5px;text-align:center;">
+<b>title</b><br><small>26B（25 字符 + '\0'）</small>
+</div>
+<div style="flex:0 0 12%;padding:12px 4px;background:#dceaf5;border:2px solid #268bd2;border-radius:5px;text-align:center;">
+<b>priority</b><br><small>4B</small>
+</div>
+<div style="flex:0 0 9%;padding:12px 4px;background:#dceaf5;border:2px solid #268bd2;border-radius:5px;text-align:center;">
+<b>done</b><br><small>4B</small>
+</div>
+</div>
+<div style="display:flex;gap:4px;margin-top:4px;color:#586e75;font-size:0.85em;">
+<div style="flex:0 0 9%;">2000</div>
+<div style="flex:0 0 42%;">2004</div>
+<div style="flex:0 0 12%;">2030</div>
+<div style="flex:0 0 9%;">2034</div>
+</div>
+<div style="margin-top:14px;padding:7px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<ul>
+<li>
+<p>成员不是各自独立的变量，而是同一个结构体对象的一部分<br></p>
+
+</li>
+<li>
+<p>结构体整体赋值时，会复制这一整块内存（包括成员数组）</p>
+
+</li>
+</ul>
 </div>
 </div>
 <hr>
 </section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="初始化结构体变量">初始化结构体变量 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.2;font-size:0.6em;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> <span class="token punctuation">{</span>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
+<div style="flex:1.15;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> task <span class="token punctuation">{</span>
  <span class="token keyword keyword-int">int</span> id<span class="token punctuation">;</span>
  <span class="token keyword keyword-char">char</span> title<span class="token punctuation">[</span>TITLE_LEN<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
  <span class="token keyword keyword-int">int</span> priority<span class="token punctuation">;</span>
@@ -293,445 +336,426 @@ document.addEventListener("DOMContentLoaded", function () {
 <span class="token punctuation">}</span> task1 <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token string">"复习指针"</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
   task2 <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token string">"写实验报告"</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
 </div>
-<div style="flex:1;font-size:0.6em;">
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1;">
-<p>声明结构体变量的同时可以初始化:</p>
-<p>结构体初始化式遵循类似于数组初始化式的规则.</p>
-<p>结构体初始化式中使用的表达式必须是常量. (这个限制在 C99 中放宽了)</p>
-<p>初始化式的成员数可以少于它所初始化的结构体.</p>
-<p>任何"剩余的"成员用 0 作为其初始值.</p>
-</div>
+<div style="flex:0.85;">
+<ul>
+<li>
+<p>初始化式按成员声明顺序赋值</p>
+
+</li>
+<li>
+<p>成员数可以少于结构体成员数</p>
+
+</li>
+<li>
+<p>剩余成员自动初始化为 0</p>
+
+</li>
+<li>
+<p>C99 也支持指定初始化式：<code>{.id = 1, .priority = 2}</code></p>
+
+</li>
+</ul>
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<p>初始化式中的表达式必须是常量（C99 对自动变量有所放宽）.</p>
 </div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="对结构体的操作">对结构体的操作 </h5>
+</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="访问结构体的成员">访问结构体的成员 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.3;font-size:0.6em;">
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Task id: %d\n"</span><span class="token punctuation">,</span> task1<span class="token punctuation">.</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Task title: %s\n"</span><span class="token punctuation">,</span> task1<span class="token punctuation">.</span>title<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Priority: %d\n"</span><span class="token punctuation">,</span> task1<span class="token punctuation">.</span>priority<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>task1<span class="token punctuation">.</span>id <span class="token operator">=</span> <span class="token number">258</span><span class="token punctuation">;</span>     
- <span class="token comment">/* changes task1's task id */</span>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
+<div style="flex:1.15;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d\n"</span><span class="token punctuation">,</span> task1<span class="token punctuation">.</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%s\n"</span><span class="token punctuation">,</span> task1<span class="token punctuation">.</span>title<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+task1<span class="token punctuation">.</span>id <span class="token operator">=</span> <span class="token number">258</span><span class="token punctuation">;</span>
 task1<span class="token punctuation">.</span>priority<span class="token operator">++</span><span class="token punctuation">;</span>
- <span class="token comment">/* changes task1's priority */</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>task1<span class="token punctuation">.</span>priority<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+
+<span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>task1<span class="token punctuation">.</span>priority<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 </div>
-<div style="flex:1;font-size:0.6em;">
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1;">
-<p>要访问结构体中的成员, 首先写出结构体的名称, 然后写一个句点, 再写出成员的名称.</p>
-<p>打印 task1 成员值的语句:</p>
-<p>结构体的成员是左值.</p>
-<p>它们可以做赋值的目标, 也可以出现在自增/自减表达式里:</p>
-<p>用于访问结构体成员的句点实际上是一个 C 运算符.</p>
-<p>它比几乎所有运算符优先级都高。例子:</p>
-<p><code>.</code>运算符优先级高于<code>&amp;</code>运算符, 因此<code>&amp;</code>计算task1.priority的地址.</p>
-<p>结构体另一个常用操作是赋值:</p>
-<p><code>task2 = task1;</code></p>
-<p>该语句的效果是将 task1.id 复制到task2.id, 将 task1.title 复制到 task2.title , 依此类推.</p>
+<div style="flex:0.85;">
+<ul>
+<li>
+<p>用 <code>.</code> 访问成员：<code>结构体.成员</code></p>
+
+</li>
+<li>
+<p>成员是左值，可以赋值、自增</p>
+
+</li>
+<li>
+<p><code>.</code> 的优先级很高，高于 <code>&</code></p>
+
+</li>
+<li>
+<p><code>scanf</code> 要传成员地址：<code>&amp;task1.priority</code></p>
+
+</li>
+</ul>
+<div style="margin-top:8px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<code>scanf("%d", task1.priority)</code> 错在少了 <code>&amp;</code>.
 </div>
 </div>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="对结构体的操作--续">对结构体的操作 (续) </h5>
-<hr>
-<div style="font-size:0.94em;">
-<p><code>=</code>运算符无法用于复制数组, 但在复制结构体时也会复制嵌在结构体中的数组.</p>
-<p>有的程序员利用此属性创建"空"结构体来封装稍后将复制的数组:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> <span class="token punctuation">{</span> <span class="token keyword keyword-int">int</span> a<span class="token punctuation">[</span><span class="token number">10</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token punctuation">}</span> a1<span class="token punctuation">,</span> a2<span class="token punctuation">;</span>
-a1 <span class="token operator">=</span> a2<span class="token punctuation">;</span>
- <span class="token comment">/* legal, since a1 and a2 are structures */</span></code></pre>
 </div>
 <hr>
-</section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="演示--结构体能赋值--不能比">演示: 结构体能赋值, 不能比 </h5>
+</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="整体赋值可以-整体比较不行">整体赋值可以，整体比较不行 </h5>
 <hr>
-<div style="font-size:0.8em;">
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
+<div style="flex:1.1;">
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> <span class="token punctuation">{</span> <span class="token keyword keyword-int">int</span> id<span class="token punctuation">;</span> <span class="token keyword keyword-char">char</span> title<span class="token punctuation">[</span><span class="token number">20</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token punctuation">}</span> a<span class="token punctuation">,</span> b<span class="token punctuation">;</span>
 
-a <span class="token operator">=</span> b<span class="token punctuation">;</span>                  <span class="token comment">/* OK: 整体赋值 (连数组都复制) */</span>
-<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a <span class="token operator">==</span> b<span class="token punctuation">)</span>             <span class="token comment">/* 编译错误! C 不提供整体比较 */</span>
-    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"same\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+a <span class="token operator">=</span> b<span class="token punctuation">;</span>       <span class="token comment">/* OK: 整体复制所有成员 */</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a <span class="token operator">==</span> b<span class="token punctuation">)</span>  <span class="token comment">/* 编译错误 */</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"same\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 </div>
-<p>编译报错 (GCC): <code>invalid operands to binary '=='</code></p>
-<ul>
-<li>
-<p>整体赋值 <code>a = b</code> 合法, 结构体里的数组也跟着复制了</p>
-
-</li>
-<li>
-<p>但 <code>a == b</code> <mark>编译不通过</mark>——C 只给了赋值, 没给比较</p>
-
-</li>
-<li>
-<p>想比较就写函数, <mark>逐成员比</mark>: <code>a.id == b.id &amp;&amp; strcmp(a.title, b.title) == 0</code></p>
-
-</li>
-</ul>
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/struct-compare.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 struct-compare.c</a>
-<hr>
-</section><section data-notes="" lineno="178" class="slide " data-source-line="178" data-h="9" data-v="0"><h5 id="结构体类型">结构体类型 </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.4;font-size:0.58em;">
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-struct">struct</span> task <span class="token punctuation">{</span>
-  <span class="token keyword keyword-int">int</span> id<span class="token punctuation">;</span>
-  <span class="token keyword keyword-char">char</span> title<span class="token punctuation">[</span>TITLE_LEN<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
-  <span class="token keyword keyword-int">int</span> priority<span class="token punctuation">;</span>
-  <span class="token keyword keyword-int">int</span> done<span class="token punctuation">;</span>
-<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> task <span class="token punctuation">{</span>
- <span class="token keyword keyword-int">int</span> id<span class="token punctuation">;</span>
- <span class="token keyword keyword-char">char</span> title<span class="token punctuation">[</span>TITLE_LEN<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
- <span class="token keyword keyword-int">int</span> priority<span class="token punctuation">;</span>
- <span class="token keyword keyword-int">int</span> done<span class="token punctuation">;</span>
-<span class="token punctuation">}</span> task1<span class="token punctuation">,</span> task2<span class="token punctuation">;</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> task task1 <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token string">"复习指针"</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
-<span class="token keyword keyword-struct">struct</span> task task2<span class="token punctuation">;</span>
-task2 <span class="token operator">=</span> task1<span class="token punctuation">;</span> <span class="token comment">/* legal; both tasks have the same type */</span></code></pre>
+<div style="flex:0.9;">
+<div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>赋值:</b> 合法；连结构体里的数组也会复制.
 </div>
-<div style="flex:1;font-size:0.56em;line-height:1.22;">
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1;">
-<p>要声明多个成员相同的结构体变量, 需要一个代表"类型"的名称:</p>
-<ul>
-<li>
-<p>声明一个"结构体标记"</p>
-
-</li>
-<li>
-<p>使用typedef定义类型名</p>
-
-</li>
-</ul>
-<p>名为task的结构体标记的声明 (注意分号必须跟在右大括号后):</p>
-<p>task标记可用于声明变量 (struct不能省略):</p>
-<p><code>struct task task1, task2;</code></p>
-<p><code>task task1, task2;   /*** WRONG ***/</code></p>
-<p>task不是类型名; 结构体标记只在struct后有意义, 因此不会与其他名称冲突.</p>
-<p>结构体标记的声明可与结构体变量的声明相结合; 所有声明为struct task类型的结构体相互兼容:</p>
+<div style="margin-top:8px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>比较:</b> C 没有整体比较；<code>==</code> 不能用于结构体.
 </div>
+<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<p>要比较就写函数，逐成员比较：</p>
+<code>a.id <mark> b.id &amp;&amp; strcmp(a.title,b.title) </mark> 0</code>
 </div>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/struct-compare.c" style="display:inline-block;margin-top:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 struct-compare.c</a>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="定义结构体类型--typedef">定义结构体类型 (typedef) </h5>
+</section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="typedef--给结构体一个真正的类型名">typedef: 给结构体一个真正的类型名 </h5>
 <hr>
-<p>除了声明结构体标记, 还可以用typedef定义真实的类型名——一个名为Task的类型的定义:</p>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
+<div style="flex:1.1;">
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-typedef">typedef</span> <span class="token keyword keyword-struct">struct</span> <span class="token punctuation">{</span>
   <span class="token keyword keyword-int">int</span> id<span class="token punctuation">;</span>
   <span class="token keyword keyword-char">char</span> title<span class="token punctuation">[</span>TITLE_LEN<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
   <span class="token keyword keyword-int">int</span> priority<span class="token punctuation">;</span>
   <span class="token keyword keyword-int">int</span> done<span class="token punctuation">;</span>
-<span class="token punctuation">}</span> Task<span class="token punctuation">;</span></code></pre>
-<p>Task的使用方式与内置类型相同:</p>
-<p><code>Task task1, task2;</code></p>
-<p>命名结构体时可以选择结构体标记或typedef; 后面讲到链表时, 还会用到结构体标记.</p>
+<span class="token punctuation">}</span> Task<span class="token punctuation">;</span>
+
+Task task1<span class="token punctuation">,</span> task2<span class="token punctuation">;</span></code></pre>
+</div>
+<div style="flex:0.9;">
+<table style="width:100%;border-collapse:collapse;font-size:0.9em;">
+<tr><th style="text-align:left;padding:3px 5px;border-bottom:1px solid #d6d6c8;">写法</th><th style="text-align:left;padding:3px 5px;border-bottom:1px solid #d6d6c8;">变量声明</th></tr>
+<tr><td style="padding:3px 5px;"><code>struct task</code></td><td style="padding:3px 5px;"><code>struct task t;</code></td></tr>
+<tr><td style="padding:3px 5px;"><code>typedef … Task</code></td><td style="padding:3px 5px;"><code>Task t;</code></td></tr>
+</table>
+<ul>
+<li>
+<p><code>Task</code> 是类型名，用法像 <code>int</code></p>
+
+</li>
+<li>
+<p><code>struct task</code> 的标记仍然存在</p>
+
+</li>
+<li>
+<p>后面链表代码会继续使用结构体标记</p>
+
+</li>
+</ul>
+</div>
+</div>
 <hr>
-</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="枚举">枚举 </h5>
+</section><section data-notes="" lineno="178" class="slide " data-source-line="178" data-h="9" data-v="0"><h5 id="枚举--给-少量取值-起名字">枚举: 给“少量取值”起名字 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.4;font-size:0.6em;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-int">int</span> s<span class="token punctuation">;</span>   <span class="token comment">/* s will store a suit */</span>
-…
-s <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>   <span class="token comment">/* 2 represents "hearts" */</span></code></pre>
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> SUIT     int</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> CLUBS    0</span>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
+<div style="flex:1.05;">
+<div class="col-label">直接写整数</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-int">int</span> s<span class="token punctuation">;</span>
+s <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>   <span class="token comment">/* 2 代表红心？ */</span></code></pre>
+<div class="col-label" style="margin-top:8px;">用宏命名</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> CLUBS    0</span>
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> DIAMONDS 1</span>
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> HEARTS   2</span>
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> SPADES   3</span></code></pre>
 </div>
-<div style="flex:1;font-size:0.6em;">
-<p>在许多程序中, 我们需要只有少量有意义的值的变量.</p>
-<p>存扑克牌花色的变量只该有 4 种值: 梅花、方片、红心、黑桃。</p>
-<p>可以把花色声明成整数, 用一组编码表示四种花色:</p>
-<p>这样做的问题:</p>
+<div style="flex:0.95;">
+<div style="padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>问题:</b><br>
 <ul>
 <li>
-<p>读代码的人看不出 s 只有 4 种可能值。</p>
+<p>看不出 <code>s</code> 只有 4 种取值<br></p>
 
 </li>
 <li>
-<p>2 的意义不明确.</p>
+<p><code>2</code> 的含义不明确<br></p>
+
+</li>
+<li>
+<p>宏没有类型，调试器里也看不到名字</p>
 
 </li>
 </ul>
-<p>用宏给花色"类型"和四个名字——思路可行, 但还有更好的办法:</p>
+</div>
+<div style="margin-top:8px;padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>枚举:</b> 把可能的值列出来，并给每个值一个名字.
+</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>enum suit <span class="token punctuation">{</span>CLUBS<span class="token punctuation">,</span> DIAMONDS<span class="token punctuation">,</span> HEARTS<span class="token punctuation">,</span> SPADES<span class="token punctuation">}</span><span class="token punctuation">;</span>
+enum suit s <span class="token operator">=</span> HEARTS<span class="token punctuation">;</span></code></pre>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="枚举--续">枚举 (续) </h5>
+</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="枚举的声明与取值">枚举的声明与取值 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.4;font-size:0.6em;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>SUIT s<span class="token punctuation">;</span>
-…
-s <span class="token operator">=</span> HEARTS<span class="token punctuation">;</span></code></pre>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
+<div style="flex:1.1;">
+<div class="col-label">标记 / typedef</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>enum suit <span class="token punctuation">{</span>CLUBS<span class="token punctuation">,</span> DIAMONDS<span class="token punctuation">,</span> HEARTS<span class="token punctuation">,</span> SPADES<span class="token punctuation">}</span><span class="token punctuation">;</span>
+enum suit s1<span class="token punctuation">,</span> s2<span class="token punctuation">;</span>
+
+<span class="token keyword keyword-typedef">typedef</span> enum <span class="token punctuation">{</span>CLUBS<span class="token punctuation">,</span> DIAMONDS<span class="token punctuation">,</span> HEARTS<span class="token punctuation">,</span> SPADES<span class="token punctuation">}</span> Suit<span class="token punctuation">;</span>
+Suit s3<span class="token punctuation">,</span> s4<span class="token punctuation">;</span></code></pre>
+<div class="col-label" style="margin-top:8px;">默认值 / 显式值</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>enum suit <span class="token punctuation">{</span>CLUBS<span class="token operator">=</span><span class="token number">1</span><span class="token punctuation">,</span> DIAMONDS<span class="token operator">=</span><span class="token number">2</span><span class="token punctuation">,</span> HEARTS<span class="token operator">=</span><span class="token number">3</span><span class="token punctuation">,</span> SPADES<span class="token operator">=</span><span class="token number">4</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+enum EGA <span class="token punctuation">{</span>BLACK<span class="token punctuation">,</span> LT_GRAY<span class="token operator">=</span><span class="token number">7</span><span class="token punctuation">,</span> DK_GRAY<span class="token punctuation">,</span> WHITE<span class="token operator">=</span><span class="token number">15</span><span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
 </div>
-<div style="flex:1;font-size:0.6em;">
-<p>上一个示例的改进版本:</p>
-<p>但宏的问题:</p>
+<div style="flex:0.9;">
 <ul>
 <li>
-<p>没有指出宏表示具有相同"类型"的值.</p>
+<p>枚举常量默认从 0 开始，依次加 1</p>
 
 </li>
 <li>
-<p>如果可能值的数量很多, 那么为每个值定义一个宏是很麻烦的.</p>
+<p>可以显式指定任意整数，也可以重复</p>
 
 </li>
 <li>
-<p>预处理器会删除名称 CLUBS、DIAMONDS、HEARTS 和 SPADES, 因此它们在调试期间将不可用.</p>
+<p>未指定时，比前一个常量值大 1</p>
 
 </li>
 </ul>
-<p>C 提供了一种特殊类型, 专为具有少量可能值的变量而设计.</p>
-<p><strong>枚举类型</strong>是其值由程序员列出("枚举")的类型.</p>
-<p>每个值都必须有一个名称(枚举常量).</p>
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<code>BLACK=0, LT_GRAY=7, DK_GRAY=8, WHITE=15</code>
 </div>
-</div>
-<hr>
-</section><section data-notes="" lineno="234" class="slide " data-source-line="234" data-h="13" data-v="0"><h5 id="枚举标记和类型名称">枚举标记和类型名称 </h5>
-<hr>
-<p>与结构体一样, 有两种命名枚举的方法: 声明标记或使用typedef创建真正的类型名称.</p>
-<p>枚举标记类似于结构体标记: <code>enum suit {CLUBS, DIAMONDS, HEARTS, SPADES};</code></p>
-<p>suit变量将以下列方式声明: <code>enum suit s1, s2;</code></p>
-<p>也可以使用typedef把Suit定义为类型名称:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-typedef">typedef</span> enum <span class="token punctuation">{</span>CLUBS<span class="token punctuation">,</span> DIAMONDS<span class="token punctuation">,</span> HEARTS<span class="token punctuation">,</span> SPADES<span class="token punctuation">}</span> Suit<span class="token punctuation">;</span>
-Suit s1<span class="token punctuation">,</span> s2<span class="token punctuation">;</span></code></pre>
-<p>在 C89 中, 使用typedef命名枚举是创建布尔类型的极好方法: <code>typedef enum {FALSE, TRUE} Bool;</code></p>
-<hr>
-</section><section data-notes="" lineno="248" class="slide " data-source-line="248" data-h="14" data-v="0"><h5 id="枚举作为整数--1-2---默认值与显式值">枚举作为整数 (1/2): 默认值与显式值 </h5>
-<hr>
-<style>.enum-int pre{font-size:16px;line-height:1.25;padding:6px 10px;margin:4px 0;}.enum-int pre code{max-height:none;padding:2px 4px;overflow:hidden!important;}</style>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div class="enum-int" style="flex:1.25;font-size:0.6em;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>enum suit <span class="token punctuation">{</span>CLUBS <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">,</span> DIAMONDS <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">,</span>
-          HEARTS <span class="token operator">=</span> <span class="token number">3</span><span class="token punctuation">,</span> SPADES <span class="token operator">=</span> <span class="token number">4</span><span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>enum dept <span class="token punctuation">{</span>RESEARCH <span class="token operator">=</span> <span class="token number">20</span><span class="token punctuation">,</span>
-          PRODUCTION <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">,</span> SALES <span class="token operator">=</span> <span class="token number">25</span><span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>enum EGA_colors <span class="token punctuation">{</span>BLACK<span class="token punctuation">,</span> LT_GRAY <span class="token operator">=</span> <span class="token number">7</span><span class="token punctuation">,</span>
-                DK_GRAY<span class="token punctuation">,</span> WHITE <span class="token operator">=</span> <span class="token number">15</span><span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
-</div>
-<div style="flex:1;font-size:0.6em;">
-<p>在系统内部, C 将枚举常量视为整数: 默认从 0 开始, 依次加 1——花色枚举中 CLUBS、DIAMONDS、HEARTS、SPADES 分别为 0、1、2、3.</p>
-<ul>
-<li>
-<p>可为枚举常量指定任意整数值, 不必按顺序; 两个常量取相同值也合法.</p>
-
-</li>
-<li>
-<p>未指定值时, 比前一个常量大 1; 第一个默认为 0.</p>
-
-</li>
-</ul>
-<p>EGA_colors 中: BLACK 为 0, LT_GRAY 为 7, DK_GRAY 为 8, WHITE 为 15.</p>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="262" class="slide " data-source-line="262" data-h="15" data-v="0"><h5 id="枚举作为整数--2-2---与普通整数混用">枚举作为整数 (2/2): 与普通整数混用 </h5>
+</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="枚举本质上就是整数">枚举本质上就是整数 </h5>
 <hr>
-<style>.enum-int pre{font-size:16px;line-height:1.25;padding:6px 10px;margin:4px 0;}.enum-int pre code{max-height:none;padding:2px 4px;overflow:hidden!important;}</style>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div class="enum-int" style="flex:1.1;font-size:0.62em;">
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-int">int</span> i<span class="token punctuation">;</span>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
+<div style="flex:1.05;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-int">int</span> i<span class="token punctuation">;</span>
 enum <span class="token punctuation">{</span>CLUBS<span class="token punctuation">,</span> DIAMONDS<span class="token punctuation">,</span> HEARTS<span class="token punctuation">,</span> SPADES<span class="token punctuation">}</span> s<span class="token punctuation">;</span>
 
-i <span class="token operator">=</span> DIAMONDS<span class="token punctuation">;</span>   <span class="token comment">/* i is now 1            */</span>
-s <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>          <span class="token comment">/* s is now 0 (CLUBS)    */</span>
-s<span class="token operator">++</span><span class="token punctuation">;</span>            <span class="token comment">/* s is now 1 (DIAMONDS) */</span>
-i <span class="token operator">=</span> s <span class="token operator">+</span> <span class="token number">2</span><span class="token punctuation">;</span>      <span class="token comment">/* i is now 3            */</span></code></pre>
+i <span class="token operator">=</span> DIAMONDS<span class="token punctuation">;</span>   <span class="token comment">/* i = 1 */</span>
+s <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>          <span class="token comment">/* s = CLUBS */</span>
+s<span class="token operator">++</span><span class="token punctuation">;</span>            <span class="token comment">/* s = DIAMONDS */</span>
+i <span class="token operator">=</span> s <span class="token operator">+</span> <span class="token number">2</span><span class="token punctuation">;</span>      <span class="token comment">/* i = 3 */</span></code></pre>
 </div>
-<div style="flex:1;font-size:0.65em;line-height:1.55;">
-<p>枚举值可以<mark>与普通整数混合</mark>——<code>s</code> 被视为整型变量, 枚举常量就是整数 0、1、2、3 的名称.</p>
+<div style="flex:0.95;">
 <ul>
 <li>
-<p><code>i = DIAMONDS;</code> → i 为 1</p>
+<p>枚举常量可以和普通整数混用</p>
 
 </li>
 <li>
-<p><code>s = 0;</code> → s 变成 CLUBS</p>
+<p><code>s</code> 在内存里仍是整型</p>
 
 </li>
 <li>
-<p><code>s++;</code> → s 变成 DIAMONDS</p>
-
-</li>
-<li>
-<p><code>i = s + 2;</code> → i 为 3</p>
+<p>枚举提供“名字”，<strong>不提供额外的类型检查</strong></p>
 
 </li>
 </ul>
-<div style="margin-top:10px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
-<p>枚举提供“名字”，但不提供额外的类型检查；需要更强约束时，后续可用 <code>enum</code> 配合 switch 做分支。</p>
+<div style="margin-top:8px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<p>不要依赖枚举阻止非法赋值；需要时用 <code>switch</code> 做显式分支.</p>
 </div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="276" class="slide " data-source-line="276" data-h="16" data-v="0"><h5 id="类型限定符--const-等">类型限定符 (const 等) </h5>
+</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="const--只读对象">const: 只读对象 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.3;font-size:0.6em;">
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
+<div style="flex:1.05;">
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-int">int</span> n <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">;</span>
-<span class="token keyword keyword-const">const</span> <span class="token keyword keyword-int">int</span> tax_brackets<span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span>
-  <span class="token punctuation">{</span><span class="token number">750</span><span class="token punctuation">,</span> <span class="token number">2250</span><span class="token punctuation">,</span> <span class="token number">3750</span><span class="token punctuation">,</span> <span class="token number">5250</span><span class="token punctuation">,</span> <span class="token number">7000</span><span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-int">int</span> n <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">;</span>
-<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> a<span class="token punctuation">[</span>n<span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token comment">/*** 错误的: 静态数组长度必须是常量表达式 ***/</span></code></pre>
+<span class="token keyword keyword-const">const</span> <span class="token keyword keyword-int">int</span> tax_brackets<span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token number">750</span><span class="token punctuation">,</span> <span class="token number">2250</span><span class="token punctuation">,</span> <span class="token number">3750</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-const">const</span> <span class="token keyword keyword-int">int</span> n2 <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> a<span class="token punctuation">[</span>n2<span class="token punctuation">]</span><span class="token punctuation">;</span>   <span class="token comment">/* 错误: 不是常量表达式 */</span></code></pre>
 </div>
-<div style="flex:1;font-size:0.6em;">
-<p>类型限定符: <mark>const</mark> (只读) 与 <mark>volatile</mark> (少见); C99 还有 <mark>restrict</mark> (只用于指针). 例子:</p>
-<p>把对象声明成 const 的好处:</p>
+<div style="flex:0.95;">
 <ul>
 <li>
-<p><mark>const</mark> 是一种文档（自说明）.</p>
+<p><code>const</code> 表示只读</p>
 
 </li>
 <li>
-<p>允许编译器检查对象的值是否未更改.</p>
+<p>让编译器检查是否被修改</p>
 
 </li>
 <li>
-<p>提醒编译器对象可以存储在ROM(只读存储器)中.</p>
+<p>有类型、有作用域、有地址</p>
+
+</li>
+<li>
+<p>与 <code>#define</code> 不同：宏只是文本替换</p>
 
 </li>
 </ul>
-<p>const 与 <code>#define</code> 不同: 宏只做<mark>文本替换</mark>（没有类型、没有作用域，调试器中不可见）；const 对象<mark>有类型、有作用域、有地址</mark>，但不是常量表达式，不能用作 static 数组长度等场合。</p>
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<code>const int</code> 不是 C 的“编译期常量”，不能拿来声明 static 数组长度.
+</div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="290" class="slide " data-source-line="290" data-h="17" data-v="0"><h5 id="结构体作为参数和返回值">结构体作为参数和返回值 </h5>
+</section><section data-notes="" lineno="234" class="slide " data-source-line="234" data-h="13" data-v="0"><h5 id="结构体作为参数和返回值">结构体作为参数和返回值 </h5>
 <hr>
-<style>.struct-param pre{font-size:16px;line-height:1.25;padding:6px 10px;margin:4px 0;}.struct-param pre code{max-height:none;padding:2px 4px;overflow:hidden!important;}</style>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div class="struct-param" style="flex:1.35;font-size:0.55em;">
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-void">void</span> <span class="token function">print_task</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> task p<span class="token punctuation">)</span>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.66em;line-height:1.45;text-align:left;">
+<div style="flex:1.15;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-void">void</span> <span class="token function">print_task</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> task p<span class="token punctuation">)</span>
 <span class="token punctuation">{</span>
-  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Task id: %d\n"</span><span class="token punctuation">,</span> p<span class="token punctuation">.</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Task title: %s\n"</span><span class="token punctuation">,</span> p<span class="token punctuation">.</span>title<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Priority: %d\n"</span><span class="token punctuation">,</span> p<span class="token punctuation">.</span>priority<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">print_task</span><span class="token punctuation">(</span>task1<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-struct">struct</span> task <span class="token function">build_task</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> id<span class="token punctuation">,</span>
-                       <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>title<span class="token punctuation">,</span>
-                       <span class="token keyword keyword-int">int</span> priority<span class="token punctuation">)</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d %s %d\n"</span><span class="token punctuation">,</span> p<span class="token punctuation">.</span>id<span class="token punctuation">,</span> p<span class="token punctuation">.</span>title<span class="token punctuation">,</span> p<span class="token punctuation">.</span>priority<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-struct">struct</span> task <span class="token function">build_task</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> id<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>title<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> priority<span class="token punctuation">)</span>
 <span class="token punctuation">{</span>
   <span class="token keyword keyword-struct">struct</span> task p<span class="token punctuation">;</span>
-
   p<span class="token punctuation">.</span>id <span class="token operator">=</span> id<span class="token punctuation">;</span>
   <span class="token function">strcpy</span><span class="token punctuation">(</span>p<span class="token punctuation">.</span>title<span class="token punctuation">,</span> title<span class="token punctuation">)</span><span class="token punctuation">;</span>
   p<span class="token punctuation">.</span>priority <span class="token operator">=</span> priority<span class="token punctuation">;</span>
   <span class="token keyword keyword-return">return</span> p<span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>task1 <span class="token operator">=</span> <span class="token function">build_task</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token string">"复习指针"</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
 </div>
-<div style="flex:1;font-size:0.6em;">
-<p>函数可以有结构体类型的参数和返回值.</p>
+<div style="flex:0.85;">
 <ul>
 <li>
-<p><code>print_task</code>: 调用时把 task1 的<mark>所有成员复制</mark>给形参 p.</p>
+<p>结构体可以按值传参，也可以按值返回</p>
 
 </li>
 <li>
-<p><code>build_task</code>: 构造并返回 <code>struct task</code>; 返回时同样复制所有成员.</p>
+<p>传参/返回时会复制整个结构体</p>
 
 </li>
 <li>
-<p>结构体很大时复制开销大, 可以改用指向结构体的指针来代替结构体本身.</p>
+<p>结构体很大时，复制开销大</p>
 
 </li>
 <li>
-<p>通过指针访问成员要用 <code>-&gt;</code> 运算符; 之前见过指针作参数/返回值 (swap、max_min), 用法完全一样, 后面讲链表时细讲.</p>
+<p>可以改用“指向结构体的指针”避免复制；成员访问改用 <code>-&gt;</code></p>
+
+</li>
+</ul>
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<code>p-&gt;id</code> 等价于 <code>(*p).id</code>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="248" class="slide " data-source-line="248" data-h="14" data-v="0"><h5 id="嵌套的结构体">嵌套的结构体 </h5>
+<hr>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.5;text-align:left;">
+<div style="flex:1.1;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> person_name <span class="token punctuation">{</span>
+  <span class="token keyword keyword-char">char</span> first<span class="token punctuation">[</span>FIRST_NAME_LEN<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-char">char</span> middle_initial<span class="token punctuation">;</span>
+  <span class="token keyword keyword-char">char</span> last<span class="token punctuation">[</span>LAST_NAME_LEN<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-struct">struct</span> student <span class="token punctuation">{</span>
+  <span class="token keyword keyword-struct">struct</span> person_name name<span class="token punctuation">;</span>
+  <span class="token keyword keyword-int">int</span> id<span class="token punctuation">,</span> age<span class="token punctuation">;</span>
+  <span class="token keyword keyword-char">char</span> sex<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+</div>
+<div style="flex:0.9;">
+<ul>
+<li>
+<p>结构体可以包含数组，也可以包含另一个结构体</p>
+
+</li>
+<li>
+<p>访问嵌套成员要连续使用 <code>.</code></p>
+
+</li>
+<li>
+<p><code>student1.name.first</code> 表示“学生的名字中的 first”</p>
+
+</li>
+</ul>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">strcpy</span><span class="token punctuation">(</span>student1<span class="token punctuation">.</span>name<span class="token punctuation">.</span>first<span class="token punctuation">,</span> <span class="token string">"Fred"</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<div style="margin-top:8px;padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>结构体与数组可以无限组合：数组元素可以是结构体，结构体成员也可以是数组.</p>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="262" class="slide " data-source-line="262" data-h="15" data-v="0"><h5 id="结构体数组--一个简单的任务清单">结构体数组: 一个简单的任务清单 </h5>
+<hr>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
+<div style="flex:1.05;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> task tasks<span class="token punctuation">[</span><span class="token number">100</span><span class="token punctuation">]</span><span class="token punctuation">;</span></code></pre>
+<ul>
+<li>
+<p><code>tasks[i]</code> 是第 i 个任务</p>
+
+</li>
+<li>
+<p><code>tasks[i].id</code> 访问成员</p>
+
+</li>
+<li>
+<p><code>tasks[i].title[0]</code> 访问标题中的字符</p>
+
+</li>
+<li>
+<p><code>print_task(tasks[i])</code> 把任务传给函数</p>
 
 </li>
 </ul>
 </div>
+<div style="flex:0.95;">
+<div style="padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<p>结构体数组把“多个对象”组织成一张表；用下标选中对象，再用 <code>.</code> 选中字段.</p>
 </div>
-<hr>
-</section><section data-notes="" lineno="304" class="slide " data-source-line="304" data-h="18" data-v="0"><h5 id="嵌套的结构体">嵌套的结构体 </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.3;font-size:0.6em;">
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-struct">struct</span> person_name <span class="token punctuation">{</span>
-  <span class="token keyword keyword-char">char</span> first<span class="token punctuation">[</span>FIRST_NAME_LEN<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
-  <span class="token keyword keyword-char">char</span> middle_initial<span class="token punctuation">;</span>
-  <span class="token keyword keyword-char">char</span> last<span class="token punctuation">[</span>LAST_NAME_LEN<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-struct">struct</span> student <span class="token punctuation">{</span>
-  <span class="token keyword keyword-struct">struct</span> person_name name<span class="token punctuation">;</span>
-  <span class="token keyword keyword-int">int</span> id<span class="token punctuation">,</span> age<span class="token punctuation">;</span>
-  <span class="token keyword keyword-char">char</span> sex<span class="token punctuation">;</span>
-<span class="token punctuation">}</span> student1<span class="token punctuation">,</span> student2<span class="token punctuation">;</span></code></pre>
-</div>
-<div style="flex:1;font-size:0.6em;">
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1;">
-<p>结构体和数组可以无限制地组合.</p>
-<p>数组可以有结构体作为元素, 结构体可以包含数组和结构体作为成员.</p>
-<p>将一个结构体嵌套在另一个结构体中通常很有用.</p>
-<p>假设 person_name 是这样的结构体:</p>
-<p>我们可以使用person_name作为更大结构体的一部分:</p>
-<p>访问student1的名字、中间名首字母或姓氏需两次应用<code>.</code>运算符:</p>
-<p><code>strcpy(student1.name.first, "Fred");</code></p>
-</div>
+<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<p>这也是后面“任务清单”程序的数据结构基础.</p>
 </div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="318" class="slide " data-source-line="318" data-h="19" data-v="0"><h5 id="结构体数组">结构体数组 </h5>
+</section><section data-notes="" lineno="276" class="slide " data-source-line="276" data-h="16" data-v="0"><h5 id="初始化结构体数组">初始化结构体数组 </h5>
 <hr>
-<p>数组和结构体的最常见组合之一是其元素是结构体的数组.</p>
-<p>这种数组可以作为一个简单的任务清单.</p>
-<p>能够存储100个任务信息的结构体task数组:</p>
-<p><code>struct task tasks[100];</code></p>
-<p>通过取下标来访问数组中的任务: <code>print_task(tasks[i]);</code></p>
-<p>访问结构体task中的成员需要结合使用下标和成员选择: <code>tasks[i].id = 883;</code></p>
-<p>访问任务标题中的单个字符需要先取下标, 然后是选择成员, 然后再取下标: <code>tasks[i].title[0] = '\0';</code></p>
-<hr>
-</section><section data-notes="" lineno="332" class="slide " data-source-line="332" data-h="20" data-v="0"><h5 id="初始化结构体数组">初始化结构体数组 </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.4;font-size:0.6em;">
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.64em;line-height:1.4;text-align:left;">
+<div style="flex:1.1;">
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> dialing_code <span class="token punctuation">{</span>
   <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>country<span class="token punctuation">;</span>
   <span class="token keyword keyword-int">int</span> code<span class="token punctuation">;</span>
 <span class="token punctuation">}</span><span class="token punctuation">;</span>
 
 <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> dialing_code country_codes<span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span>
-  <span class="token punctuation">{</span> <span class="token punctuation">{</span><span class="token string">"Argentina"</span><span class="token punctuation">,</span>            <span class="token number">54</span><span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token string">"Bangladesh"</span><span class="token punctuation">,</span>      <span class="token number">880</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
-    <span class="token punctuation">{</span><span class="token string">"Brazil"</span><span class="token punctuation">,</span>               <span class="token number">55</span><span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token string">"China"</span><span class="token punctuation">,</span>            <span class="token number">86</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
-    <span class="token punctuation">{</span><span class="token string">"France"</span><span class="token punctuation">,</span>               <span class="token number">33</span><span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token string">"Germany"</span><span class="token punctuation">,</span>          <span class="token number">49</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
-    <span class="token punctuation">{</span><span class="token string">"India"</span><span class="token punctuation">,</span>                <span class="token number">91</span><span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token string">"Japan"</span><span class="token punctuation">,</span>             <span class="token number">81</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
-    <span class="token punctuation">{</span><span class="token string">"Mexico"</span><span class="token punctuation">,</span>               <span class="token number">52</span><span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token string">"Russia"</span><span class="token punctuation">,</span>             <span class="token number">7</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
-    <span class="token punctuation">{</span><span class="token string">"South Korea"</span><span class="token punctuation">,</span>          <span class="token number">82</span><span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token string">"United Kingdom"</span><span class="token punctuation">,</span>    <span class="token number">44</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
-    <span class="token punctuation">{</span><span class="token string">"United States"</span><span class="token punctuation">,</span>         <span class="token number">1</span><span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token string">"Vietnam"</span><span class="token punctuation">,</span>           <span class="token number">84</span><span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+  <span class="token punctuation">{</span> <span class="token punctuation">{</span><span class="token string">"Argentina"</span><span class="token punctuation">,</span> <span class="token number">54</span><span class="token punctuation">}</span><span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token string">"Bangladesh"</span><span class="token punctuation">,</span> <span class="token number">880</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span><span class="token string">"Brazil"</span><span class="token punctuation">,</span> <span class="token number">55</span><span class="token punctuation">}</span><span class="token punctuation">,</span>    <span class="token punctuation">{</span><span class="token string">"China"</span><span class="token punctuation">,</span> <span class="token number">86</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span><span class="token string">"France"</span><span class="token punctuation">,</span> <span class="token number">33</span><span class="token punctuation">}</span><span class="token punctuation">,</span>    <span class="token punctuation">{</span><span class="token string">"Japan"</span><span class="token punctuation">,</span> <span class="token number">81</span><span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
 </div>
-<div style="flex:1;font-size:0.6em;">
-<p>初始化结构体数组的方式与初始化多维数组的方式大致相同.</p>
-<p>每个结构体都有自己的大括号括起来的初始化式; 数组的初始化式将另一组大括号包裹在结构体初始化式的外围.</p>
-<p>初始化结构体数组的一个原因是它包含在程序执行期间不会改变的信息.</p>
-<p>示例: 存储拨打国际电话时使用的国家/地区代码的数组.</p>
-<p>数组的元素将是存储国家名称及其代码的结构体:</p>
-<p>每个结构体值两边的内层大括号是可选的.</p>
+<div style="flex:0.9;">
+<ul>
+<li>
+<p>外层大括号是数组，每个内层大括号是一个结构体</p>
+
+</li>
+<li>
+<p>内层大括号可以省略，但不建议</p>
+
+</li>
+<li>
+<p>数组元素在程序运行期间不改变时，可以加 <code>const</code></p>
+
+</li>
+<li>
+<p>C99 指定初始化：<code>{[0].id = 1, [0].priority = 2}</code></p>
+
+</li>
+</ul>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="346" class="slide " data-source-line="346" data-h="21" data-v="0"><h5 id="初始化结构体数组--续">初始化结构体数组 (续) </h5>
+</section><section data-notes="" lineno="290" class="slide " data-source-line="290" data-h="17" data-v="0"><h5 id="程序--维护任务清单">程序: 维护任务清单 </h5>
 <hr>
-<p>C99 的指定初始化式允许每一项有多个指示符.</p>
-<p>声明 tasks 数组, 使用指定初始化式来包含一个任务:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> task tasks<span class="token punctuation">[</span><span class="token number">100</span><span class="token punctuation">]</span> <span class="token operator">=</span>
- <span class="token punctuation">{</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">.</span>id <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">.</span>priority <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">,</span>
-  <span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">.</span>title<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">'\0'</span><span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
-<p>初始化式中的前两项使用两个指示符; 最后一项使用三个.</p>
-<hr>
-</section><section data-notes="" lineno="360" class="slide " data-source-line="360" data-h="22" data-v="0"><h5 id="程序--维护任务清单">程序: 维护任务清单 </h5>
-<hr>
-<style>.io34 pre{font-size:15px;line-height:1.18;padding:8px 10px;margin:0;}.io34 pre code{max-height:none;padding:2px 4px;overflow:hidden!important;}</style>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div class="io34" style="flex:1.15;font-size:0.58em;">
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.45;text-align:left;">
+<div style="flex:1.05;">
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code>Enter operation code<span class="token operator">:</span> a
 Enter task id<span class="token operator">:</span> <span class="token number">1</span>
 Enter task title<span class="token operator">:</span> 复习指针
@@ -741,67 +765,71 @@ Enter operation code<span class="token operator">:</span> c
 Enter task id<span class="token operator">:</span> <span class="token number">1</span>
 
 Enter operation code<span class="token operator">:</span> p
-ID   Title                 Priority   Status
-<span class="token number">1</span>    复习指针              <span class="token number">2</span>          done
-
-Enter operation code<span class="token operator">:</span> q</code></pre>
+ID   Title          Priority   Status
+<span class="token number">1</span>    复习指针       <span class="token number">2</span>          done</code></pre>
 </div>
-<div style="flex:1;font-size:0.6em;">
-<p>从 <code>tasklist.c</code> 的框架开始写: 程序演示<mark>结构体数组与函数</mark>的实战——任务存在 <code>struct task tasks[]</code> 中, 每个结构体含编号、标题、优先级和完成状态.</p>
-<p>支持的操作: 添加 (a)、搜索 (s)、完成 (c)、打印 (p)、退出 (q).</p>
-<p><code>num_tasks</code> 跟踪当前任务数.</p>
+<div style="flex:0.95;">
 <ul>
 <li>
-<p>主循环: 读操作码 → <code>switch</code> 分发到 <code>add_task</code>/<code>search_task</code>/<code>complete_task</code>/<code>print_tasks</code>; <code>q</code> 退出.</p>
+<p>任务存放在 <code>struct task tasks[]</code> 中</p>
 
 </li>
 <li>
-<p>代码结构: <code>struct task</code> 定义 → 各操作函数 → <code>main</code> 主循环.</p>
+<p><code>num_tasks</code> 跟踪当前任务数</p>
+
+</li>
+<li>
+<p>支持添加、搜索、完成、打印</p>
+
+</li>
+<li>
+<p>主循环读操作码，<code>switch</code> 分发到各函数</p>
 
 </li>
 </ul>
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/tasklist.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 tasklist.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/tasklist.c" style="display:inline-block;margin-top:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 tasklist.c</a>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="374" class="slide " data-source-line="374" data-h="23" data-v="0"><h5 id="课堂编码--任务清单-struct-版">课堂编码: 任务清单（struct 版） </h5>
+</section><section data-notes="" lineno="304" class="slide " data-source-line="304" data-h="18" data-v="0"><h5 id="课堂编码--任务清单-struct-版">课堂编码: 任务清单（struct 版） </h5>
 <hr>
-<p><mark>现场演示</mark>: 补全 <code>tasklist.c</code>。任务必须存放在 <code>struct task tasks[MAX_TASKS]</code> 中；不得用多个并行数组替代。</p>
-<div style="display:flex;align-items:flex-start;gap:28px;">
-<div style="flex:1.15;font-size:0.62em;">
-<p><strong>必做</strong></p>
+<div style="font-size:0.7em;line-height:1.45;text-align:left;">
+<p><mark>任务</mark>: 补全 <code>tasklist.c</code>，任务必须存放在 <code>struct task tasks[MAX_TASKS]</code> 中；不得用多个并行数组替代.</p>
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:10px;">
+<div style="flex:1.05;">
+<b>必做</b>
 <ol>
-<li><code>find_task</code>: 按编号查找, 返回数组下标; 找不到返回 -1.
+<li><code>find_task</code>: 按编号查找，返回下标；找不到返回 <code>-1</code>.<br>
 </li>
-<li><code>add_task</code>: 先判重、再判满, 然后读入 id、title、priority, 新任务 <code>done = 0</code>, <code>num_tasks++</code>.
+<li><code>add_task</code>: 先判重、再判满，读入 id/title/priority，新任务 <code>done=0</code>，<code>num_tasks++</code>.
 </li>
 </ol>
-<p><strong>进阶</strong></p>
+<div style="margin-top:8px;"><b>进阶 / 挑战</b></div>
 <ol>
-<li><code>search_task</code>: 读编号, 找到则打印标题、优先级和状态, 否则输出 <code>Task not found.</code>
+<li><code>search_task</code>: 打印标题、优先级、状态；找不到输出 <code>Task not found.</code><br>
 </li>
-<li><code>complete_task</code>: 读编号, 找到则 <code>done = 1</code>, 否则输出 <code>Task not found.</code>
+<li><code>complete_task</code>: 找到则将 <code>done</code> 置 1.<br>
 </li>
-</ol>
-<p><strong>挑战</strong></p>
-<ol>
-<li><code>print_tasks</code>: 打印表头, 再逐行打印每个任务的编号、标题、优先级、状态.
+<li><code>print_tasks</code>: 打印表头，再逐行输出所有任务.
 </li>
 </ol>
 </div>
-<div style="flex:1;font-size:0.6em;">
-<p>样例操作序列:</p>
+<div style="flex:0.95;">
+<p>样例操作：</p>
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code>a <span class="token number">1</span> 复习指针 <span class="token number">2</span>
 s <span class="token number">1</span>
 c <span class="token number">1</span>
 p
 q</code></pre>
-<p><span class="blue"><i class="fa fa-lightbulb-o" aria-hidden="true"></i></span> 先完成必做的两个函数; 进阶/挑战按时间选做。添加前先调用 <code>find_task</code> 判重, 再检查 <code>num_tasks == MAX_TASKS</code>.</p>
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/tasklist.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 tasklist.c</a>
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<p>先完成必做两个函数；添加前先 <code>find_task</code> 判重，再检查数组是否已满.</p>
+</div>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/tasklist.c" style="display:inline-block;margin-top:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 tasklist.c</a>
+</div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="388" class="slide " data-source-line="388" data-h="24" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
+</section><section data-notes="" lineno="318" class="slide " data-source-line="318" data-h="19" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
 <hr>
 <ol>
 <li>用结构体标记 <code>point</code> 声明含 <code>int x, y;</code> 的类型，并定义变量 <code>pt</code>；再用 typedef 定义类型名 <code>Point</code> 怎么写？
@@ -814,7 +842,7 @@ q</code></pre>
 </li>
 </ol>
 <hr>
-</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="25" data-v="0"><hr>
+</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="20" data-v="0"><hr>
 <div class="bottom20"></div>
 <hr class="width50 center">
 <h2 id="未完待续">未完待续 </h2>
