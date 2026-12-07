@@ -168,28 +168,30 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="94" class="slide " data-source-line="94" data-h="3" data-v="0"><h5 id="动态内存--运行时申请-手动释放">动态内存: 运行时申请，手动释放 </h5>
+</section><section data-notes="" lineno="94" class="slide " data-source-line="94" data-h="3" data-v="0"><h5 id="动态内存--运行时决定大小">动态内存: 运行时决定大小 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.72em;line-height:1.5;text-align:left;">
-<div style="flex:1.05;">
+<div style="font-size:0.76em;line-height:1.5;text-align:left;">
 <p><mark>动态内存</mark>: 在运行时向堆申请一块内存；大小由程序决定，生存期到 <code>free</code> 为止.</p>
-<div style="margin-top:10px;padding:7px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<div style="display:flex;align-items:stretch;gap:18px;margin-top:16px;">
+<div style="flex:1;padding:10px 12px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:6px;">
+<b>大小</b><br>
+<p>运行时才知道<br><br></p>
+<code>n * sizeof(int)</code>
+</div>
+<div style="flex:1;padding:10px 12px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:6px;">
+<b>位置</b><br>
+<p>堆 (heap)<br><br> 不是函数栈帧</p>
+</div>
+<div style="flex:1;padding:10px 12px;background:#eef4e6;border-left:4px solid #859900;border-radius:6px;">
+<b>释放</b><br>
+<p>手动 <code>free</code><br><br> 不用时归还</p>
+</div>
+</div>
+<div style="margin-top:14px;padding:7px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 <p>动态内存 = 运行时按需申请，手动归还.</p>
 </div>
-<div style="margin-top:10px;padding:7px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-<p>下一页开始看申请函数 <code>malloc</code> 和归还函数 <code>free</code>.</p>
-</div>
-</div>
-<div style="flex:0.95;">
-<table style="width:100%;margin-top:8px;font-size:0.92em;border-collapse:collapse;">
-<tr style="color:#586e75;">
-<th style="text-align:left;padding:3px 5px;border-bottom:1px solid #d6d6c8;">栈上数组 <code>int a[10]</code></th>
-<th style="text-align:left;padding:3px 5px;border-bottom:1px solid #d6d6c8;">堆上 <code>malloc</code></th>
-</tr>
-<tr><td style="padding:3px 5px;">大小编译时固定</td><td style="padding:3px 5px;">大小运行时决定</td></tr>
-<tr><td style="padding:3px 5px;">函数返回自动释放</td><td style="padding:3px 5px;">手动 <code>free</code></td></tr>
-<tr><td style="padding:3px 5px;">大数组可能栈溢出</td><td style="padding:3px 5px;">堆空间更大</td></tr>
-</table>
+<div style="margin-top:8px;padding:7px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<p>接下来先看 <code>malloc</code> / <code>free</code>，学完再对比栈和堆.</p>
 </div>
 </div>
 <hr>
@@ -280,7 +282,34 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="不-free-会怎样--内存持续增长">不 free 会怎样: 内存持续增长 </h5>
+</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="栈数组-vs-堆上-malloc">栈数组 vs 堆上 malloc </h5>
+<hr>
+<div style="font-size:0.76em;line-height:1.5;text-align:left;">
+<p>现在知道了 <code>malloc</code>/<code>free</code> 的用法，再对比栈数组和堆内存：<strong>大小何时确定</strong>、<strong>内存何时释放</strong>.</p>
+<table style="width:100%;margin-top:14px;border-collapse:collapse;font-size:0.9em;">
+<tr style="color:#586e75;">
+<th style="text-align:left;padding:5px 7px;border-bottom:1px solid #d6d6c8;">栈上数组 <code>int a[10]</code></th>
+<th style="text-align:left;padding:5px 7px;border-bottom:1px solid #d6d6c8;">堆上 <code>malloc</code></th>
+</tr>
+<tr><td style="padding:5px 7px;">大小编译时固定</td><td style="padding:5px 7px;">大小运行时决定</td></tr>
+<tr><td style="padding:5px 7px;">函数返回自动释放</td><td style="padding:5px 7px;">手动 <code>free</code></td></tr>
+<tr><td style="padding:5px 7px;">大数组可能栈溢出</td><td style="padding:5px 7px;">堆空间更大</td></tr>
+<tr><td style="padding:5px 7px;">适合短期的固定大小数据</td><td style="padding:5px 7px;">适合运行时才知道大小的数据</td></tr>
+</table>
+<div style="display:flex;gap:20px;margin-top:14px;">
+<div style="flex:1;padding:8px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>选栈数组:</b> 大小固定、函数内短期使用.
+</div>
+<div style="flex:1;padding:8px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>选 malloc:</b> 运行时决定大小、需要长期保存.
+</div>
+</div>
+<div style="margin-top:12px;padding:7px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<p>栈：自动管理；堆：手动管理.</p>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="不-free-会怎样--内存持续增长">不 free 会怎样: 内存持续增长 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.6em;line-height:1.45;text-align:left;">
 <div style="flex:1.15;">
@@ -351,7 +380,7 @@ allocated <span class="token number">128</span> MB<span class="token punctuation
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="free-后不置-null--悬空指针现场演示">free 后不置 NULL: 悬空指针现场演示 </h5>
+</section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="free-后不置-null--悬空指针现场演示">free 后不置 NULL: 悬空指针现场演示 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.6em;line-height:1.45;text-align:left;">
 <div style="flex:1.15;">
@@ -418,7 +447,7 @@ SUMMARY<span class="token operator">:</span> heap<span class="token operator">-<
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="完整示例--dynamic-array-c">完整示例: dynamic-array.c </h5>
+</section><section data-notes="" lineno="178" class="slide " data-source-line="178" data-h="9" data-v="0"><h5 id="完整示例--dynamic-array-c">完整示例: dynamic-array.c </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div class="dyn-code" style="flex:1.1;font-size:0.62em;">
@@ -476,34 +505,40 @@ SUMMARY<span class="token operator">:</span> heap<span class="token operator">-<
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="178" class="slide " data-source-line="178" data-h="9" data-v="0"><h5 id="任务--动态数组逆序">任务: 动态数组逆序 </h5>
+</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="任务--原地删除负数">任务: 原地删除负数 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.4;text-align:left;">
 <div style="flex:1.1;">
-<p><mark>任务</mark>: 读入 n, 用 <code>malloc</code> 建 n 个 int 的数组, 填入 1..n, 逆序输出, 最后 <code>free</code>.</p>
+<p><mark>任务</mark>: 读入 <code>n</code>，用 <code>malloc</code> 申请 <code>n</code> 个 <code>int</code>，再读入 <code>n</code> 个整数；<strong>原地删除所有负数</strong>（不能新建数组），保持剩余元素相对顺序；输出剩余元素和个数，最后 <code>free</code>.</p>
 <p>样例:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>输入<span class="token operator">:</span> <span class="token number">5</span>
-输出<span class="token operator">:</span> <span class="token number">5</span> <span class="token number">4</span> <span class="token number">3</span> <span class="token number">2</span> <span class="token number">1</span></code></pre>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>输入<span class="token operator">:</span>
+<span class="token number">8</span>
+<span class="token number">3</span> <span class="token operator">-</span><span class="token number">1</span> <span class="token number">5</span> <span class="token operator">-</span><span class="token number">2</span> <span class="token operator">-</span><span class="token number">7</span> <span class="token number">4</span> <span class="token number">0</span> <span class="token operator">-</span><span class="token number">3</span>
+
+输出<span class="token operator">:</span>
+<span class="token number">3</span> <span class="token number">5</span> <span class="token number">4</span> <span class="token number">0</span>
+count <span class="token operator">=</span> <span class="token number">4</span></code></pre>
 </div>
 <div style="flex:0.9;">
-<p><mark>提示</mark>: 参照 <code>dynamic-array.c</code>, 把输出循环改成从 n-1 到 0.</p>
+<p><mark>关键</mark>: 用 <code>read</code> 扫描原数组，用 <code>write</code> 指向下一个保留位置；遇到负数就跳过.</p>
 <div class="task-criteria" style="margin:8px 0 0;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
 <b>完成标准:</b>
 <div>· 用 <code>malloc</code> 申请 n 个 int, 检查 <code>NULL</code></div>
-<div>· 填入 1..n, 逆序输出</div>
-<div>· 最后 <code>free</code>, 并把指针置 <code>NULL</code></div>
+<div>· 原地压缩, 不新建数组</div>
+<div>· 保持非负数的相对顺序</div>
+<div>· 输出前 <code>write</code> 个元素, 最后 <code>free</code></div>
 </div>
 <div style="margin-top:10px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/task-reverse-array.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 task-reverse-array.c (骨架)</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/task-filter-array.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 打开 task-filter-array.c (骨架)</a>
 </div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="任务参考--动态数组逆序">任务参考: 动态数组逆序 </h5>
+</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="任务参考--原地删除负数">任务参考: 原地删除负数 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.6em;line-height:1.45;text-align:left;">
 <div style="flex:1.1;">
-<div class="col-label">参考实现 · reverse-array.c</div>
+<div class="col-label">参考实现 · filter-array.c</div>
 <style>.rev-code pre code{font-size:14.5px;line-height:1.2;max-height:none!important;overflow:visible!important;}</style>
 <div class="rev-code">
 <pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
@@ -522,11 +557,17 @@ SUMMARY<span class="token operator">:</span> heap<span class="token operator">-<
     <span class="token punctuation">}</span>
 
     <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator"><</span> n<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
-        a<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> i <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
+        <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>a<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 
-    <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> n <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">;</span> i <span class="token operator">&gt;=</span> <span class="token number">0</span><span class="token punctuation">;</span> i<span class="token operator">--</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-int">int</span> write <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> read <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> read <span class="token operator"><</span> n<span class="token punctuation">;</span> read<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a<span class="token punctuation">[</span>read<span class="token punctuation">]</span> <span class="token operator">&gt;=</span> <span class="token number">0</span><span class="token punctuation">)</span>
+            a<span class="token punctuation">[</span>write<span class="token operator">++</span><span class="token punctuation">]</span> <span class="token operator">=</span> a<span class="token punctuation">[</span>read<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator"><</span> write<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
         <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d "</span><span class="token punctuation">,</span> a<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"\ncount = %d\n"</span><span class="token punctuation">,</span> write<span class="token punctuation">)</span><span class="token punctuation">;</span>
 
     <span class="token function">free</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span>
     a <span class="token operator">=</span> NULL<span class="token punctuation">;</span>
@@ -534,25 +575,26 @@ SUMMARY<span class="token operator">:</span> heap<span class="token operator">-<
 <span class="token punctuation">}</span></code></pre>
 </div>
 <div style="margin-top:8px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/reverse-array.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 reverse-array.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/filter-array.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 打开 filter-array.c</a>
 </div>
 </div>
 <div style="flex:0.9;font-size:0.78em;line-height:1.45;">
 <div class="col-label">运行结果</div>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>输入<span class="token operator">:</span> <span class="token number">5</span>
-输出<span class="token operator">:</span> <span class="token number">5</span> <span class="token number">4</span> <span class="token number">3</span> <span class="token number">2</span> <span class="token number">1</span></code></pre>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>输入<span class="token operator">:</span> <span class="token number">3</span> <span class="token operator">-</span><span class="token number">1</span> <span class="token number">5</span> <span class="token operator">-</span><span class="token number">2</span> <span class="token operator">-</span><span class="token number">7</span> <span class="token number">4</span> <span class="token number">0</span> <span class="token operator">-</span><span class="token number">3</span>
+输出<span class="token operator">:</span> <span class="token number">3</span> <span class="token number">5</span> <span class="token number">4</span> <span class="token number">0</span>
+count <span class="token operator">=</span> <span class="token number">4</span></code></pre>
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
 <ul>
 <li>
-<p><code>malloc</code> 申请 n 个 int, 检查 <code>NULL</code></p>
+<p><code>write</code> 只在前方写保留元素</p>
 
 </li>
 <li>
-<p>逆序循环从 <code>n - 1</code> 到 <code>0</code></p>
+<p>负数直接跳过, 不进入前 <code>write</code> 个位置</p>
 
 </li>
 <li>
-<p>用完 <code>free(a)</code>, 再把 <code>a = NULL</code></p>
+<p>最后输出 <code>0 .. write-1</code>，再 <code>free</code></p>
 
 </li>
 </ul>
@@ -560,7 +602,7 @@ SUMMARY<span class="token operator">:</span> heap<span class="token operator">-<
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
+</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.78em;line-height:1.6;text-align:left;">
 <div style="flex:1;">
@@ -583,7 +625,7 @@ SUMMARY<span class="token operator">:</span> heap<span class="token operator">-<
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="12" data-v="0"><hr>
+</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="13" data-v="0"><hr>
 <div class="bottom20"></div>
 <hr class="width50 center">
 <h2 id="未完待续">未完待续 </h2>

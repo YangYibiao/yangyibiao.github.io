@@ -53,38 +53,42 @@
 ---
 <!-- slide data-notes="" -->
 
-##### 动态内存: 运行时申请，手动释放
+##### 动态内存: 运行时决定大小
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.72em;line-height:1.5;text-align:left;">
-
-<div style="flex:1.05;">
+<div style="font-size:0.76em;line-height:1.5;text-align:left;">
 
 ==动态内存==: 在运行时向堆申请一块内存；大小由程序决定，生存期到 <code>free</code> 为止.
 
-<div style="margin-top:10px;padding:7px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<div style="display:flex;align-items:stretch;gap:18px;margin-top:16px;">
+
+<div style="flex:1;padding:10px 12px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:6px;">
+<b>大小</b><br>
+运行时才知道<br>
+<code>n * sizeof(int)</code>
+</div>
+
+<div style="flex:1;padding:10px 12px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:6px;">
+<b>位置</b><br>
+堆 (heap)<br>
+不是函数栈帧
+</div>
+
+<div style="flex:1;padding:10px 12px;background:#eef4e6;border-left:4px solid #859900;border-radius:6px;">
+<b>释放</b><br>
+手动 <code>free</code><br>
+不用时归还
+</div>
+
+</div>
+
+<div style="margin-top:14px;padding:7px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 动态内存 = 运行时按需申请，手动归还.
 </div>
 
-<div style="margin-top:10px;padding:7px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-下一页开始看申请函数 <code>malloc</code> 和归还函数 <code>free</code>.
-</div>
-
-</div>
-
-<div style="flex:0.95;">
-
-<table style="width:100%;margin-top:8px;font-size:0.92em;border-collapse:collapse;">
-<tr style="color:#586e75;">
-<th style="text-align:left;padding:3px 5px;border-bottom:1px solid #d6d6c8;">栈上数组 <code>int a[10]</code></th>
-<th style="text-align:left;padding:3px 5px;border-bottom:1px solid #d6d6c8;">堆上 <code>malloc</code></th>
-</tr>
-<tr><td style="padding:3px 5px;">大小编译时固定</td><td style="padding:3px 5px;">大小运行时决定</td></tr>
-<tr><td style="padding:3px 5px;">函数返回自动释放</td><td style="padding:3px 5px;">手动 <code>free</code></td></tr>
-<tr><td style="padding:3px 5px;">大数组可能栈溢出</td><td style="padding:3px 5px;">堆空间更大</td></tr>
-</table>
-
+<div style="margin-top:8px;padding:7px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+接下来先看 <code>malloc</code> / <code>free</code>，学完再对比栈和堆.
 </div>
 
 </div>
@@ -178,6 +182,43 @@ void free(void *ptr);
 忘记 free 是内存泄漏; free 后继续访问是悬空指针.
 </div>
 
+</div>
+
+</div>
+
+---
+<!-- slide data-notes="" -->
+
+##### 栈数组 vs 堆上 malloc
+
+---
+
+<div style="font-size:0.76em;line-height:1.5;text-align:left;">
+
+现在知道了 <code>malloc</code>/<code>free</code> 的用法，再对比栈数组和堆内存：**大小何时确定**、**内存何时释放**.
+
+<table style="width:100%;margin-top:14px;border-collapse:collapse;font-size:0.9em;">
+<tr style="color:#586e75;">
+<th style="text-align:left;padding:5px 7px;border-bottom:1px solid #d6d6c8;">栈上数组 <code>int a[10]</code></th>
+<th style="text-align:left;padding:5px 7px;border-bottom:1px solid #d6d6c8;">堆上 <code>malloc</code></th>
+</tr>
+<tr><td style="padding:5px 7px;">大小编译时固定</td><td style="padding:5px 7px;">大小运行时决定</td></tr>
+<tr><td style="padding:5px 7px;">函数返回自动释放</td><td style="padding:5px 7px;">手动 <code>free</code></td></tr>
+<tr><td style="padding:5px 7px;">大数组可能栈溢出</td><td style="padding:5px 7px;">堆空间更大</td></tr>
+<tr><td style="padding:5px 7px;">适合短期的固定大小数据</td><td style="padding:5px 7px;">适合运行时才知道大小的数据</td></tr>
+</table>
+
+<div style="display:flex;gap:20px;margin-top:14px;">
+<div style="flex:1;padding:8px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>选栈数组:</b> 大小固定、函数内短期使用.
+</div>
+<div style="flex:1;padding:8px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>选 malloc:</b> 运行时决定大小、需要长期保存.
+</div>
+</div>
+
+<div style="margin-top:12px;padding:7px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+栈：自动管理；堆：手动管理.
 </div>
 
 </div>
@@ -406,7 +447,9 @@ int main(void)
 </div>
 
 ---
-<!-- slide data-notes="" -->##### 任务: 动态数组逆序
+<!-- slide data-notes="" -->
+
+##### 任务: 原地删除负数
 
 ---
 
@@ -414,30 +457,36 @@ int main(void)
 
 <div style="flex:1.1;">
 
-==任务==: 读入 n, 用 `malloc` 建 n 个 int 的数组, 填入 1..n, 逆序输出, 最后 `free`.
+==任务==: 读入 `n`，用 `malloc` 申请 `n` 个 `int`，再读入 `n` 个整数；**原地删除所有负数**（不能新建数组），保持剩余元素相对顺序；输出剩余元素和个数，最后 `free`.
 
 样例:
 
 ```text
-输入: 5
-输出: 5 4 3 2 1
+输入:
+8
+3 -1 5 -2 -7 4 0 -3
+
+输出:
+3 5 4 0
+count = 4
 ```
 
 </div>
 
 <div style="flex:0.9;">
 
-==提示==: 参照 `dynamic-array.c`, 把输出循环改成从 n-1 到 0.
+==关键==: 用 `read` 扫描原数组，用 `write` 指向下一个保留位置；遇到负数就跳过.
 
 <div class="task-criteria" style="margin:8px 0 0;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
 <b>完成标准:</b>
 <div>· 用 `malloc` 申请 n 个 int, 检查 `NULL`</div>
-<div>· 填入 1..n, 逆序输出</div>
-<div>· 最后 `free`, 并把指针置 `NULL`</div>
+<div>· 原地压缩, 不新建数组</div>
+<div>· 保持非负数的相对顺序</div>
+<div>· 输出前 `write` 个元素, 最后 `free`</div>
 </div>
 
 <div style="margin-top:10px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/task-reverse-array.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 task-reverse-array.c (骨架)</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/task-filter-array.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 打开 task-filter-array.c (骨架)</a>
 </div>
 
 </div>
@@ -445,7 +494,9 @@ int main(void)
 </div>
 
 ---
-<!-- slide data-notes="" -->##### 任务参考: 动态数组逆序
+<!-- slide data-notes="" -->
+
+##### 任务参考: 原地删除负数
 
 ---
 
@@ -453,7 +504,7 @@ int main(void)
 
 <div style="flex:1.1;">
 
-<div class="col-label">参考实现 · reverse-array.c</div>
+<div class="col-label">参考实现 · filter-array.c</div>
 
 <style>.rev-code pre code{font-size:14.5px;line-height:1.2;max-height:none!important;overflow:visible!important;}</style>
 
@@ -476,11 +527,17 @@ int main(void)
     }
 
     for (int i = 0; i < n; i++)
-        a[i] = i + 1;
+        scanf("%d", &a[i]);
 
-    for (int i = n - 1; i >= 0; i--)
+    int write = 0;
+    for (int read = 0; read < n; read++) {
+        if (a[read] >= 0)
+            a[write++] = a[read];
+    }
+
+    for (int i = 0; i < write; i++)
         printf("%d ", a[i]);
-    printf("\n");
+    printf("\ncount = %d\n", write);
 
     free(a);
     a = NULL;
@@ -491,7 +548,7 @@ int main(void)
 </div>
 
 <div style="margin-top:8px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/reverse-array.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 reverse-array.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/filter-array.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 打开 filter-array.c</a>
 </div>
 
 </div>
@@ -501,14 +558,15 @@ int main(void)
 <div class="col-label">运行结果</div>
 
 ```text
-输入: 5
-输出: 5 4 3 2 1
+输入: 3 -1 5 -2 -7 4 0 -3
+输出: 3 5 4 0
+count = 4
 ```
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
-- `malloc` 申请 n 个 int, 检查 `NULL`
-- 逆序循环从 `n - 1` 到 `0`
-- 用完 `free(a)`, 再把 `a = NULL`
+- `write` 只在前方写保留元素
+- 负数直接跳过, 不进入前 `write` 个位置
+- 最后输出 `0 .. write-1`，再 `free`
 </div>
 
 </div>
