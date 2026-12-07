@@ -505,96 +505,96 @@ SUMMARY<span class="token operator">:</span> heap<span class="token operator">-<
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="任务--原地删除负数">任务: 原地删除负数 </h5>
+</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="任务--动态数组自动扩容">任务: 动态数组自动扩容 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.4;text-align:left;">
-<div style="flex:1.1;">
-<p><mark>任务</mark>: 读入 <code>n</code>，用 <code>malloc</code> 申请 <code>n</code> 个 <code>int</code>，再读入 <code>n</code> 个整数；<strong>原地删除所有负数</strong>（不能新建数组），保持剩余元素相对顺序；输出剩余元素和个数，最后 <code>free</code>.</p>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.45;text-align:left;">
+<div style="flex:1.05;">
+<p><mark>函数</mark>: <code>int *read_until_zero(int *out_count);</code></p>
+<p><mark>任务</mark>: 读整数直到 0（0 不保存）；初始容量 4，容量满时 <code>malloc</code> 一个双倍大小的新数组，复制旧元素，<code>free</code> 旧数组，再继续追加。返回最终数组，并通过 <code>out_count</code> 返回元素个数。最终数组由 <code>main</code> <code>free</code>。</p>
 <p>样例:</p>
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code>输入<span class="token operator">:</span>
-<span class="token number">8</span>
-<span class="token number">3</span> <span class="token operator">-</span><span class="token number">1</span> <span class="token number">5</span> <span class="token operator">-</span><span class="token number">2</span> <span class="token operator">-</span><span class="token number">7</span> <span class="token number">4</span> <span class="token number">0</span> <span class="token operator">-</span><span class="token number">3</span>
+<span class="token number">3</span> <span class="token number">5</span> <span class="token number">8</span> <span class="token number">0</span>
 
 输出<span class="token operator">:</span>
-<span class="token number">3</span> <span class="token number">5</span> <span class="token number">4</span> <span class="token number">0</span>
-count <span class="token operator">=</span> <span class="token number">4</span></code></pre>
+<span class="token number">3</span> <span class="token number">5</span> <span class="token number">8</span>
+count <span class="token operator">=</span> <span class="token number">3</span></code></pre>
+<div style="margin-top:8px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>硬约束:</b> 不使用 <code>realloc</code>；扩容失败要 <code>free</code> 旧数组并返回 <code>NULL</code>；最终由 <code>main</code> 统一释放.
 </div>
-<div style="flex:0.9;">
-<p><mark>关键</mark>: 用 <code>read</code> 扫描原数组，用 <code>write</code> 指向下一个保留位置；遇到负数就跳过.</p>
-<div class="task-criteria" style="margin:8px 0 0;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+</div>
+<div style="flex:0.95;">
+<div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>这题练什么?</b><br>
+<p>函数内 <code>malloc</code> → 容量不足 → 新 <code>malloc</code> + 复制 + <code>free</code> 旧数组 → 返回值交给 <code>main</code> → 最终 <code>free</code>.</p>
+</div>
+<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
 <b>完成标准:</b>
-<div>· 用 <code>malloc</code> 申请 n 个 int, 检查 <code>NULL</code></div>
-<div>· 原地压缩, 不新建数组</div>
-<div>· 保持非负数的相对顺序</div>
-<div>· 输出前 <code>write</code> 个元素, 最后 <code>free</code></div>
+<div>· 初始 malloc 4 个 int, 检查 NULL</div>
+<div>· 满时新 malloc、复制、free 旧数组</div>
+<div>· 返回数组和 count</div>
+<div>· main 使用后 free</div>
 </div>
 <div style="margin-top:10px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/task-filter-array.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 打开 task-filter-array.c (骨架)</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/task-grow-array.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 打开 task-grow-array.c (骨架)</a>
 </div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="任务参考--原地删除负数">任务参考: 原地删除负数 </h5>
+</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="任务参考--动态数组自动扩容">任务参考: 动态数组自动扩容 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.6em;line-height:1.45;text-align:left;">
-<div style="flex:1.1;">
-<div class="col-label">参考实现 · filter-array.c</div>
-<style>.rev-code pre code{font-size:14.5px;line-height:1.2;max-height:none!important;overflow:visible!important;}</style>
-<div class="rev-code">
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdlib.h&gt;</span></span>
-
-<span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.62em;line-height:1.45;text-align:left;">
+<div style="flex:1.15;">
+<div class="col-label">read_until_zero · grow-array.c</div>
+<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token keyword keyword-int">int</span> <span class="token operator">*</span><span class="token function">read_until_zero</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> <span class="token operator">*</span>out_count<span class="token punctuation">)</span>
 <span class="token punctuation">{</span>
-    <span class="token keyword keyword-int">int</span> n<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> capacity <span class="token operator">=</span> <span class="token number">4</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> count <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> <span class="token operator">*</span>a <span class="token operator">=</span> <span class="token function">malloc</span><span class="token punctuation">(</span>capacity <span class="token operator">*</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a <span class="token operator">==</span> NULL<span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> NULL<span class="token punctuation">;</span>
 
-    <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>n<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> x<span class="token punctuation">;</span>
+    <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span><span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>x<span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">1</span> <span class="token operator">&amp;&amp;</span> x <span class="token operator">!=</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>count <span class="token operator">==</span> capacity<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword keyword-int">int</span> new_capacity <span class="token operator">=</span> capacity <span class="token operator">*</span> <span class="token number">2</span><span class="token punctuation">;</span>
+            <span class="token keyword keyword-int">int</span> <span class="token operator">*</span>new_a <span class="token operator">=</span> <span class="token function">malloc</span><span class="token punctuation">(</span>new_capacity <span class="token operator">*</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>new_a <span class="token operator">==</span> NULL<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                <span class="token function">free</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token keyword keyword-return">return</span> NULL<span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
 
-    <span class="token keyword keyword-int">int</span> <span class="token operator">*</span>a <span class="token operator">=</span> <span class="token function">malloc</span><span class="token punctuation">(</span>n <span class="token operator">*</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a <span class="token operator">==</span> NULL<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"内存不足\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-        <span class="token keyword keyword-return">return</span> <span class="token number">1</span><span class="token punctuation">;</span>
+            <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator"><</span> count<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
+                new_a<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> a<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+            <span class="token function">free</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span>                 <span class="token comment">/* 旧数组不再需要 */</span>
+            a <span class="token operator">=</span> new_a<span class="token punctuation">;</span>
+            capacity <span class="token operator">=</span> new_capacity<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        a<span class="token punctuation">[</span>count<span class="token operator">++</span><span class="token punctuation">]</span> <span class="token operator">=</span> x<span class="token punctuation">;</span>
     <span class="token punctuation">}</span>
 
-    <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator"><</span> n<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
-        <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>a<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword keyword-int">int</span> write <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> read <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> read <span class="token operator"><</span> n<span class="token punctuation">;</span> read<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a<span class="token punctuation">[</span>read<span class="token punctuation">]</span> <span class="token operator">&gt;=</span> <span class="token number">0</span><span class="token punctuation">)</span>
-            a<span class="token punctuation">[</span>write<span class="token operator">++</span><span class="token punctuation">]</span> <span class="token operator">=</span> a<span class="token punctuation">[</span>read<span class="token punctuation">]</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span>
-
-    <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator"><</span> write<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d "</span><span class="token punctuation">,</span> a<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"\ncount = %d\n"</span><span class="token punctuation">,</span> write<span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token function">free</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span>
-    a <span class="token operator">=</span> NULL<span class="token punctuation">;</span>
-    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    <span class="token operator">*</span>out_count <span class="token operator">=</span> count<span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> a<span class="token punctuation">;</span>                        <span class="token comment">/* 最终由 main free */</span>
 <span class="token punctuation">}</span></code></pre>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/grow-array.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 grow-array.c</a>
 </div>
-<div style="margin-top:8px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/11-pointers/code/filter-array.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 打开 filter-array.c</a>
-</div>
-</div>
-<div style="flex:0.9;font-size:0.78em;line-height:1.45;">
+<div style="flex:0.85;">
 <div class="col-label">运行结果</div>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>输入<span class="token operator">:</span> <span class="token number">3</span> <span class="token operator">-</span><span class="token number">1</span> <span class="token number">5</span> <span class="token operator">-</span><span class="token number">2</span> <span class="token operator">-</span><span class="token number">7</span> <span class="token number">4</span> <span class="token number">0</span> <span class="token operator">-</span><span class="token number">3</span>
-输出<span class="token operator">:</span> <span class="token number">3</span> <span class="token number">5</span> <span class="token number">4</span> <span class="token number">0</span>
-count <span class="token operator">=</span> <span class="token number">4</span></code></pre>
-<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>输入<span class="token operator">:</span> <span class="token number">3</span> <span class="token number">5</span> <span class="token number">8</span> <span class="token number">0</span>
+输出<span class="token operator">:</span> <span class="token number">3</span> <span class="token number">5</span> <span class="token number">8</span>
+count <span class="token operator">=</span> <span class="token number">3</span></code></pre>
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
 <ul>
 <li>
-<p><code>write</code> 只在前方写保留元素</p>
+<p>旧数组在扩容时 <code>free</code></p>
 
 </li>
 <li>
-<p>负数直接跳过, 不进入前 <code>write</code> 个位置</p>
+<p>新数组返回给 <code>main</code></p>
 
 </li>
 <li>
-<p>最后输出 <code>0 .. write-1</code>，再 <code>free</code></p>
+<p><code>main</code> 最后再 <code>free</code> 一次</p>
 
 </li>
 </ul>
@@ -617,7 +617,7 @@ count <span class="token operator">=</span> <span class="token number">4</span><
 </div>
 <div style="flex:1;">
 <ol>
-<li>动态数组逆序的关键步骤是什么？最后必须做什么？
+<li>扩容时为什么要先 <code>malloc</code> 新数组、复制旧元素，再 <code>free</code> 旧数组？最终由谁 <code>free</code>？
 </li>
 <li>如果 <code>malloc</code> 返回 <code>NULL</code>，程序应该怎么处理？
 </li>
