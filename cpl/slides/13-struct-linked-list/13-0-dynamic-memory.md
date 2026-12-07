@@ -30,21 +30,46 @@
 
 ---
 
-<!-- slide data-notes="" -->##### 为什么需要动态内存
+<!-- slide data-notes="" -->
+
+##### 为什么需要动态内存
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
+<div style="font-size:0.78em;line-height:1.55;text-align:left;">
+
+==问题==: <code>int a[10];</code> 的大小在编译时固定.
+
+- 运行时读入的 <code>n</code> 可能大于 10，固定数组放不下
+- <code>n</code> 很小时又会浪费空间
+- 局部数组在函数返回后自动消失，不能长期保存数据
+
+<div style="margin-top:14px;padding:7px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
+<b>目标:</b> 让数组大小在运行时由 <code>n</code> 决定，并且这块内存能一直使用到 <code>free</code>。
+</div>
+
+</div>
+
+---
+<!-- slide data-notes="" -->
+
+##### 动态内存: 运行时申请，手动释放
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.72em;line-height:1.5;text-align:left;">
 
 <div style="flex:1.05;">
 
-==问题==: `int a[10];` 的大小在编译时固定.
+==动态内存==: 在运行时向堆申请一块内存；大小由程序决定，生存期到 <code>free</code> 为止.
 
-- 运行时读入的 n 可能大于 10, 固定数组放不下
-- n 很小时又会浪费空间
-- 局部数组在函数返回后自动消失, 不能长期保存数据
+<div style="margin-top:10px;padding:7px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+动态内存 = 运行时按需申请，手动归还.
+</div>
 
-==动态内存==: 在运行时向堆申请一块内存; 大小由程序决定, 生存期到 `free` 为止.
+<div style="margin-top:10px;padding:7px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+下一页开始看申请函数 <code>malloc</code> 和归还函数 <code>free</code>.
+</div>
 
 </div>
 
@@ -52,17 +77,13 @@
 
 <table style="width:100%;margin-top:8px;font-size:0.92em;border-collapse:collapse;">
 <tr style="color:#586e75;">
-<th style="text-align:left;padding:2px 4px;border-bottom:1px solid #d6d6c8;">栈上数组 <code>int a[10]</code></th>
-<th style="text-align:left;padding:2px 4px;border-bottom:1px solid #d6d6c8;">堆上 <code>malloc</code></th>
+<th style="text-align:left;padding:3px 5px;border-bottom:1px solid #d6d6c8;">栈上数组 <code>int a[10]</code></th>
+<th style="text-align:left;padding:3px 5px;border-bottom:1px solid #d6d6c8;">堆上 <code>malloc</code></th>
 </tr>
-<tr><td style="padding:2px 4px;">大小编译时固定</td><td style="padding:2px 4px;">大小运行时决定</td></tr>
-<tr><td style="padding:2px 4px;">函数返回自动释放</td><td style="padding:2px 4px;">手动 <code>free</code></td></tr>
-<tr><td style="padding:2px 4px;">大数组可能栈溢出</td><td style="padding:2px 4px;">堆空间更大</td></tr>
+<tr><td style="padding:3px 5px;">大小编译时固定</td><td style="padding:3px 5px;">大小运行时决定</td></tr>
+<tr><td style="padding:3px 5px;">函数返回自动释放</td><td style="padding:3px 5px;">手动 <code>free</code></td></tr>
+<tr><td style="padding:3px 5px;">大数组可能栈溢出</td><td style="padding:3px 5px;">堆空间更大</td></tr>
 </table>
-
-<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
-动态内存 = 运行时按需申请, 手动归还.
-</div>
 
 </div>
 
