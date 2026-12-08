@@ -189,6 +189,75 @@ void free(void *ptr);
 ---
 <!-- slide data-notes="" -->
 
+##### 栈与堆: 谁管理，活多久
+
+---
+
+<div style="font-size:0.68em;line-height:1.4;text-align:left;">
+
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+栈由函数调用自动管理；堆由 <code>malloc/free</code> 手动管理。
+</div>
+
+<div style="display:flex;align-items:stretch;gap:18px;margin-top:10px;">
+
+<div style="flex:1;padding:8px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:6px;">
+<div style="font-size:1.08em;font-weight:700;color:#075985;margin-bottom:4px;">栈 (stack)</div>
+- 函数调用时自动分配栈帧<br>
+- 放局部变量、参数、返回地址<br>
+- 函数返回时自动释放<br>
+- 容量较小，后进先出
+</div>
+
+<div style="flex:1;padding:8px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:6px;">
+<div style="font-size:1.08em;font-weight:700;color:#8a5a00;margin-bottom:4px;">堆 (heap)</div>
+- <code>malloc</code> 申请，<code>free</code> 归还<br>
+- 大小在运行时决定<br>
+- 生存期从申请到 <code>free</code><br>
+- 容量更大，可能产生碎片
+</div>
+
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:20px;margin-top:12px;">
+
+<div style="flex:1.15;">
+
+```C
+void f(void)
+{
+  int x;                    /* x 在栈上 */
+  int a[10];                /* 数组在栈上 */
+  int *p = malloc(10 * sizeof(int));
+  /* p 在栈上，指向的数组在堆上 */
+
+  free(p);                  /* 释放堆数组 */
+}
+```
+
+</div>
+
+<div style="flex:0.85;">
+
+<div style="padding:6px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>看清楚两层:</b><br>
+<code>p</code> 这个指针变量在栈上；<br>
+<code>p</code> 指向的数组在堆上。
+</div>
+
+<div style="margin-top:7px;padding:6px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.9em;">
+不能返回局部数组的地址；可以返回 <code>malloc</code> 得到的堆地址，由调用者 <code>free</code>。
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+---
+<!-- slide data-notes="" -->
+
 ##### 栈数组 vs 堆上 malloc
 
 ---

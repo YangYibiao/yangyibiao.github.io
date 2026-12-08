@@ -282,7 +282,82 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="栈数组-vs-堆上-malloc">栈数组 vs 堆上 malloc </h5>
+</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="栈与堆--谁管理-活多久">栈与堆: 谁管理，活多久 </h5>
+<hr>
+<div style="font-size:0.68em;line-height:1.4;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>栈由函数调用自动管理；堆由 <code>malloc/free</code> 手动管理。</p>
+</div>
+<div style="display:flex;align-items:stretch;gap:18px;margin-top:10px;">
+<div style="flex:1;padding:8px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:6px;">
+<div style="font-size:1.08em;font-weight:700;color:#075985;margin-bottom:4px;">栈 (stack)</div>
+<ul>
+<li>
+<p>函数调用时自动分配栈帧<br></p>
+
+</li>
+<li>
+<p>放局部变量、参数、返回地址<br></p>
+
+</li>
+<li>
+<p>函数返回时自动释放<br></p>
+
+</li>
+<li>
+<p>容量较小，后进先出</p>
+
+</li>
+</ul>
+</div>
+<div style="flex:1;padding:8px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:6px;">
+<div style="font-size:1.08em;font-weight:700;color:#8a5a00;margin-bottom:4px;">堆 (heap)</div>
+<ul>
+<li>
+<p><code>malloc</code> 申请，<code>free</code> 归还<br></p>
+
+</li>
+<li>
+<p>大小在运行时决定<br></p>
+
+</li>
+<li>
+<p>生存期从申请到 <code>free</code><br></p>
+
+</li>
+<li>
+<p>容量更大，可能产生碎片</p>
+
+</li>
+</ul>
+</div>
+</div>
+<div style="display:flex;align-items:flex-start;gap:20px;margin-top:12px;">
+<div style="flex:1.15;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-void">void</span> <span class="token function">f</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token keyword keyword-int">int</span> x<span class="token punctuation">;</span>                    <span class="token comment">/* x 在栈上 */</span>
+  <span class="token keyword keyword-int">int</span> a<span class="token punctuation">[</span><span class="token number">10</span><span class="token punctuation">]</span><span class="token punctuation">;</span>                <span class="token comment">/* 数组在栈上 */</span>
+  <span class="token keyword keyword-int">int</span> <span class="token operator">*</span>p <span class="token operator">=</span> <span class="token function">malloc</span><span class="token punctuation">(</span><span class="token number">10</span> <span class="token operator">*</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token comment">/* p 在栈上，指向的数组在堆上 */</span>
+
+  <span class="token function">free</span><span class="token punctuation">(</span>p<span class="token punctuation">)</span><span class="token punctuation">;</span>                  <span class="token comment">/* 释放堆数组 */</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+<div style="flex:0.85;">
+<div style="padding:6px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>看清楚两层:</b><br>
+<code>p</code> 这个指针变量在栈上；<br>
+<code>p</code> 指向的数组在堆上。
+</div>
+<div style="margin-top:7px;padding:6px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.9em;">
+<p>不能返回局部数组的地址；可以返回 <code>malloc</code> 得到的堆地址，由调用者 <code>free</code>。</p>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="栈数组-vs-堆上-malloc">栈数组 vs 堆上 malloc </h5>
 <hr>
 <div style="font-size:0.76em;line-height:1.5;text-align:left;">
 <p>现在知道了 <code>malloc</code>/<code>free</code> 的用法，再对比栈数组和堆内存：<strong>大小何时确定</strong>、<strong>内存何时释放</strong>.</p>
@@ -309,7 +384,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="不-free-会怎样--内存持续增长">不 free 会怎样: 内存持续增长 </h5>
+</section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="不-free-会怎样--内存持续增长">不 free 会怎样: 内存持续增长 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.6em;line-height:1.45;text-align:left;">
 <div style="flex:1.15;">
@@ -380,7 +455,7 @@ allocated <span class="token number">128</span> MB<span class="token punctuation
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="free-后不置-null--悬空指针现场演示">free 后不置 NULL: 悬空指针现场演示 </h5>
+</section><section data-notes="" lineno="178" class="slide " data-source-line="178" data-h="9" data-v="0"><h5 id="free-后不置-null--悬空指针现场演示">free 后不置 NULL: 悬空指针现场演示 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.6em;line-height:1.45;text-align:left;">
 <div style="flex:1.15;">
@@ -447,7 +522,7 @@ SUMMARY<span class="token operator">:</span> heap<span class="token operator">-<
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="178" class="slide " data-source-line="178" data-h="9" data-v="0"><h5 id="完整示例--dynamic-array-c">完整示例: dynamic-array.c </h5>
+</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="完整示例--dynamic-array-c">完整示例: dynamic-array.c </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div class="dyn-code" style="flex:1.1;font-size:0.62em;">
@@ -505,7 +580,7 @@ SUMMARY<span class="token operator">:</span> heap<span class="token operator">-<
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="任务--动态数组自动扩容">任务: 动态数组自动扩容 </h5>
+</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="任务--动态数组自动扩容">任务: 动态数组自动扩容 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.45;text-align:left;">
 <div style="flex:1.05;">
@@ -540,7 +615,7 @@ count <span class="token operator">=</span> <span class="token number">3</span><
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="任务参考--动态数组自动扩容">任务参考: 动态数组自动扩容 </h5>
+</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="任务参考--动态数组自动扩容">任务参考: 动态数组自动扩容 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.62em;line-height:1.45;text-align:left;">
 <div style="flex:1.15;">
@@ -602,7 +677,7 @@ count <span class="token operator">=</span> <span class="token number">3</span><
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
+</section><section data-notes="" lineno="234" class="slide " data-source-line="234" data-h="13" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.78em;line-height:1.6;text-align:left;">
 <div style="flex:1;">
@@ -625,7 +700,7 @@ count <span class="token operator">=</span> <span class="token number">3</span><
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="13" data-v="0"><hr>
+</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="14" data-v="0"><hr>
 <div class="bottom20"></div>
 <hr class="width50 center">
 <h2 id="未完待续">未完待续 </h2>
