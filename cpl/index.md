@@ -61,9 +61,8 @@
 |   ^    | [指针数组与函数指针](slides/12-strings/12-2-pointer-arrays-funcs.html) | 指针数组与函数指针（函数指针选学） |
 | 第13周  | [动态内存](slides/13-struct-linked-list/13-0-dynamic-memory.html) | 动态内存：malloc/free、泄漏与悬空指针 |
 |   ^    | [结构体](slides/13-struct-linked-list/13-1-struct.html) | 结构体 |
-|   ^    | [链表（一）](slides/13-struct-linked-list/13-2-linked-list-i.html) | 链表（一）：结点与建表 |
-| 第14周  | [链表（二）](slides/13-struct-linked-list/13-2-linked-list-ii.html) | 链表（二）：插入、删除与遍历 |
-|   ^    | [链表（三）](slides/13-struct-linked-list/13-2-linked-list-iii.html) | 链表（三）：综合案例（约瑟夫问题等） |
+|   ^    | [链表（一）](slides/13-struct-linked-list/13-2-linked-list-i.html) | 链表（一）：结点、建表与基本操作 |
+| 第14周  | [链表（二）](slides/13-struct-linked-list/13-2-linked-list-ii.html) | 链表（二）：综合应用（约瑟夫、反转/合并） |
 |   ^    | [文件操作](slides/14-files/14-1-files.html) | 文件操作 |
 |   ^    | [预处理命令与多文件组织](slides/14-files/14-2-multi-file.html) | 预处理与多文件（自学/选学） |
 | 第15周  | [总复习与答疑](slides/15-project-review/15-2-review.html) | 总复习与答疑 |

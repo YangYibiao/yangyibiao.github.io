@@ -116,7 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <section><section data-notes="" lineno="32" class="slide " data-source-line="32" data-h="0" data-v="0"><div class="bottom20"></div>
 <h1 id="智能程序设计c语言">智能程序设计（C语言） </h1>
 <hr class="width50 center">
-<h2 id="链表ii插入搜索与删除">链表 (II) · 插入、搜索与删除 </h2>
+<h2 id="链表二综合应用">链表（二）· 综合应用 </h2>
 <div class="bottom8"></div>
 <h3 id="计算机学院nbspnbsp杨已彪">计算机学院 &nbsp;&nbsp; 杨已彪 </h3>
 <h4 id="yangyibiaonjueducnmailtoyangyibiaonjueducn"><a href="mailto:yangyibiao@nju.edu.cn">yangyibiao@nju.edu.cn</a> </h4>
@@ -124,226 +124,257 @@ document.addEventListener("DOMContentLoaded", function () {
 <hr>
 <ul>
 <li>
-<p>链表的开头插入一个结点</p>
+<p>案例: 约瑟夫问题 (问题 → 思路 → 代码)</p>
 
 </li>
 <li>
-<p>搜索链表</p>
+<p>程序: 维护任务清单 (改进版)</p>
 
 </li>
 <li>
-<p>从链表中删除结点</p>
+<p>课堂编码: 反转与合并有序链表</p>
 
 </li>
 <li>
-<p>有序链表</p>
-
-</li>
-<li>
-<p>课堂编码与小测</p>
+<p>课堂小测</p>
 
 </li>
 </ul>
 <hr>
-</section><section data-notes="" lineno="80" class="slide " data-source-line="80" data-h="2" data-v="0"><h5 id="链表的开头插入一个结点">链表的开头插入一个结点 </h5>
+</section><section data-notes="" lineno="80" class="slide " data-source-line="80" data-h="2" data-v="0"><h5 id="案例--约瑟夫问题">案例: 约瑟夫问题 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1;font-size:0.6em;">
-<p>链表的优点之一是可以在任何位置添加结点, 但开头最容易插入.</p>
-<p>上一节课堂编码已用过这两条语句, 这里回顾一下: 顺序不能交换.</p>
-<p>第一步是修改新结点的成员next, 使其指向之前在链表开头的结点:</p>
-<p><code>new_node-&gt;next = first;</code></p>
-<p>第二步是使first指向新结点:</p>
-<p><code>first = new_node;</code></p>
-<p>重点: <mark>即使链表为空, 这些语句也有效</mark>——first 为 NULL 时, 新结点的 next 变成 NULL, 它自然成为唯一的结点.</p>
-</div>
-</div>
+<p>n 个人围成一圈 (编号 1~n), 从 1 号开始报数, 报到 m 的人<mark>出列</mark>; 下一个人继续从 1 报起, 直到只剩一人</p>
+<p>样例: 输入 <code>7 3</code> → 出列顺序 <code>3 6 2 7 5 1 4</code>, 幸存者 <code>4</code></p>
+<p><mark>现场演示</mark>: 用链表把这个问题写出来</p>
+<p><span class="blue"><i class="fa fa-lightbulb-o" aria-hidden="true"></i></span> 提示: 围成一圈 = 尾结点的 next 指向头结点 (<mark>循环链表</mark>); 出列 = 删除结点</p>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/joseph.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 joseph.c</a>
 <hr>
-</section><section data-notes="" lineno="94" class="slide " data-source-line="94" data-h="3" data-v="0"><h5 id="搜索链表">搜索链表 </h5>
+</section><section data-notes="" lineno="94" class="slide " data-source-line="94" data-h="3" data-v="0"><h5 id="约瑟夫问题---思路">约瑟夫问题 · 思路 </h5>
 <hr>
-<p>问题: 在链表中搜索整数 n——找到则返回指向该结点的指针, 否则返回空指针.</p>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.3;font-size:0.6em;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> node <span class="token operator">*</span><span class="token function">search_list</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> node <span class="token operator">*</span>list<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> n<span class="token punctuation">)</span>
-<span class="token punctuation">{</span>
- <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> node <span class="token operator">*</span>p <span class="token operator">=</span> list<span class="token punctuation">;</span> p <span class="token operator">!=</span> NULL<span class="token punctuation">;</span> p <span class="token operator">=</span> p<span class="token operator">-&gt;</span>next<span class="token punctuation">)</span>
-   <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>p<span class="token operator">-&gt;</span>value <span class="token operator">==</span> n<span class="token punctuation">)</span>
-     <span class="token keyword keyword-return">return</span> p<span class="token punctuation">;</span>
- <span class="token keyword keyword-return">return</span> NULL<span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> node <span class="token operator">*</span><span class="token function">search_list</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> node <span class="token operator">*</span>list<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> n<span class="token punctuation">)</span>
-<span class="token punctuation">{</span>
- <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token punctuation">;</span> list <span class="token operator">!=</span> NULL<span class="token punctuation">;</span> list <span class="token operator">=</span> list<span class="token operator">-&gt;</span>next<span class="token punctuation">)</span>
-   <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>list<span class="token operator">-&gt;</span>value <span class="token operator">==</span> n<span class="token punctuation">)</span>
-     <span class="token keyword keyword-return">return</span> list<span class="token punctuation">;</span>
- <span class="token keyword keyword-return">return</span> NULL<span class="token punctuation">;</span> 
-<span class="token punctuation">}</span></code></pre>
-</div>
-<div style="flex:1;font-size:0.6em;">
-<p>虽然while循环也可以搜索链表, 但for语句通常是首选.</p>
-<p>访问链表中结点的循环, 使用指针变量p来跟踪"当前"结点:</p>
-<p>该函数的初始版本:</p>
-<p>还有很多其他的方法来编写search_list.</p>
-<p>一种替代方法是消除变量p, 用list本身来跟踪当前结点:</p>
-<p>由于list是原始链表指针的副本, 因此在函数中更改它没有损害.</p>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="108" class="slide " data-source-line="108" data-h="4" data-v="0"><h5 id="从链表中删除结点">从链表中删除结点 </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.3;font-size:0.6em;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span>cur <span class="token operator">=</span> list<span class="token punctuation">,</span> prev <span class="token operator">=</span> NULL<span class="token punctuation">;</span>
-    cur <span class="token operator">!=</span> NULL <span class="token operator">&amp;&amp;</span> cur<span class="token operator">-&gt;</span>value <span class="token operator">!=</span> n<span class="token punctuation">;</span>
-    prev <span class="token operator">=</span> cur<span class="token punctuation">,</span> cur <span class="token operator">=</span> cur<span class="token operator">-&gt;</span>next<span class="token punctuation">)</span>
-  <span class="token punctuation">;</span></code></pre>
-</div>
-<div style="flex:1;font-size:0.6em;">
-<p>链表的一大优势: 删除结点很方便.</p>
-<p>删除结点分三步:</p>
-<ul>
-<li>
-<p>找到要删除的结点.</p>
-
+<ol>
+<li><mark>建环</mark>: 建 n 个结点 (编号 1~n), 首尾相接成循环链表
 </li>
-<li>
-<p>更改前一个结点, 使其"绕过"已删除的结点.</p>
-
+<li><mark>报数</mark>: 用 prev 跟踪 "报到 m 的人的前一个"——每轮走 <mark>m-1 步</mark>, prev->next 就是出列者
 </li>
-<li>
-<p>调用 free 回收被删除结点占用的空间.</p>
-
+<li><mark>出列</mark>: 输出编号 → <code>prev-&gt;next = prev-&gt;next-&gt;next</code> 绕过 → <code>free</code> 回收
 </li>
-</ul>
-<p>第 1 步比看起来更难, 因为第 2 步需要更改前一个结点.</p>
-<p>这个问题有多种解决方案.</p>
-<p>"追踪指针"技术涉及保持指向前一个结点(prev)的指针以及指向当前结点(cur)的指针.</p>
-<p>假设 list 指向要搜索的链表, n 是要删除的整数.</p>
-<p>实现第 1 步的循环:</p>
-<p>当循环终止时, 若找到 n, cur 指向要删除的结点, prev 指向前一个结点; 若 n 不在链表中, cur 为 NULL, 需先检查再删除.</p>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="从链表中删除结点--续">从链表中删除结点 (续) </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:20px;" class="split-rule">
-<div style="flex:1.25;font-size:0.64em;">
-<div class="col-label">代码</div>
-<p>把前面的循环与第 2、3 步合起来, 得到完整的删除函数:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> node <span class="token operator">*</span><span class="token function">delete_node</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> node <span class="token operator">*</span>list<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> n<span class="token punctuation">)</span>
-<span class="token punctuation">{</span>
-  <span class="token keyword keyword-struct">struct</span> node <span class="token operator">*</span>cur<span class="token punctuation">,</span> <span class="token operator">*</span>prev<span class="token punctuation">;</span>
-  <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span>cur <span class="token operator">=</span> list<span class="token punctuation">,</span> prev <span class="token operator">=</span> NULL<span class="token punctuation">;</span>
-      cur <span class="token operator">!=</span> NULL <span class="token operator">&amp;&amp;</span> cur<span class="token operator">-&gt;</span>value <span class="token operator">!=</span> n<span class="token punctuation">;</span>
-      prev <span class="token operator">=</span> cur<span class="token punctuation">,</span> cur <span class="token operator">=</span> cur<span class="token operator">-&gt;</span>next<span class="token punctuation">)</span>
-    <span class="token punctuation">;</span>
-  <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>cur <span class="token operator">==</span> NULL<span class="token punctuation">)</span> <span class="token keyword keyword-return">return</span> list<span class="token punctuation">;</span>              <span class="token comment">/* n 不在链表中 */</span>
-  <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>prev <span class="token operator">==</span> NULL<span class="token punctuation">)</span> list <span class="token operator">=</span> cur<span class="token operator">-&gt;</span>next<span class="token punctuation">;</span>        <span class="token comment">/* 删的是头结点 */</span>
-  <span class="token keyword keyword-else">else</span> prev<span class="token operator">-&gt;</span>next <span class="token operator">=</span> cur<span class="token operator">-&gt;</span>next<span class="token punctuation">;</span>               <span class="token comment">/* 绕过 cur */</span>
-  <span class="token function">free</span><span class="token punctuation">(</span>cur<span class="token punctuation">)</span><span class="token punctuation">;</span>                                 <span class="token comment">/* 回收内存 */</span>
-  <span class="token keyword keyword-return">return</span> list<span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre>
-</div>
-<div style="flex:1;font-size:0.6em;">
-<div class="col-label">要点</div>
-<ul>
-<li>
-<p>删除头结点要<mark>更新头指针</mark>; free 之后 cur 不能再解引用</p>
-
+<li><mark>循环</mark>: prev 不动 (它就是下一个报数者的前一个), 直到 <code>prev-&gt;next == prev</code> (只剩一人)
 </li>
-<li>
-<p>删除操作只改变<mark>指针</mark>, 不移动结点; 查找是 O(n), 删除本身 O(1)</p>
-
-</li>
-</ul>
-<div class="top-2" style="text-align:center;">假设链表如下并且 n 为 20; 执行完 <code>cur = list, prev = NULL</code> 后:</div>
-<div style="text-align:center;">
-  <img src="figs/16-11-1.png" width=380px>
-  <img src="figs/16-11-2.png" width=380px>
-</div>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="有序链表">有序链表 </h5>
-<hr>
-<div style="font-size:0.8em;">
-<ul>
-<li>
-<p>结点按数据排序的链表称为<mark>有序链表</mark>.</p>
-
-</li>
-<li>
-<p>插入更难: 新结点并不总是放在链表的开头.</p>
-
-</li>
-<li>
-<p>搜索更快: 到达期望结点应该出现的位置后即可停止查找.</p>
-
-</li>
-</ul>
-</div>
-<svg viewBox="0 0 400 175" style="display:block;width:660px;max-width:100%;height:auto;flex-shrink:0;margin:0 auto;" role="img" aria-label="有序链表插入 25">
+</ol>
+<svg viewBox="0 0 400 200" style="display:block;width:880px;max-width:100%;height:auto;flex-shrink:0;margin:0 auto;" role="img" aria-label="约瑟夫问题循环链表">
   <defs>
-    <marker id="ll-order-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+    <marker id="joseph-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#93a1a1"/>
+    </marker>
+    <marker id="joseph-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#dc322f"/>
+    </marker>
+  </defs>
+  <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
+    <line x1="155" y1="43" x2="175" y2="53" stroke="#93a1a1" stroke-width="1.5" marker-end="url(#joseph-arrow)"/>
+    <line x1="194" y1="77" x2="198" y2="97" stroke="#dc322f" stroke-width="2" marker-end="url(#joseph-red)"/>
+    <line x1="192" y1="127" x2="178" y2="145" stroke="#93a1a1" stroke-width="1.5" marker-end="url(#joseph-arrow)"/>
+    <line x1="151" y1="158" x2="129" y2="158" stroke="#93a1a1" stroke-width="1.5" marker-end="url(#joseph-arrow)"/>
+    <line x1="102" y1="145" x2="88" y2="127" stroke="#93a1a1" stroke-width="1.5" marker-end="url(#joseph-arrow)"/>
+    <line x1="82" y1="97" x2="86" y2="77" stroke="#93a1a1" stroke-width="1.5" marker-end="url(#joseph-arrow)"/>
+    <line x1="105" y1="53" x2="125" y2="43" stroke="#93a1a1" stroke-width="1.5" marker-end="url(#joseph-arrow)"/>
+    <circle cx="140" cy="36" r="15" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <text x="140" y="41" font-size="12" fill="#073642" text-anchor="middle">1</text>
+    <circle cx="190" cy="60" r="15" fill="#fdf6e3" stroke="#268bd2" stroke-width="2.5"/>
+    <text x="190" y="65" font-size="12" fill="#268bd2" text-anchor="middle">2</text>
+    <circle cx="202" cy="114" r="15" fill="#fdf6e3" stroke="#dc322f" stroke-width="2.5"/>
+    <text x="202" y="119" font-size="12" fill="#dc322f" text-anchor="middle">3</text>
+    <circle cx="168" cy="158" r="15" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <text x="168" y="163" font-size="12" fill="#073642" text-anchor="middle">4</text>
+    <circle cx="112" cy="158" r="15" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <text x="112" y="163" font-size="12" fill="#073642" text-anchor="middle">5</text>
+    <circle cx="78" cy="114" r="15" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <text x="78" y="119" font-size="12" fill="#073642" text-anchor="middle">6</text>
+    <circle cx="90" cy="60" r="15" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <text x="90" y="65" font-size="12" fill="#073642" text-anchor="middle">7</text>
+    <text x="232" y="38" font-size="11.5" font-weight="700" fill="#268bd2">一轮操作 (m = 3)</text>
+    <text x="232" y="58" font-size="9.2" fill="#073642">① 报数从 1 (prev-&gt;next) 起，</text>
+    <text x="232" y="70" font-size="9.2" fill="#073642">　 prev 走 m-1=2 步：7 → 1 → 2</text>
+    <text x="232" y="88" font-size="9.2" fill="#073642">② p = prev-&gt;next (3)</text>
+    <text x="232" y="106" font-size="9.2" fill="#073642">③ 输出 3, 绕过 p</text>
+    <text x="232" y="124" font-size="9.2" fill="#073642">④ free(p), prev 不动</text>
+    <text x="232" y="142" font-size="9.2" fill="#073642">⑤ 直到 prev-&gt;next == prev</text>
+    <circle cx="236" cy="162" r="4" fill="#fdf6e3" stroke="#268bd2" stroke-width="2"/>
+    <text x="246" y="165" font-size="8.5" fill="#268bd2">prev</text>
+    <circle cx="296" cy="162" r="4" fill="#fdf6e3" stroke="#dc322f" stroke-width="2"/>
+    <text x="306" y="165" font-size="8.5" fill="#dc322f">p (出列)</text>
+    <text x="8" y="190" font-size="9.5" fill="#586e75">7 人、m=3: 出列 3 6 2 7 5 1 4, 幸存 4</text>
+  </g>
+</svg>
+<hr>
+</section><section data-notes="" lineno="108" class="slide " data-source-line="108" data-h="4" data-v="0"><h5 id="约瑟夫问题---参考代码">约瑟夫问题 · 参考代码 </h5>
+<hr>
+<style>.joseph-ref pre{font-size:14px;line-height:1.12;padding:4px 8px;}.joseph-ref pre code{max-height:none;padding:2px 4px;}.joseph-ref .p2 pre.line-numbers{counter-reset:linenumber 30;}</style>
+<div class="joseph-ref" style="display:flex;align-items:flex-start;gap:16px;">
+<div style="flex:1;">
+<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token comment">/* 约瑟夫问题: n 个人围圈, 报到 m 出列 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdlib.h&gt;</span></span>
+
+<span class="token keyword keyword-struct">struct</span> node <span class="token punctuation">{</span>
+  <span class="token keyword keyword-int">int</span> no<span class="token punctuation">;</span>              <span class="token comment">/* 编号 */</span>
+  <span class="token keyword keyword-struct">struct</span> node <span class="token operator">*</span>next<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token keyword keyword-int">int</span> n<span class="token punctuation">,</span> m<span class="token punctuation">;</span>
+  <span class="token keyword keyword-struct">struct</span> node <span class="token operator">*</span>first <span class="token operator">=</span> NULL<span class="token punctuation">,</span> <span class="token operator">*</span>p<span class="token punctuation">,</span> <span class="token operator">*</span>prev<span class="token punctuation">;</span>
+
+  <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d %d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>n<span class="token punctuation">,</span> <span class="token operator">&</span>m<span class="token punctuation">)</span> <span class="token operator">!=</span> <span class="token number">2</span> <span class="token operator">||</span> n <span class="token operator"><</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"输入无效\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> <span class="token number">1</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> n<span class="token punctuation">;</span> i <span class="token operator">&gt;=</span> <span class="token number">1</span><span class="token punctuation">;</span> i<span class="token operator">--</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>      <span class="token comment">/* 头插法建 1..n */</span>
+    p <span class="token operator">=</span> <span class="token function">malloc</span><span class="token punctuation">(</span><span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> node<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>p <span class="token operator">==</span> NULL<span class="token punctuation">)</span> <span class="token punctuation">{</span>                  <span class="token comment">/* 分配失败 */</span>
+      <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"内存不足\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+      <span class="token keyword keyword-return">return</span> <span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    p<span class="token operator">-&gt;</span>no <span class="token operator">=</span> i<span class="token punctuation">;</span>
+    p<span class="token operator">-&gt;</span>next <span class="token operator">=</span> first<span class="token punctuation">;</span>
+    first <span class="token operator">=</span> p<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+</code></pre>
+</div>
+<div class="p2" style="flex:1;">
+<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code>  prev <span class="token operator">=</span> first<span class="token punctuation">;</span>                       <span class="token comment">/* 找尾结点, 连成环 */</span>
+  <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span>prev<span class="token operator">-&gt;</span>next <span class="token operator">!=</span> NULL<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    prev <span class="token operator">=</span> prev<span class="token operator">-&gt;</span>next<span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  prev<span class="token operator">-&gt;</span>next <span class="token operator">=</span> first<span class="token punctuation">;</span>
+
+  <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span>prev<span class="token operator">-&gt;</span>next <span class="token operator">!=</span> prev<span class="token punctuation">)</span> <span class="token punctuation">{</span>        <span class="token comment">/* 只剩一人时停止 */</span>
+    <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span> i <span class="token operator"><</span> m<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>     <span class="token comment">/* 报数 m-1 步 */</span>
+      prev <span class="token operator">=</span> prev<span class="token operator">-&gt;</span>next<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    p <span class="token operator">=</span> prev<span class="token operator">-&gt;</span>next<span class="token punctuation">;</span>                   <span class="token comment">/* 报到 m 的人 */</span>
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d "</span><span class="token punctuation">,</span> p<span class="token operator">-&gt;</span>no<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    prev<span class="token operator">-&gt;</span>next <span class="token operator">=</span> p<span class="token operator">-&gt;</span>next<span class="token punctuation">;</span>             <span class="token comment">/* 绕过 p */</span>
+    <span class="token function">free</span><span class="token punctuation">(</span>p<span class="token punctuation">)</span><span class="token punctuation">;</span>                          <span class="token comment">/* 回收 */</span>
+  <span class="token punctuation">}</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"\n幸存者: %d\n"</span><span class="token punctuation">,</span> prev<span class="token operator">-&gt;</span>no<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+</div>
+<ul>
+<li>
+<p>建环用<mark>头插法</mark> (倒着插, 正着报); 尾结点怎么找? 从 first 走到 <code>next == NULL</code></p>
+
+</li>
+<li>
+<p>出列后 prev <mark>不要动</mark>——它正好是下一个报数者的前一个</p>
+
+</li>
+</ul>
+<hr>
+</section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="程序--维护任务清单--改进版">程序: 维护任务清单 (改进版) </h5>
+<hr>
+<div style="display:flex;align-items:flex-start;gap:24px;">
+<div style="flex:1.5;font-size:0.7em;">
+<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> TITLE_LEN 25</span>
+
+<span class="token keyword keyword-struct">struct</span> task <span class="token punctuation">{</span>
+  <span class="token keyword keyword-int">int</span> id<span class="token punctuation">;</span>
+  <span class="token keyword keyword-char">char</span> title<span class="token punctuation">[</span>TITLE_LEN<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-int">int</span> priority<span class="token punctuation">;</span>
+  <span class="token keyword keyword-int">int</span> done<span class="token punctuation">;</span>
+  <span class="token keyword keyword-struct">struct</span> task <span class="token operator">*</span>next<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+</div>
+<div style="flex:1;font-size:0.6em;">
+<p><code>tasklist2.c</code> 是对 13-1 任务清单程序的改进, 这次任务存储在一个链表中.</p>
+<p>使用链表的优点:</p>
+<ul>
+<li>
+<p>无需限制任务数量.</p>
+
+</li>
+<li>
+<p>可以按任务编号有序插入.</p>
+
+</li>
+</ul>
+<p>在原始数组中, 任务是连续存放的; 链表用 <code>next</code> 把结点串起来.</p>
+<p>结构体多加一个成员: 指向下一个结点的指针:</p>
+<p><code>struct task *task_list = NULL;</code></p>
+<p>新程序中的大多数函数与数组版相似.</p>
+<p><code>find_task</code> 和 <code>add_task</code> 会更复杂, 因为要按编号在链表 <code>task_list</code> 中有序查找/插入; 这两个函数在课堂编码中完成.</p>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="课堂编码">课堂编码 </h5>
+<hr>
+<p><mark>现场演示</mark></p>
+<ol>
+<li>链表反转: <code>1 → 2 → 3</code> 变成 <code>3 → 2 → 1</code> (三指针: prev、cur、next)
+</li>
+<li>挑战: 合并两个<mark>有序</mark>链表, 结果仍然有序 (只改指针, 不新建结点)
+</li>
+</ol>
+<p><span class="blue"><i class="fa fa-lightbulb-o" aria-hidden="true"></i></span> 提示: 反转时先把 next 存下来, 再改方向——顺序错了链表就断了</p>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/skeleton.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 skeleton.c</a>
+<svg viewBox="0 0 400 180" style="display:block;width:750px;max-width:100%;height:auto;flex-shrink:0;margin:0 auto;" role="img" aria-label="链表反转前后指针变化">
+  <defs>
+    <marker id="ll-rev-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <path d="M0,0 L10,5 L0,10 Z" fill="#268bd2"/>
     </marker>
   </defs>
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
-    <text x="8" y="18" font-size="11" fill="#586e75">有序链表: 找到第一个比 25 大的结点</text>
-    <text x="8" y="48" font-size="9" fill="#859900">list</text>
-    <line x1="34" y1="44" x2="48" y2="44" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-order-arrow)"/>
-    <rect x="50" y="42" width="64" height="32" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
-    <text x="82" y="63" font-size="13" fill="#073642" text-anchor="middle">10</text>
-    <rect x="150" y="42" width="64" height="32" rx="4" fill="#fdf6e3" stroke="#268bd2" stroke-width="2"/>
-    <text x="182" y="63" font-size="13" fill="#073642" text-anchor="middle">20</text>
-    <rect x="270" y="42" width="64" height="32" rx="4" fill="#fdf6e3" stroke="#dc322f" stroke-width="2"/>
-    <text x="302" y="63" font-size="13" fill="#073642" text-anchor="middle">30</text>
-    <line x1="114" y1="58" x2="148" y2="58" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-order-arrow)"/>
-    <line x1="214" y1="58" x2="268" y2="58" stroke="#93a1a1" stroke-width="1.3" stroke-dasharray="4 3"/>
-    <text x="240" y="63" font-size="12" fill="#dc322f" text-anchor="middle">×</text>
-    <line x1="334" y1="58" x2="350" y2="58" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-order-arrow)"/>
-    <text x="354" y="62" font-size="9" fill="#93a1a1">NULL</text>
-    <text x="182" y="34" font-size="8.5" fill="#268bd2" text-anchor="middle">prev</text>
-    <text x="302" y="34" font-size="8.5" fill="#dc322f" text-anchor="middle">cur</text>
-    <rect x="190" y="108" width="64" height="32" rx="4" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/>
-    <text x="222" y="129" font-size="13" fill="#073642" text-anchor="middle">25</text>
-    <text x="222" y="154" font-size="8.5" fill="#268bd2" text-anchor="middle">new_node</text>
-    <line x1="200" y1="74" x2="212" y2="106" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-order-arrow)"/>
-    <line x1="254" y1="124" x2="282" y2="76" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-order-arrow)"/>
-    <text x="8" y="170" font-size="9" fill="#586e75">new_node-&gt;next = cur; prev-&gt;next = new_node</text>
+    <text x="8" y="20" font-size="11" font-weight="700" fill="#586e75">反转前</text>
+    <text x="20" y="49" font-size="9" fill="#859900">first</text>
+    <line x1="62" y1="45" x2="98" y2="45" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
+    <rect x="100" y="30" width="56" height="30" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <text x="128" y="50" font-size="13" fill="#073642" text-anchor="middle">1</text>
+    <rect x="180" y="30" width="56" height="30" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <text x="208" y="50" font-size="13" fill="#073642" text-anchor="middle">2</text>
+    <rect x="260" y="30" width="56" height="30" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <text x="288" y="50" font-size="13" fill="#073642" text-anchor="middle">3</text>
+    <line x1="156" y1="45" x2="178" y2="45" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
+    <line x1="236" y1="45" x2="258" y2="45" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
+    <line x1="316" y1="45" x2="334" y2="45" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-rev-arrow)"/>
+    <text x="340" y="49" font-size="9" fill="#93a1a1">NULL</text>
+    <text x="8" y="74" font-size="8.5" fill="#268bd2">prev = NULL</text>
+    <text x="128" y="74" font-size="8.5" fill="#859900" text-anchor="middle">cur</text>
+    <text x="208" y="74" font-size="8.5" fill="#b58900" text-anchor="middle">next</text>
+    <text x="8" y="98" font-size="11" font-weight="700" fill="#586e75">反转后</text>
+    <text x="352" y="127" font-size="9" fill="#859900">first</text>
+    <line x1="345" y1="123" x2="318" y2="123" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
+    <rect x="100" y="108" width="56" height="30" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <text x="128" y="128" font-size="13" fill="#073642" text-anchor="middle">1</text>
+    <rect x="180" y="108" width="56" height="30" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <text x="208" y="128" font-size="13" fill="#073642" text-anchor="middle">2</text>
+    <rect x="260" y="108" width="56" height="30" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <text x="288" y="128" font-size="13" fill="#073642" text-anchor="middle">3</text>
+    <line x1="260" y1="123" x2="238" y2="123" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
+    <line x1="180" y1="123" x2="158" y2="123" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
+    <line x1="100" y1="123" x2="82" y2="123" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-rev-arrow)"/>
+    <text x="46" y="127" font-size="9" fill="#93a1a1">NULL</text>
+    <text x="8" y="166" font-size="9.5" fill="#dc322f">先把 next 存下来, 再改箭头——顺序反了会丢结点</text>
   </g>
 </svg>
-<p>插入时<mark>先接后断</mark>: 先让 <code>new_node-&gt;next = cur</code>, 再让 <code>prev-&gt;next = new_node</code>; 顺序反过来会先丢掉 cur 之后的链表.</p>
 <hr>
-</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="课堂编码">课堂编码 </h5>
-<hr>
-<p><mark>现场演示</mark></p>
-<p>三个课时的任务共用同一份 <code>skeleton.c</code>, 按注释分组, 只写函数体.</p>
-<ol>
-<li>写 <code>void print_list(struct node *list)</code>: 从头到尾打印每个结点的 value
-</li>
-<li>写 <code>struct node *append(struct node *list, int n)</code>: 把新结点接到<mark>末尾</mark> (注意: 空链表时直接返回新结点)
-</li>
-<li>删除链表中<mark>所有</mark>值为 n 的结点 (删除头结点要更新头指针!)
-</li>
-</ol>
-<p><span class="blue"><i class="fa fa-lightbulb-o" aria-hidden="true"></i></span> 提示: 先想清楚 <mark>prev 和 cur 两个指针</mark>怎么配合, 再动手</p>
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/skeleton.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 skeleton.c</a>
-<hr>
-</section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
+</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
 <hr>
 <ol>
-<li>概念: 在链表头部插入结点, 两条语句的顺序能交换吗？为什么？
+<li>概念: 约瑟夫问题为什么用<mark>循环链表</mark>？普通链表 (尾接 NULL) 行不行？
 </li>
-<li>概念: 删除一个结点分哪三步？
+<li>概念: 报数循环里, prev 每一轮走几步？为什么是 m-1 而不是 m？
 </li>
-<li>阅读: <code>search_list</code> 在<mark>空链表</mark>上调用会返回什么？
+<li>阅读: 链表只剩一个结点时, <code>prev-&gt;next != prev</code> 是什么值？循环还会继续吗？
 </li>
-<li>纠错: <code>free(cur)</code> 之后, 又访问 <code>cur-&gt;next</code> 会怎样？
+<li>纠错: 出列时只写了 <code>prev-&gt;next = p-&gt;next</code>, 忘了 <code>free(p)</code> 会怎样？
 </li>
 </ol>
 <hr>
-</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="9" data-v="0"><hr>
+</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="8" data-v="0"><hr>
 <div class="bottom20"></div>
 <hr class="width50 center">
 <h2 id="未完待续">未完待续 </h2>
