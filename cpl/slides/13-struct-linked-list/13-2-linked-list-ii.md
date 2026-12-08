@@ -27,7 +27,7 @@ password: "cpl2026"
 
 - 案例: 约瑟夫问题 (问题 → 思路 → 代码)
 
-- 程序: 维护任务清单 (改进版)
+- 程序: 维护运动员名单 (改进版)
 
 - 课堂编码: 反转与合并有序链表
 
@@ -205,7 +205,7 @@ int main(void)
 <!-- slide data-notes="" -->
 
 
-##### 程序: 维护任务清单 (改进版)
+##### 程序: 维护运动员名单 (改进版)
 
 ---
 
@@ -214,14 +214,15 @@ int main(void)
 <div style="flex:1.5;font-size:0.7em;">
 
 ```C{.line-numbers}
-#define TITLE_LEN 25
+#define NAME_LEN 25
 
-struct task {
-  int id;
-  char title[TITLE_LEN+1];
-  int priority;
-  int done;
-  struct task *next;
+struct athlete {
+  char name[NAME_LEN+1];
+  int age;
+  char gender;
+  char sport;
+  int score;
+  struct athlete *next;
 };
 ```
 
@@ -229,22 +230,22 @@ struct task {
 
 <div style="flex:1;font-size:0.6em;">
 
-`tasklist2.c` 是对 13-1 任务清单程序的改进, 这次任务存储在一个链表中.
+`athletelist2.c` 是对 13-1 运动员名单程序的改进, 这次运动员存储在一个链表中.
 
 使用链表的优点:
 
-- 无需限制任务数量.
-- 可以按任务编号有序插入.
+- 无需限制运动员数量.
+- 可以按姓名或积分有序插入.
 
-在原始数组中, 任务是连续存放的; 链表用 `next` 把结点串起来.
+在原始数组中, 运动员是连续存放的; 链表用 `next` 把结点串起来.
 
 结构体多加一个成员: 指向下一个结点的指针:
 
-`struct task *task_list = NULL;`
+`struct athlete *athlete_list = NULL;`
 
 新程序中的大多数函数与数组版相似.
 
-`find_task` 和 `add_task` 会更复杂, 因为要按编号在链表 `task_list` 中有序查找/插入; 这两个函数在课堂编码中完成.
+`find_athlete` 和 `add_athlete` 会更复杂, 因为要在链表中按姓名查找/插入; 这两个函数在课堂编码中完成.
 
 </div>
 

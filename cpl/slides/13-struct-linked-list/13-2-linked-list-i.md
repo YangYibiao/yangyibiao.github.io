@@ -112,7 +112,7 @@ password: "cpl2026"
 
 <div style="margin-top:5px;padding:5px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;font-size:0.82em;text-align:left;">
 <b style="color:#b58900;">左宽格 = 数据区：</b>任意类型 / 大小（图中以 <code>int</code> 示意，也可以是数组、结构体……）。<br>
-<b style="color:#1a6fb5;">右窄格 = next：</b>存下一个结点的地址；真实链表里数据区常是结构体（如任务清单的 <code>id/title/priority</code>），<code>next</code> 只负责串链。
+<b style="color:#1a6fb5;">右窄格 = next：</b>存下一个结点的地址；真实链表里数据区常是结构体（如运动员名单的 <code>name/age/sport</code>），<code>next</code> 只负责串链。
 </div>
 
 - 优点: 按需==逐个创建==, 插入、删除只需改指针
@@ -139,14 +139,18 @@ password: "cpl2026"
 
 ```C
 struct node {
-    int value;            /* 数据区 */
-    struct node *next;    /* 指针区: 指向下一个结点 */
+    int value;            /* 数据区: 4B */
+    struct node *next;    /* 指针区: 8B (64 位) */
 };
 ```
 
 <div style="margin-top:6px;padding:5px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
 <b>为什么必须写 <code>struct node *next</code>？</b><br>
 <code>node</code> 是结构标记，不是 <code>typedef</code> 名；结构体还没定义完时，只能用 <code>struct node *</code> 声明自引用指针。
+</div>
+
+<div style="margin-top:6px;padding:5px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>64 位下:</b> <code>value</code> 4B，<code>next</code> 8B；中间通常有 4B 对齐填充，<code>sizeof(struct node) = 16B</code>（32 位下指针 4B，通常 8B）.
 </div>
 
 </div>
