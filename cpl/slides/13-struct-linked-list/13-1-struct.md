@@ -51,7 +51,7 @@ presentation:
 
 <!-- slide data-notes="" -->
 
-##### 本讲主线: 从“打包数据”到“任务清单”
+##### 本讲主线: 从“打包数据”到“运动员名单”
 
 ---
 
@@ -78,16 +78,17 @@ presentation:
 - 参数与返回值<br>
 - 嵌套结构体<br>
 - 结构体数组<br>
-- 任务清单
+- 运动员名单
 </div>
 
 </div>
 
 <div style="margin-top:14px;padding:7px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.76em;line-height:1.45;">
-<b>主线:</b> 先学会描述一个对象，再学会组织多个对象，最后用结构体数组完成一个小系统.
+<b>主线:</b> 先学会描述一个对象，再学会组织多个对象，最后用结构体数组完成一个运动员名单.
 </div>
 
 ---
+
 <!-- slide data-notes="" -->
 
 ##### 结构体: 把一件事的字段打包
@@ -97,22 +98,24 @@ presentation:
 <div style="font-size:0.72em;line-height:1.5;text-align:left;">
 
 <div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-<b>问题:</b> 数组只能存同类型元素；一个任务有编号、标题、优先级、完成状态，拆成多个数组后，信息就失联了。
+<b>问题:</b> 数组只能存同类型元素；一个运动员有姓名、年龄、性别、运动类型、国籍、积分，拆成多个数组后，信息就失联了。
 </div>
 
 <div style="display:flex;align-items:flex-start;gap:24px;margin-top:12px;">
 
 <div style="flex:1.05;">
 
-<div class="col-label">一个任务</div>
+<div class="col-label">一个运动员</div>
 
 ```C
 struct {
-  int id;
-  char title[TITLE_LEN+1];
-  int priority;
-  int done;
-} task1, task2;
+  char name[NAME_LEN+1];
+  int age;
+  char gender;
+  char sport;
+  char nation[NATION_LEN+1];
+  int score;
+} athlete1, athlete2;
 ```
 
 </div>
@@ -123,8 +126,8 @@ struct {
 - 成员有名字，访问时写名字
 - 结构体把逻辑相关的数据打包成一个对象
 
-<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #268bd2;border-radius:4px;">
-task1 和 task2 都是“任务”，每个都有自己的 id、title、priority、done.
+<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+athlete1 和 athlete2 都是“运动员”，每个都有自己的 name、age、gender、sport、nation、score.
 </div>
 
 </div>
@@ -135,16 +138,16 @@ task1 和 task2 都是“任务”，每个都有自己的 id、title、priority
 
 <div style="flex:1;padding:10px 12px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:6px;">
 <b>拆成多个数组</b><br>
-<code>id[]</code>　<code>title[]</code><br>
-<code>priority[]</code>　<code>done[]</code><br>
-<span style="color:#586e75;">只能靠下标“猜”它们属于同一任务</span>
+<code>names[]</code>　<code>ages[]</code>　<code>sports[]</code><br>
+<code>nations[]</code>　<code>scores[]</code><br>
+<span style="color:#586e75;">只能靠下标“猜”它们属于同一运动员</span>
 </div>
 
 <div style="align-self:center;font-size:1.6em;color:#268bd2;">→</div>
 
 <div style="flex:1;padding:10px 12px;background:#eef4e6;border-left:4px solid #859900;border-radius:6px;">
 <b>一个结构体</b><br>
-<code>task1 = { id, title, priority, done }</code><br>
+<code>athlete1 = { name, age, gender, sport, nation, score }</code><br>
 <span style="color:#586e75;">字段属于同一个对象，关系明确</span>
 </div>
 
@@ -153,6 +156,7 @@ task1 和 task2 都是“任务”，每个都有自己的 id、title、priority
 </div>
 
 ---
+
 <!-- slide data-notes="" -->
 
 ##### 先定义类型，再声明变量
@@ -166,32 +170,34 @@ task1 和 task2 都是“任务”，每个都有自己的 id、title、priority
 <div class="col-label">1. 定义结构体类型</div>
 
 ```C
-struct task {
-  int id;
-  char title[TITLE_LEN+1];
-  int priority;
-  int done;
+struct athlete {
+  char name[NAME_LEN+1];
+  int age;
+  char gender;
+  char sport;
+  char nation[NATION_LEN+1];
+  int score;
 };
 ```
 
 <div class="col-label" style="margin-top:10px;">2. 声明变量</div>
 
 ```C
-struct task task1, task2;
+struct athlete athlete1, athlete2;
 ```
 
 </div>
 
 <div style="flex:0.9;">
 
-- <code>struct task</code> 是类型；<code>task</code> 是结构体标记（tag）
+- <code>struct athlete</code> 是类型；<code>athlete</code> 是结构体标记（tag）
 - 右大括号后的分号不能省
-- <code>struct</code> 不能省略：<code>task task1;</code> 是错的
+- <code>struct</code> 不能省略：<code>athlete athlete1;</code> 是错的
 - 标记有独立名字空间，可以与普通变量同名
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
 也可以把“定义类型”和“声明变量”合并：
-<div style="margin-top:4px;"><code>struct task { … } task1, task2;</code></div>
+<div style="margin-top:4px;"><code>struct athlete { … } athlete1, athlete2;</code></div>
 </div>
 
 </div>
@@ -199,6 +205,7 @@ struct task task1, task2;
 </div>
 
 ---
+
 <!-- slide data-notes="" -->
 
 ##### 结构体变量在内存里怎么放
@@ -212,41 +219,44 @@ struct task task1, task2;
 </div>
 
 ```C
-struct task task1;   /* 假设从地址 2000 开始，TITLE_LEN = 25 */
+struct athlete a;   /* 假设从地址 2000 开始，NAME_LEN = 25，NATION_LEN = 15 */
 ```
 
-<div style="display:flex;align-items:stretch;gap:4px;margin-top:14px;">
+<div style="display:flex;align-items:flex-start;gap:20px;margin-top:10px;">
 
-<div style="flex:0 0 9%;padding:12px 4px;background:#dceaf5;border:2px solid #268bd2;border-radius:5px;text-align:center;">
-<b>id</b><br><small>4B</small>
-</div>
-<div style="flex:0 0 42%;padding:12px 4px;background:#f5e7c8;border:2px solid #b58900;border-radius:5px;text-align:center;">
-<b>title</b><br><small>26B（25 字符 + '\0'）</small>
-</div>
-<div style="flex:0 0 12%;padding:12px 4px;background:#dceaf5;border:2px solid #268bd2;border-radius:5px;text-align:center;">
-<b>priority</b><br><small>4B</small>
-</div>
-<div style="flex:0 0 9%;padding:12px 4px;background:#dceaf5;border:2px solid #268bd2;border-radius:5px;text-align:center;">
-<b>done</b><br><small>4B</small>
-</div>
+<div style="flex:1.05;">
 
-</div>
+<table style="width:100%;border-collapse:collapse;font-size:0.92em;text-align:left;">
+<tr><th style="padding:4px 6px;border-bottom:1px solid #d6d6c8;">成员</th><th style="padding:4px 6px;border-bottom:1px solid #d6d6c8;">大小</th><th style="padding:4px 6px;border-bottom:1px solid #d6d6c8;">起始地址</th></tr>
+<tr><td style="padding:4px 6px;"><code>name</code></td><td style="padding:4px 6px;">26B</td><td style="padding:4px 6px;">2000</td></tr>
+<tr><td style="padding:4px 6px;"><code>age</code></td><td style="padding:4px 6px;">4B</td><td style="padding:4px 6px;">2028</td></tr>
+<tr><td style="padding:4px 6px;"><code>gender</code></td><td style="padding:4px 6px;">1B</td><td style="padding:4px 6px;">2032</td></tr>
+<tr><td style="padding:4px 6px;"><code>sport</code></td><td style="padding:4px 6px;">1B</td><td style="padding:4px 6px;">2033</td></tr>
+<tr><td style="padding:4px 6px;"><code>nation</code></td><td style="padding:4px 6px;">16B</td><td style="padding:4px 6px;">2034</td></tr>
+<tr><td style="padding:4px 6px;"><code>score</code></td><td style="padding:4px 6px;">4B</td><td style="padding:4px 6px;">2052</td></tr>
+</table>
 
-<div style="display:flex;gap:4px;margin-top:4px;color:#586e75;font-size:0.85em;">
-<div style="flex:0 0 9%;">2000</div>
-<div style="flex:0 0 42%;">2004</div>
-<div style="flex:0 0 12%;">2030</div>
-<div style="flex:0 0 9%;">2034</div>
 </div>
 
-<div style="margin-top:14px;padding:7px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<div style="flex:0.95;">
+
+<div style="padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<b>对齐填充:</b> <code>age</code> 前有 2B（2026–2027），<code>score</code> 前有 2B（2050–2051）；整个结构体约 56B。不同编译器可能略有差异.
+</div>
+
+<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
 - 成员不是各自独立的变量，而是同一个结构体对象的一部分<br>
 - 结构体整体赋值时，会复制这一整块内存（包括成员数组）
 </div>
 
 </div>
 
+</div>
+
+</div>
+
 ---
+
 <!-- slide data-notes="" -->
 
 ##### 初始化结构体变量
@@ -258,13 +268,15 @@ struct task task1;   /* 假设从地址 2000 开始，TITLE_LEN = 25 */
 <div style="flex:1.15;">
 
 ```C
-struct task {
- int id;
- char title[TITLE_LEN+1];
- int priority;
- int done;
-} task1 = {1, "复习指针", 2},
-  task2 = {2, "写实验报告", 1};
+struct athlete {
+  char name[NAME_LEN+1];
+  int age;
+  char gender;
+  char sport;
+  char nation[NATION_LEN+1];
+  int score;
+} a1 = {"C罗", 41, 'M', 'F', "葡萄牙", 900},
+  a2 = {"梅西", 39, 'M', 'F', "阿根廷", 850};
 ```
 
 </div>
@@ -274,10 +286,10 @@ struct task {
 - 初始化式按成员声明顺序赋值
 - 成员数可以少于结构体成员数
 - 剩余成员自动初始化为 0
-- C99 也支持指定初始化式：<code>{.id = 1, .priority = 2}</code>
+- C99 也支持指定初始化式：<code>{.name = "C罗", .score = 900}</code>
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
-初始化式中的表达式必须是常量（C99 对自动变量有所放宽）.
+年龄和积分只作示例数据；初始化式中的表达式必须是常量（C99 对自动变量有所放宽）.
 </div>
 
 </div>
@@ -285,6 +297,7 @@ struct task {
 </div>
 
 ---
+
 <!-- slide data-notes="" -->
 
 ##### 访问结构体的成员
@@ -296,13 +309,14 @@ struct task {
 <div style="flex:1.15;">
 
 ```C
-printf("%d\n", task1.id);
-printf("%s\n", task1.title);
+printf("%s\n", a1.name);
+printf("%d\n", a1.age);
+printf("%c\n", a1.sport);
 
-task1.id = 258;
-task1.priority++;
+a1.age = 42;
+a1.score += 10;
 
-scanf("%d", &task1.priority);
+scanf("%d", &a1.age);
 ```
 
 </div>
@@ -312,10 +326,10 @@ scanf("%d", &task1.priority);
 - 用 <code>.</code> 访问成员：<code>结构体.成员</code>
 - 成员是左值，可以赋值、自增
 - <code>.</code> 的优先级很高，高于 <code>&</code>
-- <code>scanf</code> 要传成员地址：<code>&amp;task1.priority</code>
+- <code>scanf</code> 要传成员地址：<code>&amp;a1.age</code>
 
 <div style="margin-top:8px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
-<code>scanf("%d", task1.priority)</code> 错在少了 <code>&amp;</code>.
+<code>scanf("%d", a1.age)</code> 错在少了 <code>&amp;</code>.
 </div>
 
 </div>
@@ -323,6 +337,7 @@ scanf("%d", &task1.priority);
 </div>
 
 ---
+
 <!-- slide data-notes="" -->
 
 ##### 整体赋值可以，整体比较不行
@@ -334,7 +349,7 @@ scanf("%d", &task1.priority);
 <div style="flex:1.1;">
 
 ```C
-struct { int id; char title[20]; } a, b;
+struct athlete a, b;
 
 a = b;       /* OK: 整体复制所有成员 */
 if (a == b)  /* 编译错误 */
@@ -354,8 +369,8 @@ if (a == b)  /* 编译错误 */
 </div>
 
 <div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-要比较就写函数，逐成员比较：
-<code>a.id == b.id &amp;&amp; strcmp(a.title,b.title) == 0</code>
+要比较就写函数，逐成员比较；例如先比 <code>name</code>，再比 <code>age</code>/<code>score</code>.
+<code>strcmp(a.name,b.name) == 0 &amp;&amp; a.age == b.age</code>
 </div>
 
 <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/struct-compare.c" style="display:inline-block;margin-top:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 struct-compare.c</a>
@@ -365,6 +380,7 @@ if (a == b)  /* 编译错误 */
 </div>
 
 ---
+
 <!-- slide data-notes="" -->
 
 ##### typedef: 给结构体一个真正的类型名
@@ -377,13 +393,15 @@ if (a == b)  /* 编译错误 */
 
 ```C
 typedef struct {
-  int id;
-  char title[TITLE_LEN+1];
-  int priority;
-  int done;
-} Task;
+  char name[NAME_LEN+1];
+  int age;
+  char gender;
+  char sport;
+  char nation[NATION_LEN+1];
+  int score;
+} Athlete;
 
-Task task1, task2;
+Athlete a1, a2;
 ```
 
 </div>
@@ -392,12 +410,12 @@ Task task1, task2;
 
 <table style="width:100%;border-collapse:collapse;font-size:0.9em;">
 <tr><th style="text-align:left;padding:3px 5px;border-bottom:1px solid #d6d6c8;">写法</th><th style="text-align:left;padding:3px 5px;border-bottom:1px solid #d6d6c8;">变量声明</th></tr>
-<tr><td style="padding:3px 5px;"><code>struct task</code></td><td style="padding:3px 5px;"><code>struct task t;</code></td></tr>
-<tr><td style="padding:3px 5px;"><code>typedef … Task</code></td><td style="padding:3px 5px;"><code>Task t;</code></td></tr>
+<tr><td style="padding:3px 5px;"><code>struct athlete</code></td><td style="padding:3px 5px;"><code>struct athlete a;</code></td></tr>
+<tr><td style="padding:3px 5px;"><code>typedef … Athlete</code></td><td style="padding:3px 5px;"><code>Athlete a;</code></td></tr>
 </table>
 
-- <code>Task</code> 是类型名，用法像 <code>int</code>
-- <code>struct task</code> 的标记仍然存在
+- <code>Athlete</code> 是类型名，用法像 <code>int</code>
+- <code>struct athlete</code> 的标记仍然存在
 - 后面链表代码会继续使用结构体标记
 
 </div>
@@ -405,6 +423,7 @@ Task task1, task2;
 </div>
 
 ---
+
 <!-- slide data-notes="" -->
 
 ##### 枚举: 给“少量取值”起名字
@@ -415,20 +434,21 @@ Task task1, task2;
 
 <div style="flex:1.05;">
 
-<div class="col-label">直接写整数</div>
+<div class="col-label">直接写字符码</div>
 
 ```C
-int s;
-s = 2;   /* 2 代表红心？ */
+char s;
+s = 'F';   /* 'F' 代表 football？ */
 ```
 
 <div class="col-label" style="margin-top:8px;">用宏命名</div>
 
 ```C
-#define CLUBS    0
-#define DIAMONDS 1
-#define HEARTS   2
-#define SPADES   3
+#define TENNIS     'T'
+#define FOOTBALL   'F'
+#define SWIMMING   'S'
+#define SKIING     'K'
+#define BASKETBALL 'B'
 ```
 
 </div>
@@ -437,8 +457,8 @@ s = 2;   /* 2 代表红心？ */
 
 <div style="padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
 <b>问题:</b><br>
-- 看不出 <code>s</code> 只有 4 种取值<br>
-- <code>2</code> 的含义不明确<br>
+- 看不出 <code>s</code> 只有 5 种取值<br>
+- <code>'F'</code> 的含义不明确<br>
 - 宏没有类型，调试器里也看不到名字
 </div>
 
@@ -447,8 +467,11 @@ s = 2;   /* 2 代表红心？ */
 </div>
 
 ```C
-enum suit {CLUBS, DIAMONDS, HEARTS, SPADES};
-enum suit s = HEARTS;
+enum sport {
+  TENNIS='T', FOOTBALL='F', SWIMMING='S',
+  SKIING='K', BASKETBALL='B'
+};
+enum sport s = FOOTBALL;
 ```
 
 </div>
@@ -456,6 +479,7 @@ enum suit s = HEARTS;
 </div>
 
 ---
+
 <!-- slide data-notes="" -->
 
 ##### 枚举的声明与取值
@@ -469,17 +493,22 @@ enum suit s = HEARTS;
 <div class="col-label">标记 / typedef</div>
 
 ```C
-enum suit {CLUBS, DIAMONDS, HEARTS, SPADES};
-enum suit s1, s2;
+enum sport {
+  TENNIS='T', FOOTBALL='F', SWIMMING='S',
+  SKIING='K', BASKETBALL='B'
+};
+enum sport s1, s2;
 
-typedef enum {CLUBS, DIAMONDS, HEARTS, SPADES} Suit;
-Suit s3, s4;
+typedef enum {
+  TENNIS='T', FOOTBALL='F', SWIMMING='S',
+  SKIING='K', BASKETBALL='B'
+} Sport;
+Sport s3, s4;
 ```
 
 <div class="col-label" style="margin-top:8px;">默认值 / 显式值</div>
 
 ```C
-enum suit {CLUBS=1, DIAMONDS=2, HEARTS=3, SPADES=4};
 enum EGA {BLACK, LT_GRAY=7, DK_GRAY, WHITE=15};
 ```
 
@@ -490,6 +519,7 @@ enum EGA {BLACK, LT_GRAY=7, DK_GRAY, WHITE=15};
 - 枚举常量默认从 0 开始，依次加 1
 - 可以显式指定任意整数，也可以重复
 - 未指定时，比前一个常量值大 1
+- <code>sport</code> 里的 <code>'T'/'F'/...</code> 是字符常量，本身就是整数
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
 <code>BLACK=0, LT_GRAY=7, DK_GRAY=8, WHITE=15</code>
@@ -500,6 +530,7 @@ enum EGA {BLACK, LT_GRAY=7, DK_GRAY, WHITE=15};
 </div>
 
 ---
+
 <!-- slide data-notes="" -->
 
 ##### 枚举本质上就是整数
@@ -512,12 +543,12 @@ enum EGA {BLACK, LT_GRAY=7, DK_GRAY, WHITE=15};
 
 ```C
 int i;
-enum {CLUBS, DIAMONDS, HEARTS, SPADES} s;
+enum sport {TENNIS='T', FOOTBALL='F',
+            SWIMMING='S'} s;
 
-i = DIAMONDS;   /* i = 1 */
-s = 0;          /* s = CLUBS */
-s++;            /* s = DIAMONDS */
-i = s + 2;      /* i = 3 */
+i = FOOTBALL;   /* i = 'F' = 70 */
+s = 'T';        /* s = TENNIS */
+i = s + 2;      /* i = 86 */
 ```
 
 </div>
@@ -527,6 +558,7 @@ i = s + 2;      /* i = 3 */
 - 枚举常量可以和普通整数混用
 - <code>s</code> 在内存里仍是整型
 - 枚举提供“名字”，**不提供额外的类型检查**
+- 枚举值不连续时，不要用 <code>s++</code> 当“下一个”
 
 <div style="margin-top:8px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
 不要依赖枚举阻止非法赋值；需要时用 <code>switch</code> 做显式分支.
@@ -537,6 +569,7 @@ i = s + 2;      /* i = 3 */
 </div>
 
 ---
+
 <!-- slide data-notes="" -->
 
 ##### 枚举演示: 数字怎么变回名字
@@ -546,7 +579,7 @@ i = s + 2;      /* i = 3 */
 <div style="font-size:0.66em;line-height:1.45;text-align:left;">
 
 <div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-枚举常量在内存里是整数；直接 <code>printf("%d", HEARTS)</code> 只会打印 2。要打印名字，需要显式映射。
+枚举常量在内存里是整数；直接 <code>printf("%c", FOOTBALL)</code> 只会打印 F。要打印名字，需要显式映射。
 </div>
 
 <div style="display:flex;align-items:flex-start;gap:24px;margin-top:10px;">
@@ -554,15 +587,18 @@ i = s + 2;      /* i = 3 */
 <div style="flex:1.15;">
 
 ```C
-enum suit { CLUBS, DIAMONDS, HEARTS, SPADES };
+enum sport { TENNIS='T', FOOTBALL='F',
+             SWIMMING='S', SKIING='K',
+             BASKETBALL='B' };
 
-const char *suit_name(enum suit s)
+const char *sport_name(enum sport s)
 {
     switch (s) {
-    case CLUBS:    return "CLUBS";
-    case DIAMONDS: return "DIAMONDS";
-    case HEARTS:   return "HEARTS";
-    case SPADES:   return "SPADES";
+    case TENNIS:     return "TENNIS";
+    case FOOTBALL:   return "FOOTBALL";
+    case SWIMMING:   return "SWIMMING";
+    case SKIING:     return "SKIING";
+    case BASKETBALL: return "BASKETBALL";
     }
     return "UNKNOWN";
 }
@@ -575,16 +611,19 @@ const char *suit_name(enum suit s)
 <div class="col-label">运行结果</div>
 
 ```text
-0 -> CLUBS
-1 -> DIAMONDS
-2 -> HEARTS
-3 -> SPADES
+T -> TENNIS
+F -> FOOTBALL
+S -> SWIMMING
+K -> SKIING
+B -> BASKETBALL
 ```
 
 ```C
-for (int i = CLUBS; i <= SPADES; i++)
-  printf("%d -> %s\n", i,
-         suit_name((enum suit)i));
+enum sport all[] = {TENNIS, FOOTBALL,
+  SWIMMING, SKIING, BASKETBALL};
+for (int i = 0; i < 5; i++)
+  printf("%c -> %s\n", all[i],
+         sport_name(all[i]));
 ```
 
 </div>
@@ -596,6 +635,7 @@ for (int i = CLUBS; i <= SPADES; i++)
 </div>
 
 ---
+
 <!-- slide data-notes="" -->
 
 ##### const struct: 只读访问
@@ -607,26 +647,29 @@ for (int i = CLUBS; i <= SPADES; i++)
 <div style="flex:1.1;">
 
 ```C
-void print_task(const struct task *p)
+void print_athlete(const struct athlete *p)
 {
-  printf("%d %s\n", p->id, p->title);
-  /* p->priority = 3;   编译错误: 不能通过 p 修改 */
+  printf("%s %d %c %c %s %d\n",
+         p->name, p->age, p->gender,
+         p->sport, p->nation, p->score);
+  /* p->score = 3;   编译错误: 不能通过 p 修改 */
 }
 
-const struct task fixed = {1, "复习指针", 2, 0};
+const struct athlete fixed =
+  {"C罗", 41, 'M', 'F', "葡萄牙", 900};
 ```
 
 </div>
 
 <div style="flex:0.9;">
 
-- <code>const struct task *p</code>：不能通过 <code>p</code> 修改成员，也避免复制整个结构体
-- <code>const struct task fixed</code>：初始化后成员只读
-- 读 <code>p-&gt;title</code> 可以；写 <code>p-&gt;priority</code> 编译错误
+- <code>const struct athlete *p</code>：不能通过 <code>p</code> 修改成员，也避免复制整个结构体
+- <code>const struct athlete fixed</code>：初始化后成员只读
+- 读 <code>p-&gt;name</code> 可以；写 <code>p-&gt;score</code> 编译错误
 - <code>const</code> 是编译器检查，不是“编译期常量”
 
 <div style="margin-top:8px;padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-结构体作为参数时，<code>const struct task *</code> 比按值传参更省复制，也表达“只读”.
+结构体作为参数时，<code>const struct athlete *</code> 比按值传参更省复制，也表达“只读”.
 </div>
 
 </div>
@@ -634,29 +677,37 @@ const struct task fixed = {1, "复习指针", 2, 0};
 </div>
 
 ---
+
 <!-- slide data-notes="" -->
 
 ##### 结构体作为参数和返回值
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.66em;line-height:1.45;text-align:left;">
+<div class="params-athlete" style="display:flex;align-items:flex-start;gap:24px;font-size:0.64em;line-height:1.45;text-align:left;">
+
+<style>.params-athlete pre code{font-size:13px!important;line-height:1.22!important;max-height:none!important;overflow:visible!important;}</style>
 
 <div style="flex:1.15;">
 
 ```C
-void print_task(struct task p)
+void print_athlete(struct athlete a)
 {
-  printf("%d %s %d\n", p.id, p.title, p.priority);
+  printf("%s %d %d\n", a.name, a.age, a.score);
 }
 
-struct task build_task(int id, const char *title, int priority)
+struct athlete build_athlete(const char *name, int age,
+                             char gender, char sport,
+                             const char *nation, int score)
 {
-  struct task p;
-  p.id = id;
-  strcpy(p.title, title);
-  p.priority = priority;
-  return p;
+  struct athlete a;
+  strcpy(a.name, name);
+  a.age = age;
+  a.gender = gender;
+  a.sport = sport;
+  strcpy(a.nation, nation);
+  a.score = score;
+  return a;
 }
 ```
 
@@ -670,7 +721,7 @@ struct task build_task(int id, const char *title, int priority)
 - 可以改用“指向结构体的指针”避免复制；成员访问改用 <code>-&gt;</code>
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
-<code>p-&gt;id</code> 等价于 <code>(*p).id</code>
+<code>p-&gt;name</code> 等价于 <code>(*p).name</code>
 </div>
 
 </div>
@@ -678,6 +729,7 @@ struct task build_task(int id, const char *title, int priority)
 </div>
 
 ---
+
 <!-- slide data-notes="" -->
 
 ##### 嵌套的结构体
@@ -725,7 +777,7 @@ strcpy(student1.name.first, "Fred");
 ---
 <!-- slide data-notes="" -->
 
-##### 结构体数组: 一个简单的任务清单
+##### 结构体数组: 运动员名单
 
 ---
 
@@ -734,13 +786,14 @@ strcpy(student1.name.first, "Fred");
 <div style="flex:1.05;">
 
 ```C
-struct task tasks[100];
+struct athlete athletes[100];
 ```
 
-- <code>tasks[i]</code> 是第 i 个任务
-- <code>tasks[i].id</code> 访问成员
-- <code>tasks[i].title[0]</code> 访问标题中的字符
-- <code>print_task(tasks[i])</code> 把任务传给函数
+- <code>athletes[i]</code> 是第 i 个运动员
+- <code>athletes[i].name</code> 访问姓名
+- <code>athletes[i].sport</code> 访问运动类型
+- <code>athletes[i].name[0]</code> 访问姓名中的字符
+- <code>print_athlete(athletes[i])</code> 把运动员传给函数
 
 </div>
 
@@ -751,7 +804,7 @@ struct task tasks[100];
 </div>
 
 <div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-这也是后面“任务清单”程序的数据结构基础.
+这也是后面“运动员名单”程序的数据结构基础.
 </div>
 
 </div>
@@ -759,6 +812,7 @@ struct task tasks[100];
 </div>
 
 ---
+
 <!-- slide data-notes="" -->
 
 ##### 初始化结构体数组
@@ -788,7 +842,7 @@ const struct dialing_code country_codes[] =
 - 外层大括号是数组，每个内层大括号是一个结构体
 - 内层大括号可以省略，但不建议
 - 数组元素在程序运行期间不改变时，可以加 <code>const</code>
-- C99 指定初始化：<code>{[0].id = 1, [0].priority = 2}</code>
+- C99 指定初始化：<code>{[0].name = "C罗", [0].score = 900}</code>
 
 </div>
 
@@ -797,7 +851,7 @@ const struct dialing_code country_codes[] =
 ---
 <!-- slide data-notes="" -->
 
-##### 程序: 维护任务清单
+##### 程序: 维护运动员名单
 
 ---
 
@@ -807,43 +861,44 @@ const struct dialing_code country_codes[] =
 
 ```text
 Enter operation code: a
-Enter task id: 1
-Enter task title: 复习指针
-Enter priority: 2
-
-Enter operation code: c
-Enter task id: 1
+Enter athlete name: C罗
+Enter age: 41
+Enter gender (M/F): M
+Enter sport (T/F/S/K/B): F
+Enter nation: 葡萄牙
+Enter score: 900
 
 Enter operation code: p
-ID   Title          Priority   Status
-1    复习指针       2          done
+Name   Age Gender Sport Nation   Score
+C罗    41  M      F     葡萄牙   900
 ```
 
 </div>
 
 <div style="flex:0.95;">
 
-- 任务存放在 <code>struct task tasks[]</code> 中
-- <code>num_tasks</code> 跟踪当前任务数
-- 支持添加、搜索、完成、打印
+- 运动员存放在 <code>struct athlete athletes[]</code> 中
+- <code>num_athletes</code> 跟踪当前人数
+- 支持添加、搜索、更新积分、打印
 - 主循环读操作码，<code>switch</code> 分发到各函数
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/tasklist.c" style="display:inline-block;margin-top:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 tasklist.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/athletelist.c" style="display:inline-block;margin-top:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 athletelist.c</a>
 
 </div>
 
 </div>
 
 ---
+
 <!-- slide data-notes="" -->
 
-##### 课堂编码: 任务清单（struct 版）
+##### 课堂编码: 运动员名单（struct 版）
 
 ---
 
 <div style="font-size:0.7em;line-height:1.45;text-align:left;">
 
-==任务==: 补全 <code>tasklist.c</code>，任务必须存放在 <code>struct task tasks[MAX_TASKS]</code> 中；不得用多个并行数组替代.
+==任务==: 补全 <code>athletelist.c</code>，运动员必须存放在 <code>struct athlete athletes[MAX_ATHLETES]</code> 中；不得用多个并行数组替代.
 
 <div style="display:flex;align-items:flex-start;gap:24px;margin-top:10px;">
 
@@ -851,34 +906,36 @@ ID   Title          Priority   Status
 
 <b>必做</b>
 
-1. <code>find_task</code>: 按编号查找，返回下标；找不到返回 <code>-1</code>.<br>
-2. <code>add_task</code>: 先判重、再判满，读入 id/title/priority，新任务 <code>done=0</code>，<code>num_tasks++</code>.
+1. <code>find_athlete</code>: 按姓名查找，返回下标；找不到返回 <code>-1</code>.<br>
+2. <code>add_athlete</code>: 先判重、再判满，读入姓名/年龄/性别/运动类型/国籍/积分，<code>num_athletes++</code>.
 
 <div style="margin-top:8px;"><b>进阶 / 挑战</b></div>
 
-3. <code>search_task</code>: 打印标题、优先级、状态；找不到输出 <code>Task not found.</code><br>
-4. <code>complete_task</code>: 找到则将 <code>done</code> 置 1.<br>
-5. <code>print_tasks</code>: 打印表头，再逐行输出所有任务.
+3. <code>search_athlete</code>: 打印姓名、年龄、运动类型、国籍、积分；找不到输出 <code>Athlete not found.</code><br>
+4. <code>update_score</code>: 找到后读入增量，更新积分.<br>
+5. <code>print_athletes</code>: 打印表头，再逐行输出所有运动员.
 
 </div>
 
 <div style="flex:0.95;">
 
-样例操作：
+样例操作（操作码和字段按提示逐行输入）：
 
 ```text
-a 1 复习指针 2
-s 1
-c 1
-p
-q
+a
+C罗
+41
+M
+F
+葡萄牙
+900
 ```
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
-先完成必做两个函数；添加前先 <code>find_task</code> 判重，再检查数组是否已满.
+先完成必做两个函数；添加前先 <code>find_athlete</code> 判重，再检查数组是否已满.
 </div>
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/tasklist.c" style="display:inline-block;margin-top:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 tasklist.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/athletelist.c" style="display:inline-block;margin-top:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 athletelist.c</a>
 
 </div>
 
@@ -887,60 +944,135 @@ q
 </div>
 
 ---
+
 <!-- slide data-notes="" -->
 
-##### 任务参考: 五个函数的实现
+##### 参考: 查找与添加
 
 ---
 
-<div id="task-ref" style="font-size:0.6em;line-height:1.4;text-align:left;">
+<div id="athlete-ref1" style="font-size:0.6em;line-height:1.35;text-align:left;">
 
-<style>#task-ref pre code{font-size:12px!important;line-height:1.2!important;}</style>
+<style>#athlete-ref1 pre code{font-size:11px!important;line-height:1.1!important;max-height:none!important;overflow:visible!important;}</style>
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-只展示五个函数体；结构体定义、全局数组和 <code>main</code> 已在 <code>tasklist.c</code> 中。
+只展示函数体；结构体定义、全局数组和 <code>main</code> 已在 <code>athletelist.c</code> 中。
 </div>
 
-<div style="display:flex;align-items:flex-start;gap:18px;margin-top:7px;">
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:6px;">
 
-<div style="flex:1;min-width:0;">
+<div style="flex:0.75;min-width:0;">
 
 ```C
-int find_task(int id)
+int find_athlete(const char *name)
 {
-  for (int i = 0; i < num_tasks; i++)
-    if (tasks[i].id == id)
+  for (int i = 0; i < num_athletes; i++)
+    if (strcmp(athletes[i].name, name) == 0)
       return i;
   return -1;
 }
+```
 
-void add_task(void)
+</div>
+
+<div style="flex:1.25;min-width:0;">
+
+```C
+void add_athlete(void)
 {
-  int id, priority;
-  char title[TITLE_LEN + 1];
+  char name[NAME_LEN + 1];
+  char nation[NATION_LEN + 1];
+  int age, score;
+  char gender, sport;
 
-  printf("Enter task id: ");
-  scanf("%d", &id);
+  printf("Enter athlete name: ");
+  scanf(" %25[^\n]", name);
 
-  if (find_task(id) != -1) {
-    printf("Task already exists.\n");
+  if (find_athlete(name) != -1) {
+    printf("Athlete already exists.\n");
     return;
   }
-  if (num_tasks == MAX_TASKS) {
-    printf("Task list is full.\n");
+  if (num_athletes == MAX_ATHLETES) {
+    printf("Athlete list is full.\n");
     return;
   }
 
-  printf("Enter task title: ");
-  scanf(" %25[^\n]", title);
-  printf("Enter priority: ");
-  scanf("%d", &priority);
+  printf("Enter age: "); scanf("%d", &age);
+  printf("Enter gender (M/F): "); scanf(" %c", &gender);
+  printf("Enter sport (T/F/S/K/B): "); scanf(" %c", &sport);
+  printf("Enter nation: "); scanf(" %15[^\n]", nation);
+  printf("Enter score: "); scanf("%d", &score);
 
-  tasks[num_tasks].id = id;
-  strcpy(tasks[num_tasks].title, title);
-  tasks[num_tasks].priority = priority;
-  tasks[num_tasks].done = 0;
-  num_tasks++;
+  strcpy(athletes[num_athletes].name, name);
+  athletes[num_athletes].age = age;
+  athletes[num_athletes].gender = gender;
+  athletes[num_athletes].sport = sport;
+  strcpy(athletes[num_athletes].nation, nation);
+  athletes[num_athletes].score = score;
+  num_athletes++;
+}
+```
+
+</div>
+
+</div>
+
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/athletelist-impl.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 athletelist-impl.c</a>
+
+</div>
+
+---
+
+<!-- slide data-notes="" -->
+
+##### 参考: 搜索、更新与打印
+
+---
+
+<div id="athlete-ref2" style="font-size:0.6em;line-height:1.35;text-align:left;">
+
+<style>#athlete-ref2 pre code{font-size:11px!important;line-height:1.1!important;max-height:none!important;overflow:visible!important;}</style>
+
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+剩下三个函数；搜索按姓名打印全部字段，更新积分支持正负增量.
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:6px;">
+
+<div style="flex:1;min-width:0;">
+
+```C
+void search_athlete(void)
+{
+  char name[NAME_LEN + 1];
+  printf("Enter athlete name: ");
+  scanf(" %25[^\n]", name);
+
+  int i = find_athlete(name);
+  if (i == -1) {
+    printf("Athlete not found.\n");
+    return;
+  }
+
+  printf("Name: %s\n", athletes[i].name);
+  printf("Age: %d\n", athletes[i].age);
+  printf("Gender: %c\n", athletes[i].gender);
+  printf("Sport: %c\n", athletes[i].sport);
+  printf("Nation: %s\n", athletes[i].nation);
+  printf("Score: %d\n", athletes[i].score);
+}
+```
+
+```C
+void print_athletes(void)
+{
+  printf("Name       Age Gender Sport Nation   Score\n");
+  for (int i = 0; i < num_athletes; i++) {
+    printf("%-10s %-3d %-6c %-5c %-8s %d\n",
+           athletes[i].name, athletes[i].age,
+           athletes[i].gender, athletes[i].sport,
+           athletes[i].nation, athletes[i].score);
+  }
 }
 ```
 
@@ -949,48 +1081,22 @@ void add_task(void)
 <div style="flex:1;min-width:0;">
 
 ```C
-void search_task(void)
+void update_score(void)
 {
-  int id;
-  printf("Enter task id: ");
-  scanf("%d", &id);
+  char name[NAME_LEN + 1];
+  int delta;
 
-  int i = find_task(id);
+  printf("Enter athlete name: ");
+  scanf(" %25[^\n]", name);
+  int i = find_athlete(name);
   if (i == -1) {
-    printf("Task not found.\n");
+    printf("Athlete not found.\n");
     return;
   }
 
-  printf("ID: %d\n", tasks[i].id);
-  printf("Title: %s\n", tasks[i].title);
-  printf("Priority: %d\n", tasks[i].priority);
-  printf("Status: %s\n",
-         tasks[i].done ? "done" : "not done");
-}
-
-void complete_task(void)
-{
-  int id;
-  printf("Enter task id: ");
-  scanf("%d", &id);
-
-  int i = find_task(id);
-  if (i == -1) {
-    printf("Task not found.\n");
-    return;
-  }
-  tasks[i].done = 1;
-}
-
-void print_tasks(void)
-{
-  printf("ID   Title                 Priority   Status\n");
-  for (int i = 0; i < num_tasks; i++) {
-    printf("%-4d %-21s %-10d %s\n",
-           tasks[i].id, tasks[i].title,
-           tasks[i].priority,
-           tasks[i].done ? "done" : "not done");
-  }
+  printf("Enter score delta: ");
+  scanf("%d", &delta);
+  athletes[i].score += delta;
 }
 ```
 
@@ -998,11 +1104,88 @@ void print_tasks(void)
 
 </div>
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/tasklist-impl.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 tasklist-impl.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/athletelist-impl.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 athletelist-impl.c</a>
 
 </div>
 
 ---
+
+<!-- slide data-notes="" -->
+
+##### 拓展: union（选学）
+
+---
+
+<div class="union-demo" style="font-size:0.58em;line-height:1.35;text-align:left;">
+
+<style>.union-demo pre code{font-size:13px!important;line-height:1.2!important;}</style>
+
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>union（联合）</b>：所有成员共用同一块内存；同一时刻只有一个成员有效。赋值一个成员，会覆盖其他成员.
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:8px;">
+
+<div style="flex:1.05;min-width:0;">
+
+<div class="col-label">int 和 char[4] 共用 4 字节</div>
+
+```C
+union {
+    int i;
+    char c[4];
+} u;
+
+u.i = 0x44434241;      /* 一个 int */
+printf("%c%c%c%c\n",
+       u.c[0], u.c[1], u.c[2], u.c[3]);
+/* x86-64 (小端) 输出: ABCD */
+
+u.c[0] = 'W';          /* 改一个字节 */
+printf("%#x\n", u.i);  /* 0x44434257 */
+```
+
+<div style="margin-top:5px;padding:5px 8px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<code>sizeof(union ...)</code> = 最大成员的大小（含对齐）；三个成员从同一地址开始，写一个就覆盖其他.
+</div>
+
+</div>
+
+<div style="flex:1.05;min-width:0;">
+
+<div class="col-label">内存里发生了什么（x86-64，小端）</div>
+
+<table style="width:100%;border-collapse:collapse;font-size:0.9em;">
+<tr><th style="padding:2px 5px;border-bottom:1px solid #d6d6c8;">地址</th><th style="padding:2px 5px;border-bottom:1px solid #d6d6c8;">字节</th><th style="padding:2px 5px;border-bottom:1px solid #d6d6c8;">字符</th></tr>
+<tr><td style="padding:2px 5px;">0x1000</td><td style="padding:2px 5px;"><code>0x41</code></td><td style="padding:2px 5px;">'A' = <code>c[0]</code></td></tr>
+<tr><td style="padding:2px 5px;">0x1001</td><td style="padding:2px 5px;"><code>0x42</code></td><td style="padding:2px 5px;">'B' = <code>c[1]</code></td></tr>
+<tr><td style="padding:2px 5px;">0x1002</td><td style="padding:2px 5px;"><code>0x43</code></td><td style="padding:2px 5px;">'C' = <code>c[2]</code></td></tr>
+<tr><td style="padding:2px 5px;">0x1003</td><td style="padding:2px 5px;"><code>0x44</code></td><td style="padding:2px 5px;">'D' = <code>c[3]</code></td></tr>
+</table>
+
+<div style="margin-top:5px;padding:5px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>怎么从字节算回 int：</b><br>
+<code>i = c[3]&lt;&lt;24 | c[2]&lt;&lt;16 | c[1]&lt;&lt;8 | c[0]</code><br>
+<code>= 0x44&lt;&lt;24 | 0x43&lt;&lt;16 | 0x42&lt;&lt;8 | 0x41</code><br>
+<code>= 0x44434241 = 1145258561</code>
+</div>
+
+<div style="margin-top:5px;padding:4px 8px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+小端：低地址存低字节；换到大端平台，<code>c[0..3]</code> 的顺序会反过来。读“最后写入之外”的成员要小心.
+</div>
+
+</div>
+
+</div>
+
+<div style="margin-top:4px;padding:4px 8px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>struct</b> 成员各占一块；<b>union</b> 共用一块，大小 = 最大成员。初学阶段了解概念即可.
+</div>
+
+</div>
+
+---
+
 <!-- slide data-notes="" -->
 
 ##### 课堂小测
@@ -1015,10 +1198,9 @@ void print_tasks(void)
 
 3. 代码阅读: `struct { int x; } a, b; a.x = 1; b = a; b.x = 2;` 执行后 `a.x` 是多少？这说明结构体赋值是"复制"还是"共享"？
 
-4. 纠错: `struct task a, b; if (a == b) ...` 错在哪里？应怎么改？
+4. 纠错: `struct athlete a, b; if (a == b) ...` 错在哪里？应怎么改？
 
 ---
-
 
 <!-- slide data-notes="" -->
 
