@@ -668,7 +668,11 @@ int cmp_int(const void *p, const void *q)
 调用: <code>qsort(a, n, sizeof(a[0]), cmp_int);</code>
 </div>
 
-<div style="margin-top:7px;font-size:0.9em;color:#586e75;">下一页: qsort 的通用机制；再下一页: 升序/降序演示。</div>
+<div style="margin-top:7px;padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>通用规则:</b> <code>p</code> 是<b>元素的地址</b>。<br>
+元素是 <code>int</code>：把 <code>p</code> 还原成 <code>int *</code>；<br>
+元素是 <code>char *</code>：把 <code>p</code> 还原成 <code>char **</code>，再解引用。
+</div>
 
 </div>
 
@@ -874,7 +878,7 @@ print_array(a, n);
 <div style="font-size:0.7em;line-height:1.5;text-align:left;">
 
 <div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-qsort 传给比较函数的是“元素的地址”，不是字符串本身。先把它还原成 <code>char *</code>。
+qsort 传给比较函数的是<b>元素的地址</b>，不是字符串本身：先还原成 <code>char **</code>（指向 <code>char *</code> 的指针），再解引用得到 <code>char *</code>。
 </div>
 
 <div style="display:flex;align-items:flex-start;gap:24px;margin-top:12px;">
@@ -886,6 +890,7 @@ qsort 传给比较函数的是“元素的地址”，不是字符串本身。�
 ```C
 int cmp_str(const void *p, const void *q)
 {
+  /* ① p/q 是 &names[i]，先还原成 char ** */
   const char **pp = (const char **)p;
   const char **qq = (const char **)q;
   return strcmp(*pp, *qq);
@@ -900,21 +905,52 @@ char *names[] = {"pear", "apple", "orange", "banana"};
 
 <div style="flex:0.85;min-width:0;">
 
-<div class="col-label">一步一步</div>
+<div class="col-label">以比较 names[1] 与 names[3] 为例</div>
 
-<div style="padding:7px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-1. <code>p</code> 是 <code>&amp;names[i]</code>，指向一个 <code>char *</code> 元素<br>
-2. <code>pp = (const char **)p</code>：把它看成“指向 <code>char *</code> 的指针”<br>
-3. <code>*pp</code> 才是 <code>char *</code>，即字符串首地址<br>
-4. <code>strcmp(*pp, *qq)</code> 比较两个字符串
+<table style="width:100%;border-collapse:collapse;font-size:0.8em;line-height:1.3;margin:4px 0 0 0;">
+<colgroup><col style="width:15%"><col style="width:20%"><col style="width:22%"><col style="width:43%"></colgroup>
+<tr style="background:#f2f4f0;">
+  <td style="padding:3px 5px;"><b>表达式</b></td>
+  <td style="padding:3px 5px;"><b>值</b></td>
+  <td style="padding:3px 5px;"><b>类型</b></td>
+  <td style="padding:3px 5px;"><b>指向</b></td>
+</tr>
+<tr>
+  <td style="padding:3px 5px;"><code>p</code></td>
+  <td style="padding:3px 5px;"><code>0x1008</code></td>
+  <td style="padding:3px 5px;"><code>char **</code></td>
+  <td style="padding:3px 5px;"><code>names[1]</code> 槽</td>
+</tr>
+<tr>
+  <td style="padding:3px 5px;"><code>*p</code></td>
+  <td style="padding:3px 5px;"><code>0x2010</code></td>
+  <td style="padding:3px 5px;"><code>char *</code></td>
+  <td style="padding:3px 5px;"><code>"apple"</code></td>
+</tr>
+<tr>
+  <td style="padding:3px 5px;"><code>q</code></td>
+  <td style="padding:3px 5px;"><code>0x1018</code></td>
+  <td style="padding:3px 5px;"><code>char **</code></td>
+  <td style="padding:3px 5px;"><code>names[3]</code> 槽</td>
+</tr>
+<tr>
+  <td style="padding:3px 5px;"><code>*q</code></td>
+  <td style="padding:3px 5px;"><code>0x2030</code></td>
+  <td style="padding:3px 5px;"><code>char *</code></td>
+  <td style="padding:3px 5px;"><code>"banana"</code></td>
+</tr>
+</table>
+
+<div style="margin-top:5px;padding:4px 7px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;font-size:0.72em;">
+收到时是 <code>const void *</code>；还原后才是表中的类型。
 </div>
 
 </div>
 
 </div>
 
-<div style="margin-top:8px;padding:5px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;font-size:0.92em;">
-<b>names:</b> <code>char *[]</code>，传参后退化为 <code>char **</code>。<br>
+<div style="margin-top:8px;padding:5px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;font-size:0.82em;">
+<b>注意:</b> <code>names</code> 作为实参传给 qsort 时退化为 <code>char **</code>（qsort 用 <code>void *base</code> 接收）；<code>cmp</code> 的 <code>p/q</code> 是 <code>&amp;names[i]</code>，元素是 <code>char *</code>，所以也是 <code>char **</code>。<br>
 调用: <code>qsort(names, 4, sizeof(names[0]), cmp_str);</code> → <code>apple banana orange pear</code>
 </div>
 
