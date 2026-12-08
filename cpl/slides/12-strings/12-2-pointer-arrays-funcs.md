@@ -668,7 +668,7 @@ int cmp_int(const void *p, const void *q)
 调用: <code>qsort(a, n, sizeof(a[0]), cmp_int);</code>
 </div>
 
-<div style="margin-top:7px;font-size:0.9em;color:#586e75;">下一页: qsort 的简化实现；再下一页: 升序/降序演示。</div>
+<div style="margin-top:7px;font-size:0.9em;color:#586e75;">下一页: qsort 的通用机制；再下一页: 升序/降序演示。</div>
 
 </div>
 
@@ -677,132 +677,62 @@ int cmp_int(const void *p, const void *q)
 ---
 <!-- slide data-notes="" -->
 
-##### qsort 内部: 一个简化参考实现
+##### qsort 内部: 只做三件事
 
 ---
 
-<div style="font-size:0.64em;line-height:1.45;text-align:left;">
+<div id="qsort-mech" style="font-size:0.64em;line-height:1.4;text-align:left;">
 
-<div style="padding:5px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-标准没有规定 qsort 内部必须怎么写；下面是教学用的简化版，用来解释 <code>size</code> 和比较函数。传错 <code>size</code> 会破坏内存。<br>
-<b>注意:</b> 这里用 Lomuto 划分（基准在末尾）；9-1 的“挖坑法”是另一种合法划分，二者不需要一样。
+<style>#qsort-mech pre code{font-size:13px!important;line-height:1.2!important;}</style>
+
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+标准不规定 qsort 用哪种算法；它反复做：算地址、调用比较函数、按字节交换。具体算法由库决定，调用者只需提供正确的 <code>size</code> 和比较函数.
 </div>
 
-<div style="display:flex;align-items:flex-start;gap:20px;margin-top:8px;">
+<div style="display:flex;align-items:flex-start;gap:20px;margin-top:9px;">
 
-<div style="flex:1.25;min-width:0;">
+<div style="flex:1.1;">
 
-<style>#qsort-impl pre code{font-size:14px!important;line-height:1.2!important;}</style>
-
-<div id="qsort-impl">
+<div class="col-label">通用交换（按字节）</div>
 
 ```C
-void my_qsort(void *base, size_t nmemb, size_t size,
-              int (*cmp)(const void *, const void *))
+void swap_bytes(void *a, void *b, size_t n)
 {
-  unsigned char *a = base;
-  size_t pivot, i, j;
-
-  if (nmemb < 2) return;
-  pivot = nmemb - 1;
-  i = 0;
-
-  for (j = 0; j < pivot; j++) {
-    if (cmp(a + j * size, a + pivot * size) < 0) {
-      swap_bytes(a + i * size, a + j * size, size);
-      i++;
-    }
+  unsigned char *p = a, *q = b;
+  while (n--) {
+    unsigned char t = *p;
+    *p++ = *q;
+    *q++ = t;
   }
-  swap_bytes(a + i * size, a + pivot * size, size);
-
-  my_qsort(a, i, size, cmp);
-  my_qsort(a + (i + 1) * size, nmemb - i - 1, size, cmp);
 }
 ```
 
-</div>
-
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-strings/code/qsort-impl.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 qsort-impl.c</a>
-
-<div style="margin-top:6px;font-size:0.9em;color:#586e75;">下一页: 用动画走一遍 Lomuto 划分。</div>
-
-</div>
-
-<div style="flex:0.75;min-width:0;">
-
-<div class="col-label">size 用在哪</div>
-
-<div style="padding:6px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
-<b>算地址:</b><br>
-<code>a + j * size</code><br>
-= 第 j 个元素的起始地址
-</div>
-
-<div style="margin-top:7px;padding:6px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
-<b>交换:</b><br>
-<code>swap_bytes(..., size)</code><br>
-按 size 个字节搬移整个元素
-</div>
-
-<div style="margin-top:7px;padding:6px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
-<b>比较:</b><br>
-<code>cmp(元素地址, 元素地址)</code><br>
-由比较函数决定顺序
+<div style="margin-top:6px;padding:5px 8px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+qsort 不知道元素类型，只能按 <code>size</code> 个字节整块交换.
 </div>
 
 </div>
 
+<div style="flex:0.9;">
+
+<div style="padding:6px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>① 算地址</b><br>
+<code>base + i * size</code><br>
+第 i 个元素的起始地址
 </div>
 
+<div style="margin-top:6px;padding:6px 8px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<b>② 比较</b><br>
+<code>cmp(elem_i, elem_j)</code><br>
+负数 / 0 / 正数
 </div>
 
----
-<!-- slide data-notes="" -->
-
-##### Lomuto 划分: 一趟怎么走
-
----
-
-<div style="font-size:0.7em;line-height:1.5;text-align:left;">
-
-<div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-<b>规则:</b> 基准取最后一个元素；<code>i</code> 指向“小于基准区域”的下一个位置，<code>j</code> 从左向右扫描。
+<div style="margin-top:6px;padding:6px 8px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>③ 交换</b><br>
+<code>swap_bytes(a, b, size)</code><br>
+按 size 字节搬移
 </div>
 
-<div style="display:flex;align-items:flex-start;gap:24px;margin-top:8px;">
-
-<div style="flex:1.35;min-width:0;">
-
-<div class="" style="margin-top:10px;"><div style="font-size:0.9em;color:#586e75;">初始: pivot = a[5] = 3；i = 0，j 从左扫描</div><div style="display:flex;gap:6px;margin-top:4px;"><div style="width:48px;height:36px;border:1px solid #93a1a1;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fdf6e3;font-family:Menlo,monospace;font-size:15px;">5</div><div style="width:48px;height:36px;border:1px solid #93a1a1;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fdf6e3;font-family:Menlo,monospace;font-size:15px;">2</div><div style="width:48px;height:36px;border:1px solid #93a1a1;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fdf6e3;font-family:Menlo,monospace;font-size:15px;">9</div><div style="width:48px;height:36px;border:1px solid #93a1a1;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fdf6e3;font-family:Menlo,monospace;font-size:15px;">1</div><div style="width:48px;height:36px;border:1px solid #93a1a1;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fdf6e3;font-family:Menlo,monospace;font-size:15px;">8</div><div style="width:48px;height:36px;border:1px solid #b58900;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#f5e7c8;font-family:Menlo,monospace;font-size:15px;">3</div></div><div style="font-size:0.85em;color:#586e75;margin-top:2px;">i = 0（小于区边界）　j 从 0 开始</div></div><div class="fragment" style="margin-top:10px;"><div style="font-size:0.9em;color:#586e75;">j = 1: a[1] = 2 &lt; 3 → 交换 a[i]、a[j]；i 前进</div><div style="display:flex;gap:6px;margin-top:4px;"><div style="width:48px;height:36px;border:1px solid #268bd2;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#dceaf5;font-family:Menlo,monospace;font-size:15px;">2</div><div style="width:48px;height:36px;border:1px solid #268bd2;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#dceaf5;font-family:Menlo,monospace;font-size:15px;">5</div><div style="width:48px;height:36px;border:1px solid #93a1a1;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fdf6e3;font-family:Menlo,monospace;font-size:15px;">9</div><div style="width:48px;height:36px;border:1px solid #93a1a1;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fdf6e3;font-family:Menlo,monospace;font-size:15px;">1</div><div style="width:48px;height:36px;border:1px solid #93a1a1;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fdf6e3;font-family:Menlo,monospace;font-size:15px;">8</div><div style="width:48px;height:36px;border:1px solid #b58900;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#f5e7c8;font-family:Menlo,monospace;font-size:15px;">3</div></div><div style="font-size:0.85em;color:#586e75;margin-top:2px;">i = 1　j = 1</div></div><div class="fragment" style="margin-top:10px;"><div style="font-size:0.9em;color:#586e75;">j = 3: a[3] = 1 &lt; 3 → 交换 a[i]、a[j]；i 前进</div><div style="display:flex;gap:6px;margin-top:4px;"><div style="width:48px;height:36px;border:1px solid #93a1a1;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fdf6e3;font-family:Menlo,monospace;font-size:15px;">2</div><div style="width:48px;height:36px;border:1px solid #268bd2;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#dceaf5;font-family:Menlo,monospace;font-size:15px;">1</div><div style="width:48px;height:36px;border:1px solid #93a1a1;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fdf6e3;font-family:Menlo,monospace;font-size:15px;">9</div><div style="width:48px;height:36px;border:1px solid #268bd2;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#dceaf5;font-family:Menlo,monospace;font-size:15px;">5</div><div style="width:48px;height:36px;border:1px solid #93a1a1;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fdf6e3;font-family:Menlo,monospace;font-size:15px;">8</div><div style="width:48px;height:36px;border:1px solid #b58900;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#f5e7c8;font-family:Menlo,monospace;font-size:15px;">3</div></div><div style="font-size:0.85em;color:#586e75;margin-top:2px;">i = 2　j = 3</div></div><div class="fragment" style="margin-top:10px;"><div style="font-size:0.9em;color:#586e75;">扫描结束: 把 pivot 换到 i = 2，返回 2</div><div style="display:flex;gap:6px;margin-top:4px;"><div style="width:48px;height:36px;border:1px solid #93a1a1;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fdf6e3;font-family:Menlo,monospace;font-size:15px;">2</div><div style="width:48px;height:36px;border:1px solid #93a1a1;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fdf6e3;font-family:Menlo,monospace;font-size:15px;">1</div><div style="width:48px;height:36px;border:1px solid #b58900;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#f5e7c8;font-family:Menlo,monospace;font-size:15px;">3</div><div style="width:48px;height:36px;border:1px solid #93a1a1;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fdf6e3;font-family:Menlo,monospace;font-size:15px;">5</div><div style="width:48px;height:36px;border:1px solid #93a1a1;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fdf6e3;font-family:Menlo,monospace;font-size:15px;">8</div><div style="width:48px;height:36px;border:1px solid #93a1a1;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fdf6e3;font-family:Menlo,monospace;font-size:15px;">9</div></div><div style="font-size:0.85em;color:#586e75;margin-top:2px;">左段 &lt; 3　|　右段 &gt; 3</div></div>
-
-</div>
-
-<div style="flex:0.65;min-width:0;">
-
-<div class="col-label">和代码对应</div>
-
-```C
-pivot = a[high];
-i = low;
-
-for (j = low; j < high; j++)
-  if (a[j] < pivot) {
-    swap(a[i], a[j]);
-    i++;
-  }
-
-swap(a[i], a[high]);
-return i;
-```
-
-<div style="margin-top:8px;font-size:0.9em;color:#586e75;">按空格 / → 逐行显示。</div>
-
-<div style="margin-top:10px;padding:7px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;font-size:0.78em;line-height:1.3;">
-<b>循环不变量:</b><br>
-<code>[low, i)</code> 都已确认 <code>&lt; pivot</code><br>
-<code>[i, j)</code> 都 <code>&ge; pivot</code><br>
-<code>[j, high)</code> 还没扫描<br>
-<code>a[high]</code> 是 pivot
 </div>
 
 </div>
@@ -858,51 +788,78 @@ print_array(a, n);
 ---
 <!-- slide data-notes="" -->
 
-##### qsort 排序字符串数组: 先看内存
+##### 字符串数组排序: 内存里到底变了什么
 
 ---
 
-<div style="font-size:0.72em;line-height:1.5;text-align:left;">
+<div style="font-size:0.62em;line-height:1.35;text-align:left;">
 
-<div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-<b>关键:</b> 数组元素是 <code>char *</code>，存的是字符串首字符的地址；qsort 交换的是这些指针，字符串本身不动。
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<code>char *names[] = {"pear", "apple", "orange", "banana"};</code>
+每个槽 8 字节，共 4 × 8 = 32 字节；qsort 交换槽里的指针值，字符串本身不动。
 </div>
 
-<div style="display:flex;align-items:flex-start;gap:28px;margin-top:16px;">
+<div style="display:flex;align-items:flex-start;gap:16px;margin-top:7px;">
 
-<div style="flex:1;">
+<div style="flex:1;padding:6px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:6px;">
+<div class="col-label">排序前</div>
+<div style="display:flex;align-items:center;gap:5px;margin:3px 0;font-family:Menlo,monospace;font-size:0.8em;">
+<div style="flex:0 0 82px;">names[0]<br><span style="color:#586e75;font-size:0.78em;">@0x1000</span></div>
+<div style="flex:1;padding:3px 5px;background:#dceaf5;border:1px solid #268bd2;border-radius:4px;text-align:center;">0x2000</div>
+<div style="flex:0 0 24px;color:#586e75;font-size:0.9em;">8B</div>
+<div style="flex:0 0 70px;font-size:0.9em;">→ "pear"</div>
+</div><div style="display:flex;align-items:center;gap:5px;margin:3px 0;font-family:Menlo,monospace;font-size:0.8em;">
+<div style="flex:0 0 82px;">names[1]<br><span style="color:#586e75;font-size:0.78em;">@0x1008</span></div>
+<div style="flex:1;padding:3px 5px;background:#dceaf5;border:1px solid #268bd2;border-radius:4px;text-align:center;">0x2010</div>
+<div style="flex:0 0 24px;color:#586e75;font-size:0.9em;">8B</div>
+<div style="flex:0 0 70px;font-size:0.9em;">→ "apple"</div>
+</div><div style="display:flex;align-items:center;gap:5px;margin:3px 0;font-family:Menlo,monospace;font-size:0.8em;">
+<div style="flex:0 0 82px;">names[2]<br><span style="color:#586e75;font-size:0.78em;">@0x1010</span></div>
+<div style="flex:1;padding:3px 5px;background:#dceaf5;border:1px solid #268bd2;border-radius:4px;text-align:center;">0x2020</div>
+<div style="flex:0 0 24px;color:#586e75;font-size:0.9em;">8B</div>
+<div style="flex:0 0 70px;font-size:0.9em;">→ "orange"</div>
+</div><div style="display:flex;align-items:center;gap:5px;margin:3px 0;font-family:Menlo,monospace;font-size:0.8em;">
+<div style="flex:0 0 82px;">names[3]<br><span style="color:#586e75;font-size:0.78em;">@0x1018</span></div>
+<div style="flex:1;padding:3px 5px;background:#dceaf5;border:1px solid #268bd2;border-radius:4px;text-align:center;">0x2030</div>
+<div style="flex:0 0 24px;color:#586e75;font-size:0.9em;">8B</div>
+<div style="flex:0 0 70px;font-size:0.9em;">→ "banana"</div>
+</div>
+</div>
 
-<div class="col-label">数组里存什么</div>
-
-```C
-char *names[] = {"pear", "apple", "orange", "banana"};
-```
-
-<div style="margin-top:10px;padding:7px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;line-height:1.9;">
-<code>names[0]</code> → <code>"pear"</code><br>
-<code>names[1]</code> → <code>"apple"</code><br>
-<code>names[2]</code> → <code>"orange"</code><br>
-<code>names[3]</code> → <code>"banana"</code>
+<div style="flex:1;padding:6px 8px;background:#eef4e6;border-left:4px solid #859900;border-radius:6px;">
+<div class="col-label">排序后</div>
+<div style="display:flex;align-items:center;gap:5px;margin:3px 0;font-family:Menlo,monospace;font-size:0.8em;">
+<div style="flex:0 0 82px;">names[0]<br><span style="color:#586e75;font-size:0.78em;">@0x1000</span></div>
+<div style="flex:1;padding:3px 5px;background:#dceaf5;border:1px solid #268bd2;border-radius:4px;text-align:center;">0x2010</div>
+<div style="flex:0 0 24px;color:#586e75;font-size:0.9em;">8B</div>
+<div style="flex:0 0 70px;font-size:0.9em;">→ "pear"</div>
+</div><div style="display:flex;align-items:center;gap:5px;margin:3px 0;font-family:Menlo,monospace;font-size:0.8em;">
+<div style="flex:0 0 82px;">names[1]<br><span style="color:#586e75;font-size:0.78em;">@0x1008</span></div>
+<div style="flex:1;padding:3px 5px;background:#dceaf5;border:1px solid #268bd2;border-radius:4px;text-align:center;">0x2030</div>
+<div style="flex:0 0 24px;color:#586e75;font-size:0.9em;">8B</div>
+<div style="flex:0 0 70px;font-size:0.9em;">→ "apple"</div>
+</div><div style="display:flex;align-items:center;gap:5px;margin:3px 0;font-family:Menlo,monospace;font-size:0.8em;">
+<div style="flex:0 0 82px;">names[2]<br><span style="color:#586e75;font-size:0.78em;">@0x1010</span></div>
+<div style="flex:1;padding:3px 5px;background:#dceaf5;border:1px solid #268bd2;border-radius:4px;text-align:center;">0x2020</div>
+<div style="flex:0 0 24px;color:#586e75;font-size:0.9em;">8B</div>
+<div style="flex:0 0 70px;font-size:0.9em;">→ "orange"</div>
+</div><div style="display:flex;align-items:center;gap:5px;margin:3px 0;font-family:Menlo,monospace;font-size:0.8em;">
+<div style="flex:0 0 82px;">names[3]<br><span style="color:#586e75;font-size:0.78em;">@0x1018</span></div>
+<div style="flex:1;padding:3px 5px;background:#dceaf5;border:1px solid #268bd2;border-radius:4px;text-align:center;">0x2000</div>
+<div style="flex:0 0 24px;color:#586e75;font-size:0.9em;">8B</div>
+<div style="flex:0 0 70px;font-size:0.9em;">→ "banana"</div>
+</div>
 </div>
 
 </div>
 
-<div style="flex:1;">
-
-<div class="col-label">qsort 看到什么</div>
-
-<div style="padding:7px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
-qsort 接收 <code>&amp;names[0]</code>，元素类型是 <code>char *</code>。<br><br>
-qsort 交换的是 <code>names[0]</code>、<code>names[1]</code> 这些指针；<br>
-字符串本身不动。
+<div style="margin-top:7px;padding:5px 8px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;font-family:Menlo,monospace;font-size:0.76em;line-height:1.5;">
+<b>字符串区（只读，排序前后不变）:</b><br>
+0x2000 "pear"　　0x2010 "apple"　　0x2020 "orange"　　0x2030 "banana"
 </div>
 
-<div style="margin-top:8px;padding:7px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
-所以比较函数拿到的是“指向 <code>char *</code> 的指针”，类型是 <code>char **</code>。
-</div>
-
-</div>
-
+<div style="margin-top:7px;padding:5px 8px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>关键:</b> 槽地址 0x1000/0x1008/… 不变；变的是槽里的指针值；字符串区没有被复制或交换。
 </div>
 
 </div>
