@@ -832,12 +832,12 @@ print_array(a, n);
 <div style="flex:0 0 82px;">names[0]<br><span style="color:#586e75;font-size:0.78em;">@0x1000</span></div>
 <div style="flex:1;padding:3px 5px;background:#dceaf5;border:1px solid #268bd2;border-radius:4px;text-align:center;">0x2010</div>
 <div style="flex:0 0 24px;color:#586e75;font-size:0.9em;">8B</div>
-<div style="flex:0 0 70px;font-size:0.9em;">→ "pear"</div>
+<div style="flex:0 0 70px;font-size:0.9em;">→ "apple"</div>
 </div><div style="display:flex;align-items:center;gap:5px;margin:3px 0;font-family:Menlo,monospace;font-size:0.8em;">
 <div style="flex:0 0 82px;">names[1]<br><span style="color:#586e75;font-size:0.78em;">@0x1008</span></div>
 <div style="flex:1;padding:3px 5px;background:#dceaf5;border:1px solid #268bd2;border-radius:4px;text-align:center;">0x2030</div>
 <div style="flex:0 0 24px;color:#586e75;font-size:0.9em;">8B</div>
-<div style="flex:0 0 70px;font-size:0.9em;">→ "apple"</div>
+<div style="flex:0 0 70px;font-size:0.9em;">→ "banana"</div>
 </div><div style="display:flex;align-items:center;gap:5px;margin:3px 0;font-family:Menlo,monospace;font-size:0.8em;">
 <div style="flex:0 0 82px;">names[2]<br><span style="color:#586e75;font-size:0.78em;">@0x1010</span></div>
 <div style="flex:1;padding:3px 5px;background:#dceaf5;border:1px solid #268bd2;border-radius:4px;text-align:center;">0x2020</div>
@@ -847,7 +847,7 @@ print_array(a, n);
 <div style="flex:0 0 82px;">names[3]<br><span style="color:#586e75;font-size:0.78em;">@0x1018</span></div>
 <div style="flex:1;padding:3px 5px;background:#dceaf5;border:1px solid #268bd2;border-radius:4px;text-align:center;">0x2000</div>
 <div style="flex:0 0 24px;color:#586e75;font-size:0.9em;">8B</div>
-<div style="flex:0 0 70px;font-size:0.9em;">→ "banana"</div>
+<div style="flex:0 0 70px;font-size:0.9em;">→ "pear"</div>
 </div>
 </div>
 
