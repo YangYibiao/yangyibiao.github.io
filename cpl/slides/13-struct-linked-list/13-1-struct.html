@@ -566,42 +566,79 @@ i <span class="token operator">=</span> s <span class="token operator">+</span> 
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="const--只读对象">const: 只读对象 </h5>
+</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="枚举演示--数字怎么变回名字">枚举演示: 数字怎么变回名字 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
-<div style="flex:1.05;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-int">int</span> n <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">;</span>
-<span class="token keyword keyword-const">const</span> <span class="token keyword keyword-int">int</span> tax_brackets<span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token number">750</span><span class="token punctuation">,</span> <span class="token number">2250</span><span class="token punctuation">,</span> <span class="token number">3750</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
-
-<span class="token keyword keyword-const">const</span> <span class="token keyword keyword-int">int</span> n2 <span class="token operator">=</span> <span class="token number">10</span><span class="token punctuation">;</span>
-<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> a<span class="token punctuation">[</span>n2<span class="token punctuation">]</span><span class="token punctuation">;</span>   <span class="token comment">/* 错误: 不是常量表达式 */</span></code></pre>
+<div style="font-size:0.66em;line-height:1.45;text-align:left;">
+<div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>枚举常量在内存里是整数；直接 <code>printf("%d", HEARTS)</code> 只会打印 2。要打印名字，需要显式映射。</p>
 </div>
-<div style="flex:0.95;">
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:10px;">
+<div style="flex:1.15;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>enum suit <span class="token punctuation">{</span> CLUBS<span class="token punctuation">,</span> DIAMONDS<span class="token punctuation">,</span> HEARTS<span class="token punctuation">,</span> SPADES <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token function">suit_name</span><span class="token punctuation">(</span>enum suit s<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-switch">switch</span> <span class="token punctuation">(</span>s<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-case">case</span> CLUBS<span class="token operator">:</span>    <span class="token keyword keyword-return">return</span> <span class="token string">"CLUBS"</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-case">case</span> DIAMONDS<span class="token operator">:</span> <span class="token keyword keyword-return">return</span> <span class="token string">"DIAMONDS"</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-case">case</span> HEARTS<span class="token operator">:</span>   <span class="token keyword keyword-return">return</span> <span class="token string">"HEARTS"</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-case">case</span> SPADES<span class="token operator">:</span>   <span class="token keyword keyword-return">return</span> <span class="token string">"SPADES"</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword keyword-return">return</span> <span class="token string">"UNKNOWN"</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+<div style="flex:0.85;">
+<div class="col-label">运行结果</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token number">0</span> <span class="token operator">-&gt;</span> CLUBS
+<span class="token number">1</span> <span class="token operator">-&gt;</span> DIAMONDS
+<span class="token number">2</span> <span class="token operator">-&gt;</span> HEARTS
+<span class="token number">3</span> <span class="token operator">-&gt;</span> SPADES</code></pre>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> CLUBS<span class="token punctuation">;</span> i <span class="token operator">&lt;=</span> SPADES<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d -&gt; %s\n"</span><span class="token punctuation">,</span> i<span class="token punctuation">,</span>
+         <span class="token function">suit_name</span><span class="token punctuation">(</span><span class="token punctuation">(</span>enum suit<span class="token punctuation">)</span>i<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+</div>
+</div>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/enum-demo.c" style="display:inline-block;margin-top:6px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 enum-demo.c</a>
+</div>
+<hr>
+</section><section data-notes="" lineno="234" class="slide " data-source-line="234" data-h="13" data-v="0"><h5 id="const-struct--只读访问">const struct: 只读访问 </h5>
+<hr>
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.5;text-align:left;">
+<div style="flex:1.1;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-void">void</span> <span class="token function">print_task</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> task <span class="token operator">*</span>p<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d %s\n"</span><span class="token punctuation">,</span> p<span class="token operator">-&gt;</span>id<span class="token punctuation">,</span> p<span class="token operator">-&gt;</span>title<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token comment">/* p-&gt;priority = 3;   编译错误: 不能通过 p 修改 */</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> task fixed <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token string">"复习指针"</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
+</div>
+<div style="flex:0.9;">
 <ul>
 <li>
-<p><code>const</code> 表示只读</p>
+<p><code>const struct task *p</code>：不能通过 <code>p</code> 修改成员，也避免复制整个结构体</p>
 
 </li>
 <li>
-<p>让编译器检查是否被修改</p>
+<p><code>const struct task fixed</code>：初始化后成员只读</p>
 
 </li>
 <li>
-<p>有类型、有作用域、有地址</p>
+<p>读 <code>p-&gt;title</code> 可以；写 <code>p-&gt;priority</code> 编译错误</p>
 
 </li>
 <li>
-<p>与 <code>#define</code> 不同：宏只是文本替换</p>
+<p><code>const</code> 是编译器检查，不是“编译期常量”</p>
 
 </li>
 </ul>
-<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
-<code>const int</code> 不是 C 的“编译期常量”，不能拿来声明 static 数组长度.
+<div style="margin-top:8px;padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>结构体作为参数时，<code>const struct task *</code> 比按值传参更省复制，也表达“只读”.</p>
 </div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="234" class="slide " data-source-line="234" data-h="13" data-v="0"><h5 id="结构体作为参数和返回值">结构体作为参数和返回值 </h5>
+</section><section data-notes="" lineno="248" class="slide " data-source-line="248" data-h="14" data-v="0"><h5 id="结构体作为参数和返回值">结构体作为参数和返回值 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.66em;line-height:1.45;text-align:left;">
 <div style="flex:1.15;">
@@ -644,7 +681,7 @@ i <span class="token operator">=</span> s <span class="token operator">+</span> 
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="248" class="slide " data-source-line="248" data-h="14" data-v="0"><h5 id="嵌套的结构体">嵌套的结构体 </h5>
+</section><section data-notes="" lineno="262" class="slide " data-source-line="262" data-h="15" data-v="0"><h5 id="嵌套的结构体">嵌套的结构体 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.5;text-align:left;">
 <div style="flex:1.1;">
@@ -682,7 +719,7 @@ i <span class="token operator">=</span> s <span class="token operator">+</span> 
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="262" class="slide " data-source-line="262" data-h="15" data-v="0"><h5 id="结构体数组--一个简单的任务清单">结构体数组: 一个简单的任务清单 </h5>
+</section><section data-notes="" lineno="276" class="slide " data-source-line="276" data-h="16" data-v="0"><h5 id="结构体数组--一个简单的任务清单">结构体数组: 一个简单的任务清单 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
 <div style="flex:1.05;">
@@ -716,7 +753,7 @@ i <span class="token operator">=</span> s <span class="token operator">+</span> 
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="276" class="slide " data-source-line="276" data-h="16" data-v="0"><h5 id="初始化结构体数组">初始化结构体数组 </h5>
+</section><section data-notes="" lineno="290" class="slide " data-source-line="290" data-h="17" data-v="0"><h5 id="初始化结构体数组">初始化结构体数组 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.64em;line-height:1.4;text-align:left;">
 <div style="flex:1.1;">
@@ -752,7 +789,7 @@ i <span class="token operator">=</span> s <span class="token operator">+</span> 
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="290" class="slide " data-source-line="290" data-h="17" data-v="0"><h5 id="程序--维护任务清单">程序: 维护任务清单 </h5>
+</section><section data-notes="" lineno="304" class="slide " data-source-line="304" data-h="18" data-v="0"><h5 id="程序--维护任务清单">程序: 维护任务清单 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.45;text-align:left;">
 <div style="flex:1.05;">
@@ -791,7 +828,7 @@ ID   Title          Priority   Status
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="304" class="slide " data-source-line="304" data-h="18" data-v="0"><h5 id="课堂编码--任务清单-struct-版">课堂编码: 任务清单（struct 版） </h5>
+</section><section data-notes="" lineno="318" class="slide " data-source-line="318" data-h="19" data-v="0"><h5 id="课堂编码--任务清单-struct-版">课堂编码: 任务清单（struct 版） </h5>
 <hr>
 <div style="font-size:0.7em;line-height:1.45;text-align:left;">
 <p><mark>任务</mark>: 补全 <code>tasklist.c</code>，任务必须存放在 <code>struct task tasks[MAX_TASKS]</code> 中；不得用多个并行数组替代.</p>
@@ -829,7 +866,102 @@ q</code></pre>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="318" class="slide " data-source-line="318" data-h="19" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
+</section><section data-notes="" lineno="332" class="slide " data-source-line="332" data-h="20" data-v="0"><h5 id="任务参考--五个函数的实现">任务参考: 五个函数的实现 </h5>
+<hr>
+<div id="task-ref" style="font-size:0.6em;line-height:1.4;text-align:left;">
+<style>#task-ref pre code{font-size:12px!important;line-height:1.2!important;}</style>
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>只展示五个函数体；结构体定义、全局数组和 <code>main</code> 已在 <code>tasklist.c</code> 中。</p>
+</div>
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:7px;">
+<div style="flex:1;min-width:0;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-int">int</span> <span class="token function">find_task</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> id<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator"><</span> num_tasks<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>tasks<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>id <span class="token operator">==</span> id<span class="token punctuation">)</span>
+      <span class="token keyword keyword-return">return</span> i<span class="token punctuation">;</span>
+  <span class="token keyword keyword-return">return</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-void">void</span> <span class="token function">add_task</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token keyword keyword-int">int</span> id<span class="token punctuation">,</span> priority<span class="token punctuation">;</span>
+  <span class="token keyword keyword-char">char</span> title<span class="token punctuation">[</span>TITLE_LEN <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Enter task id: "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">find_task</span><span class="token punctuation">(</span>id<span class="token punctuation">)</span> <span class="token operator">!=</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Task already exists.\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>num_tasks <span class="token operator">==</span> MAX_TASKS<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Task list is full.\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Enter task title: "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">" %25[^\n]"</span><span class="token punctuation">,</span> title<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Enter priority: "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>priority<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  tasks<span class="token punctuation">[</span>num_tasks<span class="token punctuation">]</span><span class="token punctuation">.</span>id <span class="token operator">=</span> id<span class="token punctuation">;</span>
+  <span class="token function">strcpy</span><span class="token punctuation">(</span>tasks<span class="token punctuation">[</span>num_tasks<span class="token punctuation">]</span><span class="token punctuation">.</span>title<span class="token punctuation">,</span> title<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  tasks<span class="token punctuation">[</span>num_tasks<span class="token punctuation">]</span><span class="token punctuation">.</span>priority <span class="token operator">=</span> priority<span class="token punctuation">;</span>
+  tasks<span class="token punctuation">[</span>num_tasks<span class="token punctuation">]</span><span class="token punctuation">.</span>done <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+  num_tasks<span class="token operator">++</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+<div style="flex:1;min-width:0;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-void">void</span> <span class="token function">search_task</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token keyword keyword-int">int</span> id<span class="token punctuation">;</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Enter task id: "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token function">find_task</span><span class="token punctuation">(</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>i <span class="token operator">==</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Task not found.\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"ID: %d\n"</span><span class="token punctuation">,</span> tasks<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Title: %s\n"</span><span class="token punctuation">,</span> tasks<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>title<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Priority: %d\n"</span><span class="token punctuation">,</span> tasks<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>priority<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Status: %s\n"</span><span class="token punctuation">,</span>
+         tasks<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>done <span class="token operator">?</span> <span class="token string">"done"</span> <span class="token operator">:</span> <span class="token string">"not done"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-void">void</span> <span class="token function">complete_task</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token keyword keyword-int">int</span> id<span class="token punctuation">;</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Enter task id: "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+  <span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token function">find_task</span><span class="token punctuation">(</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>i <span class="token operator">==</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Task not found.\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  tasks<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>done <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-void">void</span> <span class="token function">print_tasks</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"ID   Title                 Priority   Status\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator"><</span> num_tasks<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%-4d %-21s %-10d %s\n"</span><span class="token punctuation">,</span>
+           tasks<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>id<span class="token punctuation">,</span> tasks<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>title<span class="token punctuation">,</span>
+           tasks<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>priority<span class="token punctuation">,</span>
+           tasks<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>done <span class="token operator">?</span> <span class="token string">"done"</span> <span class="token operator">:</span> <span class="token string">"not done"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+</div>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/tasklist-impl.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 tasklist-impl.c</a>
+</div>
+<hr>
+</section><section data-notes="" lineno="346" class="slide " data-source-line="346" data-h="21" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
 <hr>
 <ol>
 <li>用结构体标记 <code>point</code> 声明含 <code>int x, y;</code> 的类型，并定义变量 <code>pt</code>；再用 typedef 定义类型名 <code>Point</code> 怎么写？
@@ -842,7 +974,7 @@ q</code></pre>
 </li>
 </ol>
 <hr>
-</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="20" data-v="0"><hr>
+</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="22" data-v="0"><hr>
 <div class="bottom20"></div>
 <hr class="width50 center">
 <h2 id="未完待续">未完待续 </h2>
