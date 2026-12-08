@@ -539,33 +539,94 @@ i = s + 2;      /* i = 3 */
 ---
 <!-- slide data-notes="" -->
 
-##### const: 只读对象
+##### 枚举演示: 数字怎么变回名字
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
+<div style="font-size:0.66em;line-height:1.45;text-align:left;">
 
-<div style="flex:1.05;">
+<div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+枚举常量在内存里是整数；直接 <code>printf("%d", HEARTS)</code> 只会打印 2。要打印名字，需要显式映射。
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:24px;margin-top:10px;">
+
+<div style="flex:1.15;">
 
 ```C
-const int n = 10;
-const int tax_brackets[] = {750, 2250, 3750};
+enum suit { CLUBS, DIAMONDS, HEARTS, SPADES };
 
-const int n2 = 10;
-static int a[n2];   /* 错误: 不是常量表达式 */
+const char *suit_name(enum suit s)
+{
+    switch (s) {
+    case CLUBS:    return "CLUBS";
+    case DIAMONDS: return "DIAMONDS";
+    case HEARTS:   return "HEARTS";
+    case SPADES:   return "SPADES";
+    }
+    return "UNKNOWN";
+}
 ```
 
 </div>
 
-<div style="flex:0.95;">
+<div style="flex:0.85;">
 
-- <code>const</code> 表示只读
-- 让编译器检查是否被修改
-- 有类型、有作用域、有地址
-- 与 <code>#define</code> 不同：宏只是文本替换
+<div class="col-label">运行结果</div>
 
-<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
-<code>const int</code> 不是 C 的“编译期常量”，不能拿来声明 static 数组长度.
+```text
+0 -> CLUBS
+1 -> DIAMONDS
+2 -> HEARTS
+3 -> SPADES
+```
+
+```C
+for (int i = CLUBS; i <= SPADES; i++)
+  printf("%d -> %s\n", i,
+         suit_name((enum suit)i));
+```
+
+</div>
+
+</div>
+
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/enum-demo.c" style="display:inline-block;margin-top:6px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 enum-demo.c</a>
+
+</div>
+
+---
+<!-- slide data-notes="" -->
+
+##### const struct: 只读访问
+
+---
+
+<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.68em;line-height:1.5;text-align:left;">
+
+<div style="flex:1.1;">
+
+```C
+void print_task(const struct task *p)
+{
+  printf("%d %s\n", p->id, p->title);
+  /* p->priority = 3;   编译错误: 不能通过 p 修改 */
+}
+
+const struct task fixed = {1, "复习指针", 2, 0};
+```
+
+</div>
+
+<div style="flex:0.9;">
+
+- <code>const struct task *p</code>：不能通过 <code>p</code> 修改成员，也避免复制整个结构体
+- <code>const struct task fixed</code>：初始化后成员只读
+- 读 <code>p-&gt;title</code> 可以；写 <code>p-&gt;priority</code> 编译错误
+- <code>const</code> 是编译器检查，不是“编译期常量”
+
+<div style="margin-top:8px;padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+结构体作为参数时，<code>const struct task *</code> 比按值传参更省复制，也表达“只读”.
 </div>
 
 </div>
@@ -822,6 +883,122 @@ q
 </div>
 
 </div>
+
+</div>
+
+---
+<!-- slide data-notes="" -->
+
+##### 任务参考: 五个函数的实现
+
+---
+
+<div id="task-ref" style="font-size:0.6em;line-height:1.4;text-align:left;">
+
+<style>#task-ref pre code{font-size:12px!important;line-height:1.2!important;}</style>
+
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+只展示五个函数体；结构体定义、全局数组和 <code>main</code> 已在 <code>tasklist.c</code> 中。
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:7px;">
+
+<div style="flex:1;min-width:0;">
+
+```C
+int find_task(int id)
+{
+  for (int i = 0; i < num_tasks; i++)
+    if (tasks[i].id == id)
+      return i;
+  return -1;
+}
+
+void add_task(void)
+{
+  int id, priority;
+  char title[TITLE_LEN + 1];
+
+  printf("Enter task id: ");
+  scanf("%d", &id);
+
+  if (find_task(id) != -1) {
+    printf("Task already exists.\n");
+    return;
+  }
+  if (num_tasks == MAX_TASKS) {
+    printf("Task list is full.\n");
+    return;
+  }
+
+  printf("Enter task title: ");
+  scanf(" %25[^\n]", title);
+  printf("Enter priority: ");
+  scanf("%d", &priority);
+
+  tasks[num_tasks].id = id;
+  strcpy(tasks[num_tasks].title, title);
+  tasks[num_tasks].priority = priority;
+  tasks[num_tasks].done = 0;
+  num_tasks++;
+}
+```
+
+</div>
+
+<div style="flex:1;min-width:0;">
+
+```C
+void search_task(void)
+{
+  int id;
+  printf("Enter task id: ");
+  scanf("%d", &id);
+
+  int i = find_task(id);
+  if (i == -1) {
+    printf("Task not found.\n");
+    return;
+  }
+
+  printf("ID: %d\n", tasks[i].id);
+  printf("Title: %s\n", tasks[i].title);
+  printf("Priority: %d\n", tasks[i].priority);
+  printf("Status: %s\n",
+         tasks[i].done ? "done" : "not done");
+}
+
+void complete_task(void)
+{
+  int id;
+  printf("Enter task id: ");
+  scanf("%d", &id);
+
+  int i = find_task(id);
+  if (i == -1) {
+    printf("Task not found.\n");
+    return;
+  }
+  tasks[i].done = 1;
+}
+
+void print_tasks(void)
+{
+  printf("ID   Title                 Priority   Status\n");
+  for (int i = 0; i < num_tasks; i++) {
+    printf("%-4d %-21s %-10d %s\n",
+           tasks[i].id, tasks[i].title,
+           tasks[i].priority,
+           tasks[i].done ? "done" : "not done");
+  }
+}
+```
+
+</div>
+
+</div>
+
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/tasklist-impl.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 tasklist-impl.c</a>
 
 </div>
 
