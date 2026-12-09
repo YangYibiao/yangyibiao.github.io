@@ -1,5 +1,5 @@
 /* struct-compare.c: 演示结构体能整体赋值、不能整体比较
-   运行: cc -std=c11 struct-compare.c && ./a.out
+   运行: clang -std=c11 struct-compare.c && ./a.out
    期望输出: a.name=C罗 a.score=900
              same
    说明: 下面注释掉的 if (a == b) 是编译错误 (GCC: invalid operands to binary '==');
@@ -9,14 +9,14 @@
 
 #define NAME_LEN 25
 
-struct athlete {
+struct player {
   char name[NAME_LEN + 1];
   int score;
 };
 
 int main(void)
 {
-  struct athlete a = {"C罗", 900}, b;
+  struct player a = {"C罗", 900}, b;
 
   b = a;                          /* OK: 整体赋值 (数组也一起复制) */
   printf("a.name=%s a.score=%d\n", a.name, a.score);

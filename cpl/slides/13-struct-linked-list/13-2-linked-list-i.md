@@ -170,6 +170,8 @@ struct node {
 
 <div style="margin-top:8px;font-size:0.92em;color:#586e75;">下一页：先看整条链表在 main 中怎么表示。</div>
 
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/sizeof-node.c" style="display:inline-block;margin-top:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 sizeof-node.c</a>
+
 </div>
 
 </div>

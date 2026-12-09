@@ -115,7 +115,7 @@ struct {
   char sport;
   char nation[NATION_LEN+1];
   int score;
-} athlete1, athlete2;
+} player1, player2;
 ```
 
 </div>
@@ -127,7 +127,7 @@ struct {
 - 结构体把逻辑相关的数据打包成一个对象
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
-athlete1 和 athlete2 都是“运动员”，每个都有自己的 name、age、gender、sport、nation、score.
+player1 和 player2 都是“运动员”，每个都有自己的 name、age、gender、sport、nation、score.
 </div>
 
 </div>
@@ -147,7 +147,7 @@ athlete1 和 athlete2 都是“运动员”，每个都有自己的 name、age�
 
 <div style="flex:1;padding:10px 12px;background:#eef4e6;border-left:4px solid #859900;border-radius:6px;">
 <b>一个结构体</b><br>
-<code>athlete1 = { name, age, gender, sport, nation, score }</code><br>
+<code>player1 = { name, age, gender, sport, nation, score }</code><br>
 <span style="color:#586e75;">字段属于同一个对象，关系明确</span>
 </div>
 
@@ -170,7 +170,7 @@ athlete1 和 athlete2 都是“运动员”，每个都有自己的 name、age�
 <div class="col-label">1. 定义结构体类型</div>
 
 ```C
-struct athlete {
+struct player {
   char name[NAME_LEN+1];
   int age;
   char gender;
@@ -183,21 +183,21 @@ struct athlete {
 <div class="col-label" style="margin-top:10px;">2. 声明变量</div>
 
 ```C
-struct athlete athlete1, athlete2;
+struct player player1, player2;
 ```
 
 </div>
 
 <div style="flex:0.9;">
 
-- <code>struct athlete</code> 是类型；<code>athlete</code> 是结构体标记（tag）
+- <code>struct player</code> 是类型；<code>player</code> 是结构体标记（tag）
 - 右大括号后的分号不能省
-- <code>struct</code> 不能省略：<code>athlete athlete1;</code> 是错的
+- <code>struct</code> 不能省略：<code>player player1;</code> 是错的
 - 标记有独立名字空间，可以与普通变量同名
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
 也可以把“定义类型”和“声明变量”合并：
-<div style="margin-top:4px;"><code>struct athlete { … } athlete1, athlete2;</code></div>
+<div style="margin-top:4px;"><code>struct player { … } player1, player2;</code></div>
 </div>
 
 </div>
@@ -219,7 +219,7 @@ struct athlete athlete1, athlete2;
 </div>
 
 ```C
-struct athlete a;   /* 假设从地址 2000 开始，NAME_LEN = 25，NATION_LEN = 15 */
+struct player a;   /* 假设从地址 2000 开始，NAME_LEN = 25，NATION_LEN = 15 */
 ```
 
 <div style="display:flex;align-items:flex-start;gap:20px;margin-top:10px;">
@@ -259,6 +259,87 @@ struct athlete a;   /* 假设从地址 2000 开始，NAME_LEN = 25，NATION_LEN 
 
 <!-- slide data-notes="" -->
 
+##### 验证: 用 sizeof / offsetof 看布局
+
+---
+
+<div class="sizeof-demo" style="font-size:0.6em;line-height:1.38;text-align:left;">
+
+<style>.sizeof-demo pre code{font-size:13px!important;line-height:1.12!important;max-height:none!important;overflow:visible!important;}</style>
+
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<code>sizeof</code> 是运算符，给出整个结构体占多少字节；<code>offsetof</code> 是 <code>&lt;stddef.h&gt;</code> 里的宏（不是函数），给出成员相对结构体开头的字节偏移。两者一起看，就能看到对齐填充.
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:8px;">
+
+<div style="flex:1.15;min-width:0;">
+
+```C
+#include <stdio.h>
+#include <stddef.h>
+
+#define NAME_LEN 25
+#define NATION_LEN 15
+
+struct player {
+  char name[NAME_LEN+1];
+  int age;
+  char gender;
+  char sport;
+  char nation[NATION_LEN+1];
+  int score;
+};
+
+int main(void)
+{
+  printf("sizeof = %zu\n", sizeof(struct player));
+  printf("name   @ %zu\n", offsetof(struct player, name));
+  printf("age    @ %zu\n", offsetof(struct player, age));
+  printf("gender @ %zu\n", offsetof(struct player, gender));
+  printf("sport  @ %zu\n", offsetof(struct player, sport));
+  printf("nation @ %zu\n", offsetof(struct player, nation));
+  printf("score  @ %zu\n", offsetof(struct player, score));
+  return 0;
+}
+```
+
+</div>
+
+<div style="flex:0.85;min-width:0;">
+
+<div class="col-label">运行结果（x86-64）</div>
+
+```text
+sizeof = 56
+name   @ 0
+age    @ 28
+gender @ 32
+sport  @ 33
+nation @ 34
+score  @ 52
+```
+
+<div style="margin-top:5px;padding:5px 8px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<code>name</code> 占 0–25；<code>age</code> 前有 2B 填充（26–27）；<code>score</code> 前有 2B 填充（50–51）；总大小 56B.
+</div>
+
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/sizeof-demo.c" style="display:inline-block;margin-top:6px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 sizeof-demo.c</a>
+
+</div>
+
+</div>
+
+<div style="margin-top:5px;padding:5px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+不同编译器/平台可能不同；把程序在自己的机器上跑一遍最可靠.
+</div>
+
+</div>
+
+---
+
+<!-- slide data-notes="" -->
+
 ##### 初始化结构体变量
 
 ---
@@ -268,7 +349,7 @@ struct athlete a;   /* 假设从地址 2000 开始，NAME_LEN = 25，NATION_LEN 
 <div style="flex:1.15;">
 
 ```C
-struct athlete {
+struct player {
   char name[NAME_LEN+1];
   int age;
   char gender;
@@ -287,6 +368,7 @@ struct athlete {
 - 成员数可以少于结构体成员数
 - 剩余成员自动初始化为 0
 - C99 也支持指定初始化式：<code>{.name = "C罗", .score = 900}</code>
+- 花括号只能用于初始化；普通赋值不能写 <code>p = { ... };</code>（C99 可用复合字面量 <code>(struct player){ ... }</code>）
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
 年龄和积分只作示例数据；初始化式中的表达式必须是常量（C99 对自动变量有所放宽）.
@@ -349,11 +431,14 @@ scanf("%d", &a1.age);
 <div style="flex:1.1;">
 
 ```C
-struct athlete a, b;
+struct player a = {"C罗", 41, 'M', 'F', "葡萄牙", 900};
+struct player b = {"梅西", 39, 'M', 'F', "阿根廷", 850};
 
-a = b;       /* OK: 整体复制所有成员 */
-if (a == b)  /* 编译错误 */
-  printf("same\n");
+a = b;                         /* OK: 整体复制所有成员 */
+
+/* if (a == b) ... */          /* 编译错误：结构体不能整体比较 */
+if (strcmp(a.name, b.name) == 0 && a.age == b.age)
+  printf("same\n");             /* 示例：逐成员比较 */
 ```
 
 </div>
@@ -369,8 +454,7 @@ if (a == b)  /* 编译错误 */
 </div>
 
 <div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-要比较就写函数，逐成员比较；例如先比 <code>name</code>，再比 <code>age</code>/<code>score</code>.
-<code>strcmp(a.name,b.name) == 0 &amp;&amp; a.age == b.age</code>
+代码里注释掉的 <code>if (a == b)</code> 是编译错误；下面展示的是正确的逐成员比较。实际项目建议封装成 <code>same_player(a, b)</code> 函数.
 </div>
 
 <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/struct-compare.c" style="display:inline-block;margin-top:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 struct-compare.c</a>
@@ -399,9 +483,9 @@ typedef struct {
   char sport;
   char nation[NATION_LEN+1];
   int score;
-} Athlete;
+} Player;
 
-Athlete a1, a2;
+Player a1, a2;
 ```
 
 </div>
@@ -410,12 +494,12 @@ Athlete a1, a2;
 
 <table style="width:100%;border-collapse:collapse;font-size:0.9em;">
 <tr><th style="text-align:left;padding:3px 5px;border-bottom:1px solid #d6d6c8;">写法</th><th style="text-align:left;padding:3px 5px;border-bottom:1px solid #d6d6c8;">变量声明</th></tr>
-<tr><td style="padding:3px 5px;"><code>struct athlete</code></td><td style="padding:3px 5px;"><code>struct athlete a;</code></td></tr>
-<tr><td style="padding:3px 5px;"><code>typedef … Athlete</code></td><td style="padding:3px 5px;"><code>Athlete a;</code></td></tr>
+<tr><td style="padding:3px 5px;"><code>struct player</code></td><td style="padding:3px 5px;"><code>struct player a;</code></td></tr>
+<tr><td style="padding:3px 5px;"><code>typedef … Player</code></td><td style="padding:3px 5px;"><code>Player a;</code></td></tr>
 </table>
 
-- <code>Athlete</code> 是类型名，用法像 <code>int</code>
-- <code>struct athlete</code> 的标记仍然存在
+- <code>Player</code> 是类型名，用法像 <code>int</code>
+- <code>struct player</code> 的标记仍然存在
 - 后面链表代码会继续使用结构体标记
 
 </div>
@@ -647,7 +731,7 @@ for (int i = 0; i < 5; i++)
 <div style="flex:1.1;">
 
 ```C
-void print_athlete(const struct athlete *p)
+void print_player(const struct player *p)
 {
   printf("%s %d %c %c %s %d\n",
          p->name, p->age, p->gender,
@@ -655,7 +739,7 @@ void print_athlete(const struct athlete *p)
   /* p->score = 3;   编译错误: 不能通过 p 修改 */
 }
 
-const struct athlete fixed =
+const struct player fixed =
   {"C罗", 41, 'M', 'F', "葡萄牙", 900};
 ```
 
@@ -663,13 +747,13 @@ const struct athlete fixed =
 
 <div style="flex:0.9;">
 
-- <code>const struct athlete *p</code>：不能通过 <code>p</code> 修改成员，也避免复制整个结构体
-- <code>const struct athlete fixed</code>：初始化后成员只读
+- <code>const struct player *p</code>：不能通过 <code>p</code> 修改成员，也避免复制整个结构体
+- <code>const struct player fixed</code>：初始化后成员只读
 - 读 <code>p-&gt;name</code> 可以；写 <code>p-&gt;score</code> 编译错误
 - <code>const</code> 是编译器检查，不是“编译期常量”
 
 <div style="margin-top:8px;padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-结构体作为参数时，<code>const struct athlete *</code> 比按值传参更省复制，也表达“只读”.
+结构体作为参数时，<code>const struct player *</code> 比按值传参更省复制，也表达“只读”.
 </div>
 
 </div>
@@ -684,23 +768,23 @@ const struct athlete fixed =
 
 ---
 
-<div class="params-athlete" style="display:flex;align-items:flex-start;gap:24px;font-size:0.64em;line-height:1.45;text-align:left;">
+<div class="params-player" style="display:flex;align-items:flex-start;gap:24px;font-size:0.64em;line-height:1.45;text-align:left;">
 
-<style>.params-athlete pre code{font-size:13px!important;line-height:1.22!important;max-height:none!important;overflow:visible!important;}</style>
+<style>.params-player pre code{font-size:16px!important;line-height:1.3!important;max-height:none!important;overflow:visible!important;}</style>
 
 <div style="flex:1.15;">
 
 ```C
-void print_athlete(struct athlete a)
+void print_player(struct player a)
 {
   printf("%s %d %d\n", a.name, a.age, a.score);
 }
 
-struct athlete build_athlete(const char *name, int age,
+struct player build_player(const char *name, int age,
                              char gender, char sport,
                              const char *nation, int score)
 {
-  struct athlete a;
+  struct player a;
   strcpy(a.name, name);
   a.age = age;
   a.gender = gender;
@@ -786,14 +870,14 @@ strcpy(student1.name.first, "Fred");
 <div style="flex:1.05;">
 
 ```C
-struct athlete athletes[100];
+struct player players[100];
 ```
 
-- <code>athletes[i]</code> 是第 i 个运动员
-- <code>athletes[i].name</code> 访问姓名
-- <code>athletes[i].sport</code> 访问运动类型
-- <code>athletes[i].name[0]</code> 访问姓名中的字符
-- <code>print_athlete(athletes[i])</code> 把运动员传给函数
+- <code>players[i]</code> 是第 i 个运动员
+- <code>players[i].name</code> 访问姓名
+- <code>players[i].sport</code> 访问运动类型
+- <code>players[i].name[0]</code> 访问姓名中的字符
+- <code>print_player(players[i])</code> 把运动员传给函数
 
 </div>
 
@@ -861,7 +945,7 @@ const struct dialing_code country_codes[] =
 
 ```text
 Enter operation code: a
-Enter athlete name: C罗
+Enter player name: C罗
 Enter age: 41
 Enter gender (M/F): M
 Enter sport (T/F/S/K/B): F
@@ -877,12 +961,12 @@ C罗    41  M      F     葡萄牙   900
 
 <div style="flex:0.95;">
 
-- 运动员存放在 <code>struct athlete athletes[]</code> 中
-- <code>num_athletes</code> 跟踪当前人数
+- 运动员存放在 <code>struct player players[]</code> 中
+- <code>num_players</code> 跟踪当前人数
 - 支持添加、搜索、更新积分、打印
 - 主循环读操作码，<code>switch</code> 分发到各函数
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/athletelist.c" style="display:inline-block;margin-top:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 athletelist.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/playerlist.c" style="display:inline-block;margin-top:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 playerlist.c</a>
 
 </div>
 
@@ -898,7 +982,7 @@ C罗    41  M      F     葡萄牙   900
 
 <div style="font-size:0.7em;line-height:1.45;text-align:left;">
 
-==任务==: 补全 <code>athletelist.c</code>，运动员必须存放在 <code>struct athlete athletes[MAX_ATHLETES]</code> 中；不得用多个并行数组替代.
+==任务==: 补全 <code>playerlist.c</code>，运动员必须存放在 <code>struct player players[MAX_PLAYERS]</code> 中；不得用多个并行数组替代.
 
 <div style="display:flex;align-items:flex-start;gap:24px;margin-top:10px;">
 
@@ -906,14 +990,14 @@ C罗    41  M      F     葡萄牙   900
 
 <b>必做</b>
 
-1. <code>find_athlete</code>: 按姓名查找，返回下标；找不到返回 <code>-1</code>.<br>
-2. <code>add_athlete</code>: 先判重、再判满，读入姓名/年龄/性别/运动类型/国籍/积分，<code>num_athletes++</code>.
+1. <code>find_player</code>: 按姓名查找，返回下标；找不到返回 <code>-1</code>.<br>
+2. <code>add_player</code>: 先判重、再判满，读入姓名/年龄/性别/运动类型/国籍/积分，<code>num_players++</code>.
 
 <div style="margin-top:8px;"><b>进阶 / 挑战</b></div>
 
-3. <code>search_athlete</code>: 打印姓名、年龄、运动类型、国籍、积分；找不到输出 <code>Athlete not found.</code><br>
+3. <code>search_player</code>: 打印姓名、年龄、运动类型、国籍、积分；找不到输出 <code>Player not found.</code><br>
 4. <code>update_score</code>: 找到后读入增量，更新积分.<br>
-5. <code>print_athletes</code>: 打印表头，再逐行输出所有运动员.
+5. <code>print_players</code>: 打印表头，再逐行输出所有运动员.
 
 </div>
 
@@ -932,10 +1016,10 @@ F
 ```
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
-先完成必做两个函数；添加前先 <code>find_athlete</code> 判重，再检查数组是否已满.
+先完成必做两个函数；添加前先 <code>find_player</code> 判重，再检查数组是否已满.
 </div>
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/athletelist.c" style="display:inline-block;margin-top:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 athletelist.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/playerlist.c" style="display:inline-block;margin-top:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 playerlist.c</a>
 
 </div>
 
@@ -951,12 +1035,12 @@ F
 
 ---
 
-<div id="athlete-ref1" style="font-size:0.6em;line-height:1.35;text-align:left;">
+<div id="player-ref1" style="font-size:0.6em;line-height:1.35;text-align:left;">
 
-<style>#athlete-ref1 pre code{font-size:11px!important;line-height:1.1!important;max-height:none!important;overflow:visible!important;}</style>
+<style>#player-ref1 pre code{font-size:13px!important;line-height:1.12!important;max-height:none!important;overflow:visible!important;}</style>
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-只展示函数体；结构体定义、全局数组和 <code>main</code> 已在 <code>athletelist.c</code> 中。
+只展示函数体；结构体定义、全局数组和 <code>main</code> 已在 <code>playerlist.c</code> 中。
 </div>
 
 <div style="display:flex;align-items:flex-start;gap:18px;margin-top:6px;">
@@ -964,10 +1048,10 @@ F
 <div style="flex:0.75;min-width:0;">
 
 ```C
-int find_athlete(const char *name)
+int find_player(const char *name)
 {
-  for (int i = 0; i < num_athletes; i++)
-    if (strcmp(athletes[i].name, name) == 0)
+  for (int i = 0; i < num_players; i++)
+    if (strcmp(players[i].name, name) == 0)
       return i;
   return -1;
 }
@@ -978,38 +1062,34 @@ int find_athlete(const char *name)
 <div style="flex:1.25;min-width:0;">
 
 ```C
-void add_athlete(void)
+void add_player(void)
 {
   char name[NAME_LEN + 1];
   char nation[NATION_LEN + 1];
   int age, score;
   char gender, sport;
-
-  printf("Enter athlete name: ");
+  printf("Enter player name: ");
   scanf(" %25[^\n]", name);
-
-  if (find_athlete(name) != -1) {
-    printf("Athlete already exists.\n");
+  if (find_player(name) != -1) {
+    printf("Player already exists.\n");
     return;
   }
-  if (num_athletes == MAX_ATHLETES) {
-    printf("Athlete list is full.\n");
+  if (num_players == MAX_PLAYERS) {
+    printf("Player list is full.\n");
     return;
   }
-
   printf("Enter age: "); scanf("%d", &age);
   printf("Enter gender (M/F): "); scanf(" %c", &gender);
   printf("Enter sport (T/F/S/K/B): "); scanf(" %c", &sport);
   printf("Enter nation: "); scanf(" %15[^\n]", nation);
   printf("Enter score: "); scanf("%d", &score);
-
-  strcpy(athletes[num_athletes].name, name);
-  athletes[num_athletes].age = age;
-  athletes[num_athletes].gender = gender;
-  athletes[num_athletes].sport = sport;
-  strcpy(athletes[num_athletes].nation, nation);
-  athletes[num_athletes].score = score;
-  num_athletes++;
+  strcpy(players[num_players].name, name);
+  players[num_players].age = age;
+  players[num_players].gender = gender;
+  players[num_players].sport = sport;
+  strcpy(players[num_players].nation, nation);
+  players[num_players].score = score;
+  num_players++;
 }
 ```
 
@@ -1017,7 +1097,7 @@ void add_athlete(void)
 
 </div>
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/athletelist-impl.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 athletelist-impl.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/playerlist-impl.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 playerlist-impl.c</a>
 
 </div>
 
@@ -1029,9 +1109,9 @@ void add_athlete(void)
 
 ---
 
-<div id="athlete-ref2" style="font-size:0.6em;line-height:1.35;text-align:left;">
+<div id="player-ref2" style="font-size:0.6em;line-height:1.35;text-align:left;">
 
-<style>#athlete-ref2 pre code{font-size:11px!important;line-height:1.1!important;max-height:none!important;overflow:visible!important;}</style>
+<style>#player-ref2 pre code{font-size:12.5px!important;line-height:1.08!important;max-height:none!important;overflow:visible!important;}</style>
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 剩下三个函数；搜索按姓名打印全部字段，更新积分支持正负增量.
@@ -1042,36 +1122,34 @@ void add_athlete(void)
 <div style="flex:1;min-width:0;">
 
 ```C
-void search_athlete(void)
+void search_player(void)
 {
   char name[NAME_LEN + 1];
-  printf("Enter athlete name: ");
+  printf("Enter player name: ");
   scanf(" %25[^\n]", name);
-
-  int i = find_athlete(name);
+  int i = find_player(name);
   if (i == -1) {
-    printf("Athlete not found.\n");
+    printf("Player not found.\n");
     return;
   }
-
-  printf("Name: %s\n", athletes[i].name);
-  printf("Age: %d\n", athletes[i].age);
-  printf("Gender: %c\n", athletes[i].gender);
-  printf("Sport: %c\n", athletes[i].sport);
-  printf("Nation: %s\n", athletes[i].nation);
-  printf("Score: %d\n", athletes[i].score);
+  printf("Name: %s\n", players[i].name);
+  printf("Age: %d\n", players[i].age);
+  printf("Gender: %c\n", players[i].gender);
+  printf("Sport: %c\n", players[i].sport);
+  printf("Nation: %s\n", players[i].nation);
+  printf("Score: %d\n", players[i].score);
 }
 ```
 
 ```C
-void print_athletes(void)
+void print_players(void)
 {
   printf("Name       Age Gender Sport Nation   Score\n");
-  for (int i = 0; i < num_athletes; i++) {
+  for (int i = 0; i < num_players; i++) {
     printf("%-10s %-3d %-6c %-5c %-8s %d\n",
-           athletes[i].name, athletes[i].age,
-           athletes[i].gender, athletes[i].sport,
-           athletes[i].nation, athletes[i].score);
+           players[i].name, players[i].age,
+           players[i].gender, players[i].sport,
+           players[i].nation, players[i].score);
   }
 }
 ```
@@ -1085,18 +1163,16 @@ void update_score(void)
 {
   char name[NAME_LEN + 1];
   int delta;
-
-  printf("Enter athlete name: ");
+  printf("Enter player name: ");
   scanf(" %25[^\n]", name);
-  int i = find_athlete(name);
+  int i = find_player(name);
   if (i == -1) {
-    printf("Athlete not found.\n");
+    printf("Player not found.\n");
     return;
   }
-
   printf("Enter score delta: ");
   scanf("%d", &delta);
-  athletes[i].score += delta;
+  players[i].score += delta;
 }
 ```
 
@@ -1104,7 +1180,7 @@ void update_score(void)
 
 </div>
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/athletelist-impl.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 athletelist-impl.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/playerlist-impl.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 playerlist-impl.c</a>
 
 </div>
 
@@ -1112,19 +1188,74 @@ void update_score(void)
 
 <!-- slide data-notes="" -->
 
-##### 拓展: union（选学）
+##### union（联合）: 成员共用一块内存
 
 ---
 
-<div class="union-demo" style="font-size:0.58em;line-height:1.35;text-align:left;">
+<div class="union-concept" style="font-size:0.68em;line-height:1.45;text-align:left;">
 
-<style>.union-demo pre code{font-size:13px!important;line-height:1.2!important;}</style>
+<style>.union-concept pre code{font-size:15px!important;line-height:1.25!important;max-height:none!important;overflow:visible!important;}</style>
 
-<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-<b>union（联合）</b>：所有成员共用同一块内存；同一时刻只有一个成员有效。赋值一个成员，会覆盖其他成员.
+<div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>union（联合）</b>：所有成员共用同一块内存；同一时刻只有一个成员有效。写一个成员会覆盖其他成员.
 </div>
 
-<div style="display:flex;align-items:flex-start;gap:18px;margin-top:8px;">
+<div style="display:flex;align-items:flex-start;gap:20px;margin-top:10px;">
+
+<div style="flex:1;min-width:0;">
+
+<div class="col-label">一个 union</div>
+
+```C
+union value {
+  int i;
+  double d;
+  char bytes[8];
+};
+```
+
+<div style="margin-top:6px;padding:5px 8px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<code>sizeof(union value)</code> = 最大成员的大小（含对齐），不是成员大小之和；三个成员从同一地址开始.
+</div>
+
+</div>
+
+<div style="flex:1;min-width:0;">
+
+<table style="width:100%;border-collapse:collapse;font-size:0.92em;">
+<tr><th style="padding:3px 5px;border-bottom:1px solid #d6d6c8;"></th><th style="padding:3px 5px;border-bottom:1px solid #d6d6c8;">struct</th><th style="padding:3px 5px;border-bottom:1px solid #d6d6c8;">union</th></tr>
+<tr><td style="padding:3px 5px;">内存</td><td style="padding:3px 5px;">成员各占一块</td><td style="padding:3px 5px;">共用一块</td></tr>
+<tr><td style="padding:3px 5px;">大小</td><td style="padding:3px 5px;">成员之和 + 对齐</td><td style="padding:3px 5px;">最大成员 + 对齐</td></tr>
+<tr><td style="padding:3px 5px;">同时有效</td><td style="padding:3px 5px;">所有成员</td><td style="padding:3px 5px;">同一时刻一个</td></tr>
+</table>
+
+<div style="margin-top:8px;padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>用途:</b> 一个字段可能是 <code>int</code> 或 <code>double</code>（带标签的联合）；或按字节查看另一个成员.
+</div>
+
+</div>
+
+</div>
+
+<div style="margin-top:8px;padding:5px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+需要知道 union 的存在和“共用内存”这一点；下一页看 <code>int</code> 和 <code>char[4]</code> 的具体例子.
+</div>
+
+</div>
+
+---
+
+<!-- slide data-notes="" -->
+
+##### union 例子: int 与 char[4]
+
+---
+
+<div class="union-example" style="font-size:0.62em;line-height:1.4;text-align:left;">
+
+<style>.union-example pre code{font-size:15px!important;line-height:1.2!important;max-height:none!important;overflow:visible!important;}</style>
+
+<div style="display:flex;align-items:flex-start;gap:18px;">
 
 <div style="flex:1.05;min-width:0;">
 
@@ -1146,7 +1277,7 @@ printf("%#x\n", u.i);  /* 0x44434257 */
 ```
 
 <div style="margin-top:5px;padding:5px 8px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
-<code>sizeof(union ...)</code> = 最大成员的大小（含对齐）；三个成员从同一地址开始，写一个就覆盖其他.
+<code>sizeof(union ...)</code> = 最大成员的大小（含对齐）；写一个成员就覆盖其他.
 </div>
 
 </div>
@@ -1155,7 +1286,7 @@ printf("%#x\n", u.i);  /* 0x44434257 */
 
 <div class="col-label">内存里发生了什么（x86-64，小端）</div>
 
-<table style="width:100%;border-collapse:collapse;font-size:0.9em;">
+<table style="width:100%;border-collapse:collapse;font-size:0.92em;">
 <tr><th style="padding:2px 5px;border-bottom:1px solid #d6d6c8;">地址</th><th style="padding:2px 5px;border-bottom:1px solid #d6d6c8;">字节</th><th style="padding:2px 5px;border-bottom:1px solid #d6d6c8;">字符</th></tr>
 <tr><td style="padding:2px 5px;">0x1000</td><td style="padding:2px 5px;"><code>0x41</code></td><td style="padding:2px 5px;">'A' = <code>c[0]</code></td></tr>
 <tr><td style="padding:2px 5px;">0x1001</td><td style="padding:2px 5px;"><code>0x42</code></td><td style="padding:2px 5px;">'B' = <code>c[1]</code></td></tr>
@@ -1174,12 +1305,10 @@ printf("%#x\n", u.i);  /* 0x44434257 */
 小端：低地址存低字节；换到大端平台，<code>c[0..3]</code> 的顺序会反过来。读“最后写入之外”的成员要小心.
 </div>
 
-</div>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/union-demo.c" style="display:inline-block;margin-top:6px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 union-demo.c</a>
 
 </div>
 
-<div style="margin-top:4px;padding:4px 8px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-<b>struct</b> 成员各占一块；<b>union</b> 共用一块，大小 = 最大成员。初学阶段了解概念即可.
 </div>
 
 </div>
@@ -1198,7 +1327,9 @@ printf("%#x\n", u.i);  /* 0x44434257 */
 
 3. 代码阅读: `struct { int x; } a, b; a.x = 1; b = a; b.x = 2;` 执行后 `a.x` 是多少？这说明结构体赋值是"复制"还是"共享"？
 
-4. 纠错: `struct athlete a, b; if (a == b) ...` 错在哪里？应怎么改？
+4. 纠错: `struct player a, b; if (a == b) ...` 错在哪里？应怎么改？
+
+5. 概念: union 的成员在内存中如何存放？它的大小由谁决定？
 
 ---
 

@@ -42,6 +42,10 @@ password: "cpl2026"
 
 ---
 
+<div style="padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>关键:</b> 围成一圈 → <b>循环链表</b>；出列 → <b>删除结点</b>.
+</div>
+
 n 个人围成一圈 (编号 1~n), 从 1 号开始报数, 报到 m 的人==出列==; 下一个人继续从 1 报起, 直到只剩一人
 
 样例: 输入 `7 3` → 出列顺序 `3 6 2 7 5 1 4`, 幸存者 `4`
@@ -69,7 +73,11 @@ n 个人围成一圈 (编号 1~n), 从 1 号开始报数, 报到 m 的人==出�
 
 4. ==循环==: prev 不动 (它就是下一个报数者的前一个), 直到 `prev->next == prev` (只剩一人)
 
-<svg viewBox="0 0 400 200" style="display:block;width:880px;max-width:100%;height:auto;flex-shrink:0;margin:0 auto;" role="img" aria-label="约瑟夫问题循环链表">
+<div style="margin-top:8px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>关键:</b> prev 走 <code>m-1</code> 步；<code>p = prev-&gt;next</code> 是出列者；出列后 prev 不动.
+</div>
+
+<svg viewBox="0 0 400 200" style="display:block;width:780px;max-width:100%;height:auto;flex-shrink:0;margin:0 auto;" role="img" aria-label="约瑟夫问题循环链表">
   <defs>
     <marker id="joseph-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
       <path d="M0,0 L10,5 L0,10 Z" fill="#93a1a1"/>
@@ -127,7 +135,7 @@ n 个人围成一圈 (编号 1~n), 从 1 号开始报数, 报到 m 的人==出�
 
 ---
 
-<style>.joseph-ref pre{font-size:14px;line-height:1.12;padding:4px 8px;}.joseph-ref pre code{max-height:none;padding:2px 4px;}.joseph-ref .p2 pre.line-numbers{counter-reset:linenumber 30;}</style>
+<style>.joseph-ref pre{font-size:13px;line-height:1.05;padding:3px 7px;}.joseph-ref pre code{max-height:none;padding:2px 4px;}.joseph-ref .p2 pre.line-numbers{counter-reset:linenumber 30;}</style>
 
 <div class="joseph-ref" style="display:flex;align-items:flex-start;gap:16px;">
 
@@ -195,9 +203,10 @@ int main(void)
 
 </div>
 
-- 建环用==头插法== (倒着插, 正着报); 尾结点怎么找? 从 first 走到 `next == NULL`
-
-- 出列后 prev ==不要动==——它正好是下一个报数者的前一个
+<div style="padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>关键:</b> 建环用<b>头插法</b> (倒着插, 正着报); 尾结点从 <code>first</code> 走到 <code>next == NULL</code>.<br>
+出列后 <code>prev</code> <b>不要动</b>——它正好是下一个报数者的前一个.
+</div>
 
 ---
 
@@ -209,6 +218,10 @@ int main(void)
 
 ---
 
+<div style="padding:3px 8px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;font-size:0.88em;">
+<b>关键:</b> <code>struct player</code> + <code>next</code>；链表版优点：不限数量、可按姓名/积分有序插入.
+</div>
+
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
 <div style="flex:1.5;font-size:0.7em;">
@@ -216,13 +229,13 @@ int main(void)
 ```C{.line-numbers}
 #define NAME_LEN 25
 
-struct athlete {
+struct player {
   char name[NAME_LEN+1];
   int age;
   char gender;
   char sport;
   int score;
-  struct athlete *next;
+  struct player *next;
 };
 ```
 
@@ -230,7 +243,7 @@ struct athlete {
 
 <div style="flex:1;font-size:0.6em;">
 
-`athletelist2.c` 是对 13-1 运动员名单程序的改进, 这次运动员存储在一个链表中.
+`playerlist2.c` 是对 13-1 运动员名单程序的改进, 这次运动员存储在一个链表中.
 
 使用链表的优点:
 
@@ -241,11 +254,11 @@ struct athlete {
 
 结构体多加一个成员: 指向下一个结点的指针:
 
-`struct athlete *athlete_list = NULL;`
+`struct player *player_list = NULL;`
 
 新程序中的大多数函数与数组版相似.
 
-`find_athlete` 和 `add_athlete` 会更复杂, 因为要在链表中按姓名查找/插入; 这两个函数在课堂编码中完成.
+`find_player` 和 `add_player` 会更复杂, 因为要在链表中按姓名查找/插入; 这两个函数在课堂编码中完成.
 
 </div>
 
@@ -266,7 +279,9 @@ struct athlete {
 
 2. 挑战: 合并两个==有序==链表, 结果仍然有序 (只改指针, 不新建结点)
 
-<span class="blue">:fa-lightbulb-o:</span> 提示: 反转时先把 next 存下来, 再改方向——顺序错了链表就断了
+<div style="padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>关键:</b> 反转先存 <code>next</code> 再改方向；合并只改指针、不新建结点.
+</div>
 
 <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/skeleton.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 skeleton.c</a>
 

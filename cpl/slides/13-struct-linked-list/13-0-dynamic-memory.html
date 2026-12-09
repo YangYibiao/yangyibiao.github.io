@@ -487,12 +487,12 @@ allocated <span class="token number">128</span> MB<span class="token punctuation
 </div>
 <div style="flex:0.85;font-size:0.75em;line-height:1.4;">
 <div class="col-label">普通编译: 看起来正常</div>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>$ cc use<span class="token operator">-</span>after<span class="token operator">-</span>free<span class="token punctuation">.</span>c <span class="token operator">-</span>o uaf
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>$ clang use<span class="token operator">-</span>after<span class="token operator">-</span>free<span class="token punctuation">.</span>c <span class="token operator">-</span>o uaf
 $ <span class="token punctuation">.</span><span class="token operator">/</span>uaf
 <span class="token operator">*</span>p <span class="token operator">=</span> <span class="token number">42</span>
 <span class="token operator">*</span>p after free <span class="token operator">=</span> <span class="token number">3</span>     ← 本机<span class="token punctuation">;</span> 实际是未定义行为</code></pre>
 <div class="col-label" style="margin-top:6px;">AddressSanitizer: 报错</div>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>$ cc <span class="token operator">-</span>g <span class="token operator">-</span>fsanitize<span class="token operator">=</span>address use<span class="token operator">-</span>after<span class="token operator">-</span>free<span class="token punctuation">.</span>c \
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>$ clang <span class="token operator">-</span>g <span class="token operator">-</span>fsanitize<span class="token operator">=</span>address use<span class="token operator">-</span>after<span class="token operator">-</span>free<span class="token punctuation">.</span>c \
      <span class="token operator">-</span>o uaf<span class="token operator">-</span>asan
 $ <span class="token punctuation">.</span><span class="token operator">/</span>uaf<span class="token operator">-</span>asan
 <span class="token operator">==</span>ERROR<span class="token operator">:</span> AddressSanitizer<span class="token operator">:</span>
