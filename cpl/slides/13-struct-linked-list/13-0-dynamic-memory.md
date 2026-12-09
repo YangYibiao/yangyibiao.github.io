@@ -419,7 +419,7 @@ int main(void)
 <div class="col-label">普通编译: 看起来正常</div>
 
 ```text
-$ cc use-after-free.c -o uaf
+$ clang use-after-free.c -o uaf
 $ ./uaf
 *p = 42
 *p after free = 3     ← 本机; 实际是未定义行为
@@ -428,7 +428,7 @@ $ ./uaf
 <div class="col-label" style="margin-top:6px;">AddressSanitizer: 报错</div>
 
 ```text
-$ cc -g -fsanitize=address use-after-free.c \
+$ clang -g -fsanitize=address use-after-free.c \
      -o uaf-asan
 $ ./uaf-asan
 ==ERROR: AddressSanitizer:
