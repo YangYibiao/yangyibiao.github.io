@@ -120,107 +120,149 @@ document.addEventListener("DOMContentLoaded", function () {
 <div class="bottom8"></div>
 <h3 id="计算机学院nbspnbsp杨已彪">计算机学院 &nbsp;&nbsp; 杨已彪 </h3>
 <h4 id="yangyibiaonjueducnmailtoyangyibiaonjueducn"><a href="mailto:yangyibiao@nju.edu.cn">yangyibiao@nju.edu.cn</a> </h4>
-</section><section data-notes="" lineno="66" class="slide " data-source-line="66" data-h="1" data-v="0"><h5 id="提纲">提纲 </h5>
+</section><section data-notes="" lineno="66" class="slide " data-source-line="66" data-h="1" data-v="0"><h5 id="本讲路线图-预处理---分文件---构建">本讲路线图：预处理 → 分文件 → 构建 </h5>
 <hr>
-<ul>
-<li>
-<p>预处理与宏</p>
-
-</li>
-<li>
-<p>带参宏</p>
-
-</li>
-<li>
-<p>源文件与头文件</p>
-
-</li>
-<li>
-<p><code>#include</code>、共享宏/类型/函数原型</p>
-
-</li>
-<li>
-<p>保护头文件</p>
-
-</li>
-<li>
-<p>构建多文件程序与 makefile</p>
-
-</li>
-<li>
-<p>课堂编码: 拆成多文件</p>
-
-</li>
-</ul>
+<div style="font-size:0.7em;line-height:1.5;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>多文件程序的核心：<b>头文件放声明，.c 放定义；每个 .c 单独编译，链接器把它们拼起来</b>.</p>
+</div>
+<div style="display:flex;align-items:stretch;gap:14px;margin-top:12px;">
+<div style="flex:1;padding:10px 12px;background:#f7f9fc;border:2px solid #268bd2;border-radius:8px;">
+<div class="col-label">① 预处理与宏</div>
+<code>#define</code> 文本替换<br>
+<p>带参宏<br><br></p>
+<code>#include</code> 插入文件
+</div>
+<div style="flex:1;padding:10px 12px;background:#fdf6e3;border:2px solid #b58900;border-radius:8px;">
+<div class="col-label">② 多文件与头文件</div>
+<code>foo.c</code> / <code>foo.h</code><br>
+<p>函数原型 / 共享宏 / 类型<br><br></p>
+<code>static</code> / <code>extern</code> / 头文件保护
+</div>
+<div style="flex:1;padding:10px 12px;background:#eef4e6;border:2px solid #859900;border-radius:8px;">
+<div class="col-label">③ 构建与运行</div>
+<p>编译 <code>.c</code> → <code>.o</code><br><br> 链接 → 可执行文件<br><br></p>
+<code>makefile</code> / 运行 RPN 计算器
+</div>
+</div>
+<div style="margin-top:12px;padding:5px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<p>演示例：RPN 计算器 <code>calc.c</code> + <code>stack.c/.h</code> + <code>token.c/.h</code> + <code>Makefile</code>；最后运行 <code>./calc</code> 得到 <code>175</code>.</p>
+</div>
+</div>
 <hr>
-</section><section data-notes="" lineno="80" class="slide " data-source-line="80" data-h="2" data-v="0"><h5 id="预处理--编译前的文本加工">预处理: 编译前的文本加工 </h5>
+</section><section data-notes="" lineno="80" class="slide " data-source-line="80" data-h="2" data-v="0"><h5 id="预处理与宏--编译前的文本替换">预处理与宏: 编译前的文本替换 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.05;min-width:0;font-size:0.66em;">
-<p>编译前的<mark>预处理</mark>阶段处理以 <mark>#</mark> 开头的命令: <code>#include</code> 把文件内容插入指令处; <code>#define</code> 做文本替换; <code>#if</code>/<code>#ifdef</code>/<code>#ifndef</code> 按条件选择参与编译的代码.</p>
-<p>宏 = <mark>纯文本替换</mark>, 用 <code>gcc -E</code> 观察展开前后:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* celsius.c */</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> FREEZING_PT 32.0</span>
+<div style="font-size:0.66em;line-height:1.45;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>编译前的<b>预处理</b>阶段处理 <code>#</code> 开头的命令：<code>#include</code> 插入文件，<code>#define</code> 做<b>纯文本替换</b>，<code>#ifndef</code> 做条件编译.</p>
+</div>
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:8px;">
+<div style="flex:1.1;min-width:0;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> FREEZING_PT 32.0</span>
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> SCALE_FACTOR (5.0 / 9.0)</span>
+
 <span class="token keyword keyword-double">double</span> <span class="token function">to_celsius</span><span class="token punctuation">(</span><span class="token keyword keyword-double">double</span> fahr<span class="token punctuation">)</span>
 <span class="token punctuation">{</span>
   <span class="token keyword keyword-return">return</span> <span class="token punctuation">(</span>fahr <span class="token operator">-</span> FREEZING_PT<span class="token punctuation">)</span> <span class="token operator">*</span> SCALE_FACTOR<span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
+<div style="margin-top:5px;padding:5px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<p>预处理后：<code>(fahr - 32.0) * (5.0 / 9.0)</code><br><br> 可以用 <code>clang -E celsius.c</code> 观察展开结果.</p>
 </div>
-<div style="flex:0.95;min-width:0;font-size:0.7em;">
-<p><code>(fahr - FREEZING_PT) * SCALE_FACTOR</code> 预处理后变成 <code>(fahr - 32.0) * (5.0 / 9.0)</code>.</p>
+</div>
+<div style="flex:0.9;min-width:0;">
 <ul>
 <li>
-<p>记住“就是文本替换”, 宏的各种看似异常的现象都能由此解释</p>
+<p>宏 = <b>文本替换</b>；所有“异常”现象都源于此</p>
 
 </li>
 <li>
-<p>经典错误 ①: <mark><code>#define N = 100</code></mark>——多了等号, 替换进代码后成为非法表达式</p>
+<p>宏行末<b>不能加分号</b>，宏名习惯全大写</p>
 
 </li>
 <li>
-<p>经典错误 ②: <mark><code>#define N 100;</code></mark>——多了分号, 展开后把分号带进表达式</p>
+<p>错误 ①：<code>#define N = 100</code>（多了等号）</p>
 
 </li>
 <li>
-<p>宏行末<mark>没有分号</mark>, 宏名习惯<mark>全大写</mark></p>
+<p>错误 ②：<code>#define N 100;</code>（多了分号）</p>
 
 </li>
 </ul>
+<div style="margin-top:7px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>关键:</b> <code>#define</code> 只做文本替换，不是变量、没有类型.
+</div>
+</div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="94" class="slide " data-source-line="94" data-h="3" data-v="0"><h5 id="宏定义--带参宏">宏定义: 带参宏 </h5>
+</section><section data-notes="" lineno="94" class="slide " data-source-line="94" data-h="3" data-v="0"><h5 id="带参宏--括号与副作用">带参宏: 括号与副作用 </h5>
 <hr>
-<p>为 <code>int</code>、<code>double</code> 各写一个 max 函数太重复, 能否用文本替换解决?</p>
+<div style="font-size:0.68em;line-height:1.45;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>带参宏也是<b>文本替换</b>：参数原样替换到宏体里，不先求值，也没有类型.</p>
+</div>
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:9px;">
+<div style="flex:1.1;min-width:0;">
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> MAX(a, b) ((a) &gt; (b) ? (a) : (b))</span>
 
 x <span class="token operator">=</span> <span class="token function">MAX</span><span class="token punctuation">(</span>p <span class="token operator">+</span> q<span class="token punctuation">,</span> r <span class="token operator">+</span> s<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token comment">/* 展开为 x = ((p + q) &gt; (r + s) ? (p + q) : (r + s)); */</span></code></pre>
+<span class="token comment">/* 展开: x = ((p + q) &gt; (r + s) ? (p + q) : (r + s)); */</span></code></pre>
+</div>
+<div style="flex:0.9;min-width:0;">
 <ul>
 <li>
-<p><mark>每个参数和整个替换列表都要加括号</mark>: 写成 <code>#define MAX(a,b) a&gt;b?a:b</code> 时, <code>MAX(x &amp; 1, y)</code> 会展开成 <code>x &amp; 1&gt;y?x &amp; 1:y</code>, 运算顺序完全改变</p>
+<p><b>每个参数和整个宏体都要加括号</b>；<code>MAX(x &amp; 1, y)</code> 不加括号会改变运算顺序</p>
 
 </li>
 <li>
-<p>宏在预处理阶段只做<mark>文本替换</mark>: 实参不会先求值, 也没有类型; 实参原样替换, 展开后可能求值多次, 也可能一次也不求值——<code>MAX(i++, j)</code> 在 <code>i++ &gt; j</code> 时会自增两次, 所以<mark>不要传带副作用的实参</mark></p>
+<p>实参原样替换：<code>MAX(i++, j)</code> 可能让 <code>i++</code> 执行两次 → <b>不要传带副作用的实参</b></p>
 
 </li>
 <li>
-<p><span class="yellow"><span class="blue"><i class="fa fa-weixin" aria-hidden="true"></i></span></span> 宏名与左括号之间<mark>不能有空格</mark>: <code>#define MAX (a,b) ...</code> 会被当成“无参数的 MAX”, 报错位置与宏定义相距较远</p>
+<p>宏名与左括号之间<b>不能有空格</b>：<code>MAX (a,b)</code> 会被当成无参宏</p>
 
 </li>
 </ul>
-<hr>
-</section><section data-notes="" lineno="108" class="slide " data-source-line="108" data-h="4" data-v="0"><h5 id="源文件">源文件 </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1;font-size:0.64em;">
-<p>C 程序可分割成任意数量的<mark>源文件</mark> (扩展名 <code>.c</code>), 每个源文件包含程序的一部分 (主要是函数和变量的定义); 其中一个必须包含 <code>main</code> 函数, 作为程序的起点.</p>
-<p>例: 逆波兰记法 (RPN) 计算器 (<code>30 5 - 7 *</code> → 175)——读取操作数与运算符, 用栈跟踪中间结果, 下图是程序划分方案.</p>
+<div style="margin-top:7px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>关键:</b> 加括号；避免副作用；名字和 <code>(</code> 紧挨着.
 </div>
 </div>
-<svg viewBox="0 0 400 180" style="max-width:100%;height:180px;" role="img" aria-label="RPN 计算器拆分为三个源文件">
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="108" class="slide " data-source-line="108" data-h="4" data-v="0"><h5 id="多文件组织--为什么拆-怎么拆">多文件组织: 为什么拆、怎么拆 </h5>
+<hr>
+<div style="font-size:0.64em;line-height:1.4;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>把相关函数和变量放进同一个 <code>.c</code>；对外提供的函数在 <code>.h</code> 中声明原型；<code>main</code> 单独一个文件. 好处：结构清晰、可单独编译、便于复用.</p>
+</div>
+<div style="display:flex;align-items:flex-start;gap:16px;margin-top:7px;">
+<div style="flex:1;min-width:0;">
+<ul>
+<li>
+<p>每个对外函数的文件 <code>foo.c</code> 配一个同名 <code>foo.h</code>：放原型、共享宏/类型</p>
+
+</li>
+<li>
+<p>只在 <code>foo.c</code> 内部用的函数加 <code>static</code>，<b>不写进</b> <code>foo.h</code></p>
+
+</li>
+<li>
+<p><code>foo.c</code> 也 <code>#include "foo.h"</code>，让编译器核对原型与定义</p>
+
+</li>
+<li>
+<p>只有 <code>main</code> 的文件通常不需要头文件</p>
+
+</li>
+</ul>
+<div style="margin-top:5px;padding:4px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<code>calc.c → stack.h, token.h</code><br>
+<code>stack.c → stack.h</code>；<code>token.c → token.h</code>
+</div>
+</div>
+<div style="flex:1;min-width:0;text-align:center;">
+<svg viewBox="0 0 400 180" style="display:block;width:100%;max-width:520px;height:auto;margin:0 auto;" role="img" aria-label="RPN 计算器拆分为三个源文件">
   <defs>
     <marker id="mf-src-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <path d="M0,0 L10,5 L0,10 Z" fill="#268bd2"/>
@@ -246,297 +288,73 @@ x <span class="token operator">=</span> <span class="token function">MAX</span><
     <text x="200" y="174" font-size="9" fill="#586e75" text-anchor="middle">每个 .c 单独编译; 相关的函数和变量放在一起</text>
   </g>
 </svg>
-<hr>
-</section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="源文件--续">源文件 (续) </h5>
-<hr>
-<p>读取记号的函数可以与任何需要用到记号的函数一起放入一个源文件(例如<code>token.c</code>).</p>
-<p>与栈相关的函数, 如push, pop, make_empty, is_empty和is_full可以放入另一个文件<code>stack.c</code>中.</p>
-<p>代表栈的变量也放入stack.c.</p>
-<p>main函数放入另一个文件calc.c中.</p>
-<p>把程序拆成多个源文件的好处:</p>
-<ul>
-<li>
-<p>将相关函数和变量分组到一个文件中可以使程序的结构清晰.</p>
-
-</li>
-<li>
-<p>每个源文件都可以单独编译, 节省时间.</p>
-
-</li>
-<li>
-<p>将函数分组放在不同的源文件中更利于复用.</p>
-
-</li>
-</ul>
-<hr>
-</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="头文件">头文件 </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1;font-size:0.64em;">
-<p>程序拆成几个源文件后, 随之而来的问题:</p>
-<ul>
-<li>
-<p>一个文件中的函数如何调用另一个文件中定义的函数？</p>
-
-</li>
-<li>
-<p>函数如何访问另一个文件中的外部变量？</p>
-
-</li>
-<li>
-<p>两个文件如何共享相同的宏定义或类型定义？</p>
-
-</li>
-</ul>
-<p>使用 <code>#include</code> 指令可以在任意数量的源文件之间共享信息.</p>
-<hr>
-<p><code>#include</code>指令告诉预处理器插入指定文件的内容.</p>
-<p>可以将要在多个源文件之间共享的信息放入这样的文件中.</p>
-<p><code>#include</code>然后可用于将该文件的内容带入每个源文件.</p>
-<p>以这种方式包含的文件称为<strong>头文件</strong>(有时称为包含文件).</p>
-<p>按照惯例, 头文件的扩展名为<code>.h</code>.</p>
+</div>
+</div>
+<div style="margin-top:5px;padding:4px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>关键:</b> 头文件放<b>声明</b>，<code>.c</code> 放<b>定义</b>；头文件不单独编译，随包含它的 <code>.c</code> 一起编译.
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="include-指令">#include 指令 </h5>
+</section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="头文件与--include">头文件与 #include </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;" class="split-rule">
-<div style="flex:1.15;min-width:0;font-size:0.64em;">
-<div class="col-label">代码</div>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;文件名&gt;</span>     /* 尖括号: 搜索系统头文件目录 */</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> "文件名"     /* 引号: 先搜源文件目录, 再搜系统目录 */</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> "utils.h"              /* 推荐: 相对路径 */</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> "../include/utils.h"   /* 推荐: 相对路径 (UNIX) */</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> "/cprogs/utils.h"      /* 不推荐: 绝对路径 */</span></code></pre>
+<div style="font-size:0.64em;line-height:1.42;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<code>#include</code> 把文件内容插入当前位置：<code>#include "stack.h"</code> 先搜源文件目录，<code>#include &lt;stdio.h&gt;</code> 搜系统头文件目录. 自己写的头文件用双引号.
 </div>
-<div style="flex:0.85;min-width:0;font-size:0.7em;">
-<div class="col-label">要点</div>
-<ul>
-<li>
-<p><code>&lt;文件名&gt;</code> 搜索系统头文件目录; <code>"文件名"</code> 先搜源文件所在目录, 再搜系统目录</p>
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:8px;">
+<div style="flex:1.1;min-width:0;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* stack.h */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifndef</span> STACK_H</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> STACK_H</span>
 
-</li>
-<li>
-<p><code>-I 目录</code> 追加尖括号的搜索路径; <code>-iquote 目录</code> 追加引号的搜索路径</p>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> STACK_SIZE 100</span>
 
-</li>
-<li>
-<p>自己写的头文件用引号, 不要用尖括号; 路径<mark>推荐相对路径</mark>——项目移动或换机器后仍然有效</p>
-
-</li>
-<li>
-<p><code>..</code> 表示上一级目录; 相对路径相对于<mark>源文件所在目录</mark>; Windows 可写 <code>..\include\utils.h</code></p>
-
-</li>
-<li>
-<p>路径中的 <code>\</code> <mark>原样保留</mark>, 不按转义序列处理; 跨平台统一写 <code>/</code></p>
-
-</li>
-</ul>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="include-指令--续">#include 指令 (续) </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.5;font-size:0.56em;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> 标记            /* 标记是宏名, 展开后须形如 &lt;文件名&gt; 或 "文件名" */</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">if</span> defined(IA32)</span>
-  <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> CPU_FILE "ia32.h"</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">elif</span> defined(IA64)</span>
-  <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> CPU_FILE "ia64.h"</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">elif</span> defined(AMD64)</span>
-  <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> CPU_FILE "amd64.h"</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span>
-
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> CPU_FILE</span></code></pre>
-</div>
-<div style="flex:1;font-size:0.64em;">
-<p><code>#include</code> 后面也可以是一个宏名: 预处理器先展开宏, 再按展开结果包含文件.</p>
-<p>条件编译常用来根据平台选择不同的头文件.</p>
-<p><code>#if</code> / <code>#elif</code> / <code>#else</code> / <code>#endif</code> 按常量表达式选择分支; <code>#ifdef</code> / <code>#ifndef</code> 检查宏是否已定义.</p>
-<p><code>defined(名字)</code> 在宏已定义时为真, 所以 <code>#if defined(IA32)</code> 与 <code>#ifdef IA32</code> 等价.</p>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="178" class="slide " data-source-line="178" data-h="9" data-v="0"><h5 id="共享宏定义和类型定义">共享宏定义和类型定义 </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.05;min-width:0;font-size:0.58em;">
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token comment">/* boolean.h —— 宏版 */</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> BOOL int</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> TRUE 1</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> FALSE 0</span></code></pre>
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token comment">/* boolean.h —— typedef 版 */</span>
-<span class="token keyword keyword-typedef">typedef</span> <span class="token keyword keyword-int">int</span> Bool<span class="token punctuation">;</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> TRUE 1</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> FALSE 0</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* prog.c */</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> "boolean.h"</span></code></pre>
-</div>
-<div style="flex:1;min-width:0;font-size:0.62em;">
-<p>大型程序常有多个源文件共享的宏定义和类型定义; 把它们放进头文件, 其他文件只需一行 <code>#include</code> 即可使用.</p>
-<p><code>typedef</code> 版比宏版更好: 有<mark>类型检查</mark>, 调试器能看到类型名, 也遵守<mark>作用域</mark>规则.</p>
-<p>把宏和类型定义放头文件的好处:</p>
-<ul>
-<li>
-<p>不必把定义复制到每个源文件, <mark>改一处</mark>即可生效</p>
-
-</li>
-<li>
-<p>避免各源文件包含的定义不一致</p>
-
-</li>
-</ul>
-<div class="top-2">
-  <img src="../img/18-1.png" width=380px>
-</div>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="共享函数原型">共享函数原型 </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.4;font-size:0.64em;">
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token comment">/* stack.h */</span>
 <span class="token keyword keyword-void">void</span> <span class="token function">make_empty</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token keyword keyword-int">int</span> <span class="token function">is_empty</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token keyword keyword-int">int</span> <span class="token function">is_full</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token keyword keyword-void">void</span> <span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token keyword keyword-int">int</span> <span class="token function">pop</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
-</div>
-<div style="flex:1;font-size:0.64em;">
-<p>左列以 stack.h 为例. 源文件调用另一个文件里定义的函数时, 不声明会直接报错——C99 起<mark>标准不再支持隐式声明</mark>; 现代 GCC 14+/Clang 16+ 默认报错, 旧版本仅警告. 即使编译通过, 编译器对返回类型与默认实参提升的假设也可能在运行时出错.</p>
-<p>到处声明又造成维护负担. 更好的方案: <mark>原型放头文件</mark>, 调用处都包含它; 定义文件也包含该头文件, 让编译器核对原型与定义一致.</p>
-<p>对外提供的函数在头文件中声明; 只在文件内部使用的函数<mark>不应</mark>写进头文件 (会误导), 应加 <code>static</code>.</p>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="共享函数原型--续">共享函数原型 (续) </h5>
-<hr>
-<p>RPN 计算器示例: <code>stack.c</code> 定义 make_empty / is_empty / is_full / push / pop, 原型放 stack.h; calc.c 包含 stack.h 检查调用, stack.c 也包含它核对定义一致:</p>
-<div class="top-2">
-  <img src="../img/18-2.png" width=380px>
-</div>
-<hr>
-</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="文件作用域的-static">文件作用域的 static </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:24px;" class="split-rule">
-<div style="flex:1.3;font-size:0.58em;">
-<div class="col-label">代码</div>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* stack.c */</span>
-<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> top<span class="token punctuation">;</span>                 <span class="token comment">/* 只在本文件可见 */</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">pop</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 
-<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-void">void</span> <span class="token function">stack_error</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>   <span class="token comment">/* 内部辅助函数, 不写进 stack.h */</span>
-<span class="token punctuation">{</span>
-  <span class="token comment">/* 只在 stack.c 内部使用 */</span>
-<span class="token punctuation">}</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* token.c */</span>
-<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-void">void</span> <span class="token function">stack_error</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>   <span class="token comment">/* 与 stack.c 中的同名函数互不冲突 */</span>
-<span class="token punctuation">{</span>
-  <span class="token comment">/* 只在本文件内部使用 */</span>
-<span class="token punctuation">}</span></code></pre>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span></code></pre>
 </div>
-<div style="flex:1;font-size:0.64em;">
-<div class="col-label">要点</div>
-<ul>
-<li>
-<p>文件作用域的 <code>static</code> 把名字改为<mark>内部链接</mark>: 只在本<mark>翻译单元</mark> (一个 .c 连同它包含的头文件) 内可见, 链接器看不到.</p>
-
-</li>
-<li>
-<p>用途: <mark>隐藏实现</mark>——内部辅助函数不必写进头文件; <mark>避免重名</mark>——不同 .c 可以有同名的 static 函数或变量.</p>
-
-</li>
-<li>
-<p>与之前学过的 <code>static</code> 局部变量区分: 函数内的 static 改变的是<mark>存储期</mark> (程序运行期间一直存在); 文件作用域的 static 改变的是<mark>可见性</mark>.</p>
-
-</li>
-<li>
-<p>只在文件内部使用的函数应加 <code>static</code>, 不写进头文件.</p>
-
-</li>
-</ul>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="234" class="slide " data-source-line="234" data-h="13" data-v="0"><h5 id="共享变量声明">共享变量声明 </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.4;font-size:0.64em;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* foo.h */</span>
-extern <span class="token keyword keyword-int">int</span> i<span class="token punctuation">;</span>             <span class="token comment">/* 声明: i 在别处定义 */</span>
-extern <span class="token keyword keyword-int">int</span> a<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>           <span class="token comment">/* 数组声明可省略长度 */</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* file1.c */</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> "foo.h"</span>
-<span class="token keyword keyword-int">int</span> i<span class="token punctuation">;</span>                    <span class="token comment">/* 定义: 为 i 分配空间 */</span>
-<span class="token keyword keyword-int">int</span> a<span class="token punctuation">[</span><span class="token number">10</span><span class="token punctuation">]</span><span class="token punctuation">;</span>                <span class="token comment">/* 定义: 数组 */</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* file2.c */</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> "foo.h"          /* 需要访问 i / a 的文件包含 foo.h */</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* file3.c (错误示例) */</span>
-extern <span class="token keyword keyword-long">long</span> i<span class="token punctuation">;</span>            <span class="token comment">/* 与 foo.h 中 int 的类型不一致! */</span></code></pre>
-</div>
-<div style="flex:1;font-size:0.64em;">
-<p>共享函数: 定义放在一个源文件, 声明放在头文件中供其他文件包含; 共享外部变量的方式相同——<code>extern</code> 声明放进头文件 (如 foo.h), 定义 (<code>int i;</code>) 只在一个 .c 文件中; 定义文件也包含 foo.h, 编译器才能核对类型.</p>
-<p>文件作用域下, 不带初始化式的 <code>extern</code> 声明不分配空间; 带初始化式则是定义 (如 <code>extern int i = 0;</code>).</p>
-<p><mark>类型必须一致</mark>: 某文件定义 <code>int i;</code>, 另一文件却写 <code>extern long i;</code>, 编译器可能查不出, 运行时行为异常.</p>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="248" class="slide " data-source-line="248" data-h="14" data-v="0"><h5 id="嵌套包含">嵌套包含 </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.2;font-size:0.62em;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* stack.h */</span>
-<span class="token keyword keyword-int">int</span> <span class="token function">is_empty</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token keyword keyword-int">int</span> <span class="token function">is_full</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* stack.h */</span>
-Bool <span class="token function">is_empty</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-Bool <span class="token function">is_full</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
-</div>
-<div style="flex:1;font-size:0.64em;">
-<p>头文件可能包含 <code>#include</code> 指令.</p>
-<p>stack.h 里的原型:</p>
-<p>这些函数只返回 0 或 1, 返回类型最好声明成 Bool:</p>
-<p>在 stack.h 中包含 boolean.h, 以便在编译时可以使用 Bool 的定义.</p>
-<p>传统上, C 程序员避免使用嵌套包含.</p>
-<p>如今, 嵌套包含在 C/C++ 中都很常见; 配合头文件保护即可安全使用.</p>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="262" class="slide " data-source-line="262" data-h="15" data-v="0"><h5 id="保护头文件">保护头文件 </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.4;font-size:0.64em;">
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token comment">/* file3.h (未加保护) */</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> TRUE 1</span>
-<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> FALSE 0</span>
-<span class="token keyword keyword-typedef">typedef</span> <span class="token keyword keyword-int">int</span> Bool<span class="token punctuation">;</span></code></pre>
-</div>
-<div style="flex:1;font-size:0.64em;">
-<p>如果一个源文件两次包含相同的头文件, 可能会导致编译错误.</p>
-<p>以 file3.h 为例: file1.h 和 file2.h 都包含 file3.h, prog.c 又同时包含 file1.h 和 file2.h——编译 prog.c 时 file3.h 被<mark>包含两次</mark>:</p>
-<div class="top-2">
-  <img src="../img/18-3.png" width=380px>
+<div style="flex:0.9;min-width:0;">
+<div style="padding:5px 8px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<b>头文件 .h 放声明：</b>函数原型、宏、类型定义、<code>extern</code> 变量声明.<br>
+<b>源文件 .c 放定义：</b>函数体、变量定义.
 </div>
 <ul>
 <li>
-<p>只含宏定义/函数原型/变量声明时, 重复包含不会出错; 含<mark>结构体/枚举定义、变量定义或 typedef</mark>时就可能编译错误</p>
+<p>调用方包含头文件才知道函数原型</p>
 
 </li>
 <li>
-<p>安全起见, <mark>所有头文件都加保护</mark>: 以后往头文件里加类型定义也不用担心忘记保护</p>
+<p>定义文件也包含头文件，编译器核对原型与定义一致</p>
+
+</li>
+<li>
+<p>共享的宏/类型/原型只写一处，改一处即可</p>
+
+</li>
+<li>
+<p>头文件里<b>不要写函数定义</b>（除非 static inline 等特殊情况）</p>
 
 </li>
 </ul>
+<div style="margin-top:6px;padding:5px 8px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>关键:</b> <code>"..."</code> 自己的头文件；<code>&lt;...&gt;</code> 系统头文件.
+</div>
+</div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="276" class="slide " data-source-line="276" data-h="16" data-v="0"><h5 id="保护头文件--ifndef-写法">保护头文件: ifndef 写法 </h5>
+</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="保护头文件---ifndef-写法">保护头文件: #ifndef 写法 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.4;font-size:0.64em;">
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code><span class="token comment">/* file3.h */</span>
+<div style="font-size:0.66em;line-height:1.42;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>同一个头文件可能被间接包含两次；含结构体/typedef/变量定义时会重复定义报错，所以<b>所有头文件都加保护</b>.</p>
+</div>
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:8px;">
+<div style="flex:1.1;min-width:0;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* file3.h */</span>
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifndef</span> FILE3_H</span>
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> FILE3_H</span>
 
@@ -546,106 +364,111 @@ Bool <span class="token function">is_full</span><span class="token punctuation">
 
 <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span></code></pre>
 </div>
-<div style="flex:1;font-size:0.64em;">
-<p>把文件的内容包在 <code>#ifndef</code> - <code>#endif</code> 对里:</p>
+<div style="flex:0.9;min-width:0;">
 <ul>
 <li>
-<p>第一次包含: <code>FILE3_H</code> 未定义 → 定义它 + 展开内容</p>
+<p>第一次包含：<code>FILE3_H</code> 未定义 → 定义它并展开内容</p>
 
 </li>
 <li>
-<p>之后再包含: <code>FILE3_H</code> 已定义 → 直接跳过全部内容</p>
+<p>之后再包含：<code>FILE3_H</code> 已定义 → 整段跳过</p>
+
+</li>
+<li>
+<p>宏名照文件名取：<code>file3.h</code> → <code>FILE3_H</code>（不能用 <code>.</code>）</p>
+
+</li>
+<li>
+<p>写法固定：<code>#ifndef</code> / <code>#define</code> / … / <code>#endif</code></p>
 
 </li>
 </ul>
-<p>宏名照头文件名取 (<code>FILE3.H</code> 不能作宏名, 用 <code>FILE3_H</code>), 避免与其他宏冲突</p>
+<div style="margin-top:7px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>关键:</b> 每个 <code>.h</code> 都套上保护宏；宏名唯一（用文件名）.
 </div>
 </div>
-<svg viewBox="0 0 400 190" style="max-width:100%;height:190px;" role="img" aria-label="头文件保护宏的两次包含">
-  <defs>
-    <marker id="hdr-arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M0,0 L10,5 L0,10 Z" fill="#859900"/>
-    </marker>
-    <marker id="hdr-arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M0,0 L10,5 L0,10 Z" fill="#dc322f"/>
-    </marker>
-  </defs>
-  <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
-    <rect x="150" y="8" width="100" height="26" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
-    <text x="200" y="25" font-size="11" fill="#073642" text-anchor="middle">prog.c</text>
-    <rect x="30" y="52" width="95" height="26" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
-    <text x="77" y="69" font-size="11" fill="#073642" text-anchor="middle">file1.h</text>
-    <rect x="275" y="52" width="95" height="26" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
-    <text x="322" y="69" font-size="11" fill="#073642" text-anchor="middle">file2.h</text>
-    <line x1="180" y1="34" x2="80" y2="50" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#hdr-arrow-green)"/>
-    <line x1="220" y1="34" x2="320" y2="50" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#hdr-arrow-red)"/>
-    <rect x="150" y="104" width="100" height="32" rx="5" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/>
-    <text x="200" y="125" font-size="11.5" font-weight="700" fill="#268bd2" text-anchor="middle">file3.h</text>
-    <path d="M77,78 L77,120 L148,120" fill="none" stroke="#859900" stroke-width="1.7" marker-end="url(#hdr-arrow-green)"/>
-    <path d="M322,78 L322,120 L252,120" fill="none" stroke="#dc322f" stroke-width="1.7" marker-end="url(#hdr-arrow-red)"/>
-    <text x="81" y="98" font-size="8.5" fill="#859900">第 1 次: 展开</text>
-    <text x="318" y="98" font-size="8.5" fill="#dc322f" text-anchor="end">第 2 次: 跳过</text>
-    <text x="200" y="152" font-size="9" fill="#586e75" text-anchor="middle">同一份 file3.h, 编译 prog.c 时被包含两次</text>
-    <text x="8" y="170" font-size="9.3" fill="#859900">第一次: FILE3_H 未定义 → 定义它, 展开内容</text>
-    <text x="8" y="184" font-size="9.3" fill="#dc322f">第二次: FILE3_H 已定义 → 整段跳过</text>
-  </g>
-</svg>
+</div>
+</div>
 <hr>
-</section><section data-notes="" lineno="290" class="slide " data-source-line="290" data-h="17" data-v="0"><h5 id="将程序划分为文件">将程序划分为文件 </h5>
+</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="文件作用域-static-与-extern">文件作用域 static 与 extern </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1;font-size:0.64em;">
-<p>设计程序需确定程序需要什么函数并将函数分为逻辑相关的组.</p>
-<p>一旦设计好程序, 就有一种简单的方法可以将其分成文件.</p>
-<hr>
-<p>每组函数都将放入一个单独的源文件(foo.c).</p>
-<p>为每个对外提供函数的源文件创建一个同名的头文件 (foo.h); 只含 main 的文件通常不需要.</p>
+<div style="font-size:0.62em;line-height:1.4;text-align:left;">
+<div style="display:flex;align-items:flex-start;gap:16px;">
+<div style="flex:1.1;min-width:0;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* stack.c */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> top<span class="token punctuation">;</span>              <span class="token comment">/* 只在本文件可见 */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-void">void</span> <span class="token function">stack_error</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token comment">/* 内部辅助函数，不写进 stack.h */</span>
+<span class="token punctuation">}</span></code></pre>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* foo.h */</span>
+extern <span class="token keyword keyword-int">int</span> i<span class="token punctuation">;</span>                <span class="token comment">/* 声明：i 在别处定义 */</span>
+
+<span class="token comment">/* file1.c */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> "foo.h"</span>
+<span class="token keyword keyword-int">int</span> i<span class="token punctuation">;</span>                       <span class="token comment">/* 定义：只在一个 .c 中 */</span></code></pre>
+</div>
+<div style="flex:0.9;min-width:0;">
 <ul>
 <li>
-<p>foo.h将包含foo.c中定义的函数的原型.</p>
+<p><b>文件作用域 static</b>：内部链接，只在本 <code>.c</code>（含它包含的头文件）可见；用于隐藏内部函数/变量，避免不同文件重名</p>
 
 </li>
 <li>
-<p>仅在foo.c中使用的函数不应在foo.h中声明.</p>
+<p>与函数内 <code>static</code> 区别：函数内改的是<b>存储期</b>（一直存在）；文件作用域改的是<b>可见性</b></p>
+
+</li>
+<li>
+<p><b>extern</b>：共享变量的声明放 <code>.h</code>，<code>int i;</code> 定义只放一个 <code>.c</code>；所有使用的文件都包含头文件</p>
+
+</li>
+<li>
+<p>类型必须一致：一个文件 <code>int i;</code>，另一个写 <code>extern long i;</code> 会出错</p>
+
+</li>
+<li>
+<p>只在本文件调用的辅助函数加 <code>static</code>，不写进 <code>.h</code></p>
 
 </li>
 </ul>
-<p>foo.h将包含在需要调用foo.c中定义的函数的每个源文件中.</p>
-<p>foo.c也将包含foo.h, 编译器检查函数原型与定义是否匹配.</p>
-<p>main函数将放入一个名称与程序名称匹配的文件中.</p>
-<p>main所在的文件中也可以有其他函数, 只要程序中的其他文件不会调用它们.</p>
+<div style="margin-top:6px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>关键:</b> 头文件只放<b>声明</b>（原型、宏、类型、<code>extern</code>）；定义放 <code>.c</code>.
+</div>
+</div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="304" class="slide " data-source-line="304" data-h="18" data-v="0"><h5 id="构建多文件程序">构建多文件程序 </h5>
+</section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="构建多文件程序--编译---链接">构建多文件程序: 编译 → 链接 </h5>
 <hr>
-<div style="font-size:0.62em;">
-<p>以 RPN 计算器为例: 它由 calc.c、stack.c、token.c 三个源文件组成.</p>
+<div style="font-size:0.62em;line-height:1.38;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>每个 <code>.c</code> 单独编译成目标文件 <code>.o</code>；链接器把 <code>.o</code> 和库函数组合成可执行文件，并解决外部引用.</p>
+</div>
+<div style="display:flex;align-items:flex-start;gap:16px;margin-top:7px;">
+<div style="flex:1.05;min-width:0;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>$ clang <span class="token operator">-</span>c calc<span class="token punctuation">.</span>c        <span class="token macro property"><span class="token directive-hash">#</span> 生成 calc.o</span>
+$ clang <span class="token operator">-</span>c stack<span class="token punctuation">.</span>c
+$ clang <span class="token operator">-</span>c token<span class="token punctuation">.</span>c
+$ clang <span class="token operator">-</span>o calc calc<span class="token punctuation">.</span>o stack<span class="token punctuation">.</span>o token<span class="token punctuation">.</span>o</code></pre>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>$ clang <span class="token operator">-</span>o calc calc<span class="token punctuation">.</span>c stack<span class="token punctuation">.</span>c token<span class="token punctuation">.</span>c
+<span class="token macro property"><span class="token directive-hash">#</span> 一步完成编译 + 链接</span></code></pre>
 <ul>
 <li>
-<p>构建大型程序与小型程序步骤相同: <mark>编译</mark> + <mark>链接</mark></p>
+<p>头文件 <code>.h</code> <b>不单独编译</b>，随包含它的 <code>.c</code> 编译</p>
 
 </li>
 <li>
-<p>每个源文件各自形成一个<mark>翻译单元</mark>, 编译器分别编译; 头文件<mark>不单独编译</mark>, 随包含它的源文件一起编译; 每个源文件生成一个目标文件 (<code>.o</code> / <code>.obj</code>)</p>
+<p>每个 <code>.c</code> 生成一个 <code>.o</code>；链接器报错多为缺少定义</p>
 
 </li>
 <li>
-<p><code>gcc -c calc.c</code> 只编译不链接, 生成目标文件 <code>calc.o</code></p>
-
-</li>
-<li>
-<p>链接器把目标文件与库函数代码组合成可执行文件, 并解决<mark>外部引用</mark> (一个文件调用另一个文件中的函数或变量)</p>
-
-</li>
-<li>
-<p>也可以用一条命令自动完成编译 + 链接: <code>gcc -o calc calc.c stack.c token.c</code>——三个源文件先编译成目标文件, 自动传给链接器; <code>-o</code> 指定可执行文件名</p>
+<p>用 <code>&lt;math.h&gt;</code> 的函数时通常要加 <code>-lm</code></p>
 
 </li>
 </ul>
 </div>
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/calc.c" style="display:inline-block;align-self:flex-start;margin:8px 0 0 2rem;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 calc.c (多文件框架)</a>
-<svg viewBox="0 0 400 190" style="max-width:100%;height:190px;" role="img" aria-label="多文件编译与链接流程">
+<div style="flex:0.95;min-width:0;text-align:center;">
+<svg viewBox="0 0 400 190" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;" role="img" aria-label="多文件编译与链接流程">
   <defs>
     <marker id="mf-build-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <path d="M0,0 L10,5 L0,10 Z" fill="#268bd2"/>
@@ -672,7 +495,7 @@ Bool <span class="token function">is_full</span><span class="token punctuation">
     <line x1="90" y1="42" x2="146" y2="42" stroke="#268bd2" stroke-width="1.6" marker-end="url(#mf-build-arrow)"/>
     <line x1="90" y1="98" x2="146" y2="98" stroke="#268bd2" stroke-width="1.6" marker-end="url(#mf-build-arrow)"/>
     <line x1="90" y1="154" x2="146" y2="154" stroke="#268bd2" stroke-width="1.6" marker-end="url(#mf-build-arrow)"/>
-    <text x="118" y="37" font-size="8" fill="#586e75" text-anchor="middle">gcc -c</text>
+    <text x="118" y="37" font-size="8" fill="#586e75" text-anchor="middle">clang -c</text>
     <line x1="220" y1="42" x2="252" y2="42" stroke="#93a1a1" stroke-width="1.3"/>
     <line x1="220" y1="98" x2="252" y2="98" stroke="#93a1a1" stroke-width="1.3"/>
     <line x1="220" y1="154" x2="252" y2="154" stroke="#93a1a1" stroke-width="1.3"/>
@@ -686,183 +509,174 @@ Bool <span class="token function">is_full</span><span class="token punctuation">
     <text x="8" y="186" font-size="9" fill="#586e75">头文件 (.h) 不单独编译, 随包含它的 .c 源文件一起编译</text>
   </g>
 </svg>
+</div>
+</div>
+</div>
 <hr>
-</section><section data-notes="" lineno="318" class="slide " data-source-line="318" data-h="19" data-v="0"><h5 id="makefile">makefile </h5>
+</section><section data-notes="" lineno="178" class="slide " data-source-line="178" data-h="9" data-v="0"><h5 id="makefile--只重编需要改的部分">makefile: 只重编需要改的部分 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.4;font-size:0.64em;">
+<div style="font-size:0.62em;line-height:1.38;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>makefile 描述文件之间的依赖关系：修改了某个文件，只重编受影响的 <code>.o</code> 并重新链接.</p>
+</div>
+<div style="display:flex;align-items:flex-start;gap:16px;margin-top:7px;">
+<div style="flex:1.15;min-width:0;">
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code>calc<span class="token operator">:</span> calc<span class="token punctuation">.</span>o stack<span class="token punctuation">.</span>o token<span class="token punctuation">.</span>o
-	gcc <span class="token operator">-</span>o calc calc<span class="token punctuation">.</span>o stack<span class="token punctuation">.</span>o token<span class="token punctuation">.</span>o
+	clang <span class="token operator">-</span>o calc calc<span class="token punctuation">.</span>o stack<span class="token punctuation">.</span>o token<span class="token punctuation">.</span>o
 calc<span class="token punctuation">.</span>o<span class="token operator">:</span> calc<span class="token punctuation">.</span>c stack<span class="token punctuation">.</span>h token<span class="token punctuation">.</span>h
-	gcc <span class="token operator">-</span>c calc<span class="token punctuation">.</span>c
+	clang <span class="token operator">-</span>c calc<span class="token punctuation">.</span>c
 stack<span class="token punctuation">.</span>o<span class="token operator">:</span> stack<span class="token punctuation">.</span>c stack<span class="token punctuation">.</span>h
-	gcc <span class="token operator">-</span>c stack<span class="token punctuation">.</span>c
+	clang <span class="token operator">-</span>c stack<span class="token punctuation">.</span>c
 token<span class="token punctuation">.</span>o<span class="token operator">:</span> token<span class="token punctuation">.</span>c token<span class="token punctuation">.</span>h
-	gcc <span class="token operator">-</span>c token<span class="token punctuation">.</span>c</code></pre>
+	clang <span class="token operator">-</span>c token<span class="token punctuation">.</span>c</code></pre>
 </div>
-<div style="flex:1;font-size:0.64em;">
-<p>为了更容易构建大型程序, UNIX 发明 makefile 的概念.</p>
-<p>makefile 不仅列出了作为程序一部分的文件, 而且还描述了文件之间的依赖关系.</p>
-<p>假设文件 foo.c 包含文件 bar.h.</p>
-<p>我们说 foo.c "依赖于" bar.h, 因为修改 bar.h 之后需要重新编译 foo.c.</p>
-<p>针对 calc 程序的 UNIX 系统的 makefile:</p>
-<p>有 4 组代码行; 每个组称为一条规则.</p>
-<p>每条规则的第一行给出<mark>目标 (target)</mark>和它所依赖的文件.</p>
-<p>第二行是当依赖文件发生改变、需要重新构建目标时要执行的命令.</p>
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/Makefile" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 Makefile</a>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="332" class="slide " data-source-line="332" data-h="20" data-v="0"><h5 id="makefile--续">makefile (续) </h5>
-<hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.4;font-size:0.64em;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>calc<span class="token operator">:</span> calc<span class="token punctuation">.</span>o stack<span class="token punctuation">.</span>o token<span class="token punctuation">.</span>o
-        gcc <span class="token operator">-</span>o calc calc<span class="token punctuation">.</span>o stack<span class="token punctuation">.</span>o token<span class="token punctuation">.</span>o</code></pre>
-<p><span class="red">上面第二行开头是 8 个空格, 不是 TAB——这就是错误所在.</span></p>
-</div>
-<div style="flex:1;font-size:0.64em;">
-<p>在第一条规则中, calc (最终可执行文件) 是目标 (target):</p>
-<p>第一行说明 calc 依赖于文件 calc.o, stack.o 和 token.o.</p>
-<p>如果自上次构建程序以来这些文件中的任何一个发生了更改, 则需要重新构建 calc.</p>
-<p>下一行的命令显示了如何进行重新构建.</p>
-<p><mark>每个命令行必须以 TAB 开头</mark>——写 8 个空格, make 会报 <code>missing separator</code> 错误 (上面就是错误示范).</p>
-</div>
-</div>
-<hr>
-</section><section data-notes="" lineno="346" class="slide " data-source-line="346" data-h="21" data-v="0"><h5 id="课堂编码--拆成多文件">课堂编码: 拆成多文件 </h5>
-<hr>
-<p><mark>任务</mark>: 把 RPN 计算器拆成 <code>calc.c</code> / <code>stack.c</code> / <code>token.c</code> + 各自的 <code>.h</code> + <code>Makefile</code>; <code>code/</code> 中已备好 TODO 框架, 补全各函数后构建.</p>
-<div style="margin:6px 0;padding:5px 9px;background:#f2f4f0;border-left:3px solid #93a1a1;border-radius:4px;font-size:0.38em;line-height:1.3;padding:4px 8px;">
-<b>按检查点推进:</b> ① <code>stack.c</code>/<code>stack.h</code> 能单独编译 → ② <code>token.c</code>/<code>token.h</code> 能读记号 → ③ <code>calc.c</code> + Makefile 联调通过。不要一开始同时改三份文件。
-</div>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.15;min-width:0;font-size:0.62em;">
+<div style="flex:0.85;min-width:0;">
 <ul>
 <li>
-<p><code>calc.c</code>: <code>main</code> 主循环——读记号; 数字入栈; 运算符弹出两个操作数, 计算后入栈; 结束后打印栈顶</p>
+<p>一条规则：<code>目标: 依赖</code>，下一行是重建命令</p>
 
 </li>
 <li>
-<p><code>stack.c</code>: <code>make_empty</code> / <code>is_empty</code> / <code>is_full</code> / <code>push</code> / <code>pop</code>; 栈变量 <code>contents</code>、<code>top</code> 用文件作用域 <code>static</code></p>
+<p><b>命令行行首必须是 TAB</b>；写成 8 个空格会报 <code>missing separator</code></p>
 
 </li>
 <li>
-<p><code>token.c</code>: <code>get_token</code>——跳过空白, 读整数或运算符, 到 <code>EOF</code> 返回 <code>EOF</code></p>
+<p>头文件也要写进依赖：改 <code>stack.h</code> 会重编 <code>calc.o</code> 和 <code>stack.o</code></p>
 
 </li>
 <li>
-<p><code>stack.h</code> / <code>token.h</code>: 函数原型与 <code>STACK_SIZE</code>, 保护宏已写好</p>
-
-</li>
-<li>
-<p><code>Makefile</code>: 4 条规则已给出, 注意命令行行首是 TAB</p>
+<p>运行 <code>make</code> 即可；<code>make</code> 只执行需要的规则</p>
 
 </li>
 </ul>
+<div style="margin-top:6px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>关键:</b> 规则三要素 = 目标、依赖、命令；命令行前是 <b>TAB</b>.
 </div>
-<div style="flex:0.85;min-width:0;font-size:0.62em;">
-<p><mark>验收</mark>: <code>make</code> 构建成功; 运行 <code>./calc</code>, 输入 <code>30 5 - 7 *</code>, 输出 <code>175</code></p>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/Makefile" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 Makefile</a>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="演示--rpn-计算器拆成多文件">演示: RPN 计算器拆成多文件 </h5>
+<hr>
+<div style="font-size:0.64em;line-height:1.42;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>输入 <code>30 5 - 7 *</code> 应输出 <code>175</code>：数字入栈，运算符弹出两个操作数计算后入栈，读到 EOF 后打印栈顶.</p>
+</div>
+<div style="display:flex;align-items:flex-start;gap:16px;margin-top:7px;">
+<div style="flex:1.05;min-width:0;">
+<div class="col-label">文件与包含关系</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>calc<span class="token punctuation">.</span>c    main：读记号、计算、输出
+stack<span class="token punctuation">.</span>c   push<span class="token operator">/</span>pop<span class="token operator">/</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token operator">+</span> <span class="token keyword keyword-static">static</span> contents<span class="token operator">/</span>top
+stack<span class="token punctuation">.</span>h   函数原型 <span class="token operator">+</span> STACK_SIZE
+token<span class="token punctuation">.</span>c   <span class="token function">get_token</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+token<span class="token punctuation">.</span>h   get_token 原型
+Makefile  <span class="token number">4</span> 条规则</code></pre>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>calc<span class="token punctuation">.</span>c  → stack<span class="token punctuation">.</span>h<span class="token punctuation">,</span> token<span class="token punctuation">.</span>h
+stack<span class="token punctuation">.</span>c → stack<span class="token punctuation">.</span>h
+token<span class="token punctuation">.</span>c → token<span class="token punctuation">.</span>h</code></pre>
+</div>
+<div style="flex:0.95;min-width:0;">
+<div class="col-label">构建与运行</div>
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code>$ make
 $ <span class="token punctuation">.</span><span class="token operator">/</span>calc
 <span class="token number">30</span> <span class="token number">5</span> <span class="token operator">-</span> <span class="token number">7</span> <span class="token operator">*</span>
 <span class="token number">175</span></code></pre>
-<p>提示:</p>
 <ul>
 <li>
-<p>头文件只放声明, 定义放 <code>.c</code>; 内部辅助函数加 <code>static</code></p>
+<p>头文件只放<b>声明</b>；定义放 <code>.c</code></p>
 
 </li>
 <li>
-<p>先 <code>make</code> 看链接错误, 再回去补函数</p>
+<p><code>stack.c</code> 的 <code>contents</code>/<code>top</code> 用 <code>static</code>，只在本文件可见</p>
+
+</li>
+<li>
+<p>只被本文件调用的辅助函数也加 <code>static</code>，不写进 <code>.h</code></p>
+
+</li>
+<li>
+<p>先编译后链接；<code>Makefile</code> 命令行前是 <b>TAB</b></p>
 
 </li>
 </ul>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/Makefile" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 打开 Makefile</a>
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/calc.c" style="display:inline-block;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 打开 calc.c</a>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/Makefile" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 Makefile</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/calc.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 calc.c</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/stack.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 stack.c</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/token.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 token.c</a>
+</div>
 </div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="360" class="slide " data-source-line="360" data-h="22" data-v="0"><h5 id="课堂编码--参考代码与要点">课堂编码: 参考代码与要点 </h5>
+</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="课堂编码--拆成多文件">课堂编码: 拆成多文件 </h5>
 <hr>
-<div style="display:flex;align-items:flex-start;gap:24px;">
-<div style="flex:1.05;min-width:0;font-size:0.64em;">
-<p>拆分后的文件清单:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>code<span class="token operator">/</span>
-  calc<span class="token punctuation">.</span>c      main<span class="token operator">:</span> 读记号、计算、输出
-  stack<span class="token punctuation">.</span>c     push<span class="token operator">/</span>pop<span class="token operator">/</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token operator">+</span> <span class="token keyword keyword-static">static</span> 变量
-  stack<span class="token punctuation">.</span>h     原型 <span class="token operator">+</span> STACK_SIZE
-  token<span class="token punctuation">.</span>c     <span class="token function">get_token</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
-  token<span class="token punctuation">.</span>h     get_token 原型
-  Makefile    <span class="token number">4</span> 条规则</code></pre>
-<p><code>#include</code> 关系:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>calc<span class="token punctuation">.</span>c  ──→ stack<span class="token punctuation">.</span>h<span class="token punctuation">,</span> token<span class="token punctuation">.</span>h
-stack<span class="token punctuation">.</span>c ──→ stack<span class="token punctuation">.</span>h
-token<span class="token punctuation">.</span>c ──→ token<span class="token punctuation">.</span>h</code></pre>
+<div style="font-size:0.68em;line-height:1.45;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>任务:</b> 补全 <code>calc.c</code> / <code>stack.c</code> / <code>token.c</code> 中的 TODO，用 <code>Makefile</code> 构建，运行 <code>./calc</code> 输入 <code>30 5 - 7 *</code>，输出 <code>175</code>.
 </div>
-<div style="flex:1;min-width:0;font-size:0.62em;">
-<p>Makefile 三条要点:</p>
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:9px;">
+<div style="flex:1.05;min-width:0;">
+<div class="col-label">按检查点推进</div>
+<div style="padding:5px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>① <code>stack.c</code> / <code>stack.h</code></b>：先能单独编译<br>
+<code>clang -c stack.c</code><br>
+<b>② <code>token.c</code> / <code>token.h</code></b>：能读入整数和运算符<br>
+<b>③ <code>calc.c</code> + <code>Makefile</code></b>：<code>make</code> 联调，运行 <code>./calc</code>
+</div>
+<div style="margin-top:7px;padding:5px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<b>提示:</b> 头文件只放声明，定义放 <code>.c</code>；<code>stack.c</code> 内部变量与辅助函数加 <code>static</code>；先 <code>make</code> 看链接错误再回去补函数.
+</div>
+</div>
+<div style="flex:0.95;min-width:0;">
+<div class="col-label">验收</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>$ make
+$ <span class="token punctuation">.</span><span class="token operator">/</span>calc
+<span class="token number">30</span> <span class="token number">5</span> <span class="token operator">-</span> <span class="token number">7</span> <span class="token operator">*</span>
+<span class="token number">175</span></code></pre>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/Makefile" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 Makefile</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/calc.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 calc.c</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/stack.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 stack.c</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-files/code/token.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 token.c</a>
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="链接期间的错误--undefined-reference">链接期间的错误: undefined reference </h5>
+<hr>
+<div style="font-size:0.68em;line-height:1.45;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>编译通过、链接失败：通常是<b>只有声明，找不到定义</b>. 链接器无法解析外部引用，会报 <code>undefined reference</code> / <code>Undefined symbols</code>.</p>
+</div>
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:9px;">
+<div style="flex:1.05;min-width:0;">
+<b>常见原因：</b>
 <ul>
 <li>
-<p>规则写成 <code>目标: 依赖</code>, 下一行是重建命令</p>
+<p><b>拼写错误</b>：函数/变量名写错，链接器找不到</p>
 
 </li>
 <li>
-<p>命令行的行首<mark>必须是 TAB</mark>, 8 个空格会报 <code>missing separator</code></p>
+<p><b>缺少文件</b>：忘记把 <code>token.c</code> 编译/链接进去（例如只给 <code>calc.o stack.o</code>）</p>
 
 </li>
 <li>
-<p>头文件也要写进依赖: 改 <code>stack.h</code> 会重编 <code>calc.o</code> 与 <code>stack.o</code></p>
+<p><b>缺少库</b>：用 <code>&lt;math.h&gt;</code> 的函数时需要加 <code>-lm</code></p>
 
 </li>
 </ul>
-<p>关键点:</p>
-<ul>
-<li>
-<p>头文件只放<mark>声明</mark> (原型/宏/<code>extern</code>), 定义放 <code>.c</code></p>
-
-</li>
-<li>
-<p><code>stack.c</code> 的 <code>contents</code> / <code>top</code> 加 <code>static</code>, 其他文件不可见</p>
-
-</li>
-<li>
-<p>只被本文件调用的辅助函数也加 <code>static</code>, 不写进 <code>.h</code></p>
-
-</li>
-<li>
-<p>先编译后链接: <code>gcc -c</code> 生成 <code>.o</code>, 再 <code>gcc -o calc *.o</code></p>
-
-</li>
-</ul>
+</div>
+<div style="flex:0.95;min-width:0;">
+<div class="col-label">错误示例</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>$ clang <span class="token operator">-</span>o calc calc<span class="token punctuation">.</span>o stack<span class="token punctuation">.</span>o
+Undefined symbols <span class="token keyword keyword-for">for</span> architecture arm64<span class="token operator">:</span>
+  <span class="token string">"_get_token"</span><span class="token punctuation">,</span> referenced from<span class="token operator">:</span>
+      _main in calc<span class="token punctuation">.</span>o</code></pre>
+<div style="margin-top:6px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>关键:</b> 先分清是<b>编译错误</b>（语法/类型）还是<b>链接错误</b>（找不到定义）；检查文件名、拼写和库.
+</div>
+</div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="374" class="slide " data-source-line="374" data-h="23" data-v="0"><h5 id="链接期间的错误">链接期间的错误 </h5>
-<hr>
-<p>一些编译时检测不到的错误会在链接时发现.</p>
-<p>如果程序中缺少函数或变量的定义, 链接器将无法解析对其的外部引用</p>
-<p>导致出现诸如"undefined symbol"或"undefined reference"之类的消息.</p>
-<p>链接过程中常见的错误原因:</p>
-<ul>
-<li>
-<p>拼写错误. 如果变量或函数的名称拼写错误, 链接器将报告它丢失.</p>
-
-</li>
-<li>
-<p>缺少文件. 忘记把 foo.c 编译出的目标文件交给链接器, 链接器就找不到其中的函数.</p>
-
-</li>
-<li>
-<p>缺少库. 链接器可能无法找到程序中使用的所有库函数.</p>
-
-</li>
-</ul>
-<p>在 UNIX 中, 当程序使用 <code>&lt;math.h&gt;</code> 中的数学函数时, 可能需要加 <code>-lm</code> 选项——<code>-l</code> 表示链接库, <code>m</code> 是数学库 <code>libm</code>.</p>
-<hr>
-</section><section data-notes="" lineno="388" class="slide " data-source-line="388" data-h="24" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
+</section><section data-notes="" lineno="234" class="slide " data-source-line="234" data-h="13" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div style="flex:1.15;font-size:0.56em;">
@@ -885,7 +699,7 @@ extern <span class="token keyword keyword-int">int</span> n<span class="token pu
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="32" class="slide " data-source-line="32" data-h="25" data-v="0"><div class="bottom20"></div>
+</section><section data-notes="" lineno="32" class="slide " data-source-line="32" data-h="14" data-v="0"><div class="bottom20"></div>
 <hr class="width50 center">
 <h2 id="未完待续">未完待续 </h2>
 </section>
