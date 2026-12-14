@@ -230,15 +230,17 @@ struct node {
     <rect x="80" y="116" width="60" height="32" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.6"/>
     <line x1="117.2" y1="116" x2="117.2" y2="148" stroke="#93a1a1" stroke-width="1"/>
     <text x="98.6" y="138" font-size="15" fill="#073642" text-anchor="middle">10</text>
-    <line x1="140" y1="132" x2="168" y2="132" stroke="#268bd2" stroke-width="1.8" marker-end="url(#ll-main-arrow)"/>
+    <line x1="128.6" y1="132.0" x2="168" y2="132" stroke="#268bd2" stroke-width="1.8" marker-end="url(#ll-main-arrow)"/>
+    <circle cx="128.6" cy="132.0" r="2.2" fill="#268bd2"/>
     <rect x="172" y="116" width="60" height="32" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.6"/>
     <line x1="209.2" y1="116" x2="209.2" y2="148" stroke="#93a1a1" stroke-width="1"/>
     <text x="190.6" y="138" font-size="15" fill="#073642" text-anchor="middle">20</text>
-    <line x1="232" y1="132" x2="260" y2="132" stroke="#93a1a1" stroke-width="1.6" marker-end="url(#ll-main-arrow)"/>
+    <line x1="220.6" y1="132.0" x2="260" y2="132" stroke="#93a1a1" stroke-width="1.6" marker-end="url(#ll-main-arrow)"/>
+    <circle cx="220.6" cy="132.0" r="2.2" fill="#93a1a1"/>
     <text x="266" y="136" font-size="12" fill="#93a1a1">NULL</text>
   </g>
 </svg>
-<div style="margin-top:4px;font-size:0.85em;color:#586e75;">每个结点分两格：左 <code>value</code>，右 <code>next</code>（箭头从 next 格出发）.</div>
+<div style="margin-top:4px;font-size:0.85em;color:#586e75;">结点分两格：左 <code>value</code>，右 <code>next</code>；箭头从 next 格出发.</div>
 
 </div>
 
@@ -416,18 +418,21 @@ new_node->next = NULL;                    /* ④ 先置空 */
     <rect x="68" y="26" width="58" height="28" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <line x1="104.0" y1="26" x2="104.0" y2="54" stroke="#93a1a1" stroke-width="1"/>
     <text x="86.0" y="45" font-size="14" fill="#073642" text-anchor="middle">10</text>
-    <line x1="126" y1="40" x2="162" y2="40" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-insert-arrow)"/>
+    <line x1="115.0" y1="40.0" x2="162" y2="40" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-insert-arrow)"/>
+    <circle cx="115.0" cy="40.0" r="2.2" fill="#268bd2"/>
     <rect x="166" y="26" width="58" height="28" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <line x1="202.0" y1="26" x2="202.0" y2="54" stroke="#93a1a1" stroke-width="1"/>
     <text x="184.0" y="45" font-size="14" fill="#073642" text-anchor="middle">20</text>
-    <line x1="224" y1="40" x2="246" y2="40" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-insert-arrow)"/>
+    <line x1="213.0" y1="40.0" x2="246" y2="40" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-insert-arrow)"/>
+    <circle cx="213.0" cy="40.0" r="2.2" fill="#93a1a1"/>
     <text x="250" y="44" font-size="11" fill="#93a1a1">NULL</text>
 
     <text x="195" y="148" font-size="11" fill="#dc322f" text-anchor="middle">new_node</text>
     <rect x="166" y="104" width="58" height="28" rx="4" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/>
     <line x1="202.0" y1="104" x2="202.0" y2="132" stroke="#93a1a1" stroke-width="1"/>
     <text x="184.0" y="123" font-size="14" fill="#073642" text-anchor="middle">30</text>
-    <line x1="224" y1="118" x2="120" y2="48" stroke="#dc322f" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ll-insert-red)"/>
+    <line x1="213.0" y1="118.0" x2="120" y2="48" stroke="#dc322f" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ll-insert-red)"/>
+    <circle cx="213.0" cy="118.0" r="2.2" fill="#dc322f"/>
     <text x="20" y="80" font-size="10.5" fill="#dc322f">① new_node-&gt;next = first</text>
 
     <text x="6" y="176" font-size="12" font-weight="700" fill="#586e75">插入后</text>
@@ -438,21 +443,24 @@ new_node->next = NULL;                    /* ④ 先置空 */
     <rect x="68" y="184" width="58" height="28" rx="4" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/>
     <line x1="104.0" y1="184" x2="104.0" y2="212" stroke="#93a1a1" stroke-width="1"/>
     <text x="86.0" y="203" font-size="14" fill="#073642" text-anchor="middle">30</text>
-    <line x1="126" y1="198" x2="162" y2="198" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-insert-arrow)"/>
+    <line x1="115.0" y1="198.0" x2="162" y2="198" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-insert-arrow)"/>
+    <circle cx="115.0" cy="198.0" r="2.2" fill="#268bd2"/>
     <rect x="166" y="184" width="58" height="28" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <line x1="202.0" y1="184" x2="202.0" y2="212" stroke="#93a1a1" stroke-width="1"/>
     <text x="184.0" y="203" font-size="14" fill="#073642" text-anchor="middle">10</text>
-    <line x1="224" y1="198" x2="260" y2="198" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-insert-arrow)"/>
+    <line x1="213.0" y1="198.0" x2="260" y2="198" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-insert-arrow)"/>
+    <circle cx="213.0" cy="198.0" r="2.2" fill="#268bd2"/>
     <rect x="264" y="184" width="58" height="28" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <line x1="300.0" y1="184" x2="300.0" y2="212" stroke="#93a1a1" stroke-width="1"/>
     <text x="282.0" y="203" font-size="14" fill="#073642" text-anchor="middle">20</text>
-    <line x1="322" y1="198" x2="344" y2="198" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-insert-arrow)"/>
+    <line x1="311.0" y1="198.0" x2="344" y2="198" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-insert-arrow)"/>
+    <circle cx="311.0" cy="198.0" r="2.2" fill="#93a1a1"/>
     <text x="348" y="202" font-size="11" fill="#93a1a1">NULL</text>
 
     <text x="238" y="166" font-size="10.5" fill="#268bd2">② first = new_node</text>
   </g>
 </svg>
-<div style="margin-top:4px;font-size:0.85em;color:#586e75;">每个结点分两格：左 <code>value</code>，右 <code>next</code>（箭头从 next 格出发）.</div>
+<div style="margin-top:4px;font-size:0.85em;color:#586e75;">结点分两格：左 <code>value</code>，右 <code>next</code>；箭头从 next 格出发.</div>
 
 </div>
 
@@ -525,11 +533,13 @@ struct node *append(struct node *list, int n)
     <rect x="68" y="26" width="54" height="28" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <line x1="101.5" y1="26" x2="101.5" y2="54" stroke="#93a1a1" stroke-width="1"/>
     <text x="84.7" y="45" font-size="12" fill="#073642" text-anchor="middle">10</text>
-    <line x1="122" y1="40" x2="158" y2="40" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-tail-arrow)"/>
+    <line x1="111.7" y1="40.0" x2="158" y2="40" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-tail-arrow)"/>
+    <circle cx="111.7" cy="40.0" r="2.2" fill="#268bd2"/>
     <rect x="162" y="26" width="54" height="28" rx="4" fill="#fdf6e3" stroke="#dc322f" stroke-width="2"/>
     <line x1="195.5" y1="26" x2="195.5" y2="54" stroke="#93a1a1" stroke-width="1"/>
     <text x="178.7" y="45" font-size="12" fill="#073642" text-anchor="middle">20</text>
-    <line x1="216" y1="40" x2="238" y2="40" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-tail-arrow)"/>
+    <line x1="205.7" y1="40.0" x2="238" y2="40" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-tail-arrow)"/>
+    <circle cx="205.7" cy="40.0" r="2.2" fill="#93a1a1"/>
     <text x="242" y="44" font-size="9" fill="#93a1a1">NULL</text>
     <text x="189" y="68" font-size="8.5" fill="#dc322f" text-anchor="middle">p (尾结点)</text>
 
@@ -537,7 +547,8 @@ struct node *append(struct node *list, int n)
     <rect x="162" y="113" width="54" height="28" rx="4" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/>
     <line x1="195.5" y1="113" x2="195.5" y2="141" stroke="#93a1a1" stroke-width="1"/>
     <text x="178.7" y="132" font-size="12" fill="#073642" text-anchor="middle">30</text>
-    <line x1="216" y1="127" x2="250" y2="127" stroke="#dc322f" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ll-tail-red)"/>
+    <line x1="205.7" y1="127.0" x2="250" y2="127" stroke="#dc322f" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ll-tail-red)"/>
+    <circle cx="205.7" cy="127.0" r="2.2" fill="#dc322f"/>
     <text x="254" y="131" font-size="9" fill="#dc322f">NULL</text>
 
     <text x="6" y="172" font-size="11" font-weight="700" fill="#586e75">插入后</text>
@@ -547,20 +558,23 @@ struct node *append(struct node *list, int n)
     <rect x="68" y="180" width="54" height="28" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <line x1="101.5" y1="180" x2="101.5" y2="208" stroke="#93a1a1" stroke-width="1"/>
     <text x="84.7" y="199" font-size="12" fill="#073642" text-anchor="middle">10</text>
-    <line x1="122" y1="194" x2="158" y2="194" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-tail-arrow)"/>
+    <line x1="111.7" y1="194.0" x2="158" y2="194" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-tail-arrow)"/>
+    <circle cx="111.7" cy="194.0" r="2.2" fill="#268bd2"/>
     <rect x="162" y="180" width="54" height="28" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <line x1="195.5" y1="180" x2="195.5" y2="208" stroke="#93a1a1" stroke-width="1"/>
     <text x="178.7" y="199" font-size="12" fill="#073642" text-anchor="middle">20</text>
-    <line x1="216" y1="194" x2="252" y2="194" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-tail-arrow)"/>
+    <line x1="205.7" y1="194.0" x2="252" y2="194" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-tail-arrow)"/>
+    <circle cx="205.7" cy="194.0" r="2.2" fill="#268bd2"/>
     <rect x="256" y="180" width="54" height="28" rx="4" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/>
     <line x1="289.5" y1="180" x2="289.5" y2="208" stroke="#93a1a1" stroke-width="1"/>
     <text x="272.7" y="199" font-size="12" fill="#073642" text-anchor="middle">30</text>
-    <line x1="310" y1="194" x2="332" y2="194" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-tail-arrow)"/>
+    <line x1="299.7" y1="194.0" x2="332" y2="194" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-tail-arrow)"/>
+    <circle cx="299.7" cy="194.0" r="2.2" fill="#93a1a1"/>
     <text x="336" y="198" font-size="9" fill="#93a1a1">NULL</text>
     <text x="212" y="166" font-size="8.5" fill="#268bd2">p-&gt;next = new_node</text>
   </g>
 </svg>
-<div style="margin-top:4px;font-size:0.85em;color:#586e75;">每个结点分两格：左 <code>value</code>，右 <code>next</code>（箭头从 next 格出发）.</div>
+<div style="margin-top:4px;font-size:0.85em;color:#586e75;">结点分两格：左 <code>value</code>，右 <code>next</code>；箭头从 next 格出发.</div>
 
 </div>
 
@@ -712,15 +726,18 @@ free(cur);                             /* 再回收 */
     <rect x="68" y="26" width="54" height="28" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <line x1="101.5" y1="26" x2="101.5" y2="54" stroke="#93a1a1" stroke-width="1"/>
     <text x="84.7" y="45" font-size="12" fill="#073642" text-anchor="middle">10</text>
-    <line x1="122" y1="40" x2="158" y2="40" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-del-arrow)"/>
+    <line x1="111.7" y1="40.0" x2="158" y2="40" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-del-arrow)"/>
+    <circle cx="111.7" cy="40.0" r="2.2" fill="#268bd2"/>
     <rect x="162" y="26" width="54" height="28" rx="4" fill="#fdf6e3" stroke="#dc322f" stroke-width="2"/>
     <line x1="195.5" y1="26" x2="195.5" y2="54" stroke="#93a1a1" stroke-width="1"/>
     <text x="178.7" y="45" font-size="12" fill="#073642" text-anchor="middle">20</text>
-    <line x1="216" y1="40" x2="252" y2="40" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-del-arrow)"/>
+    <line x1="205.7" y1="40.0" x2="252" y2="40" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-del-arrow)"/>
+    <circle cx="205.7" cy="40.0" r="2.2" fill="#268bd2"/>
     <rect x="256" y="26" width="54" height="28" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <line x1="289.5" y1="26" x2="289.5" y2="54" stroke="#93a1a1" stroke-width="1"/>
     <text x="272.7" y="45" font-size="12" fill="#073642" text-anchor="middle">30</text>
-    <line x1="310" y1="40" x2="332" y2="40" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-del-arrow)"/>
+    <line x1="299.7" y1="40.0" x2="332" y2="40" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-del-arrow)"/>
+    <circle cx="299.7" cy="40.0" r="2.2" fill="#93a1a1"/>
     <text x="336" y="44" font-size="9" fill="#93a1a1">NULL</text>
 
     <text x="95" y="68" font-size="8.5" fill="#859900" text-anchor="middle">prev</text>
@@ -733,11 +750,13 @@ free(cur);                             /* 再回收 */
     <rect x="68" y="126" width="54" height="28" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <line x1="101.5" y1="126" x2="101.5" y2="154" stroke="#93a1a1" stroke-width="1"/>
     <text x="84.7" y="145" font-size="12" fill="#073642" text-anchor="middle">10</text>
-    <line x1="122" y1="140" x2="158" y2="140" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-del-arrow)"/>
+    <line x1="111.7" y1="140.0" x2="158" y2="140" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-del-arrow)"/>
+    <circle cx="111.7" cy="140.0" r="2.2" fill="#268bd2"/>
     <rect x="162" y="126" width="54" height="28" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <line x1="195.5" y1="126" x2="195.5" y2="154" stroke="#93a1a1" stroke-width="1"/>
     <text x="178.7" y="145" font-size="12" fill="#073642" text-anchor="middle">30</text>
-    <line x1="216" y1="140" x2="238" y2="140" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-del-arrow)"/>
+    <line x1="205.7" y1="140.0" x2="238" y2="140" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-del-arrow)"/>
+    <circle cx="205.7" cy="140.0" r="2.2" fill="#93a1a1"/>
     <text x="242" y="144" font-size="9" fill="#93a1a1">NULL</text>
 
     <text x="212" y="118" font-size="8.5" fill="#268bd2">prev-&gt;next = cur-&gt;next</text>
@@ -748,7 +767,7 @@ free(cur);                             /* 再回收 */
     <text x="230" y="184" font-size="8.5" fill="#dc322f">free(cur)</text>
   </g>
 </svg>
-<div style="margin-top:4px;font-size:0.85em;color:#586e75;">每个结点分两格：左 <code>value</code>，右 <code>next</code>（箭头从 next 格出发）.</div>
+<div style="margin-top:4px;font-size:0.85em;color:#586e75;">结点分两格：左 <code>value</code>，右 <code>next</code>；箭头从 next 格出发.</div>
 
 </div>
 
@@ -877,10 +896,12 @@ else prev->next = new_node;    /* ② 断前 */
     <line x1="309.7" y1="42" x2="309.7" y2="74" stroke="#93a1a1" stroke-width="1"/>
     <text x="289.8" y="63" font-size="13" fill="#073642" text-anchor="middle">30</text>
 
-    <line x1="114" y1="58" x2="148" y2="58" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-order-arrow)"/>
+    <line x1="101.8" y1="58.0" x2="148" y2="58" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-order-arrow)"/>
+    <circle cx="101.8" cy="58.0" r="2.2" fill="#268bd2"/>
     <line x1="214" y1="58" x2="268" y2="58" stroke="#93a1a1" stroke-width="1.3" stroke-dasharray="4 3"/>
     <text x="240" y="63" font-size="12" fill="#dc322f" text-anchor="middle">×</text>
-    <line x1="334" y1="58" x2="350" y2="58" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-order-arrow)"/>
+    <line x1="321.8" y1="58.0" x2="350" y2="58" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-order-arrow)"/>
+    <circle cx="321.8" cy="58.0" r="2.2" fill="#93a1a1"/>
     <text x="354" y="62" font-size="9" fill="#93a1a1">NULL</text>
 
     <text x="182" y="34" font-size="8.5" fill="#268bd2" text-anchor="middle">prev</text>
@@ -892,12 +913,13 @@ else prev->next = new_node;    /* ② 断前 */
     <text x="222" y="154" font-size="8.5" fill="#268bd2" text-anchor="middle">new_node</text>
 
     <line x1="200" y1="74" x2="212" y2="106" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-order-arrow)"/>
-    <line x1="254" y1="124" x2="282" y2="76" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-order-arrow)"/>
+    <line x1="241.8" y1="124.0" x2="282" y2="76" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-order-arrow)"/>
+    <circle cx="241.8" cy="124.0" r="2.2" fill="#268bd2"/>
 
     <text x="8" y="170" font-size="9" fill="#586e75">new_node-&gt;next = cur; prev-&gt;next = new_node</text>
   </g>
 </svg>
-<div style="margin-top:4px;font-size:0.85em;color:#586e75;">每个结点分两格：左 <code>value</code>，右 <code>next</code>（箭头从 next 格出发）.</div>
+<div style="margin-top:4px;font-size:0.85em;color:#586e75;">结点分两格：左 <code>value</code>，右 <code>next</code>；箭头从 next 格出发.</div>
 
 </div>
 
