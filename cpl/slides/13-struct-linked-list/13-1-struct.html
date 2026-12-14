@@ -973,12 +973,12 @@ F
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="346" class="slide " data-source-line="346" data-h="21" data-v="0"><h5 id="参考--查找与添加">参考: 查找与添加 </h5>
+</section><section data-notes="" lineno="346" class="slide " data-source-line="346" data-h="21" data-v="0"><h5 id="参考--查找与搜索">参考: 查找与搜索 </h5>
 <hr>
-<div id="player-ref1" style="font-size:0.6em;line-height:1.35;text-align:left;">
-<style>#player-ref1 pre code{font-size:13px!important;line-height:1.12!important;max-height:none!important;overflow:visible!important;}</style>
+<div id="player-ref-a" style="font-size:0.6em;line-height:1.35;text-align:left;">
+<style>#player-ref-a pre code{font-size:15px!important;line-height:1.2!important;max-height:none!important;overflow:visible!important;}</style>
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-<p>只展示函数体；结构体定义、全局数组和 <code>main</code> 已在 <code>playerlist.c</code> 中。</p>
+<p>只展示函数体；结构体定义、全局数组和 <code>main</code> 已在 <code>playerlist.c</code> 中.</p>
 </div>
 <div style="display:flex;align-items:flex-start;gap:18px;margin-top:6px;">
 <div style="flex:0.75;min-width:0;">
@@ -991,6 +991,35 @@ F
 <span class="token punctuation">}</span></code></pre>
 </div>
 <div style="flex:1.25;min-width:0;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-void">void</span> <span class="token function">search_player</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token keyword keyword-char">char</span> name<span class="token punctuation">[</span>NAME_LEN <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Enter player name: "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">" %25[^\n]"</span><span class="token punctuation">,</span> name<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token function">find_player</span><span class="token punctuation">(</span>name<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>i <span class="token operator">==</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Player not found.\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Name: %s\n"</span><span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>name<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Age: %d\n"</span><span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>age<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Gender: %c\n"</span><span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>gender<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Sport: %c\n"</span><span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>sport<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Nation: %s\n"</span><span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>nation<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Score: %d\n"</span><span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>score<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+</div>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/playerlist-impl.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 playerlist-impl.c</a>
+</div>
+<hr>
+</section><section data-notes="" lineno="360" class="slide " data-source-line="360" data-h="22" data-v="0"><h5 id="参考--添加运动员">参考: 添加运动员 </h5>
+<hr>
+<div id="player-ref-b" style="font-size:0.6em;line-height:1.35;text-align:left;">
+<style>#player-ref-b pre code{font-size:14px!important;line-height:1.08!important;max-height:none!important;overflow:visible!important;}</style>
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>只展示 <code>add_player</code> 的函数体；结构体定义、全局数组和 <code>main</code> 已在 <code>playerlist.c</code> 中.</p>
+</div>
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-void">void</span> <span class="token function">add_player</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
 <span class="token punctuation">{</span>
   <span class="token keyword keyword-char">char</span> name<span class="token punctuation">[</span>NAME_LEN <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
@@ -1020,48 +1049,17 @@ F
   players<span class="token punctuation">[</span>num_players<span class="token punctuation">]</span><span class="token punctuation">.</span>score <span class="token operator">=</span> score<span class="token punctuation">;</span>
   num_players<span class="token operator">++</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
-</div>
-</div>
 <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/playerlist-impl.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 playerlist-impl.c</a>
 </div>
 <hr>
-</section><section data-notes="" lineno="360" class="slide " data-source-line="360" data-h="22" data-v="0"><h5 id="参考--搜索-更新与打印">参考: 搜索、更新与打印 </h5>
+</section><section data-notes="" lineno="374" class="slide " data-source-line="374" data-h="23" data-v="0"><h5 id="参考--更新积分与打印">参考: 更新积分与打印 </h5>
 <hr>
-<div id="player-ref2" style="font-size:0.6em;line-height:1.35;text-align:left;">
-<style>#player-ref2 pre code{font-size:12.5px!important;line-height:1.08!important;max-height:none!important;overflow:visible!important;}</style>
+<div id="player-ref-c" style="font-size:0.6em;line-height:1.35;text-align:left;">
+<style>#player-ref-c pre code{font-size:15px!important;line-height:1.2!important;max-height:none!important;overflow:visible!important;}</style>
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-<p>剩下三个函数；搜索按姓名打印全部字段，更新积分支持正负增量.</p>
+<p>剩下两个函数；更新积分支持正负增量，打印按表格输出.</p>
 </div>
 <div style="display:flex;align-items:flex-start;gap:18px;margin-top:6px;">
-<div style="flex:1;min-width:0;">
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-void">void</span> <span class="token function">search_player</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
-<span class="token punctuation">{</span>
-  <span class="token keyword keyword-char">char</span> name<span class="token punctuation">[</span>NAME_LEN <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
-  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Enter player name: "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">" %25[^\n]"</span><span class="token punctuation">,</span> name<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token function">find_player</span><span class="token punctuation">(</span>name<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>i <span class="token operator">==</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Player not found.\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-return">return</span><span class="token punctuation">;</span>
-  <span class="token punctuation">}</span>
-  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Name: %s\n"</span><span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>name<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Age: %d\n"</span><span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>age<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Gender: %c\n"</span><span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>gender<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Sport: %c\n"</span><span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>sport<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Nation: %s\n"</span><span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>nation<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Score: %d\n"</span><span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>score<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span></code></pre>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-void">void</span> <span class="token function">print_players</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
-<span class="token punctuation">{</span>
-  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Name       Age Gender Sport Nation   Score\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator"><</span> num_players<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%-10s %-3d %-6c %-5c %-8s %d\n"</span><span class="token punctuation">,</span>
-           players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>name<span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>age<span class="token punctuation">,</span>
-           players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>gender<span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>sport<span class="token punctuation">,</span>
-           players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>nation<span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>score<span class="token punctuation">)</span><span class="token punctuation">;</span>
-  <span class="token punctuation">}</span>
-<span class="token punctuation">}</span></code></pre>
-</div>
 <div style="flex:1;min-width:0;">
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-void">void</span> <span class="token function">update_score</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
 <span class="token punctuation">{</span>
@@ -1079,11 +1077,23 @@ F
   players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>score <span class="token operator">+=</span> delta<span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
 </div>
+<div style="flex:1;min-width:0;">
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-void">void</span> <span class="token function">print_players</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+  <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Name       Age Gender Sport Nation   Score\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator"><</span> num_players<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%-10s %-3d %-6c %-5c %-8s %d\n"</span><span class="token punctuation">,</span>
+           players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>name<span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>age<span class="token punctuation">,</span>
+           players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>gender<span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>sport<span class="token punctuation">,</span>
+           players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>nation<span class="token punctuation">,</span> players<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>score<span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
 </div>
 <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/playerlist-impl.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 playerlist-impl.c</a>
 </div>
 <hr>
-</section><section data-notes="" lineno="374" class="slide " data-source-line="374" data-h="23" data-v="0"><h5 id="union-联合---成员共用一块内存">union（联合）: 成员共用一块内存 </h5>
+</section><section data-notes="" lineno="388" class="slide " data-source-line="388" data-h="24" data-v="0"><h5 id="union-联合---成员共用一块内存">union（联合）: 成员共用一块内存 </h5>
 <hr>
 <div class="union-concept" style="font-size:0.68em;line-height:1.45;text-align:left;">
 <style>.union-concept pre code{font-size:15px!important;line-height:1.25!important;max-height:none!important;overflow:visible!important;}</style>
@@ -1119,7 +1129,7 @@ F
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="388" class="slide " data-source-line="388" data-h="24" data-v="0"><h5 id="union-例子--int-与-char-4">union 例子: int 与 char[4] </h5>
+</section><section data-notes="" lineno="402" class="slide " data-source-line="402" data-h="25" data-v="0"><h5 id="union-例子--int-与-char-4">union 例子: int 与 char[4] </h5>
 <hr>
 <div class="union-example" style="font-size:0.62em;line-height:1.4;text-align:left;">
 <style>.union-example pre code{font-size:15px!important;line-height:1.2!important;max-height:none!important;overflow:visible!important;}</style>
@@ -1165,7 +1175,7 @@ u<span class="token punctuation">.</span>c<span class="token punctuation">[</spa
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="402" class="slide " data-source-line="402" data-h="25" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
+</section><section data-notes="" lineno="416" class="slide " data-source-line="416" data-h="26" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
 <hr>
 <ol>
 <li>用结构体标记 <code>point</code> 声明含 <code>int x, y;</code> 的类型，并定义变量 <code>pt</code>；再用 typedef 定义类型名 <code>Point</code> 怎么写？
@@ -1180,7 +1190,7 @@ u<span class="token punctuation">.</span>c<span class="token punctuation">[</spa
 </li>
 </ol>
 <hr>
-</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="26" data-v="0"><hr>
+</section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="27" data-v="0"><hr>
 <div class="bottom20"></div>
 <hr class="width50 center">
 <h2 id="未完待续">未完待续 </h2>
