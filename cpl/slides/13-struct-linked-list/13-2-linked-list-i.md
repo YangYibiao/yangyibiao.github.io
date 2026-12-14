@@ -898,7 +898,7 @@ else prev->next = new_node;    /* ② 断前 */
 
     <line x1="101.8" y1="58.0" x2="148" y2="58" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-order-arrow)"/>
     <circle cx="101.8" cy="58.0" r="2.2" fill="#268bd2"/>
-    <line x1="214" y1="58" x2="268" y2="58" stroke="#93a1a1" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <line x1="201.8" y1="58.0" x2="268" y2="58" stroke="#93a1a1" stroke-width="1.3" stroke-dasharray="4 3"/>
     <text x="240" y="63" font-size="12" fill="#dc322f" text-anchor="middle">×</text>
     <line x1="321.8" y1="58.0" x2="350" y2="58" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-order-arrow)"/>
     <circle cx="321.8" cy="58.0" r="2.2" fill="#93a1a1"/>
@@ -912,7 +912,8 @@ else prev->next = new_node;    /* ② 断前 */
     <text x="209.8" y="129" font-size="13" fill="#073642" text-anchor="middle">25</text>
     <text x="222" y="154" font-size="8.5" fill="#268bd2" text-anchor="middle">new_node</text>
 
-    <line x1="200" y1="74" x2="212" y2="106" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-order-arrow)"/>
+    <line x1="201.8" y1="58.0" x2="212" y2="106" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-order-arrow)"/>
+    <circle cx="201.8" cy="58.0" r="2.2" fill="#268bd2"/>
     <line x1="241.8" y1="124.0" x2="282" y2="76" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-order-arrow)"/>
     <circle cx="241.8" cy="124.0" r="2.2" fill="#268bd2"/>
 
