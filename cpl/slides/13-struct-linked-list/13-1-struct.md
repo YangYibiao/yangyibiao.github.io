@@ -1031,16 +1031,16 @@ F
 
 <!-- slide data-notes="" -->
 
-##### 参考: 查找与添加
+##### 参考: 查找与搜索
 
 ---
 
-<div id="player-ref1" style="font-size:0.6em;line-height:1.35;text-align:left;">
+<div id="player-ref-a" style="font-size:0.6em;line-height:1.35;text-align:left;">
 
-<style>#player-ref1 pre code{font-size:13px!important;line-height:1.12!important;max-height:none!important;overflow:visible!important;}</style>
+<style>#player-ref-a pre code{font-size:15px!important;line-height:1.2!important;max-height:none!important;overflow:visible!important;}</style>
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-只展示函数体；结构体定义、全局数组和 <code>main</code> 已在 <code>playerlist.c</code> 中。
+只展示函数体；结构体定义、全局数组和 <code>main</code> 已在 <code>playerlist.c</code> 中.
 </div>
 
 <div style="display:flex;align-items:flex-start;gap:18px;margin-top:6px;">
@@ -1060,6 +1060,50 @@ int find_player(const char *name)
 </div>
 
 <div style="flex:1.25;min-width:0;">
+
+```C
+void search_player(void)
+{
+  char name[NAME_LEN + 1];
+  printf("Enter player name: ");
+  scanf(" %25[^\n]", name);
+  int i = find_player(name);
+  if (i == -1) {
+    printf("Player not found.\n");
+    return;
+  }
+  printf("Name: %s\n", players[i].name);
+  printf("Age: %d\n", players[i].age);
+  printf("Gender: %c\n", players[i].gender);
+  printf("Sport: %c\n", players[i].sport);
+  printf("Nation: %s\n", players[i].nation);
+  printf("Score: %d\n", players[i].score);
+}
+```
+
+</div>
+
+</div>
+
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/playerlist-impl.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 playerlist-impl.c</a>
+
+</div>
+
+---
+
+<!-- slide data-notes="" -->
+
+##### 参考: 添加运动员
+
+---
+
+<div id="player-ref-b" style="font-size:0.6em;line-height:1.35;text-align:left;">
+
+<style>#player-ref-b pre code{font-size:14px!important;line-height:1.08!important;max-height:none!important;overflow:visible!important;}</style>
+
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+只展示 <code>add_player</code> 的函数体；结构体定义、全局数组和 <code>main</code> 已在 <code>playerlist.c</code> 中.
+</div>
 
 ```C
 void add_player(void)
@@ -1093,10 +1137,6 @@ void add_player(void)
 }
 ```
 
-</div>
-
-</div>
-
 <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/playerlist-impl.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 playerlist-impl.c</a>
 
 </div>
@@ -1105,56 +1145,19 @@ void add_player(void)
 
 <!-- slide data-notes="" -->
 
-##### 参考: 搜索、更新与打印
+##### 参考: 更新积分与打印
 
 ---
 
-<div id="player-ref2" style="font-size:0.6em;line-height:1.35;text-align:left;">
+<div id="player-ref-c" style="font-size:0.6em;line-height:1.35;text-align:left;">
 
-<style>#player-ref2 pre code{font-size:12.5px!important;line-height:1.08!important;max-height:none!important;overflow:visible!important;}</style>
+<style>#player-ref-c pre code{font-size:15px!important;line-height:1.2!important;max-height:none!important;overflow:visible!important;}</style>
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-剩下三个函数；搜索按姓名打印全部字段，更新积分支持正负增量.
+剩下两个函数；更新积分支持正负增量，打印按表格输出.
 </div>
 
 <div style="display:flex;align-items:flex-start;gap:18px;margin-top:6px;">
-
-<div style="flex:1;min-width:0;">
-
-```C
-void search_player(void)
-{
-  char name[NAME_LEN + 1];
-  printf("Enter player name: ");
-  scanf(" %25[^\n]", name);
-  int i = find_player(name);
-  if (i == -1) {
-    printf("Player not found.\n");
-    return;
-  }
-  printf("Name: %s\n", players[i].name);
-  printf("Age: %d\n", players[i].age);
-  printf("Gender: %c\n", players[i].gender);
-  printf("Sport: %c\n", players[i].sport);
-  printf("Nation: %s\n", players[i].nation);
-  printf("Score: %d\n", players[i].score);
-}
-```
-
-```C
-void print_players(void)
-{
-  printf("Name       Age Gender Sport Nation   Score\n");
-  for (int i = 0; i < num_players; i++) {
-    printf("%-10s %-3d %-6c %-5c %-8s %d\n",
-           players[i].name, players[i].age,
-           players[i].gender, players[i].sport,
-           players[i].nation, players[i].score);
-  }
-}
-```
-
-</div>
 
 <div style="flex:1;min-width:0;">
 
@@ -1173,6 +1176,23 @@ void update_score(void)
   printf("Enter score delta: ");
   scanf("%d", &delta);
   players[i].score += delta;
+}
+```
+
+</div>
+
+<div style="flex:1;min-width:0;">
+
+```C
+void print_players(void)
+{
+  printf("Name       Age Gender Sport Nation   Score\n");
+  for (int i = 0; i < num_players; i++) {
+    printf("%-10s %-3d %-6c %-5c %-8s %d\n",
+           players[i].name, players[i].age,
+           players[i].gender, players[i].sport,
+           players[i].nation, players[i].score);
+  }
 }
 ```
 
