@@ -1,11 +1,7 @@
 /* taskreset.c: 把任务记录文件里每个任务的 done 重置为 0
-   文件 tasks.dat 按顺序存放 struct task 记录 (二进制).
-   任务:
-     1. 用 "rb+" 打开 tasks.dat
-     2. 用 fread 把记录读入数组, 得到记录数
-     3. 把每条记录的 done 置 0
-     4. 用 rewind 回到文件开头, 再用 fwrite 写回
-   提示: fread 返回实际读到的记录数; rewind(fp) 等价于 fseek(fp, 0L, SEEK_SET). */
+   文件 tasks.dat 按顺序存放 struct task 记录（二进制）。
+   运行（macOS）: clang -std=c11 taskreset.c && ./a.out
+   要点: "rb+" 读写；fread 读记录；rewind 回开头；fwrite 写回；fclose. */
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -25,9 +21,17 @@ int main(void)
   int num_tasks;
   FILE *fp;
 
-  /* TODO: 以 "rb+" 打开 tasks.dat, 判 NULL */
-  /* TODO: fread 读入记录, 结果存入 num_tasks */
-  /* TODO: 循环把 tasks[i].done 置 0 */
-  /* TODO: rewind, fwrite 写回, fclose */
+  if ((fp = fopen("tasks.dat", "rb+")) == NULL) {
+    fprintf(stderr, "Can't open tasks file\n");
+    exit(EXIT_FAILURE);
+  }
+
+  num_tasks = fread(tasks, sizeof(struct task), MAX_TASKS, fp);
+  for (int i = 0; i < num_tasks; i++)
+    tasks[i].done = 0;
+
+  rewind(fp);
+  fwrite(tasks, sizeof(struct task), num_tasks, fp);
+  fclose(fp);
   return 0;
 }
