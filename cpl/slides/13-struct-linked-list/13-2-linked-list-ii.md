@@ -77,55 +77,52 @@ n 个人围成一圈 (编号 1~n), 从 1 号开始报数, 报到 m 的人==出�
 <b>关键:</b> prev 走 <code>m-1</code> 步；<code>p = prev-&gt;next</code> 是出列者；出列后 prev 不动.
 </div>
 
-<svg viewBox="0 0 400 200" style="display:block;width:780px;max-width:100%;height:auto;flex-shrink:0;margin:0 auto;" role="img" aria-label="约瑟夫问题循环链表">
+<svg viewBox="0 0 760 195" style="display:block;width:780px;max-width:100%;height:auto;flex-shrink:0;margin:0 auto;" role="img" aria-label="约瑟夫问题循环链表">
   <defs>
-    <marker id="joseph-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
-      <path d="M0,0 L10,5 L0,10 Z" fill="#93a1a1"/>
-    </marker>
-    <marker id="joseph-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
-      <path d="M0,0 L10,5 L0,10 Z" fill="#dc322f"/>
+    <marker id="joseph-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#268bd2"/>
     </marker>
   </defs>
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
-    <line x1="155" y1="43" x2="175" y2="53" stroke="#93a1a1" stroke-width="1.5" marker-end="url(#joseph-arrow)"/>
-    <line x1="194" y1="77" x2="198" y2="97" stroke="#dc322f" stroke-width="2" marker-end="url(#joseph-red)"/>
-    <line x1="192" y1="127" x2="178" y2="145" stroke="#93a1a1" stroke-width="1.5" marker-end="url(#joseph-arrow)"/>
-    <line x1="151" y1="158" x2="129" y2="158" stroke="#93a1a1" stroke-width="1.5" marker-end="url(#joseph-arrow)"/>
-    <line x1="102" y1="145" x2="88" y2="127" stroke="#93a1a1" stroke-width="1.5" marker-end="url(#joseph-arrow)"/>
-    <line x1="82" y1="97" x2="86" y2="77" stroke="#93a1a1" stroke-width="1.5" marker-end="url(#joseph-arrow)"/>
-    <line x1="105" y1="53" x2="125" y2="43" stroke="#93a1a1" stroke-width="1.5" marker-end="url(#joseph-arrow)"/>
-
-    <circle cx="140" cy="36" r="15" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
-    <text x="140" y="41" font-size="12" fill="#073642" text-anchor="middle">1</text>
-    <circle cx="190" cy="60" r="15" fill="#fdf6e3" stroke="#268bd2" stroke-width="2.5"/>
-    <text x="190" y="65" font-size="12" fill="#268bd2" text-anchor="middle">2</text>
-    <circle cx="202" cy="114" r="15" fill="#fdf6e3" stroke="#dc322f" stroke-width="2.5"/>
-    <text x="202" y="119" font-size="12" fill="#dc322f" text-anchor="middle">3</text>
-    <circle cx="168" cy="158" r="15" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
-    <text x="168" y="163" font-size="12" fill="#073642" text-anchor="middle">4</text>
-    <circle cx="112" cy="158" r="15" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
-    <text x="112" y="163" font-size="12" fill="#073642" text-anchor="middle">5</text>
-    <circle cx="78" cy="114" r="15" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
-    <text x="78" y="119" font-size="12" fill="#073642" text-anchor="middle">6</text>
-    <circle cx="90" cy="60" r="15" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
-    <text x="90" y="65" font-size="12" fill="#073642" text-anchor="middle">7</text>
-
-    <text x="232" y="38" font-size="11.5" font-weight="700" fill="#268bd2">一轮操作 (m = 3)</text>
-    <text x="232" y="58" font-size="9.2" fill="#073642">① 报数从 1 (prev-&gt;next) 起，</text>
-    <text x="232" y="70" font-size="9.2" fill="#073642">　 prev 走 m-1=2 步：7 → 1 → 2</text>
-    <text x="232" y="88" font-size="9.2" fill="#073642">② p = prev-&gt;next (3)</text>
-    <text x="232" y="106" font-size="9.2" fill="#073642">③ 输出 3, 绕过 p</text>
-    <text x="232" y="124" font-size="9.2" fill="#073642">④ free(p), prev 不动</text>
-    <text x="232" y="142" font-size="9.2" fill="#073642">⑤ 直到 prev-&gt;next == prev</text>
-
-    <circle cx="236" cy="162" r="4" fill="#fdf6e3" stroke="#268bd2" stroke-width="2"/>
-    <text x="246" y="165" font-size="8.5" fill="#268bd2">prev</text>
-    <circle cx="296" cy="162" r="4" fill="#fdf6e3" stroke="#dc322f" stroke-width="2"/>
-    <text x="306" y="165" font-size="8.5" fill="#dc322f">p (出列)</text>
-
-    <text x="8" y="190" font-size="9.5" fill="#586e75">7 人、m=3: 出列 3 6 2 7 5 1 4, 幸存 4</text>
+    <text x="160" y="50" font-size="12" fill="#268bd2" text-anchor="middle">prev</text>
+    <text x="265" y="50" font-size="12" fill="#dc322f" text-anchor="middle">p (出列)</text>
+    <rect x="20" y="64" width="70" height="34" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <line x1="63.4" y1="64" x2="63.4" y2="98" stroke="#93a1a1" stroke-width="1"/>
+    <text x="41.7" y="87" font-size="15" fill="#073642" text-anchor="middle">1</text>
+    <circle cx="76.7" cy="81" r="2.4" fill="#268bd2"/><line x1="76.7" y1="81" x2="121.0" y2="81" stroke="#268bd2" stroke-width="1.6" marker-end="url(#joseph-arrow)"/>
+    <rect x="125" y="64" width="70" height="34" rx="5" fill="#fdf6e3" stroke="#268bd2" stroke-width="2.2"/>
+    <line x1="168.4" y1="64" x2="168.4" y2="98" stroke="#93a1a1" stroke-width="1"/>
+    <text x="146.7" y="87" font-size="15" fill="#268bd2" text-anchor="middle">2</text>
+    <circle cx="181.7" cy="81" r="2.4" fill="#268bd2"/><line x1="181.7" y1="81" x2="226.0" y2="81" stroke="#268bd2" stroke-width="1.6" marker-end="url(#joseph-arrow)"/>
+    <rect x="230" y="64" width="70" height="34" rx="5" fill="#fdf6e3" stroke="#dc322f" stroke-width="2.2"/>
+    <line x1="273.4" y1="64" x2="273.4" y2="98" stroke="#93a1a1" stroke-width="1"/>
+    <text x="251.7" y="87" font-size="15" fill="#dc322f" text-anchor="middle">3</text>
+    <circle cx="286.7" cy="81" r="2.4" fill="#268bd2"/><line x1="286.7" y1="81" x2="331.0" y2="81" stroke="#268bd2" stroke-width="1.6" marker-end="url(#joseph-arrow)"/>
+    <rect x="335" y="64" width="70" height="34" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <line x1="378.4" y1="64" x2="378.4" y2="98" stroke="#93a1a1" stroke-width="1"/>
+    <text x="356.7" y="87" font-size="15" fill="#073642" text-anchor="middle">4</text>
+    <circle cx="391.7" cy="81" r="2.4" fill="#268bd2"/><line x1="391.7" y1="81" x2="436.0" y2="81" stroke="#268bd2" stroke-width="1.6" marker-end="url(#joseph-arrow)"/>
+    <rect x="440" y="64" width="70" height="34" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <line x1="483.4" y1="64" x2="483.4" y2="98" stroke="#93a1a1" stroke-width="1"/>
+    <text x="461.7" y="87" font-size="15" fill="#073642" text-anchor="middle">5</text>
+    <circle cx="496.7" cy="81" r="2.4" fill="#268bd2"/><line x1="496.7" y1="81" x2="541.0" y2="81" stroke="#268bd2" stroke-width="1.6" marker-end="url(#joseph-arrow)"/>
+    <rect x="545" y="64" width="70" height="34" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <line x1="588.4" y1="64" x2="588.4" y2="98" stroke="#93a1a1" stroke-width="1"/>
+    <text x="566.7" y="87" font-size="15" fill="#073642" text-anchor="middle">6</text>
+    <circle cx="601.7" cy="81" r="2.4" fill="#268bd2"/><line x1="601.7" y1="81" x2="646.0" y2="81" stroke="#268bd2" stroke-width="1.6" marker-end="url(#joseph-arrow)"/>
+    <rect x="650" y="64" width="70" height="34" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <line x1="693.4" y1="64" x2="693.4" y2="98" stroke="#93a1a1" stroke-width="1"/>
+    <text x="671.7" y="87" font-size="15" fill="#073642" text-anchor="middle">7</text>
+    <circle cx="706.7" cy="81" r="2.4" fill="#268bd2"/>
+    <path d="M706.7,81 H735 V158 H45 V102" fill="none" stroke="#268bd2" stroke-width="1.6" marker-end="url(#joseph-arrow)"/>
+    <text x="20" y="182" font-size="11" fill="#586e75">7 人、m=3: 出列 3 6 2 7 5 1 4, 幸存 4；尾结点 next 指回头结点</text>
   </g>
 </svg>
+
+<div style="margin-top:6px;padding:5px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.9em;">
+<b>一轮操作 (m = 3):</b> prev 走 m-1=2 步 (7 → 1 → 2)；<code>p = prev-&gt;next</code> (3)；输出 3，绕过 p，<code>free(p)</code>，prev 不动；直到 <code>prev-&gt;next == prev</code>.
+</div>
+<div style="margin-top:4px;font-size:0.85em;color:#586e75;">结点分两格：左 <code>value</code>，右 <code>next</code>；箭头从 next 格出发.</div>
 
 ---
 
@@ -285,52 +282,54 @@ struct player {
 
 <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/skeleton.c" style="display:inline-block;margin-top:8px;padding:5px 14px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.85em;text-decoration:none;">⚡ 在 VS Code 中打开 skeleton.c</a>
 
-<svg viewBox="0 0 400 180" style="display:block;width:750px;max-width:100%;height:auto;flex-shrink:0;margin:0 auto;" role="img" aria-label="链表反转前后指针变化">
+<svg viewBox="0 0 440 195" style="display:block;width:680px;max-width:100%;height:auto;flex-shrink:0;margin:0 auto;" role="img" aria-label="链表反转前后指针变化">
   <defs>
     <marker id="ll-rev-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <path d="M0,0 L10,5 L0,10 Z" fill="#268bd2"/>
     </marker>
   </defs>
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
-    <text x="8" y="20" font-size="11" font-weight="700" fill="#586e75">反转前</text>
-    <text x="20" y="49" font-size="9" fill="#859900">first</text>
-    <line x1="62" y1="45" x2="98" y2="45" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
+    <text x="8" y="22" font-size="12" font-weight="700" fill="#586e75">反转前</text>
+    <text x="10" y="62" font-size="11" fill="#859900">first</text>
+    <line x1="42" y1="58" x2="84" y2="58" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
+    
+    <rect x="88" y="42" width="64" height="32" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <line x1="127.7" y1="42" x2="127.7" y2="74" stroke="#93a1a1" stroke-width="1"/>
+    <text x="107.8" y="63" font-size="14" fill="#073642" text-anchor="middle">1</text>
+    <circle cx="139.8" cy="58" r="2.4" fill="#268bd2"/><line x1="139.8" y1="58" x2="184" y2="58" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
+    <rect x="188" y="42" width="64" height="32" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <line x1="227.7" y1="42" x2="227.7" y2="74" stroke="#93a1a1" stroke-width="1"/>
+    <text x="207.8" y="63" font-size="14" fill="#073642" text-anchor="middle">2</text>
+    <circle cx="239.8" cy="58" r="2.4" fill="#268bd2"/><line x1="239.8" y1="58" x2="284" y2="58" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
+    <rect x="288" y="42" width="64" height="32" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <line x1="327.7" y1="42" x2="327.7" y2="74" stroke="#93a1a1" stroke-width="1"/>
+    <text x="307.8" y="63" font-size="14" fill="#073642" text-anchor="middle">3</text>
+    <circle cx="339.8" cy="58" r="2.4" fill="#268bd2"/><line x1="339.8" y1="58" x2="360" y2="58" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-rev-arrow)"/><text x="366" y="62" font-size="11" fill="#93a1a1">NULL</text>
+    <text x="10" y="92" font-size="10" fill="#268bd2">prev = NULL</text>
+    <text x="120" y="92" font-size="10" fill="#859900" text-anchor="middle">cur</text>
+    <text x="220" y="92" font-size="10" fill="#b58900" text-anchor="middle">next</text>
 
-    <rect x="100" y="30" width="56" height="30" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
-    <text x="128" y="50" font-size="13" fill="#073642" text-anchor="middle">1</text>
-    <rect x="180" y="30" width="56" height="30" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
-    <text x="208" y="50" font-size="13" fill="#073642" text-anchor="middle">2</text>
-    <rect x="260" y="30" width="56" height="30" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
-    <text x="288" y="50" font-size="13" fill="#073642" text-anchor="middle">3</text>
-
-    <line x1="156" y1="45" x2="178" y2="45" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
-    <line x1="236" y1="45" x2="258" y2="45" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
-    <line x1="316" y1="45" x2="334" y2="45" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-rev-arrow)"/>
-    <text x="340" y="49" font-size="9" fill="#93a1a1">NULL</text>
-
-    <text x="8" y="74" font-size="8.5" fill="#268bd2">prev = NULL</text>
-    <text x="128" y="74" font-size="8.5" fill="#859900" text-anchor="middle">cur</text>
-    <text x="208" y="74" font-size="8.5" fill="#b58900" text-anchor="middle">next</text>
-
-    <text x="8" y="98" font-size="11" font-weight="700" fill="#586e75">反转后</text>
-    <text x="352" y="127" font-size="9" fill="#859900">first</text>
-    <line x1="345" y1="123" x2="318" y2="123" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
-
-    <rect x="100" y="108" width="56" height="30" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
-    <text x="128" y="128" font-size="13" fill="#073642" text-anchor="middle">1</text>
-    <rect x="180" y="108" width="56" height="30" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
-    <text x="208" y="128" font-size="13" fill="#073642" text-anchor="middle">2</text>
-    <rect x="260" y="108" width="56" height="30" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
-    <text x="288" y="128" font-size="13" fill="#073642" text-anchor="middle">3</text>
-
-    <line x1="260" y1="123" x2="238" y2="123" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
-    <line x1="180" y1="123" x2="158" y2="123" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
-    <line x1="100" y1="123" x2="82" y2="123" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-rev-arrow)"/>
-    <text x="46" y="127" font-size="9" fill="#93a1a1">NULL</text>
-
-    <text x="8" y="166" font-size="9.5" fill="#dc322f">先把 next 存下来, 再改箭头——顺序反了会丢结点</text>
+    <text x="8" y="112" font-size="12" font-weight="700" fill="#586e75">反转后</text>
+    <text x="10" y="152" font-size="11" fill="#859900">first</text>
+    <line x1="42" y1="148" x2="84" y2="148" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
+    
+    <rect x="88" y="132" width="64" height="32" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <line x1="127.7" y1="132" x2="127.7" y2="164" stroke="#93a1a1" stroke-width="1"/>
+    <text x="107.8" y="153" font-size="14" fill="#073642" text-anchor="middle">3</text>
+    <circle cx="139.8" cy="148" r="2.4" fill="#268bd2"/><line x1="139.8" y1="148" x2="184" y2="148" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
+    <rect x="188" y="132" width="64" height="32" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <line x1="227.7" y1="132" x2="227.7" y2="164" stroke="#93a1a1" stroke-width="1"/>
+    <text x="207.8" y="153" font-size="14" fill="#073642" text-anchor="middle">2</text>
+    <circle cx="239.8" cy="148" r="2.4" fill="#268bd2"/><line x1="239.8" y1="148" x2="284" y2="148" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
+    <rect x="288" y="132" width="64" height="32" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
+    <line x1="327.7" y1="132" x2="327.7" y2="164" stroke="#93a1a1" stroke-width="1"/>
+    <text x="307.8" y="153" font-size="14" fill="#073642" text-anchor="middle">1</text>
+    <circle cx="339.8" cy="148" r="2.4" fill="#268bd2"/><line x1="339.8" y1="148" x2="360" y2="148" stroke="#93a1a1" stroke-width="1.4" marker-end="url(#ll-rev-arrow)"/><text x="366" y="152" font-size="11" fill="#93a1a1">NULL</text>
+    <text x="8" y="186" font-size="10.5" fill="#dc322f">先把 next 存下来, 再改箭头——顺序反了会丢结点</text>
   </g>
 </svg>
+
+<div style="margin-top:4px;font-size:0.85em;color:#586e75;">结点分两格：左 <code>value</code>，右 <code>next</code>；箭头从 next 格出发.</div>
 
 ---
 
