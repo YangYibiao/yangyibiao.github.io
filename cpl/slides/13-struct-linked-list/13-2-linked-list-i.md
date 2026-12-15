@@ -261,6 +261,77 @@ struct node {
 
 <!-- slide data-notes="" -->
 
+##### 现场编码: create_node 函数与 main 调用
+
+---
+
+<div class="create-node-page" style="font-size:0.66em;line-height:1.45;text-align:left;">
+
+<style>.create-node-page pre code{font-size:13px!important;line-height:1.2!important;max-height:none!important;overflow:visible!important;}</style>
+
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+把创建结点封装成函数：<code>create_node(value)</code> 负责分配、初始化并<b>返回结点地址</b>；<code>main</code> 用头指针 <code>first</code> 接住它.
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:8px;">
+
+<div style="flex:1.05;min-width:0;">
+
+<div class="col-label">create_node: 返回 struct node *</div>
+
+```C
+struct node *create_node(int value)
+{
+    struct node *p_node = malloc(sizeof(struct node));
+    if (p_node == NULL)
+        return NULL;
+    p_node->value = value;
+    p_node->next = NULL;
+    return p_node;
+}
+```
+
+</div>
+
+<div style="flex:0.95;min-width:0;">
+
+<div class="col-label">main: 用 first 接住</div>
+
+```C
+int main(void)
+{
+    struct node *first = NULL;       /* 空链表 */
+
+    first = create_node(10);         /* first 指向第一个结点 */
+
+    struct node *second = create_node(20);
+    second->next = first;            /* 20 接在 10 前面 */
+    first = second;                  /* 更新头指针 */
+
+    /* 现在: first -> 20 -> 10 -> NULL */
+    return 0;
+}
+```
+
+</div>
+
+</div>
+
+<div style="margin-top:6px;padding:5px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+- <b>create_node 返回 <code>struct node *</code></b>：malloc 出来的是结点地址；返回前把 value/next 初始化好.<br>
+- <b>main 里 <code>first</code> 是头指针</b>：第一次调用后 <code>first</code> 指向第一个结点；空链表用 <code>NULL</code> 表示.<br>
+- 新结点要成为新的第一个结点时，先 <code>second-&gt;next = first</code>，再 <code>first = second</code>.<br>
+- 工程上要检查 <code>malloc</code> 是否返回 <code>NULL</code>.
+</div>
+
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/create-node-demo.c" style="display:inline-block;margin-top:6px;padding:4px 11px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 create-node-demo.c</a>
+
+</div>
+
+---
+
+<!-- slide data-notes="" -->
+
 ##### `->` 运算符
 
 ---
