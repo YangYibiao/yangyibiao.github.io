@@ -209,20 +209,23 @@ int main(void)
 
 <!-- slide data-notes="" -->
 
-
 ##### 程序: 维护运动员名单 (改进版)
 
 ---
 
-<div style="padding:3px 8px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;font-size:0.88em;">
-<b>关键:</b> <code>struct player</code> + <code>next</code>；链表版优点：不限数量、可按姓名/积分有序插入.
+<div style="font-size:0.68em;line-height:1.4;text-align:left;">
+
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>关键:</b> <code>struct player</code> 里加 <code>next</code> 指针；链表版不限数量，可按姓名/积分有序插入.
 </div>
 
-<div style="display:flex;align-items:flex-start;gap:24px;">
+<div style="display:flex;align-items:flex-start;gap:20px;margin-top:8px;">
 
-<div style="flex:1.5;font-size:0.7em;">
+<div style="flex:1.08;min-width:0;">
 
-```C{.line-numbers}
+<div class="col-label">结构体: 在 13-1 基础上加 next</div>
+
+```C
 #define NAME_LEN 25
 
 struct player {
@@ -231,37 +234,39 @@ struct player {
   char gender;
   char sport;
   int score;
-  struct player *next;
+  struct player *next;   /* 新增: 指向下一个结点 */
 };
 ```
 
+<div style="margin-top:5px;padding:5px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>头指针:</b> <code>struct player *head = NULL;</code><br>
+<code>head</code> 存第一个运动员结点的地址（门牌号）；<code>NULL</code> = 空名单.
 </div>
 
-<div style="flex:1;font-size:0.6em;">
+</div>
 
-`playerlist2.c` 是对 13-1 运动员名单程序的改进, 这次运动员存储在一个链表中.
+<div style="flex:0.92;min-width:0;">
 
-使用链表的优点:
+<div class="col-label">程序怎么改</div>
 
-- 无需限制运动员数量.
-- 可以按姓名或积分有序插入.
+<div style="padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<div><b>① 结构体:</b> 加 <code>struct player *next</code>.</div>
+<div style="margin-top:4px;"><b>② 头指针:</b> <code>head</code> 指向第一个运动员结点.</div>
+<div style="margin-top:4px;"><b>③ 多数函数:</b> 与 13-1 相似，把“数组遍历”换成“顺着 <code>next</code> 走”.</div>
+<div style="margin-top:4px;"><b>④ 查找 / 插入:</b> <code>find_player</code>、<code>add_player</code> 按链表重写（后续练习）.</div>
+</div>
 
-在原始数组中, 运动员是连续存放的; 链表用 `next` 把结点串起来.
+<div style="margin-top:6px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>点睛:</b> 数组连续存放；链表结点不连续，靠 <code>next</code> 存的地址（门牌号）串起来.
+</div>
 
-结构体多加一个成员: 指向下一个结点的指针:
-
-`struct player *player_list = NULL;`
-
-新程序中的大多数函数与数组版相似.
-
-`find_player` 和 `add_player` 会更复杂, 因为要在链表中按姓名查找/插入; 这两个函数在课堂编码中完成.
+</div>
 
 </div>
 
 </div>
 
 ---
-
 
 <!-- slide data-notes="" -->
 
@@ -332,6 +337,88 @@ struct player {
 
 ---
 
+
+<!-- slide data-notes="" -->
+
+##### 参考实现: 链表反转与有序合并
+
+---
+
+<div class="rev-ref" style="font-size:0.68em;line-height:1.32;text-align:left;">
+
+<style>.rev-ref pre code{font-size:14px!important;line-height:1.2!important;max-height:none!important;overflow:visible!important;}</style>
+
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>先自己写，再对照参考实现；</b>卡住了就回上一页看要点.
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:8px;">
+
+<div style="flex:1;min-width:0;">
+
+<div class="col-label">reverse: 反转链表</div>
+
+```C
+struct node *reverse(struct node *head)
+{
+    struct node *prev = NULL;
+    struct node *cur = head;
+    while (cur != NULL) {
+        struct node *next = cur->next;  /* ① 先保存下一个地址 */
+        cur->next = prev;               /* ② 反转方向 */
+        prev = cur;                     /* ③ prev 前移 */
+        cur = next;                     /* ④ cur 前移 */
+    }
+    return prev;                        /* 新的头指针 */
+}
+```
+
+<div style="margin-top:5px;padding:5px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<b>每轮四步:</b> 存 <code>next</code> → 改方向 → <code>prev</code> 前移 → <code>cur</code> 前移；最后 <code>prev</code> 是新 <code>head</code>.
+</div>
+
+</div>
+
+<div style="flex:1;min-width:0;">
+
+<div class="col-label">merge_sorted: 合并两个有序链表</div>
+
+```C
+struct node *merge_sorted(struct node *a, struct node *b)
+{
+    struct node dummy = {0, NULL};   /* 哨兵结点, 简化插头 */
+    struct node *tail = &dummy;
+
+    while (a != NULL && b != NULL) {
+        if (a->value <= b->value) {
+            tail->next = a;
+            a = a->next;
+        } else {
+            tail->next = b;
+            b = b->next;
+        }
+        tail = tail->next;
+    }
+    tail->next = (a != NULL) ? a : b;  /* 接上剩余部分 */
+    return dummy.next;                  /* 新的头指针 */
+}
+```
+
+<div style="margin-top:5px;padding:5px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>只改指针:</b> 不新建结点；较小的接 <code>tail</code> 后，最后接剩余段，返回 <code>dummy.next</code>.
+</div>
+
+</div>
+
+</div>
+
+<div style="margin-top:6px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>对照 <code>skeleton.c</code>:</b> <code>reverse</code> 返回 <code>prev</code>（新 <code>head</code>）；<code>merge_sorted</code> 返回 <code>dummy.next</code>；调用者要 <code>head = ...</code> 接住.
+</div>
+
+</div>
+
+---
 
 <!-- slide data-notes="" -->
 
