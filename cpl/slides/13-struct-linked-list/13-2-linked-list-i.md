@@ -264,15 +264,15 @@ struct node {
 
 ---
 
-<div class="create-node-page" style="font-size:0.70em;line-height:1.45;text-align:left;">
+<div class="create-node-page" style="font-size:0.74em;line-height:1.42;text-align:left;">
 
-<style>.create-node-page pre code{font-size:15px!important;line-height:1.18!important;max-height:none!important;overflow:visible!important;}</style>
+<style>.create-node-page pre code{font-size:16px!important;line-height:1.14!important;max-height:none!important;overflow:visible!important;}</style>
 
-<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-把创建结点封装成函数：<code>create_node(value)</code> 负责分配、初始化并<b>返回结点地址</b>；<code>main</code> 用头指针 <code>head</code> 接住它.
+<div style="padding:4px 8px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<code>create_node(value)</code>：分配、初始化并<b>返回结点地址</b>；<code>main</code> 用头指针 <code>head</code> 接住它.
 </div>
 
-<div style="display:flex;align-items:flex-start;gap:18px;margin-top:6px;">
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:3px;">
 
 <div style="flex:1.05;min-width:0;">
 
@@ -316,14 +316,14 @@ int main(void)
 
 </div>
 
-<div style="margin-top:4px;padding:4px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.84em;">
+<div style="margin-top:2px;padding:2px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.88em;">
 - <b>create_node 返回 <code>struct node *</code></b>：malloc 出来的是结点地址；返回前把 value/next 初始化好.<br>
 - <b>main 里 <code>head</code> 是头指针</b>：第一次调用后 <code>head</code> 指向第一个结点；空链表用 <code>NULL</code> 表示.<br>
 - 新结点要成为新的第一个结点时，先 <code>second-&gt;next = head</code>，再 <code>head = second</code>.<br>
 - 工程上要检查 <code>malloc</code> 是否返回 <code>NULL</code>.
 </div>
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/create-node-demo.c" style="display:inline-block;margin-top:4px;padding:3px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 create-node-demo.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/create-node-demo.c" style="display:inline-block;margin-top:2px;padding:2px 9px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 create-node-demo.c</a>
 
 </div>
 
