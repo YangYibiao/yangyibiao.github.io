@@ -1,5 +1,4 @@
 ---
-password: "cpl2026"
 ---
 
 <!-- slide data-notes="" -->
