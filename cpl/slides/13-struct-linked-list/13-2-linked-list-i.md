@@ -1,5 +1,4 @@
 ---
-password: "***REMOVED***"
 ---
 
 <!-- slide data-notes="" -->
