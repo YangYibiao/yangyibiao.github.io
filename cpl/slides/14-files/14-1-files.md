@@ -110,15 +110,15 @@ presentation:
 ```C
 #include <stdio.h>
 
-FILE *fp;                  /* 文件指针 */
+FILE *fp;                  /* 文件指针（句柄） */
 fp = fopen("in.txt", "r"); /* 打开文件，得到 FILE* */
 ```
 
 <div style="margin-top:6px;padding:5px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
-<b>标准流（不用打开/关闭）:</b><br>
-<code>stdin</code> 标准输入（键盘）<br>
-<code>stdout</code> 标准输出（屏幕）<br>
-<code>stderr</code> 标准错误（屏幕）
+<b>标准流（程序启动时已打开，不用 fopen/fclose）:</b><br>
+<code>stdin</code> 标准输入（默认键盘）<br>
+<code>stdout</code> 标准输出（默认屏幕）<br>
+<code>stderr</code> 标准错误（默认屏幕）
 </div>
 
 </div>
@@ -126,14 +126,60 @@ fp = fopen("in.txt", "r"); /* 打开文件，得到 FILE* */
 <div style="flex:0.95;min-width:0;">
 
 <div style="padding:5px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
-<b>重定向:</b> 让程序从文件读、把输出写到文件，而不是键盘/屏幕.<br>
-<code>./prog &lt; in.txt</code>　输入重定向<br>
-<code>./prog &gt; out.txt</code>　输出重定向<br>
-<code>./prog &lt; in.txt &gt; out.txt</code>　同时使用
+<b>FILE * 是什么？</b><br>
+它是 C 标准库给“流”的一个<b>句柄</b>：后续的读写函数（<code>fprintf</code>、<code>fscanf</code>、<code>fgets</code>、<code>fgetc</code>…）都要通过它操作文件.<br>
+<code>fopen</code> 打开文件得到 <code>FILE *</code>；<code>fclose</code> 关闭它.
 </div>
 
 <div style="margin-top:8px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
-<b>关键:</b> 所有文件读写函数都要一个 <code>FILE *</code> 参数；<code>FILE *</code> 来自 <code>fopen</code>.
+<b>关键:</b> 文件读写函数的第一个/某个参数通常就是 <code>FILE *</code>；<code>FILE *</code> 来自 <code>fopen</code>（或标准流）.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+---
+
+<!-- slide data-notes="" -->
+
+##### 输入输出重定向（了解）
+
+---
+
+<div style="font-size:0.7em;line-height:1.45;text-align:left;">
+
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>重定向是 shell / 操作系统的功能</b>：在程序启动前把标准输入/输出改接到文件；程序代码不用改，也不需要 <code>fopen/fclose</code>.
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:20px;margin-top:10px;">
+
+<div style="flex:1.05;min-width:0;">
+
+```console
+$ ./prog < in.txt          # 标准输入改为 in.txt
+$ ./prog > out.txt         # 标准输出改为 out.txt
+$ ./prog < in.txt > out.txt
+$ ./prog > out.txt         # stderr 仍输出到屏幕
+```
+
+</div>
+
+<div style="flex:0.95;min-width:0;">
+
+<table style="width:100%;border-collapse:collapse;font-size:0.92em;">
+<tr><th style="padding:3px 5px;border-bottom:1px solid #d6d6c8;text-align:left;">符号</th><th style="padding:3px 5px;border-bottom:1px solid #d6d6c8;text-align:left;">改变哪个流</th><th style="padding:3px 5px;border-bottom:1px solid #d6d6c8;text-align:left;">程序里的函数</th></tr>
+<tr><td style="padding:3px 5px;"><code>&lt;</code></td><td style="padding:3px 5px;"><code>stdin</code></td><td style="padding:3px 5px;"><code>scanf/getchar</code></td></tr>
+<tr><td style="padding:3px 5px;"><code>&gt;</code></td><td style="padding:3px 5px;"><code>stdout</code></td><td style="padding:3px 5px;"><code>printf/putchar</code></td></tr>
+</table>
+
+<div style="margin-top:6px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>关键: 重定向 ≠ <code>FILE *</code> 文件操作</b><br>
+重定向由 shell 发起，程序仍用 <code>scanf/printf</code>；<br>
+<code>FILE *</code> 是程序里 <code>fopen</code> 主动打开文件，用 <code>fprintf/fscanf/fgets</code> 等读写.
 </div>
 
 </div>
