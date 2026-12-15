@@ -183,13 +183,13 @@ struct node {
 
 ---
 
-<div style="font-size:0.68em;line-height:1.45;text-align:left;">
+<div style="font-size:0.72em;line-height:1.45;text-align:left;">
 
 <div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 链表没有专门的“链表类型”：在 main 中它就是<b>一个头指针</b>，指向第一个结点；空链表用 <code>NULL</code> 表示。
 </div>
 
-<div style="display:flex;align-items:flex-start;gap:20px;margin-top:10px;">
+<div style="display:flex;align-items:flex-start;gap:20px;margin-top:8px;">
 
 <div style="flex:1;min-width:0;">
 
@@ -199,12 +199,12 @@ struct node {
 <code>struct node *head = NULL;</code>
 </div>
 
-<div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<div style="margin-top:8px;padding:5px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
 <b>空链表:</b> <code>head == NULL</code><br>
-<b>非空链表:</b> <code>head</code> 中存的是第一个结点的地址，顺着 <code>next</code> 找到整串结点。
+<b>非空链表:</b> <code>head</code> 指向第一个结点，顺着 <code>next</code> 找到整串结点。
 </div>
 
-<div style="margin-top:8px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<div style="margin-top:6px;padding:5px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
 <b>唯一入口:</b> 所有操作都从 <code>head</code> 出发；丢了 <code>head</code>，整条链表就找不到了。
 </div>
 
@@ -212,61 +212,40 @@ struct node {
 
 <div style="flex:1;min-width:0;text-align:center;">
 
-<svg viewBox="0 0 560 230" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;" role="img" aria-label="空链表与带头指针地址的非空链表">
+<svg viewBox="0 0 380 200" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;" role="img" aria-label="空链表与非空链表">
   <defs>
     <marker id="ll-main-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0,0 L10,5 L0,10 Z" fill="#268bd2"/>
     </marker>
   </defs>
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
-    <text x="6" y="20" font-size="13" font-weight="700" fill="#586e75">空链表</text>
-    <text x="6" y="50" font-size="12" fill="#859900">head</text>
-    <text x="60" y="50" font-size="13" fill="#93a1a1">= NULL</text>
+    <text x="6" y="24" font-size="16" font-weight="700" fill="#586e75">空链表</text>
+    <text x="6" y="58" font-size="15" fill="#859900">head</text>
+    <text x="72" y="58" font-size="16" fill="#93a1a1">= NULL</text>
 
-    <text x="6" y="90" font-size="13" font-weight="700" fill="#586e75">非空链表</text>
-
-    <text x="6" y="117" font-size="12" fill="#859900">head</text>
-    <rect x="4" y="123" width="82" height="44" rx="6" fill="#eaf3fa" stroke="#268bd2" stroke-width="1.6"/>
-    <text x="45" y="152" font-size="14" font-weight="700" fill="#073642" text-anchor="middle">0x1000</text>
-    <line x1="86" y1="145" x2="114" y2="145" stroke="#268bd2" stroke-width="1.8" marker-end="url(#ll-main-arrow)"/>
-
-    <text x="179" y="115" font-size="12" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x1000</text>
-    <rect x="118" y="123" width="122" height="44" rx="6" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.6"/>
-    <rect x="174" y="123" width="66" height="44" fill="#eaf3fa"/>
-    <line x1="174" y1="123" x2="174" y2="167" stroke="#93a1a1" stroke-width="1.2"/>
-    <text x="146" y="151" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">10</text>
-    <text x="207" y="150" font-size="12" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x2000</text>
-    <line x1="234" y1="145" x2="268" y2="145" stroke="#268bd2" stroke-width="1.8" marker-end="url(#ll-main-arrow)"/>
-    <circle cx="234" cy="145" r="2.2" fill="#268bd2"/>
-
-    <text x="333" y="115" font-size="12" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x2000</text>
-    <rect x="272" y="123" width="122" height="44" rx="6" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.6"/>
-    <rect x="328" y="123" width="66" height="44" fill="#eaf3fa"/>
-    <line x1="328" y1="123" x2="328" y2="167" stroke="#93a1a1" stroke-width="1.2"/>
-    <text x="300" y="151" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">20</text>
-    <text x="361" y="150" font-size="12" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x3000</text>
-    <line x1="388" y1="145" x2="422" y2="145" stroke="#268bd2" stroke-width="1.8" marker-end="url(#ll-main-arrow)"/>
-    <circle cx="388" cy="145" r="2.2" fill="#268bd2"/>
-
-    <text x="487" y="115" font-size="12" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x3000</text>
-    <rect x="426" y="123" width="122" height="44" rx="6" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.6"/>
-    <rect x="482" y="123" width="66" height="44" fill="#eaf3fa"/>
-    <line x1="482" y1="123" x2="482" y2="167" stroke="#93a1a1" stroke-width="1.2"/>
-    <text x="454" y="151" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">30</text>
-    <text x="515" y="150" font-size="11.5" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
+    <text x="6" y="112" font-size="16" font-weight="700" fill="#586e75">非空链表</text>
+    <text x="6" y="154" font-size="15" fill="#859900">head</text>
+    <line x1="58" y1="148" x2="90" y2="148" stroke="#268bd2" stroke-width="2" marker-end="url(#ll-main-arrow)"/>
+    <rect x="96" y="126" width="86" height="44" rx="6" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.6"/>
+    <line x1="142" y1="126" x2="142" y2="170" stroke="#93a1a1" stroke-width="1.2"/>
+    <text x="119" y="157" font-size="20" font-weight="700" fill="#073642" text-anchor="middle">10</text>
+    <line x1="156" y1="148" x2="196" y2="148" stroke="#268bd2" stroke-width="2" marker-end="url(#ll-main-arrow)"/>
+    <rect x="202" y="126" width="86" height="44" rx="6" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.6"/>
+    <line x1="248" y1="126" x2="248" y2="170" stroke="#93a1a1" stroke-width="1.2"/>
+    <text x="225" y="157" font-size="20" font-weight="700" fill="#073642" text-anchor="middle">20</text>
+    <line x1="262" y1="148" x2="302" y2="148" stroke="#93a1a1" stroke-width="1.8" marker-end="url(#ll-main-arrow)"/>
+    <text x="310" y="154" font-size="15" fill="#93a1a1">NULL</text>
   </g>
 </svg>
-<div style="margin-top:4px;font-size:0.82em;color:#586e75;line-height:1.3;text-align:left;"><b style="color:#1a6fb5;"><code>head</code> 存第一个结点地址 <code>0x1000</code></b>；<code>next</code> 存下一个结点地址.<br>左格 <code>value</code>，右格 <code>next</code>；箭头从 <code>next</code> 格出发.</div>
+<div style="margin-top:4px;font-size:0.85em;color:#586e75;">结点分两格：左 <code>value</code>，右 <code>next</code>；箭头从 next 格出发.</div>
 
 </div>
 
 </div>
 
 <div style="margin-top:8px;padding:5px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-具体怎么建出这些结点、怎么插到 <code>head</code> 前面，后面几页拆开讲。
+具体怎么建出这些结点、怎么插到 <code>head</code> 前面，后面几页拆开讲；下一页用内存地址看清楚 <code>head</code> 里存的是什么.
 </div>
-
-
 
 <div style="margin-top:6px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
 <b>现场编码:</b> main 中先 <code>struct node *head = NULL;</code>，再建第一个结点并让 <code>head</code> 指向它——观察头指针和第一个结点的关系.
@@ -274,6 +253,78 @@ struct node {
 </div>
 
 </div>
+
+---
+
+<!-- slide data-notes="" -->
+
+##### head 里存的是第一个结点的地址
+
+---
+
+<div style="font-size:0.72em;line-height:1.45;text-align:left;">
+
+<div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<code>head</code> 是头指针变量：里面存的是<b>第一个结点的地址</b>（图中 <code>0x1000</code>），它指向第一个结点，也代表整条链表.
+</div>
+
+<div style="text-align:center;margin-top:6px;">
+<svg viewBox="0 0 960 150" style="display:block;width:94%;max-width:940px;height:auto;margin:0 auto;" role="img" aria-label="head 存第一个结点的地址，结点带内存地址的链表">
+  <defs>
+    <marker id="ll-addr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#1a6fb5"/>
+    </marker>
+  </defs>
+  <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
+    <text x="12" y="40" font-size="18" font-weight="700" fill="#859900">head</text>
+    <rect x="10" y="56" width="110" height="68" rx="8" fill="#eaf3fa" stroke="#268bd2" stroke-width="1.8"/>
+    <text x="65" y="100" font-size="20" font-weight="700" fill="#073642" text-anchor="middle">0x1000</text>
+    <line x1="124" y1="90" x2="152" y2="90" stroke="#1a6fb5" stroke-width="2" marker-end="url(#ll-addr-arrow)"/>
+
+    <text x="275" y="40" font-size="18" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x1000</text>
+    <rect x="160" y="56" width="230" height="68" rx="8" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.8"/>
+    <rect x="280" y="56" width="110" height="68" fill="#eaf3fa"/>
+    <line x1="280" y1="56" x2="280" y2="124" stroke="#93a1a1" stroke-width="1.2"/>
+    <text x="220" y="101" font-size="24" font-weight="700" fill="#073642" text-anchor="middle">10</text>
+    <text x="335" y="99" font-size="19" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x2000</text>
+    <circle cx="377" cy="90" r="3" fill="#1a6fb5"/>
+    <line x1="379" y1="90" x2="418" y2="90" stroke="#1a6fb5" stroke-width="2" marker-end="url(#ll-addr-arrow)"/>
+
+    <text x="545" y="40" font-size="18" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x2000</text>
+    <rect x="430" y="56" width="230" height="68" rx="8" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.8"/>
+    <rect x="550" y="56" width="110" height="68" fill="#eaf3fa"/>
+    <line x1="550" y1="56" x2="550" y2="124" stroke="#93a1a1" stroke-width="1.2"/>
+    <text x="490" y="101" font-size="24" font-weight="700" fill="#073642" text-anchor="middle">20</text>
+    <text x="605" y="99" font-size="19" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x3000</text>
+    <circle cx="647" cy="90" r="3" fill="#1a6fb5"/>
+    <line x1="649" y1="90" x2="688" y2="90" stroke="#1a6fb5" stroke-width="2" marker-end="url(#ll-addr-arrow)"/>
+
+    <text x="815" y="40" font-size="18" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x3000</text>
+    <rect x="700" y="56" width="230" height="68" rx="8" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.8"/>
+    <rect x="820" y="56" width="110" height="68" fill="#eaf3fa"/>
+    <line x1="820" y1="56" x2="820" y2="124" stroke="#93a1a1" stroke-width="1.2"/>
+    <text x="760" y="101" font-size="24" font-weight="700" fill="#073642" text-anchor="middle">30</text>
+    <text x="875" y="99" font-size="19" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
+  </g>
+</svg>
+</div>
+
+<div style="display:flex;gap:12px;margin-top:6px;">
+  <div style="flex:1;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+    <b>head 存地址，不是存值:</b> <code>head</code> 里是 <code>0x1000</code>（第一个结点的地址），不是数据 <code>10</code>.
+  </div>
+  <div style="flex:1;padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+    <b>next 也存地址:</b> 每个 <code>next</code> 格存下一个结点的地址；最后一个结点的 <code>next</code> 是 <code>NULL</code>.
+  </div>
+</div>
+
+<div style="margin-top:6px;padding:5px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>遍历:</b> <code>head</code>(0x1000) → 10 → <code>next</code>(0x2000) → 20 → <code>next</code>(0x3000) → 30 → <code>NULL</code>.
+</div>
+
+</div>
+
+---
 
 <!-- slide data-notes="" -->
 
