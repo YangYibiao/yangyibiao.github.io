@@ -13,30 +13,30 @@ struct node {
 
 /* ===== 链表（一）: 头插、尾插、打印与删除 ===== */
 
-/* 头插: 新建 value 为 n 的结点, 插到 list 开头, 返回新的头指针 */
-struct node *insert_front(struct node *list, int n) {
+/* 头插: 新建 value 为 n 的结点, 插到 head 开头, 返回新的头指针 */
+struct node *insert_front(struct node *head, int n) {
   /* TODO */
 }
 
-/* 尾插: 新建 value 为 n 的结点, 接到 list 末尾, 返回头指针 */
-struct node *append(struct node *list, int n) {
+/* 尾插: 新建 value 为 n 的结点, 接到 head 末尾, 返回头指针 */
+struct node *append(struct node *head, int n) {
   /* TODO */
 }
 
 /* 从头到尾打印每个结点的 value */
-void print_list(struct node *list) {
+void print_list(struct node *head) {
   /* TODO */
 }
 
 /* 删除链表中所有值为 n 的结点, 返回新的头指针 */
-struct node *remove_all(struct node *list, int n) {
+struct node *remove_all(struct node *head, int n) {
   /* TODO */
 }
 
 /* ===== 链表（二）: 反转与合并 ===== */
 
 /* 反转链表, 返回新的头指针 */
-struct node *reverse(struct node *list) {
+struct node *reverse(struct node *head) {
   /* TODO */
 }
 
@@ -46,21 +46,21 @@ struct node *merge_sorted(struct node *a, struct node *b) {
 }
 
 int main(void) {
-  struct node *list = NULL;
+  struct node *head = NULL;
 
   /* 链表（一）: 头插 10、20, 再尾插 30; 期望输出: 20 10 30 */
-  list = insert_front(list, 10);
-  list = insert_front(list, 20);
-  list = append(list, 30);
-  print_list(list);
+  head = insert_front(head, 10);
+  head = insert_front(head, 20);
+  head = append(head, 30);
+  print_list(head);
 
   /* 链表（一）: 删除所有 10; 期望输出: 20 30 */
-  list = remove_all(list, 10);
-  print_list(list);
+  head = remove_all(head, 10);
+  print_list(head);
 
   /* 链表（二）: 反转; 期望输出: 30 20 */
-  list = reverse(list);
-  print_list(list);
+  head = reverse(head);
+  print_list(head);
 
   return 0;
 }

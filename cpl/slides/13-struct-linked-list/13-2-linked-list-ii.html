@@ -230,7 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
 <span class="token punctuation">{</span>
   <span class="token keyword keyword-int">int</span> n<span class="token punctuation">,</span> m<span class="token punctuation">;</span>
-  <span class="token keyword keyword-struct">struct</span> node <span class="token operator">*</span>first <span class="token operator">=</span> NULL<span class="token punctuation">,</span> <span class="token operator">*</span>p<span class="token punctuation">,</span> <span class="token operator">*</span>prev<span class="token punctuation">;</span>
+  <span class="token keyword keyword-struct">struct</span> node <span class="token operator">*</span>head <span class="token operator">=</span> NULL<span class="token punctuation">,</span> <span class="token operator">*</span>p<span class="token punctuation">,</span> <span class="token operator">*</span>prev<span class="token punctuation">;</span>
 
   <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d %d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>n<span class="token punctuation">,</span> <span class="token operator">&</span>m<span class="token punctuation">)</span> <span class="token operator">!=</span> <span class="token number">2</span> <span class="token operator">||</span> n <span class="token operator"><</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
     <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"输入无效\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
@@ -244,17 +244,17 @@ document.addEventListener("DOMContentLoaded", function () {
       <span class="token keyword keyword-return">return</span> <span class="token number">1</span><span class="token punctuation">;</span>
     <span class="token punctuation">}</span>
     p<span class="token operator">-&gt;</span>no <span class="token operator">=</span> i<span class="token punctuation">;</span>
-    p<span class="token operator">-&gt;</span>next <span class="token operator">=</span> first<span class="token punctuation">;</span>
-    first <span class="token operator">=</span> p<span class="token punctuation">;</span>
+    p<span class="token operator">-&gt;</span>next <span class="token operator">=</span> head<span class="token punctuation">;</span>
+    head <span class="token operator">=</span> p<span class="token punctuation">;</span>
   <span class="token punctuation">}</span>
 </code></pre>
 </div>
 <div class="p2" style="flex:1;">
-<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code>  prev <span class="token operator">=</span> first<span class="token punctuation">;</span>                       <span class="token comment">/* 找尾结点, 连成环 */</span>
+<pre data-role="codeBlock" data-info="C{.line-numbers}" class="language-c C line-numbers"><code>  prev <span class="token operator">=</span> head<span class="token punctuation">;</span>                       <span class="token comment">/* 找尾结点, 连成环 */</span>
   <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span>prev<span class="token operator">-&gt;</span>next <span class="token operator">!=</span> NULL<span class="token punctuation">)</span> <span class="token punctuation">{</span>
     prev <span class="token operator">=</span> prev<span class="token operator">-&gt;</span>next<span class="token punctuation">;</span>
   <span class="token punctuation">}</span>
-  prev<span class="token operator">-&gt;</span>next <span class="token operator">=</span> first<span class="token punctuation">;</span>
+  prev<span class="token operator">-&gt;</span>next <span class="token operator">=</span> head<span class="token punctuation">;</span>
 
   <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span>prev<span class="token operator">-&gt;</span>next <span class="token operator">!=</span> prev<span class="token punctuation">)</span> <span class="token punctuation">{</span>        <span class="token comment">/* 只剩一人时停止 */</span>
     <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span> i <span class="token operator"><</span> m<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>     <span class="token comment">/* 报数 m-1 步 */</span>
@@ -271,7 +271,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 </div>
 <div style="padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
-<b>关键:</b> 建环用<b>头插法</b> (倒着插, 正着报); 尾结点从 <code>first</code> 走到 <code>next == NULL</code>.<br>
+<b>关键:</b> 建环用<b>头插法</b> (倒着插, 正着报); 尾结点从 <code>head</code> 走到 <code>next == NULL</code>.<br>
 <p>出列后 <code>prev</code> <b>不要动</b>——它正好是下一个报数者的前一个.</p>
 </div>
 <hr>
@@ -335,7 +335,7 @@ document.addEventListener("DOMContentLoaded", function () {
   </defs>
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
     <text x="8" y="22" font-size="12" font-weight="700" fill="#586e75">反转前</text>
-    <text x="10" y="62" font-size="11" fill="#859900">first</text>
+    <text x="10" y="62" font-size="11" fill="#859900">head</text>
     <line x1="42" y1="58" x2="84" y2="58" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
     <rect x="88" y="42" width="64" height="32" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <line x1="127.7" y1="42" x2="127.7" y2="74" stroke="#93a1a1" stroke-width="1"/>
@@ -353,7 +353,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <text x="120" y="92" font-size="10" fill="#859900" text-anchor="middle">cur</text>
     <text x="220" y="92" font-size="10" fill="#b58900" text-anchor="middle">next</text>
     <text x="8" y="112" font-size="12" font-weight="700" fill="#586e75">反转后</text>
-    <text x="10" y="152" font-size="11" fill="#859900">first</text>
+    <text x="10" y="152" font-size="11" fill="#859900">head</text>
     <line x1="42" y1="148" x2="84" y2="148" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
     <rect x="88" y="132" width="64" height="32" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <line x1="127.7" y1="132" x2="127.7" y2="164" stroke="#93a1a1" stroke-width="1"/>

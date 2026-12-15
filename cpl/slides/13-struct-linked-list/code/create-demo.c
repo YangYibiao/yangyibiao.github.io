@@ -1,6 +1,6 @@
-/* create-demo.c: 现场演示 —— main 中如何存放链表（头指针 first）
+/* create-demo.c: 现场演示 —— main 中如何存放链表（头指针 head）
    运行（macOS）: clang -std=c11 create-demo.c && ./a.out
-   要点: 链表在 main 里就是一个头指针；first 指向第一个结点，NULL 表示空链表. */
+   要点: 链表在 main 里就是一个头指针；head 指向第一个结点，NULL 表示空链表. */
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -11,7 +11,7 @@ struct node {
 
 int main(void)
 {
-  struct node *first = NULL;   /* 空链表：first 不指向任何结点 */
+  struct node *head = NULL;   /* 空链表：head 不指向任何结点 */
 
   /* 创建第一个结点 */
   struct node *new_node = malloc(sizeof(struct node));
@@ -22,15 +22,15 @@ int main(void)
   new_node->value = 10;
   new_node->next = NULL;
 
-  /* 把结点挂到链表：first 指向第一个结点 */
-  first = new_node;
+  /* 把结点挂到链表：head 指向第一个结点 */
+  head = new_node;
 
-  printf("first->value = %d\n", first->value);
-  printf("first == new_node: %s\n", first == new_node ? "是" : "否");
-  printf("first->next == NULL: %s\n", first->next == NULL ? "是" : "否");
+  printf("head->value = %d\n", head->value);
+  printf("head == new_node: %s\n", head == new_node ? "是" : "否");
+  printf("head->next == NULL: %s\n", head->next == NULL ? "是" : "否");
 
   /* 释放 */
-  free(first);
-  first = NULL;
+  free(head);
+  head = NULL;
   return 0;
 }
