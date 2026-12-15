@@ -250,6 +250,13 @@ struct node {
 具体怎么建出这些结点、怎么插到 <code>first</code> 前面，后面几页拆开讲。
 </div>
 
+
+
+<div style="margin-top:6px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>现场编码:</b> main 中先 <code>struct node *first = NULL;</code>，再建第一个结点并让 <code>first</code> 指向它——观察头指针和第一个结点的关系.
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/create-demo.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.85em;text-decoration:none;">⚡ 打开 create-demo.c</a>
+</div>
+
 </div>
 
 <!-- slide data-notes="" -->
@@ -310,7 +317,7 @@ new_node->next = NULL;
 
 ---
 
-<div style="font-size:0.64em;line-height:1.45;text-align:left;">
+<div style="font-size:0.61em;line-height:1.45;text-align:left;">
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 构建链表 = 逐个创建结点，再逐个挂上去。先完成单个结点的创建：分配内存 → 检查 → 存数据 → <code>next</code> 置空。
@@ -361,6 +368,16 @@ new_node->next = NULL;                    /* ④ 先置空 */
 <b>注意:</b> 现在这个结点还是“孤立”的，不属于任何链表；下一页把它挂到链表上。
 </div>
 
+
+
+
+
+
+
+<div style="margin-top:4px;font-size:0.85em;">
+<b>现场编码:</b> <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/create-demo.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.85em;text-decoration:none;">⚡ 打开 create-demo.c</a> — main 中 <code>first = NULL</code> → 创建结点 → <code>first = new_node;</code>.
+</div>
+
 </div>
 
 <!-- slide data-notes="" -->
@@ -369,7 +386,7 @@ new_node->next = NULL;                    /* ④ 先置空 */
 
 ---
 
-<div style="font-size:0.62em;line-height:1.45;text-align:left;">
+<div style="font-size:0.59em;line-height:1.45;text-align:left;">
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 链表可以在任何位置插入；从<b>开头</b>插入最容易，只要改两个指针。
@@ -468,6 +485,16 @@ new_node->next = NULL;                    /* ④ 先置空 */
 
 <div style="margin-top:8px;padding:5px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
 <b>重点:</b> 即使链表为空，这两条语句也有效——<code>first</code> 为 <code>NULL</code> 时，新结点的 <code>next</code> 变成 <code>NULL</code>，它自然成为唯一的结点。
+</div>
+
+
+
+
+
+
+
+<div style="margin-top:4px;font-size:0.85em;">
+<b>现场编码:</b> <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/head-insert-demo.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.85em;text-decoration:none;">⚡ 打开 head-insert-demo.c</a> — main 中头插 10、20，观察 <code>first</code> 每次都指向新的第一个结点.
 </div>
 
 </div>
@@ -582,6 +609,13 @@ struct node *append(struct node *list, int n)
 
 <div style="margin-top:7px;padding:5px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
 <b>要点:</b> 空链表要单独处理（新结点直接成为头）；尾插要遍历找尾，O(n)；头插 O(1)；除空链表外，头指针不变。
+</div>
+
+
+
+<div style="margin-top:6px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>现场编码:</b> main 中尾插 10、20、30，观察 <code>first</code> 始终不变、新结点接在末尾.
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/tail-insert-demo.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.85em;text-decoration:none;">⚡ 打开 tail-insert-demo.c</a>
 </div>
 
 </div>
@@ -775,6 +809,13 @@ free(cur);                             /* 再回收 */
 
 <div style="margin-top:7px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
 <b>两个易错点:</b> 删除头结点时 <code>prev == NULL</code>，必须更新头指针；<code>free(cur)</code> 之后不能再访问 <code>cur-&gt;next</code>。
+</div>
+
+
+
+<div style="margin-top:6px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>现场编码:</b> main 中删除中间结点和头结点，观察 <code>prev/cur</code> 与 <code>first</code> 的变化.
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/delete-demo.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.85em;text-decoration:none;">⚡ 打开 delete-demo.c</a>
 </div>
 
 </div>
