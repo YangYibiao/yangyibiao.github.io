@@ -35,7 +35,7 @@
 <div style="flex:1;padding:10px 12px;background:#f7f9fc;border:2px solid #268bd2;border-radius:8px;">
 <div class="col-label">① 表示</div>
 结点类型<br>
-头指针 <code>first</code><br>
+头指针 <code>head</code><br>
 空链表 = <code>NULL</code>
 </div>
 
@@ -159,12 +159,12 @@ struct node {
 <div class="col-label">头指针</div>
 
 <div style="padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
-<code>struct node *first = NULL;</code><br>
-<code>first</code> 指向第一个结点；<code>NULL</code> 表示空链表。
+<code>struct node *head = NULL;</code><br>
+<code>head</code> 指向第一个结点；<code>NULL</code> 表示空链表。
 </div>
 
 <div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-<b>注意:</b> <code>struct node</code> 只是一个结点的类型；链表还需要头指针 <code>first</code> 才能找到整串结点。
+<b>注意:</b> <code>struct node</code> 只是一个结点的类型；链表还需要头指针 <code>head</code> 才能找到整串结点。
 </div>
 
 <div style="margin-top:8px;font-size:0.92em;color:#586e75;">下一页：先看整条链表在 main 中怎么表示。</div>
@@ -196,16 +196,16 @@ struct node {
 <div class="col-label">表示</div>
 
 <div style="padding:8px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-family:Menlo,monospace;">
-<code>struct node *first = NULL;</code>
+<code>struct node *head = NULL;</code>
 </div>
 
 <div style="margin-top:8px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
-<b>空链表:</b> <code>first == NULL</code><br>
-<b>非空链表:</b> <code>first</code> 指向第一个结点，顺着 <code>next</code> 找到整串结点。
+<b>空链表:</b> <code>head == NULL</code><br>
+<b>非空链表:</b> <code>head</code> 指向第一个结点，顺着 <code>next</code> 找到整串结点。
 </div>
 
 <div style="margin-top:8px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
-<b>唯一入口:</b> 所有操作都从 <code>first</code> 出发；丢了 <code>first</code>，整条链表就找不到了。
+<b>唯一入口:</b> 所有操作都从 <code>head</code> 出发；丢了 <code>head</code>，整条链表就找不到了。
 </div>
 
 </div>
@@ -220,11 +220,11 @@ struct node {
   </defs>
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
     <text x="6" y="22" font-size="13" font-weight="700" fill="#586e75">空链表</text>
-    <text x="6" y="52" font-size="12" fill="#859900">first</text>
+    <text x="6" y="52" font-size="12" fill="#859900">head</text>
     <text x="62" y="52" font-size="13" fill="#93a1a1">= NULL</text>
 
     <text x="6" y="104" font-size="13" font-weight="700" fill="#586e75">非空链表</text>
-    <text x="6" y="136" font-size="12" fill="#859900">first</text>
+    <text x="6" y="136" font-size="12" fill="#859900">head</text>
     <line x1="46" y1="132" x2="76" y2="132" stroke="#268bd2" stroke-width="1.8" marker-end="url(#ll-main-arrow)"/>
     <rect x="80" y="116" width="60" height="32" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.6"/>
     <line x1="117.2" y1="116" x2="117.2" y2="148" stroke="#93a1a1" stroke-width="1"/>
@@ -246,13 +246,13 @@ struct node {
 </div>
 
 <div style="margin-top:8px;padding:5px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-具体怎么建出这些结点、怎么插到 <code>first</code> 前面，后面几页拆开讲。
+具体怎么建出这些结点、怎么插到 <code>head</code> 前面，后面几页拆开讲。
 </div>
 
 
 
 <div style="margin-top:6px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
-<b>现场编码:</b> main 中先 <code>struct node *first = NULL;</code>，再建第一个结点并让 <code>first</code> 指向它——观察头指针和第一个结点的关系.
+<b>现场编码:</b> main 中先 <code>struct node *head = NULL;</code>，再建第一个结点并让 <code>head</code> 指向它——观察头指针和第一个结点的关系.
 <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/create-demo.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.85em;text-decoration:none;">⚡ 打开 create-demo.c</a>
 </div>
 
@@ -269,7 +269,7 @@ struct node {
 <style>.create-node-page pre code{font-size:15px!important;line-height:1.18!important;max-height:none!important;overflow:visible!important;}</style>
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-把创建结点封装成函数：<code>create_node(value)</code> 负责分配、初始化并<b>返回结点地址</b>；<code>main</code> 用头指针 <code>first</code> 接住它.
+把创建结点封装成函数：<code>create_node(value)</code> 负责分配、初始化并<b>返回结点地址</b>；<code>main</code> 用头指针 <code>head</code> 接住它.
 </div>
 
 <div style="display:flex;align-items:flex-start;gap:18px;margin-top:6px;">
@@ -294,20 +294,20 @@ struct node *create_node(int value)
 
 <div style="flex:0.95;min-width:0;">
 
-<div class="col-label">main: 用 first 接住</div>
+<div class="col-label">main: 用 head 接住</div>
 
 ```C
 int main(void)
 {
-    struct node *first = NULL;       /* 空链表 */
+    struct node *head = NULL;       /* 空链表 */
 
-    first = create_node(10);         /* first 指向第一个结点 */
+    head = create_node(10);         /* head 指向第一个结点 */
 
     struct node *second = create_node(20);
-    second->next = first;            /* 20 接在 10 前面 */
-    first = second;                  /* 更新头指针 */
+    second->next = head;            /* 20 接在 10 前面 */
+    head = second;                  /* 更新头指针 */
 
-    /* 现在: first -> 20 -> 10 -> NULL */
+    /* 现在: head -> 20 -> 10 -> NULL */
     return 0;
 }
 ```
@@ -318,8 +318,8 @@ int main(void)
 
 <div style="margin-top:4px;padding:4px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.84em;">
 - <b>create_node 返回 <code>struct node *</code></b>：malloc 出来的是结点地址；返回前把 value/next 初始化好.<br>
-- <b>main 里 <code>first</code> 是头指针</b>：第一次调用后 <code>first</code> 指向第一个结点；空链表用 <code>NULL</code> 表示.<br>
-- 新结点要成为新的第一个结点时，先 <code>second-&gt;next = first</code>，再 <code>first = second</code>.<br>
+- <b>main 里 <code>head</code> 是头指针</b>：第一次调用后 <code>head</code> 指向第一个结点；空链表用 <code>NULL</code> 表示.<br>
+- 新结点要成为新的第一个结点时，先 <code>second-&gt;next = head</code>，再 <code>head = second</code>.<br>
 - 工程上要检查 <code>malloc</code> 是否返回 <code>NULL</code>.
 </div>
 
@@ -445,7 +445,7 @@ new_node->next = NULL;                    /* ④ 先置空 */
 
 
 <div style="margin-top:4px;font-size:0.85em;">
-<b>现场编码:</b> <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/create-demo.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.85em;text-decoration:none;">⚡ 打开 create-demo.c</a> — main 中 <code>first = NULL</code> → 创建结点 → <code>first = new_node;</code>.
+<b>现场编码:</b> <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/create-demo.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.85em;text-decoration:none;">⚡ 打开 create-demo.c</a> — main 中 <code>head = NULL</code> → 创建结点 → <code>head = new_node;</code>.
 </div>
 
 </div>
@@ -469,17 +469,17 @@ new_node->next = NULL;                    /* ④ 先置空 */
 <div class="col-label">头插两步（顺序不能交换）</div>
 
 <div style="padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-family:Menlo,monospace;">
-① <code>new_node-&gt;next = first;</code><br>
-② <code>first = new_node;</code>
+① <code>new_node-&gt;next = head;</code><br>
+② <code>head = new_node;</code>
 </div>
 
 <div style="margin-top:7px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
-<b>先做 ② 会怎样？</b> <code>first</code> 先指向新结点，旧的头结点就找不到了；①里的 <code>first</code> 已经不是原来的链表头。
+<b>先做 ② 会怎样？</b> <code>head</code> 先指向新结点，旧的头结点就找不到了；①里的 <code>head</code> 已经不是原来的链表头。
 </div>
 
 <div style="margin-top:7px;padding:5px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
-<b>封装成函数：</b><code>first = insert_front(first, 30);</code><br>
-函数返回新的头指针；main 必须重新赋值，否则 <code>first</code> 仍指向旧的头结点。
+<b>封装成函数：</b><code>head = insert_front(head, 30);</code><br>
+函数返回新的头指针；main 必须重新赋值，否则 <code>head</code> 仍指向旧的头结点。
 </div>
 
 </div>
@@ -499,7 +499,7 @@ new_node->next = NULL;                    /* ④ 先置空 */
 
     <text x="6" y="18" font-size="12" font-weight="700" fill="#586e75">插入前</text>
 
-    <text x="6" y="43" font-size="11" fill="#859900">first</text>
+    <text x="6" y="43" font-size="11" fill="#859900">head</text>
     <line x1="36" y1="40" x2="64" y2="40" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-insert-arrow)"/>
 
     <rect x="68" y="26" width="58" height="28" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
@@ -520,11 +520,11 @@ new_node->next = NULL;                    /* ④ 先置空 */
     <text x="184.0" y="123" font-size="14" fill="#073642" text-anchor="middle">30</text>
     <line x1="213.0" y1="118.0" x2="86" y2="54" stroke="#dc322f" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ll-insert-red)"/>
     <circle cx="213.0" cy="118.0" r="2.2" fill="#dc322f"/>
-    <text x="20" y="80" font-size="10.5" fill="#dc322f">① new_node-&gt;next = first</text>
+    <text x="20" y="80" font-size="10.5" fill="#dc322f">① new_node-&gt;next = head</text>
 
     <text x="6" y="176" font-size="12" font-weight="700" fill="#586e75">插入后</text>
 
-    <text x="6" y="201" font-size="11" fill="#859900">first</text>
+    <text x="6" y="201" font-size="11" fill="#859900">head</text>
     <line x1="36" y1="198" x2="64" y2="198" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-insert-arrow)"/>
 
     <rect x="68" y="184" width="58" height="28" rx="4" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/>
@@ -544,7 +544,7 @@ new_node->next = NULL;                    /* ④ 先置空 */
     <circle cx="311.0" cy="198.0" r="2.2" fill="#93a1a1"/>
     <text x="348" y="202" font-size="11" fill="#93a1a1">NULL</text>
 
-    <text x="238" y="166" font-size="10.5" fill="#268bd2">② first = new_node</text>
+    <text x="238" y="166" font-size="10.5" fill="#268bd2">② head = new_node</text>
   </g>
 </svg>
 <div style="margin-top:4px;font-size:0.85em;color:#586e75;">结点分两格：左 <code>value</code>，右 <code>next</code>；箭头从 next 格出发.</div>
@@ -554,7 +554,7 @@ new_node->next = NULL;                    /* ④ 先置空 */
 </div>
 
 <div style="margin-top:8px;padding:5px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
-<b>重点:</b> 即使链表为空，这两条语句也有效——<code>first</code> 为 <code>NULL</code> 时，新结点的 <code>next</code> 变成 <code>NULL</code>，它自然成为唯一的结点。
+<b>重点:</b> 即使链表为空，这两条语句也有效——<code>head</code> 为 <code>NULL</code> 时，新结点的 <code>next</code> 变成 <code>NULL</code>，它自然成为唯一的结点。
 </div>
 
 
@@ -564,7 +564,7 @@ new_node->next = NULL;                    /* ④ 先置空 */
 
 
 <div style="margin-top:4px;font-size:0.85em;">
-<b>现场编码:</b> <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/head-insert-demo.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.85em;text-decoration:none;">⚡ 打开 head-insert-demo.c</a> — main 中头插 10、20，观察 <code>first</code> 每次都指向新的第一个结点.
+<b>现场编码:</b> <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/head-insert-demo.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.85em;text-decoration:none;">⚡ 打开 head-insert-demo.c</a> — main 中头插 10、20，观察 <code>head</code> 每次都指向新的第一个结点.
 </div>
 
 </div>
@@ -590,21 +590,21 @@ new_node->next = NULL;                    /* ④ 先置空 */
 <div class="col-label">append: 尾插函数</div>
 
 ```C
-struct node *append(struct node *list, int n)
+struct node *append(struct node *head, int n)
 {
     struct node *new_node = malloc(sizeof(struct node));
-    if (new_node == NULL) return list;   /* 分配失败 */
+    if (new_node == NULL) return head;   /* 分配失败 */
 
     new_node->value = n;
     new_node->next = NULL;               /* 新结点是尾 */
 
-    if (list == NULL) return new_node;   /* 空链表: 新结点就是头 */
+    if (head == NULL) return new_node;   /* 空链表: 新结点就是头 */
 
-    struct node *p = list;
+    struct node *p = head;
     while (p->next != NULL)              /* 找最后一个结点 */
         p = p->next;
     p->next = new_node;                  /* 接在旧尾后面 */
-    return list;                         /* 头指针不变 */
+    return head;                         /* 头指针不变 */
 }
 ```
 
@@ -624,7 +624,7 @@ struct node *append(struct node *list, int n)
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
 
     <text x="6" y="18" font-size="11" font-weight="700" fill="#586e75">插入前</text>
-    <text x="6" y="43" font-size="9" fill="#859900">list</text>
+    <text x="6" y="43" font-size="9" fill="#859900">head</text>
     <line x1="36" y1="40" x2="64" y2="40" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-tail-arrow)"/>
 
     <rect x="68" y="26" width="54" height="28" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
@@ -649,7 +649,7 @@ struct node *append(struct node *list, int n)
     <text x="254" y="131" font-size="9" fill="#dc322f">NULL</text>
 
     <text x="6" y="172" font-size="11" font-weight="700" fill="#586e75">插入后</text>
-    <text x="6" y="197" font-size="9" fill="#859900">list</text>
+    <text x="6" y="197" font-size="9" fill="#859900">head</text>
     <line x1="36" y1="194" x2="64" y2="194" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-tail-arrow)"/>
 
     <rect x="68" y="180" width="54" height="28" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
@@ -684,7 +684,7 @@ struct node *append(struct node *list, int n)
 
 
 <div style="margin-top:6px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
-<b>现场编码:</b> main 中尾插 10、20、30，观察 <code>first</code> 始终不变、新结点接在末尾.
+<b>现场编码:</b> main 中尾插 10、20、30，观察 <code>head</code> 始终不变、新结点接在末尾.
 <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/tail-insert-demo.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.85em;text-decoration:none;">⚡ 打开 tail-insert-demo.c</a>
 </div>
 
@@ -704,9 +704,9 @@ struct node *append(struct node *list, int n)
 
 <div style="margin-top:10px;">
 
-1. 写 <code>struct node *insert_front(struct node *list, int n)</code>：新建结点，头插，返回新的头指针。
+1. 写 <code>struct node *insert_front(struct node *head, int n)</code>：新建结点，头插，返回新的头指针。
 
-2. 写 <code>struct node *append(struct node *list, int n)</code>：新建结点，接到末尾；空链表时新结点就是头。
+2. 写 <code>struct node *append(struct node *head, int n)</code>：新建结点，接到末尾；空链表时新结点就是头。
 
 </div>
 
@@ -741,9 +741,9 @@ struct node *append(struct node *list, int n)
 <div class="col-label">search_list</div>
 
 ```C
-struct node *search_list(struct node *list, int n)
+struct node *search_list(struct node *head, int n)
 {
-    for (struct node *p = list; p != NULL; p = p->next)
+    for (struct node *p = head; p != NULL; p = p->next)
         if (p->value == n)
             return p;
     return NULL;
@@ -757,7 +757,7 @@ struct node *search_list(struct node *list, int n)
 <div class="col-label">循环怎么走</div>
 
 <div style="padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
-<div><code>p</code> 从 <code>list</code> 开始，指向当前结点。</div>
+<div><code>p</code> 从 <code>head</code> 开始，指向当前结点。</div>
 <div>每轮 <code>p = p-&gt;next</code>，走到下一个结点。</div>
 <div><code>p == NULL</code>：走到末尾，没找到。</div>
 <div>找到就 <code>return p</code>；循环结束还没找到就 <code>return NULL</code>。</div>
@@ -768,7 +768,7 @@ struct node *search_list(struct node *list, int n)
 </div>
 
 <div style="margin-top:8px;padding:5px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
-也可以直接用形参 <code>list</code> 走循环（它是原指针的副本，改它不影响调用者）；这里用 <code>p</code> 更直观。
+也可以直接用形参 <code>head</code> 走循环（它是原指针的副本，改它不影响调用者）；这里用 <code>p</code> 更直观。
 </div>
 
 </div>
@@ -794,7 +794,7 @@ struct node *search_list(struct node *list, int n)
 <div class="col-label">① 找 cur / prev</div>
 
 ```C
-for (cur = list, prev = NULL;
+for (cur = head, prev = NULL;
      cur != NULL && cur->value != n;
      prev = cur, cur = cur->next)
   ;
@@ -805,8 +805,8 @@ for (cur = list, prev = NULL;
 <div class="col-label" style="margin-top:6px;">② 绕过 + ③ free</div>
 
 ```C
-if (cur == NULL) return list;          /* 没找到 */
-if (prev == NULL) list = cur->next;    /* 删的是头结点 */
+if (cur == NULL) return head;          /* 没找到 */
+if (prev == NULL) head = cur->next;    /* 删的是头结点 */
 else prev->next = cur->next;           /* 先让 prev 绕过 cur */
 free(cur);                             /* 再回收 */
 ```
@@ -824,7 +824,7 @@ free(cur);                             /* 再回收 */
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
 
     <text x="6" y="18" font-size="11" font-weight="700" fill="#586e75">删除前</text>
-    <text x="6" y="43" font-size="9" fill="#859900">list</text>
+    <text x="6" y="43" font-size="9" fill="#859900">head</text>
     <line x1="36" y1="40" x2="64" y2="40" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-del-arrow)"/>
 
     <rect x="68" y="26" width="54" height="28" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
@@ -848,7 +848,7 @@ free(cur);                             /* 再回收 */
     <text x="189" y="68" font-size="8.5" fill="#dc322f" text-anchor="middle">cur</text>
 
     <text x="6" y="118" font-size="11" font-weight="700" fill="#586e75">删除后</text>
-    <text x="6" y="143" font-size="9" fill="#859900">list</text>
+    <text x="6" y="143" font-size="9" fill="#859900">head</text>
     <line x1="36" y1="140" x2="64" y2="140" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-del-arrow)"/>
 
     <rect x="68" y="126" width="54" height="28" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
@@ -884,7 +884,7 @@ free(cur);                             /* 再回收 */
 
 
 <div style="margin-top:6px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
-<b>现场编码:</b> main 中删除中间结点和头结点，观察 <code>prev/cur</code> 与 <code>first</code> 的变化.
+<b>现场编码:</b> main 中删除中间结点和头结点，观察 <code>prev/cur</code> 与 <code>head</code> 的变化.
 <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/13-struct-linked-list/code/delete-demo.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.85em;text-decoration:none;">⚡ 打开 delete-demo.c</a>
 </div>
 
@@ -909,18 +909,18 @@ free(cur);                             /* 再回收 */
 <div class="col-label">完整函数</div>
 
 ```C
-struct node *delete_node(struct node *list, int n)
+struct node *delete_node(struct node *head, int n)
 {
     struct node *cur, *prev;
-    for (cur = list, prev = NULL;
+    for (cur = head, prev = NULL;
          cur != NULL && cur->value != n;
          prev = cur, cur = cur->next)
         ;
-    if (cur == NULL) return list;          /* 没找到 */
-    if (prev == NULL) list = cur->next;    /* 删头结点 */
+    if (cur == NULL) return head;          /* 没找到 */
+    if (prev == NULL) head = cur->next;    /* 删头结点 */
     else prev->next = cur->next;           /* 绕过 cur */
     free(cur);                             /* 回收 */
-    return list;
+    return head;
 }
 ```
 
@@ -931,7 +931,7 @@ struct node *delete_node(struct node *list, int n)
 <div class="col-label">要点</div>
 
 <div style="padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
-<div>删除头结点时 <code>prev == NULL</code>，必须更新头指针；函数返回新的 <code>list</code>。</div>
+<div>删除头结点时 <code>prev == NULL</code>，必须更新头指针；函数返回新的 <code>head</code>。</div>
 <div><code>free(cur)</code> 后不能再访问 <code>cur-&gt;next</code>。</div>
 <div>只改指针，不移动结点；查找 O(n)，删除 O(1)。</div>
 </div>
@@ -967,14 +967,14 @@ struct node *delete_node(struct node *list, int n)
 <div class="col-label">有序插入（new_node 的 value = 25）</div>
 
 ```C
-struct node *cur = list, *prev = NULL;
+struct node *cur = head, *prev = NULL;
 while (cur != NULL &&
        cur->value < new_node->value) {
     prev = cur;
     cur = cur->next;
 }
 new_node->next = cur;          /* ① 接后 */
-if (prev == NULL) list = new_node;  /* 插头 */
+if (prev == NULL) head = new_node;  /* 插头 */
 else prev->next = new_node;    /* ② 断前 */
 ```
 
@@ -994,7 +994,7 @@ else prev->next = new_node;    /* ② 断前 */
   </defs>
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
     <text x="8" y="18" font-size="11" fill="#586e75">有序链表: 找到第一个比 25 大的结点</text>
-    <text x="8" y="48" font-size="9" fill="#859900">list</text>
+    <text x="8" y="48" font-size="9" fill="#859900">head</text>
     <line x1="34" y1="44" x2="48" y2="44" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-order-arrow)"/>
 
     <rect x="50" y="42" width="64" height="32" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
@@ -1053,9 +1053,9 @@ else prev->next = new_node;    /* ② 断前 */
 
 <div style="margin-top:10px;">
 
-1. 写 <code>void print_list(struct node *list)</code>：从头到尾打印每个结点的 <code>value</code>。
+1. 写 <code>void print_list(struct node *head)</code>：从头到尾打印每个结点的 <code>value</code>。
 
-2. 写 <code>struct node *remove_all(struct node *list, int n)</code>：删除所有值为 <code>n</code> 的结点，返回新的头指针。
+2. 写 <code>struct node *remove_all(struct node *head, int n)</code>：删除所有值为 <code>n</code> 的结点，返回新的头指针。
 
 </div>
 
@@ -1085,7 +1085,7 @@ else prev->next = new_node;    /* ② 断前 */
 
 4. 纠错: `free(cur)` 之后又访问 `cur->next` 会怎样？正确做法是什么？
 
-5. 应用: 在 main 中链表用什么表示？头插后为什么要执行 `first = new_node;`？
+5. 应用: 在 main 中链表用什么表示？头插后为什么要执行 `head = new_node;`？
 
 ---
 

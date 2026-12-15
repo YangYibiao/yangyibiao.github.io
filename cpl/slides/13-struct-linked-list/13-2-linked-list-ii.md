@@ -150,7 +150,7 @@ struct node {
 int main(void)
 {
   int n, m;
-  struct node *first = NULL, *p, *prev;
+  struct node *head = NULL, *p, *prev;
 
   if (scanf("%d %d", &n, &m) != 2 || n < 1) {
     printf("输入无效\n");
@@ -164,8 +164,8 @@ int main(void)
       return 1;
     }
     p->no = i;
-    p->next = first;
-    first = p;
+    p->next = head;
+    head = p;
   }
 
 ```
@@ -175,11 +175,11 @@ int main(void)
 <div class="p2" style="flex:1;">
 
 ```C{.line-numbers}
-  prev = first;                       /* 找尾结点, 连成环 */
+  prev = head;                       /* 找尾结点, 连成环 */
   while (prev->next != NULL) {
     prev = prev->next;
   }
-  prev->next = first;
+  prev->next = head;
 
   while (prev->next != prev) {        /* 只剩一人时停止 */
     for (int i = 1; i < m; i++) {     /* 报数 m-1 步 */
@@ -200,7 +200,7 @@ int main(void)
 </div>
 
 <div style="padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
-<b>关键:</b> 建环用<b>头插法</b> (倒着插, 正着报); 尾结点从 <code>first</code> 走到 <code>next == NULL</code>.<br>
+<b>关键:</b> 建环用<b>头插法</b> (倒着插, 正着报); 尾结点从 <code>head</code> 走到 <code>next == NULL</code>.<br>
 出列后 <code>prev</code> <b>不要动</b>——它正好是下一个报数者的前一个.
 </div>
 
@@ -289,7 +289,7 @@ struct player {
   </defs>
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
     <text x="8" y="22" font-size="12" font-weight="700" fill="#586e75">反转前</text>
-    <text x="10" y="62" font-size="11" fill="#859900">first</text>
+    <text x="10" y="62" font-size="11" fill="#859900">head</text>
     <line x1="42" y1="58" x2="84" y2="58" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
     
     <rect x="88" y="42" width="64" height="32" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
@@ -309,7 +309,7 @@ struct player {
     <text x="220" y="92" font-size="10" fill="#b58900" text-anchor="middle">next</text>
 
     <text x="8" y="112" font-size="12" font-weight="700" fill="#586e75">反转后</text>
-    <text x="10" y="152" font-size="11" fill="#859900">first</text>
+    <text x="10" y="152" font-size="11" fill="#859900">head</text>
     <line x1="42" y1="148" x2="84" y2="148" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-rev-arrow)"/>
     
     <rect x="88" y="132" width="64" height="32" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>

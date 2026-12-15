@@ -4,8 +4,8 @@
    样例: 输入 7 3
          期望输出: 3 6 2 7 5 1 4
                    幸存者: 4
-   提示: ① 头插法建 n 个结点, 找尾结点让 next 指向 first 连成环;
-         ② prev 从 first 出发, 每轮走 m-1 步, prev->next 就是出列者;
+   提示: ① 头插法建 n 个结点, 找尾结点让 next 指向 head 连成环;
+         ② prev 从 head 出发, 每轮走 m-1 步, prev->next 就是出列者;
          ③ 输出后 prev->next = prev->next->next 并 free, prev 不动;
          ④ 直到 prev->next == prev 停止. */
 #include <stdio.h>
@@ -19,7 +19,7 @@ struct node {
 int main(void)
 {
   int n, m;
-  struct node *first = NULL, *prev = NULL, *p = NULL;
+  struct node *head = NULL, *prev = NULL, *p = NULL;
 
   if (scanf("%d %d", &n, &m) != 2 || n < 1 || m < 1) {
     printf("输入无效\n");
@@ -27,13 +27,13 @@ int main(void)
   }
 
   /* TODO: 建 n 个结点 (编号 1~n), 用头插法连成单链表 */
-  /* TODO: 找尾结点, 让尾结点的 next 指向 first, 连成循环链表 */
-  /* TODO: prev 从 first 出发, 每轮走 m-1 步; 输出并删除 prev->next;
+  /* TODO: 找尾结点, 让尾结点的 next 指向 head, 连成循环链表 */
+  /* TODO: prev 从 head 出发, 每轮走 m-1 步; 输出并删除 prev->next;
            直到 prev->next == prev */
   /* 期望输出: 3 6 2 7 5 1 4
               幸存者: 4 */
 
-  (void)first;
+  (void)head;
   (void)prev;
   (void)p;
   return 0;
