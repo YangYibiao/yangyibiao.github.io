@@ -827,7 +827,7 @@ printf("%d %d %d\n", i, *p, *q);  /* 2 2 2 */
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div class="assign-code" style="flex:1.15;font-size:0.58em;">
+<div class="assign-code" style="flex:1.15;font-size:0.64em;">
 
 <style>.assign-code pre code{max-height:none!important;font-size:15px;line-height:1.2;}</style>
 

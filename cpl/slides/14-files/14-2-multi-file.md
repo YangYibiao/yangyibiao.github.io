@@ -743,7 +743,7 @@ Undefined symbols for architecture arm64:
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div style="flex:1.15;font-size:0.56em;">
+<div style="flex:1.15;font-size:0.64em;">
 
 ```C
 /* a.c */

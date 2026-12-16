@@ -516,8 +516,8 @@ while ((ch = fgetc(fp)) != EOF) {
 
 ---
 
-<div class="demo-fcopy" style="font-size:0.56em;line-height:1.35;text-align:left;">
-<style>.demo-fcopy pre code{font-size:12px!important;line-height:1.15!important;max-height:none!important;overflow:visible!important;}</style>
+<div class="demo-fcopy" style="font-size:0.62em;line-height:1.35;text-align:left;">
+<style>.demo-fcopy pre code{font-size:13px!important;line-height:1.15!important;max-height:none!important;overflow:visible!important;}</style>
 
 <div style="display:flex;align-items:flex-start;gap:16px;">
 
@@ -683,8 +683,8 @@ rewind(fp);                   /* 回到开头 */
 
 ---
 
-<div class="demo-taskreset" style="font-size:0.56em;line-height:1.35;text-align:left;">
-<style>.demo-taskreset pre code{font-size:12px!important;line-height:1.15!important;max-height:none!important;overflow:visible!important;}</style>
+<div class="demo-taskreset" style="font-size:0.62em;line-height:1.35;text-align:left;">
+<style>.demo-taskreset pre code{font-size:13px!important;line-height:1.15!important;max-height:none!important;overflow:visible!important;}</style>
 
 <div style="display:flex;align-items:flex-start;gap:16px;">
 

@@ -778,7 +778,7 @@ sum_matrix(m, 3);       /* 数组名 + 行数 */
 
 <div style="display:flex;align-items:flex-start;gap:20px;">
 
-<div style="flex:1.25;font-size:0.52em;">
+<div style="flex:1.25;font-size:0.58em;">
 
 ```C{.line-numbers}
 /* 演化一代: 数邻居 + 套规则 + 打印, 全在 main 里 */
@@ -859,7 +859,7 @@ int main(void)
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div style="flex:1.3;font-size:0.58em;">
+<div style="flex:1.3;font-size:0.64em;">
 
 ```C{.line-numbers}
 int count_neighbors(int board[][SIZE + 2], int i, int j)
@@ -921,7 +921,7 @@ void next_generation(int board[][SIZE + 2])
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div style="flex:1.3;font-size:0.58em;">
+<div style="flex:1.3;font-size:0.64em;">
 
 ```C{.line-numbers}
 void print_board(int board[][SIZE + 2])
@@ -1081,7 +1081,7 @@ row_sums(scores, 5, totals);    /* totals 里是 5 个学生的总分 */
 
 ==函数化四步==: ① 找输入 ② 定返回/输出参数 ③ 搬代码 ④ 改调用——今天的例子全部按这四步走; 标量返回==值==, 数组靠==输出参数== (改原数组/写进另一个数组):
 
-<div style="font-size:0.58em;">
+<div style="font-size:0.64em;">
 
 | 例子 | 输入 | 返回 / 输出参数 | 调用 |
 |------|------|----------------|------|

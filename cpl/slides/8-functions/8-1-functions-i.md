@@ -97,7 +97,7 @@ presentation:
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
 <style>#no-func pre code{max-height:none!important;overflow:visible!important;line-height:1.35!important;}</style>
-<div id="no-func" style="flex:1.3;font-size:0.58em;">
+<div id="no-func" style="flex:1.3;font-size:0.64em;">
 
 ```C{.line-numbers}
 int main(void)
@@ -147,7 +147,7 @@ int main(void)
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
 <style>#func-ref pre code{max-height:none!important;overflow:visible!important;line-height:1.35!important;}</style>
-<div id="func-ref" style="flex:1.3;font-size:0.58em;">
+<div id="func-ref" style="flex:1.3;font-size:0.64em;">
 
 ```C{.line-numbers}
 int is_prime(int n)                 /* 素数检查: 写一次 */
@@ -633,7 +633,7 @@ printf("Hi, Mom!\n"); /* discards return value */
 
 <style>.decl-code pre code{font-size:16px !important;line-height:19px !important;max-height:none !important;overflow:visible !important}</style>
 
-<div class="decl-code" style="flex:1.25;min-width:0;font-size:0.58em;">
+<div class="decl-code" style="flex:1.25;min-width:0;font-size:0.64em;">
 
 ```C{.line-numbers}
 #include <stdio.h>
@@ -687,7 +687,7 @@ C 不要求函数的定义在调用之前——可以把 `average` 的定义放�
 
 <style>.proto-code pre code{font-size:18px !important;line-height:21px !important;max-height:none !important;overflow:visible !important}</style>
 
-<div class="proto-code" style="flex:0 0 50%;min-width:0;font-size:0.56em;">
+<div class="proto-code" style="flex:0 0 50%;min-width:0;font-size:0.62em;">
 
 <div class="col-label">代码</div>
 

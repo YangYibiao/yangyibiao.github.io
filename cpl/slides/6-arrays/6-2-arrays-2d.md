@@ -904,8 +904,8 @@ Wrong   (有重复)
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
-<style>#c62sudoku pre code{max-height:none!important;overflow:visible!important;}</style>
-<div id="c62sudoku" style="flex:1.3;font-size:0.58em;">
+<style>#c62sudoku pre code{max-height:none!important;overflow:visible!important;font-size:13px!important;line-height:1.12!important;}</style>
+<div id="c62sudoku" style="flex:1.3;font-size:0.60em;">
 
 ```C{.line-numbers}
 #define N 9
@@ -947,7 +947,7 @@ printf(ok ? "Right\n" : "Wrong\n");
 
 
 
-<div style="margin-top:12px;">
+<div style="margin-top:6px;">
 <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/6-arrays/code/task-sudoku.c" style="display:inline-block;width:fit-content;white-space:nowrap;padding:5px 12px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.8em;text-decoration:none;">⚡ 打开 task-sudoku.c</a>
 </div>
 </div>
