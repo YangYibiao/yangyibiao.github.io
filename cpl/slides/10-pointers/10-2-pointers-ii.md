@@ -131,7 +131,7 @@ swap(&x, &y);              /* 这次 x、y 真的交换 */
 
 <div class="swapdemo-code" style="flex:1.05;font-size:0.72em;">
 
-<style>.swapdemo-code pre code{max-height:none!important;font-size:15px;line-height:1.03;}</style>
+<style>.swapdemo-code pre code{max-height:none!important;font-size:14px;line-height:1.0;}</style>
 
 <div class="col-label">代码</div>
 
@@ -558,7 +558,7 @@ int main(void)
 
 <div class="minmaxavg-code" style="flex:1.1;font-size:0.6em;">
 
-<style>.minmaxavg-code pre code{max-height:none!important;font-size:14.5px;line-height:1.12;}</style>
+<style>.minmaxavg-code pre code{max-height:none!important;font-size:14px;line-height:1.10;}</style>
 
 <div class="col-label">参考实现 · minmax-avg.c</div>
 
@@ -685,7 +685,7 @@ void print_array(const int *a, int n)
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div class="const-code" style="flex:1.1;font-size:0.58em;">
+<div class="const-code" style="flex:1.1;font-size:0.64em;">
 
 <style>.const-code pre code{max-height:none!important;font-size:14.5px;line-height:1.05;}</style>
 

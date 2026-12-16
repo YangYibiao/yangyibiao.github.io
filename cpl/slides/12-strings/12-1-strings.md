@@ -449,7 +449,7 @@ two
 <div>
 <div style="font-size:0.8em;color:#268bd2;"><strong>恰好</strong></div>
 
-<div style="font-size:0.58em;">
+<div style="font-size:0.64em;">
 
 ```C
 char date1[8] = "June 14";
@@ -465,7 +465,7 @@ char date1[8] = "June 14";
 <div>
 <div style="font-size:0.8em;color:#268bd2;"><strong>过短</strong></div>
 
-<div style="font-size:0.58em;">
+<div style="font-size:0.64em;">
 
 ```C
 char date2[9] = "June 14";
@@ -481,7 +481,7 @@ char date2[9] = "June 14";
 <div>
 <div style="font-size:0.8em;color:#268bd2;"><strong>过长</strong></div>
 
-<div style="font-size:0.58em;">
+<div style="font-size:0.64em;">
 
 ```C
 char date3[7] = "June 14";
@@ -1303,13 +1303,13 @@ int my_strlen_pointer(const char *s)
 
 ---
 
-<div style="font-size:0.75em;line-height:1.5;text-align:left;">
+<div style="font-size:0.68em;line-height:1.4;text-align:left;">
 
 <div style="padding:8px 12px;background:#fff4f2;border-left:5px solid #dc322f;border-radius:6px;">
 <b>结论:</b> 不要用 <code>gets</code>——不检查缓冲区大小，C11 已从标准中移除。读整行用 <code>fgets</code>。
 </div>
 
-<div style="display:flex;align-items:stretch;gap:20px;margin-top:12px;">
+<div style="display:flex;align-items:stretch;gap:18px;margin-top:6px;">
 
 <div style="flex:1;padding:8px 12px;background:#fff4f2;border-left:5px solid #dc322f;border-radius:6px;">
 
@@ -1342,7 +1342,7 @@ fgets(line, sizeof(line), stdin);
 
 </div>
 
-<div style="margin-top:10px;padding:7px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:5px;">
+<div style="margin-top:5px;padding:5px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:5px;">
 
 去掉末尾换行：
 
@@ -1568,7 +1568,7 @@ int my_strcmp(const char *s1, const char *s2)
 
 <div style="display:grid;grid-template-columns:1.12fr 1fr;gap:22px;align-items:start;">
 
-<div style="font-size:0.55em;">
+<div style="font-size:0.60em;">
 
 ```
 输入日期和提醒: 24 妈妈的生日
@@ -1616,7 +1616,7 @@ int my_strcmp(const char *s1, const char *s2)
 
 <div style="display:flex;align-items:flex-start;gap:24px;">
 
-<div class="small-code" style="flex:1.42;min-width:0;font-size:0.54em;">
+<div class="small-code" style="flex:1.42;min-width:0;font-size:0.55em;">
 
 ```C{.line-numbers}
 #define MAX_REMIND 50
@@ -1643,7 +1643,7 @@ for (;;) {
 
 </div>
 
-<div style="flex:1;min-width:0;font-size:0.6em;">
+<div style="flex:1;min-width:0;font-size:0.60em;">
 
 下面是 `main` 的核心代码 (节选), 完整程序见 `code/remind.c`.
 
