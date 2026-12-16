@@ -24,7 +24,7 @@
 
 ---
 
-<div style="font-size:0.76em;line-height:1.5;text-align:left;">
+<div style="font-size:0.82em;line-height:1.45;text-align:left;">
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 主线：先看全貌 → 再建结点 → 串成链表 → 查找/删除 → 有序插入。中间安排两次课堂编码。
@@ -125,7 +125,7 @@
 
 ---
 
-<div style="font-size:0.72em;line-height:1.5;text-align:left;">
+<div style="font-size:0.76em;line-height:1.45;text-align:left;">
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 链表是一串结点。先定义结点类型，再声明一个头指针来记住第一个结点。
@@ -264,7 +264,7 @@ struct node {
 
 ---
 
-<div style="font-size:0.72em;line-height:1.45;text-align:left;">
+<div style="font-size:0.74em;line-height:1.42;text-align:left;">
 
 <div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 <code>head</code> 是头指针变量：里面存的是<b>第一个结点的地址（门牌号）</b>（图中 <code>0x1000</code>），它指向第一个结点，也代表整条链表.
@@ -334,7 +334,7 @@ struct node {
 
 ---
 
-<div style="font-size:0.72em;line-height:1.4;text-align:left;">
+<div style="font-size:0.78em;line-height:1.4;text-align:left;">
 
 <div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 <code>-&gt;</code> 用来通过<b>指针</b>访问结构体成员：<code>p-&gt;member</code> 等价于 <code>(*p).member</code>。
@@ -397,9 +397,9 @@ p->next = NULL;
 
 ---
 
-<div class="create-steps" style="font-size:0.68em;line-height:1.42;text-align:left;">
+<div class="create-steps" style="font-size:0.69em;line-height:1.38;text-align:left;">
 
-<style>.create-steps pre code{font-size:14px!important;line-height:1.25!important;max-height:none!important;overflow:visible!important;}</style>
+<style>.create-steps pre code{font-size:14.5px!important;line-height:1.22!important;max-height:none!important;overflow:visible!important;}</style>
 
 <div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 构建链表 = 逐个创建结点，再挂上去。先完成单个结点的创建：<b>① 分配 → ② 检查 → ③ 存数据 → ④ <code>next</code> 置空</b>。
@@ -557,7 +557,7 @@ int main(void)
 
 ---
 
-<div style="font-size:0.68em;line-height:1.4;text-align:left;">
+<div style="font-size:0.69em;line-height:1.4;text-align:left;">
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 从<b>开头</b>插入最简单：只改两个地址（门牌号）.
@@ -597,51 +597,51 @@ int main(void)
     </marker>
   </defs>
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
-    <text x="6" y="16" font-size="12" font-weight="700" fill="#586e75">插入前</text>
-    <text x="6" y="42" font-size="11" fill="#859900">head</text>
+    <text x="6" y="16" font-size="13" font-weight="700" fill="#586e75">插入前</text>
+    <text x="6" y="42" font-size="12" fill="#859900">head</text>
     <rect x="4" y="48" width="66" height="28" rx="5" fill="#eaf3fa" stroke="#268bd2" stroke-width="1.5"/>
-    <text x="37" y="67" font-size="11" font-weight="700" fill="#073642" text-anchor="middle">0x1000</text>
+    <text x="37" y="67" font-size="12" font-weight="700" fill="#073642" text-anchor="middle">0x1000</text>
     <line x1="72" y1="62" x2="96" y2="62" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-insert-arrow)"/>
 
-    <text x="170" y="34" font-size="10.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x1000</text>
+    <text x="170" y="34" font-size="12" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x1000</text>
     <rect x="100" y="40" width="140" height="38" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <rect x="166" y="40" width="74" height="38" fill="#eaf3fa"/>
     <line x1="166" y1="40" x2="166" y2="78" stroke="#93a1a1" stroke-width="1.1"/>
-    <text x="133" y="65" font-size="16" font-weight="700" fill="#073642" text-anchor="middle">10</text>
-    <text x="203" y="64" font-size="10.5" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
+    <text x="133" y="65" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">10</text>
+    <text x="203" y="64" font-size="12" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
 
-    <text x="6" y="98" font-size="10.5" fill="#dc322f">① new_node-&gt;next = head</text>
-    <text x="170" y="112" font-size="10.5" font-weight="700" fill="#dc322f" text-anchor="middle">new_node @0x2000</text>
+    <text x="6" y="98" font-size="12" fill="#dc322f">① new_node-&gt;next = head</text>
+    <text x="170" y="112" font-size="12" font-weight="700" fill="#dc322f" text-anchor="middle">new_node @0x2000</text>
     <rect x="100" y="118" width="140" height="38" rx="5" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/>
     <rect x="166" y="118" width="74" height="38" fill="#eaf3fa"/>
     <line x1="166" y1="118" x2="166" y2="156" stroke="#93a1a1" stroke-width="1.1"/>
-    <text x="133" y="143" font-size="16" font-weight="700" fill="#073642" text-anchor="middle">20</text>
-    <text x="203" y="142" font-size="10.5" font-weight="700" fill="#586e75" text-anchor="middle">?</text>
+    <text x="133" y="143" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">20</text>
+    <text x="203" y="142" font-size="12" font-weight="700" fill="#586e75" text-anchor="middle">?</text>
     <circle cx="232" cy="137" r="2.4" fill="#dc322f"/>
     <line x1="230" y1="134" x2="200" y2="80" stroke="#dc322f" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ll-insert-red)"/>
 
-    <text x="6" y="178" font-size="12" font-weight="700" fill="#586e75">插入后</text>
-    <text x="92" y="178" font-size="10.5" fill="#268bd2">② head = new_node</text>
-    <text x="6" y="200" font-size="11" fill="#859900">head</text>
+    <text x="6" y="178" font-size="13" font-weight="700" fill="#586e75">插入后</text>
+    <text x="92" y="178" font-size="12" fill="#268bd2">② head = new_node</text>
+    <text x="6" y="200" font-size="12" fill="#859900">head</text>
     <rect x="4" y="206" width="66" height="28" rx="5" fill="#eaf3fa" stroke="#268bd2" stroke-width="1.5"/>
-    <text x="37" y="225" font-size="11" font-weight="700" fill="#073642" text-anchor="middle">0x2000</text>
+    <text x="37" y="225" font-size="12" font-weight="700" fill="#073642" text-anchor="middle">0x2000</text>
     <line x1="72" y1="220" x2="96" y2="220" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-insert-arrow)"/>
 
-    <text x="170" y="200" font-size="10.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x2000</text>
+    <text x="170" y="200" font-size="12" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x2000</text>
     <rect x="100" y="206" width="140" height="36" rx="5" fill="#dceaf5" stroke="#268bd2" stroke-width="2"/>
     <rect x="166" y="206" width="74" height="36" fill="#eaf3fa"/>
     <line x1="166" y1="206" x2="166" y2="242" stroke="#93a1a1" stroke-width="1.1"/>
-    <text x="133" y="230" font-size="16" font-weight="700" fill="#073642" text-anchor="middle">20</text>
-    <text x="203" y="229" font-size="10.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x1000</text>
+    <text x="133" y="230" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">20</text>
+    <text x="203" y="229" font-size="12" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x1000</text>
     <circle cx="232" cy="224" r="2.4" fill="#268bd2"/>
     <line x1="234" y1="224" x2="264" y2="224" stroke="#268bd2" stroke-width="1.6" marker-end="url(#ll-insert-arrow)"/>
 
-    <text x="338" y="200" font-size="10.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x1000</text>
+    <text x="338" y="200" font-size="12" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x1000</text>
     <rect x="268" y="206" width="140" height="36" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <rect x="334" y="206" width="74" height="36" fill="#eaf3fa"/>
     <line x1="334" y1="206" x2="334" y2="242" stroke="#93a1a1" stroke-width="1.1"/>
-    <text x="301" y="230" font-size="16" font-weight="700" fill="#073642" text-anchor="middle">10</text>
-    <text x="371" y="229" font-size="10.5" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
+    <text x="301" y="230" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">10</text>
+    <text x="371" y="229" font-size="12" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
   </g>
 </svg>
 <div style="margin-top:3px;font-size:0.85em;color:#586e75;">蓝色 next 格存下一个结点的地址（门牌号）；箭头从 next 格出发.</div>
@@ -671,7 +671,7 @@ int main(void)
 
 <div class="tail-insert" style="font-size:0.68em;line-height:1.32;text-align:left;">
 
-<style>.tail-insert pre code{font-size:14px!important;line-height:1.18!important;max-height:none!important;overflow:visible!important;}</style>
+<style>.tail-insert pre code{font-size:14.5px!important;line-height:1.12!important;max-height:none!important;overflow:visible!important;}</style>
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 头插只改两个地址；<b>尾插</b>要先顺着 <code>next</code> 找到尾结点，再接上新结点.
@@ -716,70 +716,70 @@ struct node *append(struct node *head, int n)
     </marker>
   </defs>
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
-    <text x="6" y="16" font-size="12" font-weight="700" fill="#586e75">插入前</text>
-    <text x="4" y="38" font-size="10.5" fill="#859900">head</text>
+    <text x="6" y="16" font-size="13" font-weight="700" fill="#586e75">插入前</text>
+    <text x="4" y="38" font-size="11.5" fill="#859900">head</text>
     <rect x="2" y="44" width="46" height="28" rx="5" fill="#eaf3fa" stroke="#268bd2" stroke-width="1.4"/>
-    <text x="25" y="62" font-size="10" font-weight="700" fill="#073642" text-anchor="middle">0x2000</text>
+    <text x="25" y="62" font-size="11" font-weight="700" fill="#073642" text-anchor="middle">0x2000</text>
     <line x1="48" y1="58" x2="60" y2="58" stroke="#268bd2" stroke-width="1.5" marker-end="url(#ll-tail-arrow)"/>
 
-    <text x="118" y="34" font-size="11" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x2000</text>
+    <text x="118" y="34" font-size="12.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x2000</text>
     <rect x="62" y="40" width="112" height="38" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <rect x="112" y="40" width="62" height="38" fill="#eaf3fa"/>
     <line x1="112" y1="40" x2="112" y2="78" stroke="#93a1a1" stroke-width="1.1"/>
-    <text x="87" y="64" font-size="16" font-weight="700" fill="#073642" text-anchor="middle">20</text>
-    <text x="143" y="63" font-size="10.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x1000</text>
+    <text x="87" y="64" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">20</text>
+    <text x="143" y="63" font-size="11.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x1000</text>
     <circle cx="166" cy="59" r="2.2" fill="#268bd2"/>
     <line x1="168" y1="59" x2="188" y2="59" stroke="#268bd2" stroke-width="1.5" marker-end="url(#ll-tail-arrow)"/>
 
-    <text x="246" y="34" font-size="11" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x1000</text>
+    <text x="246" y="34" font-size="12.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x1000</text>
     <rect x="190" y="40" width="112" height="38" rx="5" fill="#fdf6e3" stroke="#dc322f" stroke-width="1.8"/>
     <rect x="240" y="40" width="62" height="38" fill="#eaf3fa"/>
     <line x1="240" y1="40" x2="240" y2="78" stroke="#93a1a1" stroke-width="1.1"/>
-    <text x="215" y="64" font-size="16" font-weight="700" fill="#073642" text-anchor="middle">10</text>
-    <text x="271" y="63" font-size="10.5" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
-    <text x="246" y="92" font-size="10" fill="#dc322f" text-anchor="middle">p（尾结点）</text>
+    <text x="215" y="64" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">10</text>
+    <text x="271" y="63" font-size="11.5" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
+    <text x="246" y="92" font-size="11" fill="#dc322f" text-anchor="middle">p（尾结点）</text>
 
-    <text x="246" y="108" font-size="11" font-weight="700" fill="#dc322f" text-anchor="middle">new_node @0x3000</text>
+    <text x="246" y="108" font-size="12.5" font-weight="700" fill="#dc322f" text-anchor="middle">new_node @0x3000</text>
     <rect x="190" y="114" width="112" height="36" rx="5" fill="#dceaf5" stroke="#268bd2" stroke-width="1.8"/>
     <rect x="240" y="114" width="62" height="36" fill="#eaf3fa"/>
     <line x1="240" y1="114" x2="240" y2="150" stroke="#93a1a1" stroke-width="1.1"/>
-    <text x="215" y="138" font-size="16" font-weight="700" fill="#073642" text-anchor="middle">30</text>
-    <text x="271" y="137" font-size="10.5" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
+    <text x="215" y="138" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">30</text>
+    <text x="271" y="137" font-size="11.5" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
     <circle cx="296" cy="132" r="2.2" fill="#dc322f"/>
     <line x1="294" y1="76" x2="294" y2="112" stroke="#dc322f" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#ll-tail-red)"/>
-    <text x="306" y="98" font-size="10.5" fill="#dc322f">p-&gt;next = new_node</text>
+    <text x="306" y="88" font-size="11.5" fill="#dc322f">p-&gt;next = new_node</text>
 
-    <text x="6" y="170" font-size="12" font-weight="700" fill="#586e75">插入后</text>
-    <text x="92" y="170" font-size="10.5" fill="#859900">head 不变：仍存 0x2000</text>
-    <text x="2" y="186" font-size="10.5" fill="#859900">head</text>
+    <text x="6" y="170" font-size="13" font-weight="700" fill="#586e75">插入后</text>
+    <text x="92" y="170" font-size="11.5" fill="#859900">head 不变：仍存 0x2000</text>
+    <text x="2" y="186" font-size="11.5" fill="#859900">head</text>
     <rect x="2" y="192" width="46" height="28" rx="5" fill="#eaf3fa" stroke="#268bd2" stroke-width="1.4"/>
-    <text x="25" y="210" font-size="10" font-weight="700" fill="#073642" text-anchor="middle">0x2000</text>
+    <text x="25" y="210" font-size="11" font-weight="700" fill="#073642" text-anchor="middle">0x2000</text>
     <line x1="48" y1="206" x2="60" y2="206" stroke="#268bd2" stroke-width="1.5" marker-end="url(#ll-tail-arrow)"/>
 
-    <text x="118" y="182" font-size="10.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x2000</text>
+    <text x="118" y="182" font-size="11.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x2000</text>
     <rect x="62" y="188" width="112" height="34" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <rect x="112" y="188" width="62" height="34" fill="#eaf3fa"/>
     <line x1="112" y1="188" x2="112" y2="222" stroke="#93a1a1" stroke-width="1.1"/>
-    <text x="87" y="210" font-size="16" font-weight="700" fill="#073642" text-anchor="middle">20</text>
-    <text x="143" y="209" font-size="10.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x1000</text>
+    <text x="87" y="210" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">20</text>
+    <text x="143" y="209" font-size="11.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x1000</text>
     <circle cx="166" cy="205" r="2.2" fill="#268bd2"/>
     <line x1="168" y1="205" x2="188" y2="205" stroke="#268bd2" stroke-width="1.5" marker-end="url(#ll-tail-arrow)"/>
 
-    <text x="246" y="182" font-size="10.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x1000</text>
+    <text x="246" y="182" font-size="11.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x1000</text>
     <rect x="190" y="188" width="112" height="34" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <rect x="240" y="188" width="62" height="34" fill="#eaf3fa"/>
     <line x1="240" y1="188" x2="240" y2="222" stroke="#93a1a1" stroke-width="1.1"/>
-    <text x="215" y="210" font-size="16" font-weight="700" fill="#073642" text-anchor="middle">10</text>
-    <text x="271" y="209" font-size="10.5" font-weight="700" fill="#dc322f" text-anchor="middle">0x3000</text>
+    <text x="215" y="210" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">10</text>
+    <text x="271" y="209" font-size="11.5" font-weight="700" fill="#dc322f" text-anchor="middle">0x3000</text>
     <circle cx="294" cy="205" r="2.2" fill="#268bd2"/>
     <line x1="296" y1="205" x2="316" y2="205" stroke="#268bd2" stroke-width="1.5" marker-end="url(#ll-tail-arrow)"/>
 
-    <text x="374" y="182" font-size="10.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x3000</text>
+    <text x="374" y="182" font-size="11.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x3000</text>
     <rect x="318" y="188" width="112" height="34" rx="5" fill="#dceaf5" stroke="#268bd2" stroke-width="1.8"/>
     <rect x="368" y="188" width="62" height="34" fill="#eaf3fa"/>
     <line x1="368" y1="188" x2="368" y2="222" stroke="#93a1a1" stroke-width="1.1"/>
-    <text x="343" y="210" font-size="16" font-weight="700" fill="#073642" text-anchor="middle">30</text>
-    <text x="399" y="209" font-size="10.5" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
+    <text x="343" y="210" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">30</text>
+    <text x="399" y="209" font-size="11.5" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
   </g>
 </svg>
 <div style="margin-top:3px;font-size:0.85em;color:#586e75;">next 格存下一个结点的地址（门牌号）：循环让 <code>p</code> 走到尾结点 10，再改 <code>p-&gt;next</code> 为 0x3000.</div>
@@ -811,7 +811,7 @@ struct node *append(struct node *head, int n)
 
 ---
 
-<div style="font-size:0.74em;line-height:1.45;text-align:left;">
+<div style="font-size:0.78em;line-height:1.42;text-align:left;">
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 目标：用 <code>insert_front</code> / <code>append</code> 建出 <b>20 → 10 → 30</b>，并打印验证.
@@ -853,7 +853,7 @@ struct node *append(struct node *head, int n)
 
 ---
 
-<div style="font-size:0.72em;line-height:1.4;text-align:left;">
+<div style="font-size:0.73em;line-height:1.4;text-align:left;">
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 查找值为 <code>n</code> 的结点：找到返回它的<b>指针（结点地址/门牌号）</b>，找不到返回 <code>NULL</code>。
@@ -897,7 +897,7 @@ struct node *search_list(struct node *head, int n)
 </div>
 
 <div style="margin-top:6px;padding:5px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-<b>例:</b> 链表 <code>20 → 10 → 30</code>（上一页建好的）——<code>search_list(head, 10)</code> 返回指向结点 <code>10</code> 的指针；<code>search_list(head, 40)</code> 返回 <code>NULL</code>。
+<b>例:</b> <code>20 → 10 → 30</code>：<code>search_list(head, 10)</code> → 指向 10 的指针；<code>search_list(head, 40)</code> → <code>NULL</code>。
 </div>
 
 <div style="margin-top:5px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
@@ -914,9 +914,9 @@ struct node *search_list(struct node *head, int n)
 
 ---
 
-<div class="del-steps" style="font-size:0.68em;line-height:1.4;text-align:left;">
+<div class="del-steps" style="font-size:0.70em;line-height:1.4;text-align:left;">
 
-<style>.del-steps pre code{font-size:14px!important;line-height:1.2!important;max-height:none!important;overflow:visible!important;}</style>
+<style>.del-steps pre code{font-size:15px!important;line-height:1.17!important;max-height:none!important;overflow:visible!important;}</style>
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 删除 = 找 <code>cur</code>/<code>prev</code> → 绕过 <code>cur</code> → <code>free(cur)</code>。难点在第 1 步：记住前一个结点.
@@ -957,67 +957,67 @@ free(cur);                             /* 再回收 */
     </marker>
   </defs>
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
-    <text x="6" y="16" font-size="12" font-weight="700" fill="#586e75">删除前</text>
-    <text x="2" y="32" font-size="10" fill="#859900">head</text>
+    <text x="6" y="16" font-size="13" font-weight="700" fill="#586e75">删除前</text>
+    <text x="2" y="32" font-size="11.5" fill="#859900">head</text>
     <rect x="2" y="38" width="40" height="26" rx="5" fill="#eaf3fa" stroke="#268bd2" stroke-width="1.4"/>
-    <text x="22" y="55" font-size="9" font-weight="700" fill="#073642" text-anchor="middle">0x1000</text>
+    <text x="22" y="55" font-size="10.5" font-weight="700" fill="#073642" text-anchor="middle">0x1000</text>
     <line x1="42" y1="51" x2="50" y2="51" stroke="#268bd2" stroke-width="1.4" marker-end="url(#ll-del-arrow)"/>
 
-    <text x="104" y="30" font-size="10" font-weight="700" fill="#1a6fb5" text-anchor="middle">@0x1000</text>
+    <text x="104" y="30" font-size="11.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">@0x1000</text>
     <rect x="52" y="38" width="104" height="34" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <rect x="98" y="38" width="58" height="34" fill="#eaf3fa"/>
     <line x1="98" y1="38" x2="98" y2="72" stroke="#93a1a1" stroke-width="1.1"/>
-    <text x="75" y="60" font-size="15" font-weight="700" fill="#073642" text-anchor="middle">10</text>
-    <text x="127" y="59" font-size="9.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x2000</text>
+    <text x="75" y="60" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">10</text>
+    <text x="127" y="59" font-size="11" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x2000</text>
     <circle cx="150" cy="55" r="2" fill="#268bd2"/>
     <line x1="152" y1="55" x2="168" y2="55" stroke="#268bd2" stroke-width="1.4" marker-end="url(#ll-del-arrow)"/>
 
-    <text x="222" y="30" font-size="10" font-weight="700" fill="#1a6fb5" text-anchor="middle">@0x2000</text>
+    <text x="222" y="30" font-size="11.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">@0x2000</text>
     <rect x="170" y="38" width="104" height="34" rx="5" fill="#fdf6e3" stroke="#dc322f" stroke-width="1.8"/>
     <rect x="216" y="38" width="58" height="34" fill="#eaf3fa"/>
     <line x1="216" y1="38" x2="216" y2="72" stroke="#93a1a1" stroke-width="1.1"/>
-    <text x="193" y="60" font-size="15" font-weight="700" fill="#073642" text-anchor="middle">20</text>
-    <text x="245" y="59" font-size="9.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x3000</text>
+    <text x="193" y="60" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">20</text>
+    <text x="245" y="59" font-size="11" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x3000</text>
     <circle cx="268" cy="55" r="2" fill="#268bd2"/>
     <line x1="270" y1="55" x2="286" y2="55" stroke="#268bd2" stroke-width="1.4" marker-end="url(#ll-del-arrow)"/>
 
-    <text x="340" y="30" font-size="10" font-weight="700" fill="#1a6fb5" text-anchor="middle">@0x3000</text>
+    <text x="340" y="30" font-size="11.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">@0x3000</text>
     <rect x="288" y="38" width="104" height="34" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <rect x="334" y="38" width="58" height="34" fill="#eaf3fa"/>
     <line x1="334" y1="38" x2="334" y2="72" stroke="#93a1a1" stroke-width="1.1"/>
-    <text x="311" y="60" font-size="15" font-weight="700" fill="#073642" text-anchor="middle">30</text>
-    <text x="363" y="59" font-size="9.5" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
+    <text x="311" y="60" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">30</text>
+    <text x="363" y="59" font-size="11" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
 
-    <text x="104" y="88" font-size="10.5" fill="#859900" text-anchor="middle">prev</text>
-    <text x="222" y="88" font-size="10.5" fill="#dc322f" text-anchor="middle">cur</text>
+    <text x="104" y="88" font-size="12" fill="#859900" text-anchor="middle">prev</text>
+    <text x="222" y="88" font-size="12" fill="#dc322f" text-anchor="middle">cur</text>
 
-    <text x="6" y="122" font-size="12" font-weight="700" fill="#586e75">删除后</text>
-    <text x="2" y="140" font-size="10" fill="#859900">head</text>
+    <text x="6" y="122" font-size="13" font-weight="700" fill="#586e75">删除后</text>
+    <text x="2" y="140" font-size="11.5" fill="#859900">head</text>
     <rect x="2" y="146" width="40" height="26" rx="5" fill="#eaf3fa" stroke="#268bd2" stroke-width="1.4"/>
-    <text x="22" y="163" font-size="9" font-weight="700" fill="#073642" text-anchor="middle">0x1000</text>
+    <text x="22" y="163" font-size="10.5" font-weight="700" fill="#073642" text-anchor="middle">0x1000</text>
     <line x1="42" y1="159" x2="50" y2="159" stroke="#268bd2" stroke-width="1.4" marker-end="url(#ll-del-arrow)"/>
 
-    <text x="104" y="140" font-size="10" font-weight="700" fill="#1a6fb5" text-anchor="middle">@0x1000</text>
+    <text x="104" y="140" font-size="11.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">@0x1000</text>
     <rect x="52" y="146" width="104" height="34" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <rect x="98" y="146" width="58" height="34" fill="#eaf3fa"/>
     <line x1="98" y1="146" x2="98" y2="180" stroke="#93a1a1" stroke-width="1.1"/>
-    <text x="75" y="168" font-size="15" font-weight="700" fill="#073642" text-anchor="middle">10</text>
-    <text x="127" y="167" font-size="9.5" font-weight="700" fill="#dc322f" text-anchor="middle">0x3000</text>
+    <text x="75" y="168" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">10</text>
+    <text x="127" y="167" font-size="11" font-weight="700" fill="#dc322f" text-anchor="middle">0x3000</text>
     <circle cx="150" cy="163" r="2" fill="#268bd2"/>
     <line x1="152" y1="163" x2="286" y2="163" stroke="#268bd2" stroke-width="1.5" marker-end="url(#ll-del-arrow)"/>
 
-    <text x="340" y="140" font-size="10" font-weight="700" fill="#1a6fb5" text-anchor="middle">@0x3000</text>
+    <text x="340" y="140" font-size="11.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">@0x3000</text>
     <rect x="288" y="146" width="104" height="34" rx="5" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.5"/>
     <rect x="334" y="146" width="58" height="34" fill="#eaf3fa"/>
     <line x1="334" y1="146" x2="334" y2="180" stroke="#93a1a1" stroke-width="1.1"/>
-    <text x="311" y="168" font-size="15" font-weight="700" fill="#073642" text-anchor="middle">30</text>
-    <text x="363" y="167" font-size="9.5" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
+    <text x="311" y="168" font-size="18" font-weight="700" fill="#073642" text-anchor="middle">30</text>
+    <text x="363" y="167" font-size="11" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
 
     <rect x="170" y="198" width="104" height="28" rx="5" fill="#f2f4f0" stroke="#dc322f" stroke-width="1.2" stroke-dasharray="4 3"/>
     <line x1="216" y1="198" x2="216" y2="226" stroke="#93a1a1" stroke-width="1"/>
-    <text x="193" y="217" font-size="13" font-weight="700" fill="#dc322f" text-anchor="middle">20</text>
-    <text x="222" y="238" font-size="10" fill="#dc322f" text-anchor="middle">@0x2000 已 free</text>
-    <text x="280" y="216" font-size="10" fill="#dc322f">free(0x2000)</text>
+    <text x="193" y="217" font-size="15" font-weight="700" fill="#dc322f" text-anchor="middle">20</text>
+    <text x="222" y="238" font-size="11.5" fill="#dc322f" text-anchor="middle">@0x2000 已 free</text>
+    <text x="280" y="216" font-size="11.5" fill="#dc322f">free(0x2000)</text>
   </g>
 </svg>
 <div style="margin-top:3px;font-size:0.85em;color:#586e75;">10 的 next 从 0x2000 改为 0x3000（绕过 20）；再 free 回收 20 的地址 0x2000.</div>
@@ -1045,7 +1045,7 @@ free(cur);                             /* 再回收 */
 
 ---
 
-<div style="font-size:0.74em;line-height:1.45;text-align:left;">
+<div style="font-size:0.78em;line-height:1.42;text-align:left;">
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 把三步合起来：查 <code>cur/prev</code> → 绕过 <code>cur</code> → <code>free(cur)</code>，返回新的 <code>head</code>。
@@ -1108,15 +1108,15 @@ struct node *delete_node(struct node *head, int n)
 
 ---
 
-<div class="free-list" style="font-size:0.70em;line-height:1.4;text-align:left;">
+<div class="free-list" style="font-size:0.72em;line-height:1.4;text-align:left;">
 
-<style>.free-list pre code{font-size:15px!important;line-height:1.24!important;max-height:none!important;overflow:visible!important;}</style>
+<style>.free-list pre code{font-size:15px!important;line-height:1.2!important;max-height:none!important;overflow:visible!important;}</style>
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 结点都是 <code>malloc</code> 来的，用完要<b>逐个 free</b>；只 <code>free(head)</code> 会泄漏其余结点.
 </div>
 
-<div style="display:flex;align-items:flex-start;gap:18px;margin-top:8px;">
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:6px;">
 
 <div style="flex:1.15;min-width:0;">
 
@@ -1157,7 +1157,7 @@ void free_list(struct node *head)
 
 </div>
 
-<div style="margin-top:7px;padding:5px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<div style="margin-top:5px;padding:5px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
 <b>要点:</b> 每个 <code>malloc</code> 对应一个 <code>free</code>；O(n)。参数 <code>head</code> 是副本，释放后调用者的 <code>head</code> 仍指向旧地址，必须手动置 <code>NULL</code>.
 </div>
 
@@ -1215,47 +1215,47 @@ else prev->next = new_node;         /* ② 断前 */
     </marker>
   </defs>
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
-    <text x="2" y="14" font-size="11" fill="#586e75">有序链表: 找到第一个 value &gt;= 25 的结点 cur</text>
+    <text x="2" y="14" font-size="12.5" fill="#586e75">有序链表: 找到第一个 value &gt;= 25 的结点 cur</text>
 
-    <text x="2" y="34" font-size="10" fill="#859900">head</text>
+    <text x="2" y="34" font-size="11.5" fill="#859900">head</text>
     <rect x="2" y="40" width="38" height="26" rx="4" fill="#eaf3fa" stroke="#268bd2" stroke-width="1.3"/>
-    <text x="21" y="57" font-size="8.5" font-weight="700" fill="#073642" text-anchor="middle">0x1000</text>
+    <text x="21" y="57" font-size="10" font-weight="700" fill="#073642" text-anchor="middle">0x1000</text>
     <line x1="40" y1="53" x2="52" y2="53" stroke="#268bd2" stroke-width="1.4" marker-end="url(#ll-order-arrow)"/>
 
-    <text x="106" y="30" font-size="10" font-weight="700" fill="#1a6fb5" text-anchor="middle">@0x1000</text>
+    <text x="106" y="30" font-size="11.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">@0x1000</text>
     <rect x="54" y="36" width="104" height="34" rx="4" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.4"/>
     <rect x="100" y="36" width="58" height="34" fill="#eaf3fa"/>
     <line x1="100" y1="36" x2="100" y2="70" stroke="#93a1a1" stroke-width="1"/>
-    <text x="77" y="58" font-size="15" font-weight="700" fill="#073642" text-anchor="middle">10</text>
-    <text x="129" y="57" font-size="9.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x2000</text>
+    <text x="77" y="58" font-size="17" font-weight="700" fill="#073642" text-anchor="middle">10</text>
+    <text x="129" y="57" font-size="11" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x2000</text>
     <circle cx="152" cy="53" r="2" fill="#268bd2"/>
     <line x1="154" y1="53" x2="170" y2="53" stroke="#268bd2" stroke-width="1.4" marker-end="url(#ll-order-arrow)"/>
 
-    <text x="224" y="30" font-size="10" font-weight="700" fill="#1a6fb5" text-anchor="middle">@0x2000</text>
+    <text x="224" y="30" font-size="11.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">@0x2000</text>
     <rect x="172" y="36" width="104" height="34" rx="4" fill="#fdf6e3" stroke="#268bd2" stroke-width="1.8"/>
     <rect x="218" y="36" width="58" height="34" fill="#eaf3fa"/>
     <line x1="218" y1="36" x2="218" y2="70" stroke="#93a1a1" stroke-width="1"/>
-    <text x="195" y="58" font-size="15" font-weight="700" fill="#073642" text-anchor="middle">20</text>
-    <text x="247" y="57" font-size="9.5" font-weight="700" fill="#dc322f" text-anchor="middle">0x4000</text>
+    <text x="195" y="58" font-size="17" font-weight="700" fill="#073642" text-anchor="middle">20</text>
+    <text x="247" y="57" font-size="11" font-weight="700" fill="#dc322f" text-anchor="middle">0x4000</text>
     <circle cx="270" cy="53" r="2" fill="#268bd2"/>
     <line x1="270" y1="56" x2="246" y2="112" stroke="#268bd2" stroke-width="1.5" marker-end="url(#ll-order-arrow)"/>
 
-    <text x="342" y="30" font-size="10" font-weight="700" fill="#1a6fb5" text-anchor="middle">@0x3000</text>
+    <text x="342" y="30" font-size="11.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">@0x3000</text>
     <rect x="290" y="36" width="104" height="34" rx="4" fill="#fdf6e3" stroke="#dc322f" stroke-width="1.8"/>
     <rect x="336" y="36" width="58" height="34" fill="#eaf3fa"/>
     <line x1="336" y1="36" x2="336" y2="70" stroke="#93a1a1" stroke-width="1"/>
-    <text x="313" y="58" font-size="15" font-weight="700" fill="#073642" text-anchor="middle">30</text>
-    <text x="365" y="57" font-size="9.5" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
+    <text x="313" y="58" font-size="17" font-weight="700" fill="#073642" text-anchor="middle">30</text>
+    <text x="365" y="57" font-size="11" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
 
-    <text x="224" y="86" font-size="10" fill="#268bd2" text-anchor="middle">prev</text>
-    <text x="342" y="86" font-size="10" fill="#dc322f" text-anchor="middle">cur</text>
+    <text x="224" y="86" font-size="11.5" fill="#268bd2" text-anchor="middle">prev</text>
+    <text x="342" y="86" font-size="11.5" fill="#dc322f" text-anchor="middle">cur</text>
 
-    <text x="224" y="108" font-size="10" font-weight="700" fill="#268bd2" text-anchor="middle">new_node @0x4000</text>
+    <text x="224" y="108" font-size="11.5" font-weight="700" fill="#268bd2" text-anchor="middle">new_node @0x4000</text>
     <rect x="172" y="114" width="104" height="34" rx="4" fill="#dceaf5" stroke="#268bd2" stroke-width="1.8"/>
     <rect x="218" y="114" width="58" height="34" fill="#eaf3fa"/>
     <line x1="218" y1="114" x2="218" y2="148" stroke="#93a1a1" stroke-width="1"/>
-    <text x="195" y="136" font-size="15" font-weight="700" fill="#073642" text-anchor="middle">25</text>
-    <text x="247" y="135" font-size="9.5" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x3000</text>
+    <text x="195" y="136" font-size="17" font-weight="700" fill="#073642" text-anchor="middle">25</text>
+    <text x="247" y="135" font-size="11" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x3000</text>
     <circle cx="270" cy="131" r="2" fill="#268bd2"/>
     <line x1="272" y1="131" x2="296" y2="74" stroke="#268bd2" stroke-width="1.5" marker-end="url(#ll-order-arrow)"/>
   </g>
@@ -1293,7 +1293,7 @@ else prev->next = new_node;         /* ② 断前 */
 
 ---
 
-<div style="font-size:0.72em;line-height:1.4;text-align:left;">
+<div style="font-size:0.72em;line-height:1.42;text-align:left;">
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 目标：在已建好的链表上完成遍历与删除.
@@ -1335,7 +1335,7 @@ else prev->next = new_node;         /* ② 断前 */
 
 ---
 
-<div style="font-size:0.74em;line-height:1.5;text-align:left;">
+<div style="font-size:0.80em;line-height:1.45;text-align:left;">
 
 <div style="display:flex;gap:14px;">
 

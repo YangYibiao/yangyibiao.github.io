@@ -131,7 +131,7 @@ n 个人围成一圈 (编号 1~n), 从 1 号开始报数, 报到 m 的人==出�
 
 ---
 
-<style>.joseph-ref pre{font-size:13px;line-height:1.05;padding:3px 7px;}.joseph-ref pre code{max-height:none;padding:2px 4px;}.joseph-ref .p2 pre.line-numbers{counter-reset:linenumber 30;}</style>
+<style>.joseph-ref pre{font-size:14px;line-height:1.02;padding:3px 7px;}.joseph-ref pre code{max-height:none;padding:2px 4px;}.joseph-ref .p2 pre.line-numbers{counter-reset:linenumber 30;}</style>
 
 <div class="joseph-ref" style="display:flex;align-items:flex-start;gap:16px;">
 
@@ -141,7 +141,6 @@ n 个人围成一圈 (编号 1~n), 从 1 号开始报数, 报到 m 的人==出�
 /* 约瑟夫问题: n 个人围圈, 报到 m 出列 */
 #include <stdio.h>
 #include <stdlib.h>
-
 struct node {
   int no;              /* 编号 */
   struct node *next;
@@ -151,7 +150,6 @@ int main(void)
 {
   int n, m;
   struct node *head = NULL, *p, *prev;
-
   if (scanf("%d %d", &n, &m) != 2 || n < 1) {
     printf("输入无效\n");
     return 1;
@@ -213,7 +211,7 @@ int main(void)
 
 ---
 
-<div style="font-size:0.68em;line-height:1.4;text-align:left;">
+<div style="font-size:0.70em;line-height:1.38;text-align:left;">
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 <b>关键:</b> <code>struct player</code> 里加 <code>next</code> 指针；链表版不限数量，可按姓名/积分有序插入.
@@ -344,7 +342,7 @@ struct player {
 
 ---
 
-<div class="rev-ref" style="font-size:0.68em;line-height:1.32;text-align:left;">
+<div class="rev-ref" style="font-size:0.70em;line-height:1.27;text-align:left;">
 
 <style>.rev-ref pre code{font-size:14px!important;line-height:1.2!important;max-height:none!important;overflow:visible!important;}</style>
 
