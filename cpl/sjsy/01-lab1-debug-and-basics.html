@@ -1,5 +1,5 @@
 <!DOCTYPE html><html><head>
-      <title>02</title>
+      <title>01-lab1-debug-and-basics</title>
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       
@@ -32,7 +32,61 @@
   document.addEventListener("DOMContentLoaded", function () {
     // your code here
   });
-</script></head><body for="html-export" data-presentation-mode="">
+</script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+<style>pre[class*=language-]{overflow:hidden!important;scrollbar-width:none}pre[class*=language-]::-webkit-scrollbar{display:none}</style><script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script defer>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.mermaid) {
+    // 懒渲染: 只渲染"当前可见页"的图, 翻页时再渲染新页的图。
+    // 一次性渲染所有图时, 隐藏页里的图会在零尺寸状态下被测量, 导致节点框极小、标签折成竖排。
+    mermaid.initialize({ startOnLoad: false, theme: 'dark', fontFamily: 'LXGWWenKai, "Noto Sans SC", sans-serif', flowchart: { htmlLabels: false, useMaxWidth: true } });
+    function renderSlide(slide) {
+      if (!slide) return;
+      var els = slide.querySelectorAll('.mermaid');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.getAttribute('data-processed')) continue;
+        try { mermaid.run({ nodes: [el] }); } catch (e) {}
+      }
+    }
+    function currentSlide() {
+      return document.querySelector('.reveal .slides section.present') ||
+             document.querySelector('.reveal .slides section');
+    }
+    function renderWhenReady() {
+      renderSlide(currentSlide());
+      if (window.Reveal && Reveal.on) {
+        // 过渡结束后渲染 (slidechanged 在过渡开始时触发, 此时页面在旋转缩放, 测量宽度会失真);
+        // 900ms 定时器兜底 transition:none 等不触发 slidetransitionend 的情况
+        Reveal.on('slidechanged', function (e) {
+          setTimeout(function () { renderSlide(e.currentSlide); }, 900);
+        });
+        Reveal.on('slidetransitionend', function (e) { renderSlide(e.currentSlide); });
+      }
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(renderWhenReady);
+    } else {
+      renderWhenReady();
+    }
+  }
+});
+</script>
+</head><body for="html-export" data-presentation-mode="">
     
     
       <div class="crossnote markdown-preview  " data-presentation-mode="">
@@ -59,329 +113,386 @@
 </div>
     <div class="reveal">
       <div class="slides">
-        <section><section data-notes="" lineno="30" class="slide " data-source-line="30" data-h="0" data-v="0"><div class="bottom20"></div>
-<h1 id="程序设计基础">程序设计基础 </h1>
+        <section><section data-notes="" lineno="999" class="slide " data-source-line="999" data-h="0" data-v="0"><style>.lab1 pre code{font-size:14px!important;line-height:1.2!important;max-height:none!important;overflow:visible!important;} .lab1 pre{max-height:none!important;overflow:visible!important;} .lab1 code{font-size:0.92em;}</style>
+<div class="bottom20"></div>
+<h1 id="周三见">程序设计基础 </h1>
 <hr class="width50 center">
-<h2 id="上机实验-第二次">上机实验 第二次 </h2>
+<h2 id="上机实验第一次调试与基础训练">上机实验 第一次：调试与基础训练 </h2>
 <div class="bottom8"></div>
-<h3 id="计算机系-nbspnbsp-杨已彪">计算机系 &nbsp;&nbsp; 杨已彪 </h3>
-<h4 id="yangyibiaonjueducn"><a href="mailto:yangyibiao@nju.edu.cn">yangyibiao@nju.edu.cn</a> </h4>
-</section><section vertical="true" data-notes="" lineno="46" class="slide " data-source-line="46" data-h="0" data-v="1"><h5 id="提纲">提纲 </h5>
+<h3 id="计算机系nbspnbsp杨已彪">计算机系 &nbsp;&nbsp; 杨已彪 </h3>
+<h4><a href="mailto:yangyibiao@nju.edu.cn">yangyibiao@nju.edu.cn</a></h4>
+</section><section data-notes="" lineno="66" class="slide " data-source-line="66" data-h="1" data-v="0"><h5 id="本讲提纲">本讲提纲 </h5>
 <hr>
-<ul>
-<li>IDE使用问题</li>
-<li>常见错误</li>
-<li>调试演示（数据回显）</li>
-</ul>
+<div class="lab1" style="font-size:0.72em;line-height:1.45;text-align:left;">
+<div style="padding:6px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>本次上机目标：<b>能看懂报错、会调试、按“题面 → 思路 → 代码”完成基础题</b>。</p>
+</div>
+<div style="display:flex;gap:14px;margin-top:10px;">
+<div style="flex:1;padding:9px 11px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:6px;">
+<b>① 调试基础</b><br>
+<p>常见编译错误与逻辑错误<br><br></p>
+<code>%c</code> 与空白字符
+</div>
+<div style="flex:1;padding:9px 11px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:6px;">
+<b>② 基础题 1–2</b><br>
+<p>数据回显：类型与格式化 I/O<br><br> 中国剩余定理：公式与取模</p>
+</div>
+<div style="flex:1;padding:9px 11px;background:#eef4e6;border-left:4px solid #859900;border-radius:6px;">
+<b>③ 基础题 3–4</b><br>
+<p>一组圆的周长和：循环与浮点<br><br> Guess Number：条件、循环与标志</p>
+</div>
+</div>
+<div style="margin-top:10px;padding:5px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<p>每道题都按 <b>题面与样例 → 思路 → 参考代码 → 易错点</b> 的顺序展开。</p>
+</div>
+</div>
 <hr>
-</section><section vertical="true" data-notes="" lineno="60" class="slide " data-source-line="60" data-h="0" data-v="2"><h5 id="常见问题">常见问题 </h5>
+</section><section data-notes="" lineno="80" class="slide " data-source-line="80" data-h="2" data-v="0"><h5 id="常见错误-先学会看报错">常见错误：先学会看报错 </h5>
 <hr>
-<p>编译错误</p>
-<ul>
-<li>中文字符（分号、逗号、引号）</li>
-<li>缺少分号</li>
-</ul>
-<p>逻辑错误</p>
-<ul>
-<li>变量初始化</li>
-<li>整数浮点截断(/ sqrt)</li>
-<li>运算符混用(^ % /)</li>
-</ul>
+<div class="lab1" style="font-size:0.70em;line-height:1.45;text-align:left;">
+<div style="display:flex;gap:16px;">
+<div style="flex:1;padding:8px 11px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:6px;">
+<b>编译错误（编译器直接指出）</b><br>
+<div style="margin-top:4px;">• <b>中文标点</b>：<code>；</code> <code>，</code> <code>“ ”</code> → 改为英文 <code>;</code> <code>,</code> <code>""</code></div>
+<div style="margin-top:4px;">• <b>缺少分号</b>或大括号不配对</div>
+<div style="margin-top:4px;">• <code>scanf</code> 读普通变量忘记写 <code>&amp;</code></div>
+<div style="margin-top:4px;">• 使用了未包含的头文件（如 <code>sqrt</code> 需要 <code>&lt;math.h&gt;</code>）</div>
+</div>
+<div style="flex:1;padding:8px 11px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:6px;">
+<b>逻辑错误（编译通过，但结果不对）</b><br>
+<div style="margin-top:4px;">• <b>变量未初始化</b>：<code>int sum;</code> 直接累加</div>
+<div style="margin-top:4px;">• <b>整数除法截断</b>：<code>1 / 2 == 0</code>，应写 <code>1.0 / 2</code></div>
+<div style="margin-top:4px;">• <b>运算符混用</b>：<code>^</code> 是按位异或，不是乘方</div>
+<div style="margin-top:4px;">• <code>%</code> 只能用于整数；<code>sqrt</code> 参数是 <code>double</code></div>
+</div>
+</div>
+<div style="margin-top:8px;padding:5px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>调试顺序：</b>先消灭编译错误 → 用样例核对 → 再检查边界输入（0、负数、最大最小值）。
+</div>
+</div>
 <hr>
-</section><section vertical="true" data-notes="" lineno="81" class="slide " data-source-line="81" data-h="0" data-v="3"><h5 id="第二">第二 </h5>
+</section><section data-notes="" lineno="94" class="slide " data-source-line="94" data-h="3" data-v="0"><h5 id="调试演示-数据回显">调试演示：数据回显 </h5>
 <hr>
-<p>任务描述: 现在有n个互不相同的整数，小蓝鲸不关心最大和最小，他只想知道第二大和第二小的数，写个程序帮帮他吧</p>
-<p>考察要点：循环语句</p>
-<p>输入：<br>
-分为两行，第一行一个整数n，2&lt;=n&lt;=100<br>
-第二行为n个互不相同用空格分隔的整数，其中每个整数的范围为-10^8 ~ 10^8</p>
-<p>输出：<br>
-两个用空格分隔的数，分别为n个数中第二大和第二小的数</p>
-<p>样例输入：<br>
-<u>10</u><br>
-<u>11 44 22 33 99 88 77 0 66 55</u></p>
-<p>样例输出：<br>
-<code>88 11</code></p>
+<div class="lab1" style="font-size:0.66em;line-height:1.42;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>任务：</b>读入 5 个不同类型的数据，再按原顺序输出，练习整数类型与格式化输入输出。
+</div>
+<div style="display:flex;gap:16px;margin-top:7px;">
+<div style="flex:1;min-width:0;">
+<div class="col-label">输入样例</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token operator">-</span><span class="token number">1</span> <span class="token number">2147483648</span> <span class="token operator">-</span><span class="token number">2147483649</span>
+<span class="token number">4294967296</span> a</code></pre>
+<div class="col-label" style="margin-top:5px;">输出样例</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token operator">-</span><span class="token number">1</span> <span class="token number">2147483648</span> <span class="token operator">-</span><span class="token number">2147483649</span> <span class="token number">4294967296</span> a</code></pre>
+</div>
+<div style="flex:1;min-width:0;">
+<table style="width:100%;border-collapse:collapse;font-size:0.92em;">
+<tr><th style="padding:3px 5px;border-bottom:1px solid #93a1a1;text-align:left;">数据</th><th style="padding:3px 5px;border-bottom:1px solid #93a1a1;text-align:left;">类型</th><th style="padding:3px 5px;border-bottom:1px solid #93a1a1;text-align:left;">格式</th></tr>
+<tr><td style="padding:3px 5px;"><code>-1</code></td><td style="padding:3px 5px;"><code>int</code></td><td style="padding:3px 5px;"><code>%d</code></td></tr>
+<tr><td style="padding:3px 5px;"><code>2147483648</code></td><td style="padding:3px 5px;"><code>unsigned int</code></td><td style="padding:3px 5px;"><code>%u</code></td></tr>
+<tr><td style="padding:3px 5px;"><code>-2147483649</code></td><td style="padding:3px 5px;"><code>long long</code></td><td style="padding:3px 5px;"><code>%lld</code></td></tr>
+<tr><td style="padding:3px 5px;"><code>4294967296</code></td><td style="padding:3px 5px;"><code>unsigned long long</code></td><td style="padding:3px 5px;"><code>%llu</code></td></tr>
+<tr><td style="padding:3px 5px;"><code>a</code></td><td style="padding:3px 5px;"><code>char</code></td><td style="padding:3px 5px;"><code>%c</code></td></tr>
+</table>
+</div>
+</div>
+<div style="margin-top:6px;padding:5px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<b>观察：</b><code>2147483648</code> 超出 <code>int</code> 正数范围，<code>4294967296</code> 超出 32 位无符号范围——<b>类型选错或格式用错都会读错/输出错</b>。
+</div>
+</div>
 <hr>
-</section><section vertical="true" data-notes="" lineno="109" class="slide " data-source-line="109" data-h="0" data-v="4"><h5 id="第二-1">第二 </h5>
+</section><section data-notes="" lineno="108" class="slide " data-source-line="108" data-h="4" data-v="0"><h5 id="数据回显-参考代码">数据回显：参考代码 </h5>
 <hr>
+<div class="lab1" style="font-size:0.68em;line-height:1.42;text-align:left;">
+<div style="display:flex;align-items:flex-start;gap:18px;">
+<div style="flex:1.15;min-width:0;">
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
 
-<span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
-<span class="token punctuation">{</span>
-    <span class="token keyword keyword-int">int</span> n<span class="token punctuation">;</span>
-    <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span><span class="token operator">&amp;</span>n<span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword keyword-int">int</span> fmax <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">10e8</span><span class="token punctuation">,</span> smax <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">10e8</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-int">int</span> fmin <span class="token operator">=</span> <span class="token operator">+</span><span class="token number">10e8</span><span class="token punctuation">,</span> smin <span class="token operator">=</span> <span class="token operator">+</span><span class="token number">10e8</span><span class="token punctuation">;</span>
-
-    <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span>n<span class="token operator">--</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token keyword keyword-int">int</span> t<span class="token punctuation">;</span>
-        <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&amp;</span>t<span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>t <span class="token operator">&gt;</span> fmax<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-            smax <span class="token operator">=</span> fmax<span class="token punctuation">;</span>
-            fmax <span class="token operator">=</span> t<span class="token punctuation">;</span>
-        <span class="token punctuation">}</span> <span class="token keyword keyword-else">else</span> <span class="token punctuation">{</span>
-            <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>t <span class="token operator">&gt;</span> smax<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-                smax <span class="token operator">=</span> t<span class="token punctuation">;</span>
-            <span class="token punctuation">}</span>
-        <span class="token punctuation">}</span>
-
-        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>t <span class="token operator">&lt;</span> fmin<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-            smin <span class="token operator">=</span> fmin<span class="token punctuation">;</span>
-            fmin <span class="token operator">=</span> t<span class="token punctuation">;</span>
-        <span class="token punctuation">}</span> <span class="token keyword keyword-else">else</span> <span class="token punctuation">{</span>
-            <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>t <span class="token operator">&lt;</span> smin<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-                smin <span class="token operator">=</span> t<span class="token punctuation">;</span>
-            <span class="token punctuation">}</span>
-        <span class="token punctuation">}</span>
-    <span class="token punctuation">}</span>
-
-    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d %d"</span><span class="token punctuation">,</span> smax<span class="token punctuation">,</span> smin<span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre><hr>
-</section><section vertical="true" data-notes="" lineno="158" class="slide " data-source-line="158" data-h="0" data-v="5"><h5 id="找素数">找素数 </h5>
-<hr>
-<p>考察知识点: 循环与取模运算</p>
-<p>任务描述: 给定一个大于1的正整数n，请你设计一个程序输出小于等于n的所有素数。</p>
-<p>输入: 共1行，为正整数n，n的范围为2-200。</p>
-<p>输出: 小于等于n的所有素数，按照从小到大的顺序输出，每个数字占一行。</p>
-<p>测试说明: 平台会对你编写的代码进行测试：</p>
-<p>测试输入: <u>2</u></p>
-<p>预期输出: <code>2</code></p>
-<p>测试输入: <u>9</u></p>
-<p>预期输出：</p>
-<pre data-role="codeBlock" data-info="" class="language-text"><code>2
-3
-5
-7
-</code></pre><p>提示<br>
-可以使用嵌套循环的方式完成本题。</p>
-<p>相关知识<br>
-素数的定义为：一个大于1的自然数，除了1和它本身以外不再有其他因数的自然数。因此，要判断数字x是否为素数，则可以先判断除了1外，是否存在小于x的正整数是x的因数。</p>
-<hr>
-</section><section vertical="true" data-notes="" lineno="199" class="slide " data-source-line="199" data-h="0" data-v="6"><h5 id="中国剩余定理">中国剩余定理 </h5>
-<hr>
-<p>开学了，小蓝鲸匆匆忙忙来到学校后想整理下自己的行李，他发现，自己带的衣服如果每3件放一起，最后会多2件出来，如果每5件放一起，最后会多3件出来，如果每7件放一起，最后也会多2件出来，现在小蓝鲸想知道自己到底带了多少件衣服，但小蓝鲸不想再重新拿出来数了，这时他想起来以前听到的一首歌谣：三人同行七十稀，五树梅花廿一支，七子团圆正半月，除百零五使得知。小蓝鲸意识到这首歌谣隐含了计算衣服数量的方法，并希望聪明的你能帮他写个程序算一算。</p>
-<p>我的启示 实际上歌谣中给出的公式为n=(a * 70+b * 21+c * 15) mod 105)</p>
-<hr>
-</section><section vertical="true" data-notes="" lineno="212" class="slide " data-source-line="212" data-h="0" data-v="7"><h5 id="数据回显">数据回显 </h5>
-<hr>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code> <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
- <span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">{</span> <span class="token comment">// 风格</span>
-    <span class="token keyword keyword-int">int</span> a<span class="token punctuation">,</span>b<span class="token punctuation">,</span>c<span class="token punctuation">,</span>d<span class="token punctuation">;</span>
-    <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d%d%d"</span><span class="token punctuation">,</span><span class="token operator">&amp;</span>a<span class="token punctuation">,</span><span class="token operator">&amp;</span>b<span class="token punctuation">,</span><span class="token operator">&amp;</span>c<span class="token punctuation">)</span><span class="token punctuation">;</span>
-    d<span class="token operator">=</span><span class="token punctuation">(</span>a <span class="token operator">*</span> <span class="token number">70</span><span class="token operator">+</span>b <span class="token operator">*</span> <span class="token number">21</span><span class="token operator">+</span>c <span class="token operator">*</span> <span class="token number">15</span><span class="token punctuation">)</span> <span class="token operator">%</span><span class="token number">105</span><span class="token punctuation">;</span> <span class="token comment">// 风格xxx</span>
-    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span>d<span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
- <span class="token punctuation">}</span>
-</code></pre><hr>
-</section><section vertical="true" data-notes="" lineno="233" class="slide " data-source-line="233" data-h="0" data-v="8"><h5 id="数据回显格式化">数据回显（格式化） </h5>
-<hr>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code> <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
- 
- <span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
- <span class="token punctuation">{</span>
-    <span class="token keyword keyword-int">int</span> a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> c<span class="token punctuation">,</span> d<span class="token punctuation">;</span>
-    <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d%d%d"</span><span class="token punctuation">,</span> <span class="token operator">&amp;</span>a<span class="token punctuation">,</span> <span class="token operator">&amp;</span>b<span class="token punctuation">,</span> <span class="token operator">&amp;</span>c<span class="token punctuation">)</span><span class="token punctuation">;</span>
-    
-    d <span class="token operator">=</span> <span class="token punctuation">(</span>a <span class="token operator">*</span> <span class="token number">70</span> <span class="token operator">+</span> b <span class="token operator">*</span> <span class="token number">21</span> <span class="token operator">+</span> c <span class="token operator">*</span> <span class="token number">15</span><span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">105</span><span class="token punctuation">;</span>
-    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span>d<span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
- <span class="token punctuation">}</span>
-</code></pre><hr>
-</section><section vertical="true" data-notes="" lineno="258" class="slide " data-source-line="258" data-h="0" data-v="9"><h5 id="数据回显-1">数据回显 </h5>
-<hr>
-<p><mark>代码演示</mark></p>
-<ul>
-<li>最后字符输入</li>
-</ul>
-<hr>
-</section><section vertical="true" data-notes="" lineno="272" class="slide " data-source-line="272" data-h="0" data-v="10"><h5 id="一组圆的周长和">一组圆的周长和 </h5>
-<hr>
-<p>小蓝鲸信心满满地对朋友说：“给我一个正整数，我就能用这个程序找到所有直径为正整数且小于等于这个输入数字的圆，并且算出这些圆的周长之和。”那么，这个程序应该长什么样子呢？（为了方便，我们设定圆周率为3.14）</p>
-<p>输入<br>
-共1行，1个数据，表示输入的正整数</p>
-<p>注意，输入整数的范围为 ([1,500])</p>
-<p>输出<br>
-共1行，1个数据，为找到满足条件的圆的周长之和，保留六位小数。</p>
-<hr>
-</section><section vertical="true" data-notes="" lineno="292" class="slide " data-source-line="292" data-h="0" data-v="11"><h5 id="课程说明">课程说明 </h5>
-<hr>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
 <span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
-<span class="token punctuation">{</span>
-    <span class="token keyword keyword-int">int</span> n<span class="token punctuation">;</span>
-    <span class="token keyword keyword-double">double</span> pi <span class="token operator">=</span> <span class="token number">3.14</span><span class="token punctuation">;</span>
-    <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&amp;</span>n<span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword keyword-double">double</span> sum <span class="token operator">=</span> <span class="token number">0.0</span><span class="token punctuation">;</span>
-
-    <span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-while">while</span><span class="token punctuation">(</span>i <span class="token operator">&lt;=</span> n<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        sum <span class="token operator">=</span> sum <span class="token operator">+</span> pi <span class="token operator">*</span> i<span class="token punctuation">;</span>
-        i<span class="token operator">++</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span>
-    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%.6f"</span><span class="token punctuation">,</span> sum<span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre><hr>
-</section><section vertical="true" data-notes="" lineno="322" class="slide " data-source-line="322" data-h="0" data-v="12"><h5 id="一组圆的周长和-1">一组圆的周长和 </h5>
-<hr>
-<p>小蓝鲸信心满满地对朋友说：“给我一个正整数，我就能用这个程序找到所有直径为正整数且小于等于这个输入数字的圆，并且算出这些圆的周长之和。”那么，这个程序应该长什么样子呢？（为了方便，我们设定圆周率为3.14）</p>
-<p>输入<br>
-共1行，1个数据，表示输入的正整数</p>
-<p>注意，输入整数的范围为 ([1,500])</p>
-<p>输出<br>
-共1行，1个数据，为找到满足条件的圆的周长之和，保留六位小数。</p>
-<hr>
-</section><section vertical="true" data-notes="" lineno="343" class="slide " data-source-line="343" data-h="0" data-v="13"><h5 id="课程说明-1">课程说明 </h5>
-<hr>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
-<span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
-<span class="token punctuation">{</span>
-    <span class="token keyword keyword-int">int</span> n<span class="token punctuation">;</span>
-    <span class="token keyword keyword-double">double</span> pi <span class="token operator">=</span> <span class="token number">3.14</span><span class="token punctuation">;</span>
-    <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&amp;</span>n<span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword keyword-double">double</span> sum <span class="token operator">=</span> <span class="token number">0.0</span><span class="token punctuation">;</span>
-
-    <span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-while">while</span><span class="token punctuation">(</span>i <span class="token operator">&lt;=</span> n<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        sum <span class="token operator">=</span> sum <span class="token operator">+</span> pi <span class="token operator">*</span> i<span class="token punctuation">;</span>
-        i<span class="token operator">++</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span>
-    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%.6f"</span><span class="token punctuation">,</span> sum<span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre><hr>
-</section><section vertical="true" data-notes="" lineno="373" class="slide " data-source-line="373" data-h="0" data-v="14"><h5 id="guess-number">Guess Number </h5>
-<hr>
-<p>猜数字通常由两个人玩，一方出数字，一方猜。出数字的人想好一个正整数，猜的人就可以开始猜，每猜一个数字，出数者就要根据这个数字给出是猜大了还是小了。<br>
-小蓝鲸打算写一个程序模拟这个游戏过程。程序先输入目标数字（目标数字是100以内的整数），然后猜的人开始输入猜测的数字。猜的人有七次猜测机会，程序对每次猜测都会做出反馈：如果猜测的数字比目标数字小，则打印出-1，如果比目标数字大，则打印1。如果猜测数字正确，则打印出0。七次猜测反馈结束后，如果这七次猜测中有猜测正确的，则打印出Congratulation并结束程序。如果猜测七次都没有正确，则打印出Failed并结束程序。</p>
-<hr>
-</section><section vertical="true" data-notes="" lineno="386" class="slide " data-source-line="386" data-h="0" data-v="15"><h5 id="guess-number解答">Guess Number(解答) </h5>
-<hr>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
-
-<span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
-<span class="token punctuation">{</span>
-    <span class="token keyword keyword-int">int</span> a<span class="token punctuation">,</span> a1<span class="token punctuation">,</span> a2<span class="token punctuation">,</span> a3<span class="token punctuation">,</span> a4<span class="token punctuation">,</span> a5<span class="token punctuation">,</span> a6<span class="token punctuation">,</span> a7<span class="token punctuation">;</span>
-
-    <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d %d %d %d %d %d %d %d"</span><span class="token punctuation">,</span> <span class="token operator">&amp;</span>a<span class="token punctuation">,</span> <span class="token operator">&amp;</span>a1<span class="token punctuation">,</span> <span class="token operator">&amp;</span>a2<span class="token punctuation">,</span> <span class="token operator">&amp;</span>a3<span class="token punctuation">,</span> <span class="token operator">&amp;</span>a4<span class="token punctuation">,</span> <span class="token operator">&amp;</span>a5<span class="token punctuation">,</span> <span class="token operator">&amp;</span>a6<span class="token punctuation">,</span> <span class="token operator">&amp;</span>a7<span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword keyword-int">int</span> flag <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
-
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a1 <span class="token operator">&lt;</span> a<span class="token punctuation">)</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"-1 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a1 <span class="token operator">==</span> a<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"0 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-        flag <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a1 <span class="token operator">&gt;</span> a<span class="token punctuation">)</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"1 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a2 <span class="token operator">&lt;</span> a<span class="token punctuation">)</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"-1 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a2 <span class="token operator">==</span> a<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"0 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-        flag <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span>
-
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a2 <span class="token operator">&gt;</span> a<span class="token punctuation">)</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"1 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a3 <span class="token operator">&lt;</span> a<span class="token punctuation">)</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"-1 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a3 <span class="token operator">==</span> a<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"0 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-        flag <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a3 <span class="token operator">&gt;</span> a<span class="token punctuation">)</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"1 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a4 <span class="token operator">&lt;</span> a<span class="token punctuation">)</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"-1 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a4 <span class="token operator">==</span> a<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"0 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-        flag <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a4 <span class="token operator">&gt;</span> a<span class="token punctuation">)</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"1 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a5 <span class="token operator">&lt;</span> a<span class="token punctuation">)</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"-1 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a5 <span class="token operator">==</span> a<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"0 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-        flag <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a5 <span class="token operator">&gt;</span> a<span class="token punctuation">)</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"1 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a6 <span class="token operator">&lt;</span> a<span class="token punctuation">)</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"-1 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a6 <span class="token operator">==</span> a<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"0 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-        flag <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a6 <span class="token operator">&gt;</span> a<span class="token punctuation">)</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"1 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a7 <span class="token operator">&lt;</span> a<span class="token punctuation">)</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"-1 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a7 <span class="token operator">==</span> a<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"0 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-        flag <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a7 <span class="token operator">&gt;</span> a<span class="token punctuation">)</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"1 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>flag <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Failed"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-else">else</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Congratulation"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre><hr>
-</section><section vertical="true" data-notes="" lineno="479" class="slide " data-source-line="479" data-h="0" data-v="16"><h5 id="guess-number解答-1">Guess Number(解答) </h5>
-<hr>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
-
-<span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token punctuation">{</span>
     <span class="token keyword keyword-int">int</span> a<span class="token punctuation">;</span>
-    <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&amp;</span>a<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> b<span class="token punctuation">;</span>
+    <span class="token keyword keyword-long">long</span> <span class="token keyword keyword-long">long</span> c<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> <span class="token keyword keyword-long">long</span> d<span class="token punctuation">;</span>
+    <span class="token keyword keyword-char">char</span> e<span class="token punctuation">;</span>
+
+    <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d%u%lld"</span><span class="token punctuation">,</span> <span class="token operator">&</span>a<span class="token punctuation">,</span> <span class="token operator">&</span>b<span class="token punctuation">,</span> <span class="token operator">&</span>c<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%llu %c"</span><span class="token punctuation">,</span> <span class="token operator">&</span>d<span class="token punctuation">,</span> <span class="token operator">&</span>e<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d %u %lld %llu %c\n"</span><span class="token punctuation">,</span>
+           a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> c<span class="token punctuation">,</span> d<span class="token punctuation">,</span> e<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+<div style="flex:0.85;min-width:0;">
+<div style="padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>要点</b><br>
+<p>• 每个变量的<b>类型</b>与 <code>scanf/printf</code> 的<b>格式符</b>必须一一对应<br><br> • <code>scanf</code> 的普通变量参数前要加 <code>&amp;</code><br><br> • <code>%c</code> 会读入空白字符；格式串开头的空格可跳过空白</p>
+</div>
+<div style="margin-top:6px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>易错：</b>用 <code>%d</code> 读 <code>2147483648</code> 会溢出；<code>long long</code> 要配 <code>%lld</code>，<code>unsigned long long</code> 要配 <code>%llu</code>。
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="调试演示---c--与空白字符">调试演示：<code>%c</code> 与空白字符 </h5>
+<hr>
+<div class="lab1" style="font-size:0.68em;line-height:1.42;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<code>%c</code> <b>不会自动跳过空格、回车</b>，容易读到“看不见的字符”。调试时建议用 <code>[%c]</code> 把字符括起来观察。
+</div>
+<div style="display:flex;gap:18px;margin-top:7px;">
+<div style="flex:1.05;min-width:0;">
+<div class="col-label">现象</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-int">int</span> n<span class="token punctuation">;</span>
+<span class="token keyword keyword-char">char</span> ch<span class="token punctuation">;</span>
+<span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>n<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%c"</span><span class="token punctuation">,</span> <span class="token operator">&</span>ch<span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">/* 读到空格或回车 */</span>
+<span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"n=%d, ch=[%c]\n"</span><span class="token punctuation">,</span> n<span class="token punctuation">,</span> ch<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
+<div class="col-label" style="margin-top:5px;">修正</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">" %c"</span><span class="token punctuation">,</span> <span class="token operator">&</span>ch<span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">/* 空格：跳过前导空白 */</span></code></pre>
+</div>
+<div style="flex:0.95;min-width:0;">
+<div style="padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<b>输入：</b><code>42 a</code><br>
+<b>错误写法输出：</b><code>n=42, ch=[ ]</code><br>
+<b>修正后输出：</b><code>n=42, ch=[a]</code>
+</div>
+<div style="margin-top:7px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>关键：</b>格式串里的空格表示“跳过任意多个空白字符”；<code>" %c"</code> 常用于读一个非空白字符。
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="中国剩余定理-题面">中国剩余定理：题面 </h5>
+<hr>
+<div class="lab1" style="font-size:0.70em;line-height:1.45;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>任务：</b>一堆物品的数量 <code>n</code> 满足三个余数条件，求满足条件的最小非负整数 <code>n</code>。
+</div>
+<div style="display:flex;gap:16px;margin-top:8px;">
+<div style="flex:1.05;padding:7px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>条件</b><br>
+<code>n % 3 == a</code><br>
+<code>n % 5 == b</code><br>
+<code>n % 7 == c</code>
+</div>
+<div style="flex:0.95;padding:7px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<b>歌谣提示</b><br>
+<p>三人同行七十稀 → <code>× 70</code><br><br> 五树梅花廿一支 → <code>× 21</code><br><br> 七子团圆正半月 → <code>× 15</code><br><br> 除百零五便得知 → <code>mod 105</code></p>
+</div>
+</div>
+<div style="margin-top:8px;padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>输入：</b>一行三个整数 <code>a b c</code>（0 ≤ a &lt; 3，0 ≤ b &lt; 5，0 ≤ c &lt; 7）<br>
+<b>输出：</b>一个整数，满足条件的最小非负解<br>
+<b>样例：</b>输入 <code>2 3 2</code> → 输出 <code>23</code>（23%3=2，23%5=3，23%7=2）
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="中国剩余定理-思路与代码">中国剩余定理：思路与代码 </h5>
+<hr>
+<div class="lab1" style="font-size:0.68em;line-height:1.42;text-align:left;">
+<div style="display:flex;align-items:flex-start;gap:18px;">
+<div style="flex:1.05;min-width:0;">
+<div class="col-label">参考代码</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
+
+<span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> c<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d%d%d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>a<span class="token punctuation">,</span> <span class="token operator">&</span>b<span class="token punctuation">,</span> <span class="token operator">&</span>c<span class="token punctuation">)</span> <span class="token operator">!=</span> <span class="token number">3</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token number">1</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-int">int</span> ans <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token number">70</span> <span class="token operator">*</span> a <span class="token operator">+</span> <span class="token number">21</span> <span class="token operator">*</span> b <span class="token operator">+</span> <span class="token number">15</span> <span class="token operator">*</span> c<span class="token punctuation">)</span> <span class="token operator">%</span> <span class="token number">105</span><span class="token punctuation">;</span>
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d\n"</span><span class="token punctuation">,</span> ans<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+<div style="flex:0.95;min-width:0;">
+<div style="padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>公式：</b><code>n = (70a + 21b + 15c) % 105</code><br>
+<p>70、21、15 分别满足对另外两个模数整除、对本模数余 1；105 = 3×5×7。</p>
+</div>
+<div style="margin-top:6px;padding:6px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<b>代码规范：</b>缩进统一、运算符两侧留空格、一行一条语句——可读性直接影响调试效率。
+</div>
+<div style="margin-top:6px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>易错：</b>忘记 <code>% 105</code> 会得到大于 104 的解；<code>%</code> 两侧必须是整数。
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="一组圆的周长和-题面">一组圆的周长和：题面 </h5>
+<hr>
+<div class="lab1" style="font-size:0.70em;line-height:1.45;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>任务：</b>给定正整数 <code>n</code>，求所有直径为正整数且不超过 <code>n</code> 的圆的周长之和（取 <code>π = 3.14</code>）。
+</div>
+<div style="display:flex;gap:16px;margin-top:8px;">
+<div style="flex:1;padding:7px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>输入：</b>一个正整数 <code>n</code>（1 ≤ n ≤ 500）<br>
+<b>输出：</b>一个数，周长之和，保留 6 位小数
+</div>
+<div style="flex:1;padding:7px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<b>样例：</b>输入 <code>3</code><br>
+<p>输出 <code>18.840000</code><br><br> 因为 <code>3.14 × (1 + 2 + 3) = 18.84</code></p>
+</div>
+</div>
+<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>提示：</b>直径为 <code>i</code> 的圆周长是 <code>π × i</code>；把所有 <code>i = 1, 2, …, n</code> 的周长累加起来。
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="178" class="slide " data-source-line="178" data-h="9" data-v="0"><h5 id="一组圆的周长和-思路与代码">一组圆的周长和：思路与代码 </h5>
+<hr>
+<div class="lab1" style="font-size:0.68em;line-height:1.42;text-align:left;">
+<div style="display:flex;align-items:flex-start;gap:18px;">
+<div style="flex:1.05;min-width:0;">
+<div class="col-label">参考代码</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
+
+<span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> n<span class="token punctuation">;</span>
+    <span class="token keyword keyword-double">double</span> pi <span class="token operator">=</span> <span class="token number">3.14</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>n<span class="token punctuation">)</span> <span class="token operator">!=</span> <span class="token number">1</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token number">1</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-double">double</span> sum <span class="token operator">=</span> <span class="token number">0.0</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span> i <span class="token operator">&lt;=</span> n<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
+        sum <span class="token operator">+=</span> pi <span class="token operator">*</span> i<span class="token punctuation">;</span>
+
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%.6f\n"</span><span class="token punctuation">,</span> sum<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+<div style="flex:0.95;min-width:0;">
+<div style="padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>要点</b><br>
+<p>• <code>sum</code> 要初始化为 <code>0.0</code><br><br> • 圆周率与结果用 <code>double</code> 保存<br><br> • 循环范围是 <code>1 ≤ i ≤ n</code><br><br> • <code>%.6f</code> 保留 6 位小数</p>
+</div>
+<div style="margin-top:6px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>易错：</b>把 <code>sum</code> 写成 <code>int</code> 会丢掉小数部分；忘记初始化会累加随机值。
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="guess-number-题面">Guess Number：题面 </h5>
+<hr>
+<div class="lab1" style="font-size:0.68em;line-height:1.42;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>任务：</b>程序先读入目标数字 <code>target</code>（100 以内的正整数），再读入 7 次猜测并给出反馈。
+</div>
+<div style="display:flex;gap:16px;margin-top:8px;">
+<div style="flex:1;padding:7px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>反馈规则</b><br>
+<p>猜小了（guess &lt; target）→ 输出 <code>-1</code><br><br> 猜大了（guess &gt; target）→ 输出 <code>1</code><br><br> 猜中了（guess == target）→ 输出 <code>0</code></p>
+</div>
+<div style="flex:1;padding:7px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<b>最终结果</b><br>
+<p>7 次反馈结束后：<br><br> 如果 7 次中猜中过 → <code>Congratulation</code><br><br> 否则 → <code>Failed</code></p>
+</div>
+</div>
+<div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>输入：</b>目标数 + 7 个猜测（共 8 个整数）<br>
+<b>输出：</b>7 个反馈，再输出最终结果
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="guess-number-思路与参考代码">Guess Number：思路与参考代码 </h5>
+<hr>
+<div class="lab1" style="font-size:0.68em;line-height:1.42;text-align:left;">
+<div style="display:flex;align-items:flex-start;gap:16px;">
+<div style="flex:1.05;min-width:0;">
+<div class="col-label">参考代码</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
+
+<span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> target<span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>target<span class="token punctuation">)</span> <span class="token operator">!=</span> <span class="token number">1</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token number">1</span><span class="token punctuation">;</span>
 
     <span class="token keyword keyword-int">int</span> flag <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-int">int</span> loop <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-int">int</span> y<span class="token punctuation">;</span>
-    <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span>loop <span class="token operator">&lt;=</span> <span class="token number">7</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&amp;</span>y<span class="token punctuation">)</span><span class="token punctuation">;</span>
-        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>y <span class="token operator">&lt;</span> a<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+
+    <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator"><</span> <span class="token number">7</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-int">int</span> guess<span class="token punctuation">;</span>
+        <span class="token function">scanf</span><span class="token punctuation">(</span><span class="token string">"%d"</span><span class="token punctuation">,</span> <span class="token operator">&</span>guess<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>guess <span class="token operator"><</span> target<span class="token punctuation">)</span> <span class="token punctuation">{</span>
             <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"-1 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-        <span class="token punctuation">}</span> <span class="token keyword keyword-else">else</span> <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>y <span class="token operator">&gt;</span> a<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token punctuation">}</span> <span class="token keyword keyword-else">else</span> <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>guess <span class="token operator">></span> target<span class="token punctuation">)</span> <span class="token punctuation">{</span>
             <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"1 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
         <span class="token punctuation">}</span> <span class="token keyword keyword-else">else</span> <span class="token punctuation">{</span>
             <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"0 "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
             flag <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
         <span class="token punctuation">}</span>
-
-        loop <span class="token operator">=</span> loop <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">;</span>
     <span class="token punctuation">}</span>
 
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>flag <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Failed"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span> <span class="token keyword keyword-else">else</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>flag<span class="token punctuation">)</span>
         <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Congratulation"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span>
+    <span class="token keyword keyword-else">else</span>
+        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Failed"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 
     <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
-</code></pre><hr>
-</section></section>
+<span class="token punctuation">}</span></code></pre>
+</div>
+<div style="flex:0.95;min-width:0;">
+<div style="padding:6px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>思路</b><br>
+<ol>
+<li><code>flag</code> 记录是否猜中过<br>
+</li>
+<li><code>for</code> 循环 7 次，每次读入一个猜测<br>
+</li>
+<li>三种情况分别输出反馈；猜中时置 <code>flag = 1</code><br>
+</li>
+<li>循环结束后根据 <code>flag</code> 输出结果
+</li>
+</ol>
+</div>
+<div style="margin-top:6px;padding:6px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>易错：</b>不要写 7 段重复的 <code>if</code>；比较用 <code>==</code> 而不是 <code>=</code>；<code>flag</code> 只置 1 不清零。
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="小结与上机检查清单">小结与上机检查清单 </h5>
+<hr>
+<div class="lab1" style="font-size:0.70em;line-height:1.45;text-align:left;">
+<div style="display:flex;gap:12px;">
+<div style="flex:1;padding:8px 11px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:6px;">
+<b>类型与格式</b><br>
+<code>int → %d</code>，<code>unsigned int → %u</code>，<code>long long → %lld</code>，<code>unsigned long long → %llu</code>，<code>char → %c</code>
+</div>
+<div style="flex:1;padding:8px 11px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:6px;">
+<b>输入细节</b><br>
+<code>scanf</code> 普通变量前加 <code>&amp;</code>；<code>%c</code> 前加空格跳过空白；每次读入后想想“类型对不对”。
+</div>
+</div>
+<div style="display:flex;gap:12px;margin-top:8px;">
+<div style="flex:1;padding:8px 11px;background:#eef4e6;border-left:4px solid #859900;border-radius:6px;">
+<b>数学与循环</b><br>
+<p>整数除法会截断；取模用 <code>%</code>；小数用 <code>double</code>；输出指定小数用 <code>%.6f</code>。</p>
+</div>
+<div style="flex:1;padding:8px 11px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:6px;">
+<b>控制与标志</b><br>
+<p>重复操作交给循环；用 <code>flag</code> 汇总状态；条件判断用 <code>==</code>。</p>
+</div>
+</div>
+<div style="margin-top:9px;padding:5px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>上机检查：</b>编译通过 → 样例通过 → 边界测试（0、负数、最大最小值、空行）→ 代码缩进与命名规范。
+</div>
+</div>
+<hr>
+</section>
       </div>
     </div>
     
@@ -391,7 +502,7 @@
     
     
       <script>
-        Reveal.initialize({"margin":0,"center":false,"transition":"convex","enableSpeakerNotes":true,"slideNumber":"c/t","navigationMode":"linear","dependencies":[{"src":"../../shared/revealjs_deps/notes.js","async":true}]})
+        Reveal.initialize({"width":1280,"height":720,"margin":0,"center":false,"transition":"convex","enableSpeakerNotes":true,"slideNumber":"c/t","navigationMode":"linear","dependencies":[{"src":"../../shared/revealjs_deps/notes.js","async":true}]})
       </script>
       
     
