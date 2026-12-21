@@ -146,7 +146,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 </div>
 <div style="margin-top:12px;padding:5px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-<p>演示例：RPN 计算器 <code>calc.c</code> + <code>stack.c/.h</code> + <code>token.c/.h</code> + <code>Makefile</code>；最后运行 <code>./calc</code> 得到 <code>175</code>.</p>
+<p>演示例：RPN 计算器（逆波兰表示法，即后缀表达式） <code>calc.c</code> + <code>stack.c/.h</code> + <code>token.c/.h</code> + <code>Makefile</code>；最后运行 <code>./calc</code> 得到 <code>175</code>.</p>
 </div>
 </div>
 <hr>
@@ -221,11 +221,63 @@ x <span class="token operator">=</span> <span class="token function">MAX</span><
 <div style="margin-top:7px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
 <b>关键:</b> 加括号；避免副作用；名字和 <code>(</code> 紧挨着.
 </div>
+<div style="margin-top:7px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>现场演示:</b> <code>clang -E -P macro-args.c</code> 观察带参宏展开结果
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/macro-args.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.9em;text-decoration:none;">⚡ 打开 macro-args.c</a>
+</div>
 </div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="108" class="slide " data-source-line="108" data-h="4" data-v="0"><h5 id="多文件组织--为什么拆-怎么拆">多文件组织: 为什么拆、怎么拆 </h5>
+</section><section data-notes="" lineno="108" class="slide " data-source-line="108" data-h="4" data-v="0"><h5 id="演示--带参宏的展开结果">演示: 带参宏的展开结果 </h5>
+<hr>
+<div class="pp-demo" style="font-size:0.64em;line-height:1.38;text-align:left;">
+<style>.pp-demo pre code{font-size:14px!important;line-height:1.22!important;}</style>
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>带参宏把实参<b>原样文本替换</b>进宏体：<code>MAX(i++, j)</code> 展开后 <code>i++</code> 出现两次；<code>BAD_MAX</code> 不加括号会改变运算顺序.</p>
+</div>
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:8px;">
+<div style="flex:1;min-width:0;">
+<div class="col-label">macro-args.c（预处理前）</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> MAX(a, b) ((a) &gt; (b) ? (a) : (b))</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> BAD_MAX(a, b) a &gt; b ? a : b</span>
+
+<span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> p <span class="token operator">=</span> <span class="token number">3</span><span class="token punctuation">,</span> q <span class="token operator">=</span> <span class="token number">5</span><span class="token punctuation">,</span> r <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">,</span> s <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> x <span class="token operator">=</span> <span class="token function">MAX</span><span class="token punctuation">(</span>p <span class="token operator">+</span> q<span class="token punctuation">,</span> r <span class="token operator">+</span> s<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">,</span> j <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>
+    x <span class="token operator">=</span> <span class="token function">MAX</span><span class="token punctuation">(</span>i<span class="token operator">++</span><span class="token punctuation">,</span> j<span class="token punctuation">)</span><span class="token punctuation">;</span>       <span class="token comment">/* i++ 会被展开两次 */</span>
+
+    x <span class="token operator">=</span> <span class="token number">8</span> <span class="token operator">/</span> <span class="token function">BAD_MAX</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">/* 运算顺序被改变 */</span>
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+<div style="flex:1;min-width:0;">
+<div class="col-label">预处理后（<code>clang -E -P</code>）</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>$ clang <span class="token operator">-</span>E <span class="token operator">-</span>P macro<span class="token operator">-</span>args<span class="token punctuation">.</span>c
+<span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> p <span class="token operator">=</span> <span class="token number">3</span><span class="token punctuation">,</span> q <span class="token operator">=</span> <span class="token number">5</span><span class="token punctuation">,</span> r <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">,</span> s <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> x <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>p <span class="token operator">+</span> q<span class="token punctuation">)</span> <span class="token operator">></span> <span class="token punctuation">(</span>r <span class="token operator">+</span> s<span class="token punctuation">)</span> <span class="token operator">?</span> <span class="token punctuation">(</span>p <span class="token operator">+</span> q<span class="token punctuation">)</span> <span class="token operator">:</span> <span class="token punctuation">(</span>r <span class="token operator">+</span> s<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">,</span> j <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>
+    x <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token operator">></span> <span class="token punctuation">(</span>j<span class="token punctuation">)</span> <span class="token operator">?</span> <span class="token punctuation">(</span>i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token operator">:</span> <span class="token punctuation">(</span>j<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    x <span class="token operator">=</span> <span class="token number">8</span> <span class="token operator">/</span> <span class="token number">2</span> <span class="token operator">></span> <span class="token number">4</span> <span class="token operator">?</span> <span class="token number">2</span> <span class="token operator">:</span> <span class="token number">4</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+</div>
+<div style="margin-top:7px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>现场演示:</b> <code>clang -E -P macro-args.c</code>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/macro-args.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.9em;text-decoration:none;">⚡ 打开 macro-args.c</a>
+</div>
+<div style="margin-top:5px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>看输出:</b> <code>MAX(i++, j)</code> 展开后 <code>i++</code> 出现两次；<code>BAD_MAX</code> 那行变成 <code>8 / 2 > 4 ? 2 : 4</code>.
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="多文件组织--为什么拆-怎么拆">多文件组织: 为什么拆、怎么拆 </h5>
 <hr>
 <div style="font-size:0.64em;line-height:1.4;text-align:left;">
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
@@ -290,7 +342,7 @@ x <span class="token operator">=</span> <span class="token function">MAX</span><
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="头文件与--include">头文件与 #include </h5>
+</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="头文件与--include">头文件与 #include </h5>
 <hr>
 <div style="font-size:0.64em;line-height:1.42;text-align:left;">
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
@@ -341,7 +393,7 @@ x <span class="token operator">=</span> <span class="token function">MAX</span><
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="保护头文件---ifndef-写法">保护头文件: #ifndef 写法 </h5>
+</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="保护头文件---ifndef-写法">保护头文件: #ifndef 写法 </h5>
 <hr>
 <div style="font-size:0.60em;line-height:1.35;text-align:left;">
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
@@ -389,7 +441,50 @@ x <span class="token operator">=</span> <span class="token function">MAX</span><
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="文件作用域-static-与-extern">文件作用域 static 与 extern </h5>
+</section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="例子--间接重复包含">例子: 间接重复包含 </h5>
+<hr>
+<div style="font-size:0.62em;line-height:1.38;text-align:left;">
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<p>同一个翻译单元（同一个 <code>.c</code>）里，<code>stack.h</code> 被直接包含一次、又通过 <code>token.h</code> 间接包含一次.</p>
+</div>
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:8px;">
+<div style="flex:1.1;min-width:0;">
+<div class="col-label">代码示例</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token comment">/* main.c */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> "stack.h"</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> "token.h"</span>
+
+<span class="token comment">/* token.h */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> "stack.h"</span>
+
+<span class="token comment">/* stack.h */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifndef</span> STACK_H</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> STACK_H</span>
+<span class="token keyword keyword-typedef">typedef</span> <span class="token keyword keyword-struct">struct</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> data<span class="token punctuation">[</span><span class="token number">100</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> top<span class="token punctuation">;</span>
+<span class="token punctuation">}</span> Stack<span class="token punctuation">;</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span></code></pre>
+</div>
+<div style="flex:0.9;min-width:0;">
+<div class="col-label">预处理 main.c 时</div>
+<div style="padding:5px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;margin-bottom:6px;">
+<ol>
+<li><code>#include "stack.h"</code><br> → 展开 <code>stack.h</code>，定义 <code>STACK_H</code><br>
+</li>
+<li><code>#include "token.h"</code><br> → 里面又遇到 <code>#include "stack.h"</code><br> → <code>STACK_H</code> 已定义，整段跳过
+</li>
+</ol>
+</div>
+<div style="padding:5px 8px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>如果没有保护宏：</b><br>
+<code>Stack</code> 会被定义两次 → 编译报重复定义错误.
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="178" class="slide " data-source-line="178" data-h="9" data-v="0"><h5 id="文件作用域-static-与-extern">文件作用域 static 与 extern </h5>
 <hr>
 <div style="font-size:0.62em;line-height:1.4;text-align:left;">
 <div style="display:flex;align-items:flex-start;gap:16px;">
@@ -437,7 +532,7 @@ extern <span class="token keyword keyword-int">int</span> i<span class="token pu
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="构建多文件程序--编译---链接">构建多文件程序: 编译 → 链接 </h5>
+</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="构建多文件程序--编译---链接">构建多文件程序: 编译 → 链接 </h5>
 <hr>
 <div style="font-size:0.62em;line-height:1.38;text-align:left;">
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
@@ -512,7 +607,7 @@ $ clang <span class="token operator">-</span>o calc calc<span class="token punct
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="178" class="slide " data-source-line="178" data-h="9" data-v="0"><h5 id="makefile--只重编需要改的部分">makefile: 只重编需要改的部分 </h5>
+</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="makefile--只重编需要改的部分">makefile: 只重编需要改的部分 </h5>
 <hr>
 <div style="font-size:0.62em;line-height:1.38;text-align:left;">
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
@@ -556,11 +651,11 @@ token<span class="token punctuation">.</span>o<span class="token operator">:</sp
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="演示--rpn-计算器拆成多文件">演示: RPN 计算器拆成多文件 </h5>
+</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="演示--rpn-计算器拆成多文件">演示: RPN 计算器拆成多文件 </h5>
 <hr>
 <div style="font-size:0.64em;line-height:1.42;text-align:left;">
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-<p>输入 <code>30 5 - 7 *</code> 应输出 <code>175</code>：数字入栈，运算符弹出两个操作数计算后入栈，读到 EOF 后打印栈顶.</p>
+<b>RPN（Reverse Polish Notation，逆波兰表示法，即后缀表达式）</b>：操作数在前、运算符在后，无需括号；<code>30 5 - 7 *</code> 等价于 <code>(30 - 5) * 7</code>，应输出 <code>175</code>.<br>计算时数字入栈，遇到运算符弹出两个操作数计算后入栈，读到 EOF 后打印栈顶.
 </div>
 <div style="display:flex;align-items:flex-start;gap:16px;margin-top:7px;">
 <div style="flex:1.05;min-width:0;">
@@ -606,7 +701,7 @@ $ <span class="token punctuation">.</span><span class="token operator">/</span>c
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="课堂编码--拆成多文件">课堂编码: 拆成多文件 </h5>
+</section><section data-notes="" lineno="234" class="slide " data-source-line="234" data-h="13" data-v="0"><h5 id="课堂编码--拆成多文件">课堂编码: 拆成多文件 </h5>
 <hr>
 <div style="font-size:0.68em;line-height:1.45;text-align:left;">
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
@@ -638,7 +733,7 @@ $ <span class="token punctuation">.</span><span class="token operator">/</span>c
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="链接期间的错误--undefined-reference">链接期间的错误: undefined reference </h5>
+</section><section data-notes="" lineno="248" class="slide " data-source-line="248" data-h="14" data-v="0"><h5 id="链接期间的错误--undefined-reference">链接期间的错误: undefined reference </h5>
 <hr>
 <div style="font-size:0.68em;line-height:1.45;text-align:left;">
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
@@ -675,7 +770,7 @@ Undefined symbols <span class="token keyword keyword-for">for</span> architectur
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="234" class="slide " data-source-line="234" data-h="13" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
+</section><section data-notes="" lineno="262" class="slide " data-source-line="262" data-h="15" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div style="flex:1.15;font-size:0.64em;">
@@ -698,7 +793,7 @@ extern <span class="token keyword keyword-int">int</span> n<span class="token pu
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="32" class="slide " data-source-line="32" data-h="14" data-v="0"><div class="bottom20"></div>
+</section><section data-notes="" lineno="32" class="slide " data-source-line="32" data-h="16" data-v="0"><div class="bottom20"></div>
 <hr class="width50 center">
 <h2 id="未完待续">未完待续 </h2>
 </section>

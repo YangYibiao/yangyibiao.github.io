@@ -84,7 +84,7 @@ presentation:
 </div>
 
 <div style="margin-top:12px;padding:5px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-演示例：RPN 计算器 <code>calc.c</code> + <code>stack.c/.h</code> + <code>token.c/.h</code> + <code>Makefile</code>；最后运行 <code>./calc</code> 得到 <code>175</code>.
+演示例：RPN 计算器（逆波兰表示法，即后缀表达式） <code>calc.c</code> + <code>stack.c/.h</code> + <code>token.c/.h</code> + <code>Makefile</code>；最后运行 <code>./calc</code> 得到 <code>175</code>.
 </div>
 
 </div>
@@ -192,8 +192,86 @@ x = MAX(p + q, r + s);
 <b>关键:</b> 加括号；避免副作用；名字和 <code>(</code> 紧挨着.
 </div>
 
+<div style="margin-top:7px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>现场演示:</b> <code>clang -E -P macro-args.c</code> 观察带参宏展开结果
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/macro-args.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.9em;text-decoration:none;">⚡ 打开 macro-args.c</a>
 </div>
 
+</div>
+
+</div>
+
+</div>
+
+---
+
+<!-- slide data-notes="" -->
+
+##### 演示: 带参宏的展开结果
+
+---
+
+<div class="pp-demo" style="font-size:0.64em;line-height:1.38;text-align:left;">
+
+<style>.pp-demo pre code{font-size:14px!important;line-height:1.22!important;}</style>
+
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+带参宏把实参<b>原样文本替换</b>进宏体：<code>MAX(i++, j)</code> 展开后 <code>i++</code> 出现两次；<code>BAD_MAX</code> 不加括号会改变运算顺序.
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:8px;">
+
+<div style="flex:1;min-width:0;">
+
+<div class="col-label">macro-args.c（预处理前）</div>
+
+```C
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define BAD_MAX(a, b) a > b ? a : b
+
+int main(void)
+{
+    int p = 3, q = 5, r = 1, s = 2;
+    int x = MAX(p + q, r + s);
+
+    int i = 1, j = 2;
+    x = MAX(i++, j);       /* i++ 会被展开两次 */
+
+    x = 8 / BAD_MAX(2, 4); /* 运算顺序被改变 */
+    return 0;
+}
+```
+
+</div>
+
+<div style="flex:1;min-width:0;">
+
+<div class="col-label">预处理后（<code>clang -E -P</code>）</div>
+
+```console
+$ clang -E -P macro-args.c
+int main(void)
+{
+    int p = 3, q = 5, r = 1, s = 2;
+    int x = ((p + q) > (r + s) ? (p + q) : (r + s));
+    int i = 1, j = 2;
+    x = ((i++) > (j) ? (i++) : (j));
+    x = 8 / 2 > 4 ? 2 : 4;
+    return 0;
+}
+```
+
+</div>
+
+</div>
+
+<div style="margin-top:7px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>现场演示:</b> <code>clang -E -P macro-args.c</code>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/macro-args.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.9em;text-decoration:none;">⚡ 打开 macro-args.c</a>
+</div>
+
+<div style="margin-top:5px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>看输出:</b> <code>MAX(i++, j)</code> 展开后 <code>i++</code> 出现两次；<code>BAD_MAX</code> 那行变成 <code>8 / 2 > 4 ? 2 : 4</code>.
 </div>
 
 </div>
@@ -373,6 +451,69 @@ typedef int Bool;
 
 <div style="margin-top:6px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
 <b>关键:</b> 每个 <code>.h</code> 都套上保护宏；宏名唯一（用文件名）.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+---
+
+<!-- slide data-notes="" -->
+
+##### 例子: 间接重复包含
+
+---
+
+<div style="font-size:0.62em;line-height:1.38;text-align:left;">
+
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+同一个翻译单元（同一个 <code>.c</code>）里，<code>stack.h</code> 被直接包含一次、又通过 <code>token.h</code> 间接包含一次.
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:8px;">
+
+<div style="flex:1.1;min-width:0;">
+
+<div class="col-label">代码示例</div>
+
+```C
+/* main.c */
+#include "stack.h"
+#include "token.h"
+
+/* token.h */
+#include "stack.h"
+
+/* stack.h */
+#ifndef STACK_H
+#define STACK_H
+typedef struct {
+    int data[100];
+    int top;
+} Stack;
+#endif
+```
+
+</div>
+
+<div style="flex:0.9;min-width:0;">
+
+<div class="col-label">预处理 main.c 时</div>
+
+<div style="padding:5px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;margin-bottom:6px;">
+1. <code>#include "stack.h"</code><br>
+   → 展开 <code>stack.h</code>，定义 <code>STACK_H</code><br>
+2. <code>#include "token.h"</code><br>
+   → 里面又遇到 <code>#include "stack.h"</code><br>
+   → <code>STACK_H</code> 已定义，整段跳过
+</div>
+
+<div style="padding:5px 8px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>如果没有保护宏：</b><br>
+<code>Stack</code> 会被定义两次 → 编译报重复定义错误.
 </div>
 
 </div>
@@ -585,7 +726,7 @@ token.o: token.c token.h
 <div style="font-size:0.64em;line-height:1.42;text-align:left;">
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-输入 <code>30 5 - 7 *</code> 应输出 <code>175</code>：数字入栈，运算符弹出两个操作数计算后入栈，读到 EOF 后打印栈顶.
+<b>RPN（Reverse Polish Notation，逆波兰表示法，即后缀表达式）</b>：操作数在前、运算符在后，无需括号；<code>30 5 - 7 *</code> 等价于 <code>(30 - 5) * 7</code>，应输出 <code>175</code>.<br>计算时数字入栈，遇到运算符弹出两个操作数计算后入栈，读到 EOF 后打印栈顶.
 </div>
 
 <div style="display:flex;align-items:flex-start;gap:16px;margin-top:7px;">
