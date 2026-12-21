@@ -1,5 +1,4 @@
 ---
-password: "cpl2026"
 presentation:
   margin: 0
   center: false
@@ -452,7 +451,6 @@ while (fgets(line, sizeof(line), fp) != NULL) {
 - <code>fgets(line, n, fp)</code>：最多读 n-1 个字符；读到 <code>'\n'</code> 会保留；到达末尾/出错返回 <code>NULL</code>
 - <code>fputs(str, fp)</code>：写入字符串，<b>不会</b>自动加 <code>'\n'</code>（<code>puts</code> 会）
 - 去掉行尾换行：找到 <code>'\n'</code> 改写为 <code>'\0'</code>
-- 不要用 <code>gets</code>（C11 已移除）
 
 <div style="margin-top:8px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
 <b>关键:</b> 循环条件写 <code>fgets(...) != NULL</code>.
