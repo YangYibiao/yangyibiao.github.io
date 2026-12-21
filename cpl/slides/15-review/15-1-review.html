@@ -147,6 +147,10 @@ document.addEventListener("DOMContentLoaded", function () {
 <p>模拟练习</p>
 
 </li>
+<li>
+<p>学期回顾与结语</p>
+
+</li>
 </ul>
 <hr>
 </section><section data-notes="" lineno="80" class="slide " data-source-line="80" data-h="2" data-v="0"><h5 id="全学期知识地图">全学期知识地图 </h5>
@@ -169,13 +173,13 @@ document.addEventListener("DOMContentLoaded", function () {
 <td>第 1-2 周</td>
 </tr>
 <tr>
-<td>计算</td>
-<td>表达式、运算符</td>
+<td>计算与 I/O</td>
+<td>格式化 I/O、表达式、运算符</td>
 <td>第 2 周</td>
 </tr>
 <tr>
 <td>批量与分支</td>
-<td>for、一维数组、if/switch</td>
+<td>类型转换、for、一维数组、if/switch</td>
 <td>第 3 周</td>
 </tr>
 <tr>
@@ -185,7 +189,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </tr>
 <tr>
 <td>批量处理</td>
-<td>二维数组、排序与查找</td>
+<td>二维数组、排序与查找、循环习题、数组应用</td>
 <td>第 5 周</td>
 </tr>
 <tr>
@@ -233,7 +237,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <hr>
 </section><section data-notes="" lineno="94" class="slide " data-source-line="94" data-h="3" data-v="0"><h5 id="考试题型介绍">考试题型介绍 </h5>
 <hr>
-<div style="font-size:0.66em;line-height:1.4;text-align:left;">
+<div style="font-size:0.72em;line-height:1.45;text-align:left;">
 <table>
 <thead>
 <tr>
@@ -245,7 +249,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </thead>
 <tbody>
 <tr>
-<td>填空</td>
+<td>程序阅读 / 结果填空</td>
 <td>给出完整程序，填写运行输出结果</td>
 <td>程序阅读与执行过程跟踪</td>
 <td>先理解程序功能，再列表跟踪变量、循环、递归与指针变化；注意边界和副作用</td>
@@ -277,34 +281,55 @@ document.addEventListener("DOMContentLoaded", function () {
 <hr>
 </section><section data-notes="" lineno="108" class="slide " data-source-line="108" data-h="4" data-v="0"><h5 id="易错点串讲--1---类型与运算">易错点串讲 (1): 类型与运算 </h5>
 <hr>
+<div style="display:flex;align-items:flex-start;gap:20px;font-size:0.82em;line-height:1.55;text-align:left;">
+<div style="flex:1.15;min-width:0;">
 <ul>
 <li>
-<p><mark>整数除法</mark>: <code>7 / 2</code> = <mark>3</mark> 不是 3.5; <code>7.0 / 2</code> 才是 3.5</p>
+<p><mark>整数除法</mark>: <code>7 / 2</code> = <mark>3</mark>；<code>7.0 / 2</code> 才是 3.5</p>
 
 </li>
 <li>
-<p><mark>溢出不报错</mark>: 有符号整数溢出是<mark>未定义行为</mark>，结果不可预测 (<code>unsigned</code> 才保证"绕回")——不要依赖溢出后的值</p>
+<p><mark>溢出不报错</mark>: 有符号整数溢出是<mark>未定义行为</mark>；<code>unsigned</code> 溢出才"绕回"</p>
 
 </li>
 <li>
-<p><mark>类型转换</mark>: <code>double</code> 赋给 <code>int</code> 会截断 (3.9 → 3); <code>(double) a / b</code> 才能保住小数</p>
+<p><mark>类型转换</mark>: <code>double</code> 赋给 <code>int</code> 会截断 (3.9 → 3)</p>
 
 </li>
 <li>
-<p><mark>自增优先级</mark>: <code>*p++</code> 是 <code>*(p++)</code>; <code>++i + j++</code> 这种表达式<mark>不要写</mark></p>
+<p><mark>自增优先级</mark>: <code>*p++</code> 是 <code>*(p++)</code>；<code>++i + j++</code> 这种表达式<mark>不要写</mark></p>
 
 </li>
 <li>
-<p><mark>浮点比较</mark>: <code>a == 0.1</code> 往往不成立, 用 <code>fabs(a - 0.1) &lt; 1e-9</code></p>
+<p><mark>浮点比较</mark>: 浮点数不要直接用 <code>==</code> 比较，用 <code>fabs(a - b) &lt; 1e-9</code></p>
 
 </li>
 </ul>
+</div>
+<div style="flex:0.85;min-width:0;">
+<div style="font-weight:700;margin-bottom:4px;">小例子</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-int">int</span> a <span class="token operator">=</span> <span class="token number">7</span> <span class="token operator">/</span> <span class="token number">2</span><span class="token punctuation">;</span>              <span class="token comment">/* a == 3 */</span>
+<span class="token keyword keyword-double">double</span> b <span class="token operator">=</span> <span class="token number">7</span> <span class="token operator">/</span> <span class="token number">2</span><span class="token punctuation">;</span>           <span class="token comment">/* b == 3.0 */</span>
+<span class="token keyword keyword-double">double</span> c <span class="token operator">=</span> <span class="token number">7.0</span> <span class="token operator">/</span> <span class="token number">2</span><span class="token punctuation">;</span>         <span class="token comment">/* c == 3.5 */</span>
+<span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d %.1f %.1f\n"</span><span class="token punctuation">,</span> a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> c<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-int">int</span> x <span class="token operator">=</span> <span class="token number">3.9</span><span class="token punctuation">;</span>                <span class="token comment">/* x == 3, 截断 */</span>
+<span class="token keyword keyword-double">double</span> d <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword keyword-double">double</span><span class="token punctuation">)</span><span class="token number">7</span> <span class="token operator">/</span> <span class="token number">2</span><span class="token punctuation">;</span>   <span class="token comment">/* d == 3.5 */</span>
+
+<span class="token keyword keyword-double">double</span> v <span class="token operator">=</span> <span class="token number">0.1</span> <span class="token operator">+</span> <span class="token number">0.2</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">fabs</span><span class="token punctuation">(</span>v <span class="token operator">-</span> <span class="token number">0.3</span><span class="token punctuation">)</span> <span class="token operator"><</span> <span class="token number">1e-9</span><span class="token punctuation">)</span>
+    <span class="token comment">/* 认为 v 约等于 0.3 */</span></code></pre>
+</div>
+</div>
 <hr>
 </section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="易错点串讲--2---控制与函数">易错点串讲 (2): 控制与函数 </h5>
 <hr>
+<style>#err6 pre code{font-size:16px!important;line-height:1.2!important;}</style>
+<div id="err6" style="display:flex;align-items:flex-start;gap:20px;font-size:0.78em;line-height:1.5;text-align:left;">
+<div style="flex:1.05;min-width:0;">
 <ul>
 <li>
-<p><code>if (a = 1)</code> 是<mark>赋值</mark>不是比较——要写 <code>==</code>; 编译器可能只给个警告</p>
+<p><code>if (a = 1)</code> 是<mark>赋值</mark>不是比较——要写 <code>==</code></p>
 
 </li>
 <li>
@@ -312,11 +337,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </li>
 <li>
-<p>循环三要素: <mark>初值、条件、更新</mark>——少一个就是死循环或无循环</p>
+<p>循环三要素: <mark>初值、条件、更新</mark>——少一个就是死循环或不循环</p>
 
 </li>
 <li>
-<p>数组下标从 <mark>0</mark> 开始, <code>a[n]</code> 是第 n+1 个 (越界了!)</p>
+<p>数组下标从 <mark>0</mark> 开始，合法范围 <code>0 ~ n-1</code>，<code>a[n]</code> 已越界</p>
 
 </li>
 <li>
@@ -328,36 +353,79 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </li>
 </ul>
+</div>
+<div style="flex:0.95;min-width:0;">
+<div style="font-weight:700;margin-bottom:4px;">小例子</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-int">int</span> a <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>a <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token comment">/* 赋值，条件恒真 */</span> <span class="token punctuation">}</span>
+
+<span class="token keyword keyword-switch">switch</span> <span class="token punctuation">(</span>x<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+<span class="token keyword keyword-case">case</span> <span class="token number">1</span><span class="token operator">:</span> <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"1"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-case">case</span> <span class="token number">2</span><span class="token operator">:</span> <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"2"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">/* 漏 break 会穿透 */</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span>i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator"><</span> n<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>   <span class="token comment">/* 初值; 条件; 更新 */</span>
+    sum <span class="token operator">+=</span> a<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-void">void</span> <span class="token function">swap</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> <span class="token operator">*</span>x<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> <span class="token operator">*</span>y<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> t <span class="token operator">=</span> <span class="token operator">*</span>x<span class="token punctuation">;</span> <span class="token operator">*</span>x <span class="token operator">=</span> <span class="token operator">*</span>y<span class="token punctuation">;</span> <span class="token operator">*</span>y <span class="token operator">=</span> t<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token comment">/* 调用: swap(&amp;a, &amp;b) */</span>
+
+<span class="token keyword keyword-int">int</span> <span class="token function">fact</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> n<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>n <span class="token operator">&lt;=</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token keyword keyword-return">return</span> <span class="token number">1</span><span class="token punctuation">;</span>   <span class="token comment">/* 基准情形 */</span>
+    <span class="token keyword keyword-return">return</span> n <span class="token operator">*</span> <span class="token function">fact</span><span class="token punctuation">(</span>n <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">/* 规模变小 */</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+</div>
 <hr>
 </section><section data-notes="" lineno="136" class="slide " data-source-line="136" data-h="6" data-v="0"><h5 id="易错点串讲--3---指针与内存">易错点串讲 (3): 指针与内存 </h5>
 <hr>
+<div style="display:flex;align-items:flex-start;gap:20px;font-size:0.74em;line-height:1.44;text-align:left;">
+<div style="flex:1.1;min-width:0;">
 <ul>
 <li>
-<p>指针 = <mark>地址</mark>; <code>&amp;</code> 取地址, <code>*</code> 解引用, 两者互逆</p>
+<p>指针 = <mark>地址</mark>; <code>&amp;a</code> 取地址，<code>*(&amp;a)</code> 回到 <code>a</code></p>
 
 </li>
 <li>
-<p><code>a[i]</code> <mark>等价于</mark> <code>*(a + i)</code>; 数组名就是首元素地址</p>
+<p><code>a[i]</code> <mark>等价于</mark> <code>*(a + i)</code>; 例如 <code>a[1]</code> 就是 <code>*(a + 1)</code></p>
 
 </li>
 <li>
-<p>指针算术按<mark>元素</mark>走: <code>p + 1</code> 地址加 <code>sizeof(*p)</code> 字节</p>
+<p>指针算术按<mark>元素</mark>走: <code>p + 1</code> 前进 <code>sizeof(*p)</code> 字节</p>
 
 </li>
 <li>
-<p>野指针: 未初始化的指针<mark>不能解引用</mark>; <code>free</code> 之后要把指针置 NULL</p>
+<p>野指针: <code>int *p; *p = 1;</code> <mark>错误</mark>; <code>free(p)</code> 之后要把 <code>p = NULL</code></p>
 
 </li>
 <li>
-<p><code>malloc</code> 必须配 <code>free</code>; 忘了 free 就是<mark>内存泄漏</mark></p>
+<p><code>malloc</code> 必须配 <code>free</code>: <code>p = malloc(...); ... free(p);</code></p>
 
 </li>
 <li>
-<p>字符串: <code>strcpy</code> / <code>strcat</code> <mark>不检查长度</mark>, 目标数组要够大; 比较用 <code>strcmp</code> 不是 <code>==</code></p>
+<p>字符串: <code>strcpy</code> 不查长度; <code>char s[5]</code> 放不下 <code>"hello"</code>; 用 <code>strcmp</code></p>
 
 </li>
 </ul>
-<svg viewBox="0 0 400 140" width="800" height="280" style="max-width:100%;height:auto;display:block;margin:0 auto -8px;flex-shrink:0;" role="img" aria-label="程序内存布局">
+</div>
+<div style="flex:0.95;min-width:0;">
+<div style="font-weight:700;margin-bottom:4px;">小例子</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-int">int</span> a<span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">30</span><span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-int">int</span> <span class="token operator">*</span>p <span class="token operator">=</span> a<span class="token punctuation">;</span>                 <span class="token comment">/* p 指向 a[0] */</span>
+<span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d\n"</span><span class="token punctuation">,</span> <span class="token operator">*</span><span class="token punctuation">(</span>p <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">/* 20, 即 a[1] */</span>
+<span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d\n"</span><span class="token punctuation">,</span> a<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>      <span class="token comment">/* 30, 即 *(a + 2) */</span>
+
+<span class="token keyword keyword-int">int</span> <span class="token operator">*</span>q <span class="token operator">=</span> <span class="token function">malloc</span><span class="token punctuation">(</span><span class="token number">3</span> <span class="token operator">*</span> <span class="token keyword keyword-sizeof">sizeof</span> <span class="token operator">*</span>q<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>q <span class="token operator">!=</span> NULL<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    q<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token function">free</span><span class="token punctuation">(</span>q<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    q <span class="token operator">=</span> NULL<span class="token punctuation">;</span>               <span class="token comment">/* 避免野指针 */</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+</div>
+<svg viewBox="0 0 400 140" width="720" height="252" style="max-width:100%;height:auto;display:block;margin:0 auto -8px;flex-shrink:0;" role="img" aria-label="程序内存布局">
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
     <text x="84" y="20" font-size="9" fill="#93a1a1" text-anchor="end">高地址</text>
     <text x="84" y="126" font-size="9" fill="#93a1a1" text-anchor="end">低地址</text>
@@ -387,9 +455,11 @@ document.addEventListener("DOMContentLoaded", function () {
 <hr>
 </section><section data-notes="" lineno="150" class="slide " data-source-line="150" data-h="7" data-v="0"><h5 id="易错点串讲--4---文件与结构体">易错点串讲 (4): 文件与结构体 </h5>
 <hr>
+<div style="display:flex;align-items:flex-start;gap:20px;font-size:0.78em;line-height:1.5;text-align:left;">
+<div style="flex:1.1;min-width:0;">
 <ul>
 <li>
-<p>结构体可以<mark>整体赋值</mark> (<code>p1 = p2</code>), 但<mark>不能用判等运算符比较</mark> (<code>p1 == p2</code> 不合法)</p>
+<p>结构体可以<mark>整体赋值</mark> (<code>p1 = p2</code>)，但不能直接用 <code>==</code> 比较</p>
 
 </li>
 <li>
@@ -397,24 +467,40 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </li>
 <li>
-<p>文件: <code>fopen</code> 后必须检查返回值是否为 <code>NULL</code>; 用完 <code>fclose</code></p>
+<p>文件: <code>fopen</code> 后必须检查返回值是否为 <code>NULL</code>；用完 <code>fclose</code></p>
 
 </li>
 <li>
-<p><code>fgetc</code> 返回 <code>int</code> (用与 <code>EOF</code> 比较判断结束); <code>fgets</code> 返回 <code>char *</code> (用与 <code>NULL</code> 比较)——都不要靠 <code>feof</code> 预判</p>
+<p><code>fgetc</code> 返回 <code>int</code>，和 <code>EOF</code> 比较；<code>fgets</code> 返回 <code>char *</code>，和 <code>NULL</code> 比较</p>
 
 </li>
 <li>
-<p>多文件: 函数原型和类型定义放 <mark>.h</mark>, 实现放 <mark>.c</mark>, 头文件加保护宏</p>
+<p>多文件: 原型和类型定义放 <mark>.h</mark>，实现放 <mark>.c</mark>，头文件加保护宏</p>
 
 </li>
 </ul>
+</div>
+<div style="flex:0.9;min-width:0;">
+<div style="font-weight:700;margin-bottom:4px;">小例子</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> Player <span class="token punctuation">{</span> <span class="token keyword keyword-char">char</span> name<span class="token punctuation">[</span><span class="token number">20</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword keyword-int">int</span> age<span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-struct">struct</span> Player a <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"C罗"</span><span class="token punctuation">,</span> <span class="token number">39</span><span class="token punctuation">}</span><span class="token punctuation">,</span> b<span class="token punctuation">;</span>
+b <span class="token operator">=</span> a<span class="token punctuation">;</span>          <span class="token comment">/* 整体赋值可以 */</span>
+<span class="token comment">/* a == b      错误: 需逐成员比较 */</span>
+
+<span class="token keyword keyword-struct">struct</span> Player <span class="token operator">*</span>p <span class="token operator">=</span> <span class="token operator">&</span>a<span class="token punctuation">;</span>
+p<span class="token operator">-&gt;</span>age <span class="token operator">=</span> <span class="token number">40</span><span class="token punctuation">;</span>    <span class="token comment">/* 等价 (*p).age */</span>
+
+FILE <span class="token operator">*</span>fp <span class="token operator">=</span> <span class="token function">fopen</span><span class="token punctuation">(</span><span class="token string">"data.txt"</span><span class="token punctuation">,</span> <span class="token string">"r"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>fp <span class="token operator">==</span> NULL<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token comment">/* 打开失败处理 */</span> <span class="token punctuation">}</span>
+<span class="token keyword keyword-else">else</span> <span class="token punctuation">{</span> <span class="token comment">/* 读写 */</span> <span class="token function">fclose</span><span class="token punctuation">(</span>fp<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token punctuation">}</span></code></pre>
+</div>
+</div>
 <hr>
 </section><section data-notes="" lineno="164" class="slide " data-source-line="164" data-h="8" data-v="0"><h5 id="易错点串讲--5---链表与递归">易错点串讲 (5): 链表与递归 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;font-size:0.8em;line-height:1.55;">
 <div style="flex:1;">
-<p><mark>链表四件套</mark> (笔试高频)</p>
+<p><mark>链表高频操作</mark> (考试高频)</p>
 <ul>
 <li>
 <p>结点: <code>struct node { int value; struct node *next; };</code></p>
@@ -425,7 +511,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </li>
 <li>
-<p><mark>删除</mark>: 先找到 <code>cur</code> 与 <code>prev</code>; <code>n</code> 不存在时 <code>cur == NULL</code> <mark>必须先返回</mark></p>
+<p><mark>按序插入</mark>: 先找插入位置; 先连新结点, 再改前驱的 <code>next</code> (注意表头/表尾)</p>
+
+</li>
+<li>
+<p><mark>删除</mark>: 先找 <code>cur</code>/<code>prev</code>; <code>cur == NULL</code> 表示没找到, <mark>必须先返回</mark></p>
 
 </li>
 <li>
@@ -458,12 +548,16 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </li>
 </ul>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-int">int</span> <span class="token function">fact</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> n<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>n <span class="token operator">&lt;=</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token keyword keyword-return">return</span> <span class="token number">1</span><span class="token punctuation">;</span>   <span class="token comment">/* 基准情形 */</span>
+    <span class="token keyword keyword-return">return</span> n <span class="token operator">*</span> <span class="token function">fact</span><span class="token punctuation">(</span>n <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token comment">/* 规模变小 */</span>
+<span class="token punctuation">}</span></code></pre>
 </div>
 </div>
 <hr>
 </section><section data-notes="" lineno="178" class="slide " data-source-line="178" data-h="9" data-v="0"><h5 id="核心考点清单--1---语法-控制流与函数">核心考点清单 (1): 语法、控制流与函数 </h5>
 <hr>
-<div style="font-size:0.68em;line-height:1.48;text-align:left;">
+<div style="font-size:0.86em;line-height:1.55;text-align:left;">
 <ul>
 <li>
 <p><mark>数据类型与运算</mark>: 整数/浮点/字符、类型转换与截断、整数除法、溢出、自增自减、运算符优先级</p>
@@ -500,16 +594,16 @@ document.addEventListener("DOMContentLoaded", function () {
 </ul>
 </div>
 <hr>
-</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="核心考点清单--2---数组-字符串-结构体-指针-链表与文件">核心考点清单 (2): 数组、字符串、结构体、指针、链表与文件 </h5>
+</section><section data-notes="" lineno="192" class="slide " data-source-line="192" data-h="10" data-v="0"><h5 id="核心考点清单--2---数据组织-指针与文件">核心考点清单 (2): 数据组织、指针与文件 </h5>
 <hr>
-<div style="font-size:0.66em;line-height:1.42;text-align:left;">
+<div style="font-size:0.84em;line-height:1.5;text-align:left;">
 <ul>
 <li>
 <p><mark>数组</mark>: 一维/二维数组声明、初始化、下标范围、标记数组计数、矩阵按行/按列遍历</p>
 
 </li>
 <li>
-<p><mark>字符串</mark>: 字符数组与 <code>'\0'</code>、<code>strlen/strcpy/strcmp</code>、字符判断、二维字符数组、切分/分段/统计等字符串处理</p>
+<p><mark>字符串</mark>: 字符数组与 <code>'\0'</code>、<code>strlen/strcpy/strcmp</code>（<code>string.h</code>）、<code>ctype.h</code> 字符判断、二维字符数组、切分/分段/统计</p>
 
 </li>
 <li>
@@ -541,19 +635,19 @@ document.addEventListener("DOMContentLoaded", function () {
 <hr>
 </section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="考试形式与评分">考试形式与评分 </h5>
 <hr>
-<p><mark>总评构成</mark>: 平时 20% (课堂实操 + OJ) + 期末项目 20% + 闭卷机试 60%</p>
+<p><mark>总评构成</mark>: 平时 20% (在线 OJ) + 期末项目 20% + 闭卷机试 60%</p>
 <p><mark>闭卷机试</mark> (60%)</p>
 <ul>
 <li>
-<p>形式: 在线、限时、闭卷, 现场写程序并提交评测</p>
+<p>形式: 闭卷、限时，按试卷要求完成程序阅读、填空、改错与设计</p>
 
 </li>
 <li>
-<p>考核内容: 语法基础 + 算法设计 + 智能应用</p>
+<p>考核内容: 语法基础 + 程序阅读与调试 + 算法设计 + 综合应用</p>
 
 </li>
 <li>
-<p>评分维度: <mark>代码正确性</mark>、<mark>时间复杂度</mark>、<mark>内存效率</mark></p>
+<p>评分维度: <mark>程序正确性</mark>、<mark>边界与异常处理</mark>、<mark>输出格式</mark>、<mark>代码规范</mark></p>
 
 </li>
 </ul>
@@ -573,7 +667,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </li>
 <li>
-<p>牢记前面<mark>易错点清单</mark></p>
+<p>牢记前面的<mark>易错点串讲</mark>与<mark>核心考点清单</mark></p>
 
 </li>
 </ul>
@@ -585,32 +679,109 @@ document.addEventListener("DOMContentLoaded", function () {
 <ol>
 <li>输入一行字符串 (≤100 字符, 可含空格), 统计其中大写字母、小写字母、数字、其他字符的个数
 </li>
-<li>输入 n 个整数存入数组, 用指针实现: 输出最大值及其下标 (重复取第一次)。样例: 输入 <code>5</code>、<code>3 9 1 9 2</code> → <code>max=9 index=1</code>
+<li>输入 n 个整数存入数组, 用指针实现: 输出最大值及其下标（有多个最大值时取第一次出现的下标）。样例: 输入 <code>5</code>，再输入 <code>3 9 1 9 2</code> → <code>max=9 index=1</code>
 </li>
 <li>定义结构体 <code>struct Student { char name[20]; int score; };</code>。输入 5 个学生, 按成绩从高到低排序输出 (并列时保持输入顺序)
 </li>
 </ol>
 <p>提示: 每题先想<mark>输入 → 处理 → 输出</mark>, 再想需要哪些<mark>循环/判断/数组</mark></p>
+<div style="margin-top:10px;padding:5px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.82em;">
+<b>写完检查:</b> 样例是否正确？空输入、单个元素、全相同、最大值在边界时是否仍正确？输出格式和换行是否一致？
+</div>
 <hr>
 </section><section data-notes="" lineno="234" class="slide " data-source-line="234" data-h="13" data-v="0"><h5 id="一学期的旅程">一学期的旅程 </h5>
 <hr>
-<p>从第一个 Hello World 到今天的项目:</p>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>第<span class="token number">1</span>周  入门、变量与输入输出        →  让程序跑起来
-第<span class="token number">2</span>周  类型、表达式与运算符        →  数据进得来、算得对
-第<span class="token number">3</span>周  <span class="token keyword keyword-for">for</span>、一维数组与选择结构     →  批量数据与分支判断
-第<span class="token number">4</span>周  循环结构                    →  程序会<span class="token string">"重复"</span>
-第<span class="token number">5</span>周  二维数组、排序与查找        →  处理批量数据
-第<span class="token number">6</span>周  函数                        →  会分解、会复用
-第<span class="token number">7</span>周  递归与结构体基础            →  调用栈与数据打包
-第<span class="token number">8</span>周  指针与数组                  →  触及内存
-第<span class="token number">9</span>周  动态内存与字符串            →  运行时内存与文本处理
-第<span class="token number">10</span>周 指针数组与函数指针          →  更灵活的数据与函数
-第<span class="token number">11</span>周 结构体进阶：枚举、联合与布局 →  组织复杂数据
-第<span class="token number">12</span>周 链表                        →  结点与链接
-第<span class="token number">13</span>周 文件操作                    →  数据能保存
-第<span class="token number">14</span>周 多文件组织                  →  代码能分工、能构建
-第<span class="token number">15</span>周 总复习与答疑                →  回顾与巩固</code></pre>
-<p><span class="blue"><i class="fa fa-lightbulb-o" aria-hidden="true"></i></span> 这门课学的不是"背语法", 而是<mark>用计算思维解决问题</mark>的能力——它会陪你走很远</p>
+<p>从第一个 Hello World 到这学期的总复习：</p>
+<style>.journey table{font-size:0.62em!important;line-height:1.14!important;margin:4px auto!important;} .journey th,.journey td{padding:0 5px!important;}</style>
+<div class="fullborder journey">
+<table>
+<thead>
+<tr>
+<th>周次</th>
+<th>主题</th>
+<th>关键词</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第1周</td>
+<td>入门、变量与输入输出</td>
+<td>让程序跑起来</td>
+</tr>
+<tr>
+<td>第2周</td>
+<td>类型、格式化 I/O 与运算符</td>
+<td>数据进得来、算得对</td>
+</tr>
+<tr>
+<td>第3周</td>
+<td>for、一维数组与选择结构</td>
+<td>批量数据与分支判断</td>
+</tr>
+<tr>
+<td>第4周</td>
+<td>循环结构</td>
+<td>程序会“重复”</td>
+</tr>
+<tr>
+<td>第5周</td>
+<td>二维数组、排序查找与数组应用</td>
+<td>处理批量数据</td>
+</tr>
+<tr>
+<td>第6周</td>
+<td>函数</td>
+<td>会分解、会复用</td>
+</tr>
+<tr>
+<td>第7周</td>
+<td>递归与结构体基础</td>
+<td>调用栈与数据打包</td>
+</tr>
+<tr>
+<td>第8周</td>
+<td>指针与数组</td>
+<td>触及内存</td>
+</tr>
+<tr>
+<td>第9周</td>
+<td>动态内存与字符串</td>
+<td>运行时内存与文本处理</td>
+</tr>
+<tr>
+<td>第10周</td>
+<td>指针数组与函数指针</td>
+<td>更灵活的数据与函数</td>
+</tr>
+<tr>
+<td>第11周</td>
+<td>结构体进阶：枚举、联合与布局</td>
+<td>组织复杂数据</td>
+</tr>
+<tr>
+<td>第12周</td>
+<td>链表</td>
+<td>结点与链接</td>
+</tr>
+<tr>
+<td>第13周</td>
+<td>文件操作</td>
+<td>数据能保存</td>
+</tr>
+<tr>
+<td>第14周</td>
+<td>多文件组织</td>
+<td>代码能分工、能构建</td>
+</tr>
+<tr>
+<td>第15周</td>
+<td>总复习与答疑</td>
+<td>回顾与巩固</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="blue"><i class="fa fa-lightbulb-o" aria-hidden="true"></i></span> 这门课学的不是“背语法”，而是<mark>用计算思维解决问题</mark>的能力.</p>
 <hr>
 </section><section data-notes="" lineno="248" class="slide " data-source-line="248" data-h="14" data-v="0"><h5 id="课程结语">课程结语 </h5>
 <hr>
@@ -637,6 +808,10 @@ document.addEventListener("DOMContentLoaded", function () {
 </li>
 <li>
 <p>想继续 AI: 你会发现框架的每一层都还能看到这几周写过的影子</p>
+
+</li>
+<li>
+<p>想了解新语言: Rattle（Rust 风格，强调函数契约与验证的研究型语言）——把 C 里的内存、边界与正确性问题推进到语言和编译器层面</p>
 
 </li>
 </ul>
