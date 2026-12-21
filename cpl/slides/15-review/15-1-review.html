@@ -463,6 +463,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </li>
 <li>
+<p><mark><code>typedef struct node { ... } Node;</code></mark> 同时声明结构标记和类型别名；<code>Node</code> 可直接作类型名，内部自引用仍写 <code>struct node *next</code></p>
+
+</li>
+<li>
 <p>结构体指针用 <mark><code>-&gt;</code></mark> 访问成员: <code>p-&gt;x</code> 等价于 <code>(*p).x</code></p>
 
 </li>
@@ -482,12 +486,15 @@ document.addEventListener("DOMContentLoaded", function () {
 </div>
 <div style="flex:0.9;min-width:0;">
 <div style="font-weight:700;margin-bottom:4px;">小例子</div>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-struct">struct</span> Player <span class="token punctuation">{</span> <span class="token keyword keyword-char">char</span> name<span class="token punctuation">[</span><span class="token number">20</span><span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword keyword-int">int</span> age<span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
-<span class="token keyword keyword-struct">struct</span> Player a <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"C罗"</span><span class="token punctuation">,</span> <span class="token number">39</span><span class="token punctuation">}</span><span class="token punctuation">,</span> b<span class="token punctuation">;</span>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token keyword keyword-typedef">typedef</span> <span class="token keyword keyword-struct">struct</span> Player <span class="token punctuation">{</span>
+    <span class="token keyword keyword-char">char</span> name<span class="token punctuation">[</span><span class="token number">20</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> age<span class="token punctuation">;</span>
+<span class="token punctuation">}</span> Player<span class="token punctuation">;</span>
+Player a <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"C罗"</span><span class="token punctuation">,</span> <span class="token number">39</span><span class="token punctuation">}</span><span class="token punctuation">,</span> b<span class="token punctuation">;</span>
 b <span class="token operator">=</span> a<span class="token punctuation">;</span>          <span class="token comment">/* 整体赋值可以 */</span>
 <span class="token comment">/* a == b      错误: 需逐成员比较 */</span>
 
-<span class="token keyword keyword-struct">struct</span> Player <span class="token operator">*</span>p <span class="token operator">=</span> <span class="token operator">&</span>a<span class="token punctuation">;</span>
+Player <span class="token operator">*</span>p <span class="token operator">=</span> <span class="token operator">&</span>a<span class="token punctuation">;</span>
 p<span class="token operator">-&gt;</span>age <span class="token operator">=</span> <span class="token number">40</span><span class="token punctuation">;</span>    <span class="token comment">/* 等价 (*p).age */</span>
 
 FILE <span class="token operator">*</span>fp <span class="token operator">=</span> <span class="token function">fopen</span><span class="token punctuation">(</span><span class="token string">"data.txt"</span><span class="token punctuation">,</span> <span class="token string">"r"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
@@ -607,7 +614,7 @@ FILE <span class="token operator">*</span>fp <span class="token operator">=</spa
 
 </li>
 <li>
-<p><mark>结构体</mark>: 定义、初始化、成员访问、<code>-></code>、结构体数组、按字段比较/排序、链表结点结构</p>
+<p><mark>结构体</mark>: 定义、<code>typedef</code> 别名（结构标记与类型名）、初始化、成员访问、<code>-></code>、结构体数组、按字段比较/排序、链表结点结构</p>
 
 </li>
 <li>
@@ -619,7 +626,7 @@ FILE <span class="token operator">*</span>fp <span class="token operator">=</spa
 
 </li>
 <li>
-<p><mark>文件</mark>: <code>fopen/fclose</code>、打开失败检查、<code>fprintf/fscanf/fgets</code>、屏幕与文件同时输出</p>
+<p><mark>文件</mark>: <code>fopen/fclose</code>、打开失败检查、<code>fprintf/fscanf/fgets</code>；<code>printf</code> 输出屏幕，<code>fprintf(fp, ...)</code> 写文件</p>
 
 </li>
 <li>

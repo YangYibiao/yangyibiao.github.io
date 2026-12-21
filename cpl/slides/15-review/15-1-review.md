@@ -319,6 +319,8 @@ if (q != NULL) {
 
 - 结构体可以==整体赋值== (`p1 = p2`)，但不能直接用 `==` 比较
 
+- ==`typedef struct node { ... } Node;`== 同时声明结构标记和类型别名；`Node` 可直接作类型名，内部自引用仍写 `struct node *next`
+
 - 结构体指针用 ==`->`== 访问成员: `p->x` 等价于 `(*p).x`
 
 - 文件: `fopen` 后必须检查返回值是否为 `NULL`；用完 `fclose`
@@ -334,12 +336,15 @@ if (q != NULL) {
 <div style="font-weight:700;margin-bottom:4px;">小例子</div>
 
 ```C
-struct Player { char name[20]; int age; };
-struct Player a = {"C罗", 39}, b;
+typedef struct Player {
+    char name[20];
+    int age;
+} Player;
+Player a = {"C罗", 39}, b;
 b = a;          /* 整体赋值可以 */
 /* a == b      错误: 需逐成员比较 */
 
-struct Player *p = &a;
+Player *p = &a;
 p->age = 40;    /* 等价 (*p).age */
 
 FILE *fp = fopen("data.txt", "r");
@@ -437,10 +442,10 @@ int fact(int n) {
 
 - ==数组==: 一维/二维数组声明、初始化、下标范围、标记数组计数、矩阵按行/按列遍历
 - ==字符串==: 字符数组与 <code>'\0'</code>、<code>strlen/strcpy/strcmp</code>（<code>string.h</code>）、<code>ctype.h</code> 字符判断、二维字符数组、切分/分段/统计
-- ==结构体==: 定义、初始化、成员访问、<code>-></code>、结构体数组、按字段比较/排序、链表结点结构
+- ==结构体==: 定义、<code>typedef</code> 别名（结构标记与类型名）、初始化、成员访问、<code>-></code>、结构体数组、按字段比较/排序、链表结点结构
 - ==指针==: 地址与解引用、指针作参数、<code>malloc/free</code>、动态内存生命周期、释放后不再访问
 - ==链表==: 创建结点、遍历、头插/尾插/按序插入、删除、释放；重点检查空表、表头、表尾和 <code>next</code> 更新顺序
-- ==文件==: <code>fopen/fclose</code>、打开失败检查、<code>fprintf/fscanf/fgets</code>、屏幕与文件同时输出
+- ==文件==: <code>fopen/fclose</code>、打开失败检查、<code>fprintf/fscanf/fgets</code>；<code>printf</code> 输出屏幕，<code>fprintf(fp, ...)</code> 写文件
 - ==综合编程==: 输入校验、空输入/边界值/非法输入、循环累加与数值近似、素数等基本整数算法、函数拆分与返回值
 - ==答题检查==: 输出格式、换行、提示文字、学号姓名等要求；用样例和边界用例自测
 

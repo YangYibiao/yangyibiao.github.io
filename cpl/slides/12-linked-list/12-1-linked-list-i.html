@@ -200,7 +200,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <hr>
 </section><section data-notes="" lineno="94" class="slide " data-source-line="94" data-h="3" data-v="0"><h5 id="声明结点类型">声明结点类型 </h5>
 <hr>
-<div style="font-size:0.76em;line-height:1.45;text-align:left;">
+<div style="font-size:0.68em;line-height:1.38;text-align:left;">
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 <p>链表是一串结点。先定义结点类型，再声明一个头指针来记住第一个结点。</p>
 </div>
@@ -213,7 +213,8 @@ document.addEventListener("DOMContentLoaded", function () {
 <span class="token punctuation">}</span><span class="token punctuation">;</span></code></pre>
 <div style="margin-top:6px;padding:5px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
 <b>为什么必须写 <code>struct node *next</code>？</b><br>
-<code>node</code> 是结构标记，不是 <code>typedef</code> 名；结构体还没定义完时，只能用 <code>struct node *</code> 声明自引用指针。
+<p>自引用时别名还没生效，只能用 <code>struct node *</code>.<br><br></p>
+<b>常见写法:</b> <code>typedef struct node { ... } Node;</code> 声明标记 + 定义别名，之后可写 <code>Node *head</code>.
 </div>
 <div style="margin-top:6px;padding:5px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
 <b>64 位下:</b> <code>value</code> 4B，<code>next</code> 8B；中间通常有 4B 对齐填充，<code>sizeof(struct node) = 16B</code>（32 位下指针 4B，通常 8B）.
@@ -227,7 +228,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <code>NULL</code> 表示空链表.
 </div>
 <div style="margin-top:8px;padding:6px 10px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
-<b>注意:</b> <code>struct node</code> 只是一个结点的类型；链表还需要头指针 <code>head</code> 才能找到整串结点。
+<b>注意:</b> <code>struct node</code> 只是结点类型；链表还需要头指针 <code>head</code> 才能找到整串结点。
 </div>
 <div style="margin-top:8px;font-size:0.92em;color:#586e75;">下一页：先看整条链表在 main 中怎么表示。</div>
 <a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/12-linked-list/code/struct-linked/sizeof-node.c" style="display:inline-block;margin-top:8px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 sizeof-node.c</a>

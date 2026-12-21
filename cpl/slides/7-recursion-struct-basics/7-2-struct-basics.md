@@ -470,12 +470,12 @@ if (strcmp(a.name, b.name) == 0 && a.age == b.age)
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:24px;font-size:0.7em;line-height:1.5;text-align:left;">
+<div style="display:flex;align-items:flex-start;gap:20px;font-size:0.60em;line-height:1.34;text-align:left;">
 
-<div style="flex:1.1;">
+<div style="flex:1.15;min-width:0;">
 
 ```C
-typedef struct {
+typedef struct player {
   char name[NAME_LEN+1];
   int age;
   char gender;
@@ -484,29 +484,34 @@ typedef struct {
   int score;
 } Player;
 
-Player a1, a2;
+struct player p1;   /* 用结构体标记 */
+Player p2;          /* 用 typedef 别名 */
 ```
+
+<div style="margin-top:5px;padding:4px 7px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>一行两件事:</b> 声明标记 <code>struct player</code> + 定义别名 <code>Player</code>；两者是同一类型，可互相赋值、传参.
+</div>
 
 </div>
 
-<div style="flex:0.9;">
+<div style="flex:0.85;min-width:0;">
 
-<table style="width:100%;border-collapse:collapse;font-size:0.9em;">
-<tr><th style="text-align:left;padding:3px 5px;border-bottom:1px solid #d6d6c8;">写法</th><th style="text-align:left;padding:3px 5px;border-bottom:1px solid #d6d6c8;">变量声明</th></tr>
-<tr><td style="padding:3px 5px;"><code>struct player</code></td><td style="padding:3px 5px;"><code>struct player a;</code></td></tr>
-<tr><td style="padding:3px 5px;"><code>typedef … Player</code></td><td style="padding:3px 5px;"><code>Player a;</code></td></tr>
+<table style="width:100%;border-collapse:collapse;font-size:0.92em;">
+<tr><th style="text-align:left;padding:2px 4px;border-bottom:1px solid #d6d6c8;">写法</th><th style="text-align:left;padding:2px 4px;border-bottom:1px solid #d6d6c8;">变量声明</th></tr>
+<tr><td style="padding:2px 4px;"><code>struct player</code></td><td style="padding:2px 4px;"><code>struct player a;</code></td></tr>
+<tr><td style="padding:2px 4px;"><code>Player</code></td><td style="padding:2px 4px;"><code>Player a;</code></td></tr>
 </table>
 
 - <code>Player</code> 是类型名，用法像 <code>int</code>
-- <code>struct player</code> 的标记仍然存在
-- 后面链表代码会继续使用结构体标记
+- 结构标记 <code>struct player</code> 仍然可用
+- 链表常见合并写法:<br><code>typedef struct node { ... } Node;</code>
+- 内部自引用仍写 <code>struct node *next</code>（别名还没定义完）
 
 </div>
 
 </div>
 
 ---
-
 <!-- slide data-notes="" -->
 
 #####
