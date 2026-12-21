@@ -54,7 +54,6 @@
 |   ^   | [一维数组应用](slides/5-arrays-applications/5-4-array-applications.html) | 一维数组应用：查重、进制、查表、回文等 |
 | 第6周 | [函数 (上)](slides/6-functions/6-1-functions-i.html) | 函数（上） |
 |   ^   | [函数 (下)](slides/6-functions/6-2-functions-ii.html) | 函数（下）：函数化改造 + 数组作参数 |
-|   ^   | [预处理命令与多文件组织](slides/6-functions/6-3-multi-file.html) | 预处理与多文件：宏、头文件、编译链接、Makefile |
 | 第7周 | [递归](slides/7-recursion-struct-basics/7-1-recursion.html) | 递归：函数调用栈、作用域、执行过程、Hanoi 与分治 |
 |   ^   | [结构体基础](slides/7-recursion-struct-basics/7-2-struct-basics.html) | 结构体基础：定义、内存布局、初始化、访问与 typedef |
 | 第8周 | [指针 (上)](slides/8-pointers/8-1-pointers-i.html) | 指针（上）：概念、& 与 *、赋值 |
@@ -68,7 +67,7 @@
 | 第12周 | [链表 (一)](slides/12-linked-list/12-1-linked-list-i.html) | 链表（一）：结点、建表与基本操作 |
 |   ^   | [链表 (二)](slides/12-linked-list/12-2-linked-list-ii.html) | 链表（二）：综合应用（约瑟夫、反转/合并） |
 | 第13周 | [文件操作](slides/13-files/13-1-files.html) | 文件操作：文件与流、打开/关闭、读写定位 |
-| 第14周 | [项目实践](slides/14-project/14-1-project.html) | 项目实践：需求、设计与实现 |
+| 第14周 | [多文件组织](slides/14-multi-file/14-1-multi-file.html) | 多文件组织：预处理、宏、头文件、编译链接与 Makefile |
 | 第15周 | [总复习与答疑](slides/15-review/15-1-review.html) | 总复习与答疑：知识地图、易错点、模拟题 |
 
 </div>

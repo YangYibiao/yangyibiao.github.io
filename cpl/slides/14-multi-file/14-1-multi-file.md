@@ -124,7 +124,7 @@ double to_celsius(double fahr)
 
 <div style="margin-top:6px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
 <b>现场演示:</b> <code>clang -E -P celsius.c</code>（<code>-E</code> 只做预处理，<code>-P</code> 去掉行号标记）
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/6-functions/code/files/celsius.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.9em;text-decoration:none;">⚡ 打开 celsius.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/celsius.c" style="display:inline-block;margin-left:6px;padding:3px 9px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.9em;text-decoration:none;">⚡ 打开 celsius.c</a>
 </div>
 
 </div>
@@ -281,7 +281,7 @@ x = MAX(p + q, r + s);
 <div style="font-size:0.64em;line-height:1.42;text-align:left;">
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-<code>#include</code> 把文件内容插入当前位置：<code>#include "stack.h"</code> 先搜源文件目录，<code>#include &lt;stdio.h&gt;</code> 搜系统头文件目录. 自己写的头文件用双引号.
+<code>#include</code> 把文件内容插入当前位置：<code>#include "stack.h"</code> 先搜源文件目录，<code>#include &lt;stdio.h&gt;</code> 搜系统头文件目录. 自己写的头文件用双引号.<br><b>头文件保护：</b>代码中的 <code>#ifndef STACK_H / #define STACK_H / #endif</code> 用于防止同一个头文件被重复包含，下一页详讲.
 </div>
 
 <div style="display:flex;align-items:flex-start;gap:18px;margin-top:8px;">
@@ -335,7 +335,7 @@ int pop(void);
 
 ---
 
-<div style="font-size:0.66em;line-height:1.42;text-align:left;">
+<div style="font-size:0.60em;line-height:1.35;text-align:left;">
 
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
 同一个头文件可能被间接包含两次；含结构体/typedef/变量定义时会重复定义报错，所以<b>所有头文件都加保护</b>.
@@ -366,7 +366,13 @@ typedef int Bool;
 - 宏名照文件名取：<code>file3.h</code> → <code>FILE3_H</code>（不能用 <code>.</code>）
 - 写法固定：<code>#ifndef</code> / <code>#define</code> / … / <code>#endif</code>
 
-<div style="margin-top:7px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<div style="margin-top:6px;padding:5px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>多个 <code>.c</code> 都包含同一头文件？</b><br>
+每个 <code>.c</code> 是独立的翻译单元，分别预处理、编译；保护宏只在各自翻译单元内有效，每个 <code>.c</code> 各自展开一次头文件中的声明，链接时不会冲突.<br>
+注意：保护宏只防“同一翻译单元内重复包含”；若头文件中写函数定义或全局变量定义，多个 <code>.c</code> 包含后仍会在链接时重复定义——头文件只放声明，定义放 <code>.c</code>.
+</div>
+
+<div style="margin-top:6px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
 <b>关键:</b> 每个 <code>.h</code> 都套上保护宏；宏名唯一（用文件名）.
 </div>
 
@@ -561,7 +567,7 @@ token.o: token.c token.h
 <b>关键:</b> 规则三要素 = 目标、依赖、命令；命令行前是 <b>TAB</b>.
 </div>
 
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/6-functions/code/files/rpn/Makefile" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 Makefile</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn/Makefile" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 Makefile</a>
 
 </div>
 
@@ -623,7 +629,7 @@ $ ./calc
 - 先编译后链接；<code>Makefile</code> 命令行前是 <b>TAB</b>
 
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/6-functions/code/files/rpn/Makefile" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 Makefile</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/6-functions/code/files/rpn/calc.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 calc.c</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/6-functions/code/files/rpn/stack.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 stack.c</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/6-functions/code/files/rpn/token.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 token.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn/Makefile" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 Makefile</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn/calc.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 calc.c</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn/stack.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 stack.c</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn/token.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 token.c</a>
 </div>
 
 </div>
@@ -677,7 +683,7 @@ $ ./calc
 ```
 
 <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/6-functions/code/files/rpn/Makefile" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 Makefile</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/6-functions/code/files/rpn/calc.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 calc.c</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/6-functions/code/files/rpn/stack.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 stack.c</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/6-functions/code/files/rpn/token.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 token.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn/Makefile" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 Makefile</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn/calc.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 calc.c</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn/stack.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 stack.c</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn/token.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 token.c</a>
 </div>
 
 </div>
