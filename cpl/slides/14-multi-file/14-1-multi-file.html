@@ -607,7 +607,57 @@ $ clang <span class="token operator">-</span>o calc calc<span class="token punct
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="makefile--只重编需要改的部分">makefile: 只重编需要改的部分 </h5>
+</section><section data-notes="" lineno="206" class="slide " data-source-line="206" data-h="11" data-v="0"><h5 id="o-目标文件与编译-链接命令">.o 目标文件与编译/链接命令 </h5>
+<hr>
+<div class="obj-slide" style="font-size:0.64em;line-height:1.4;text-align:left;">
+<style>.obj-slide pre code{font-size:14px!important;line-height:1.2!important;}</style>
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>.o 目标文件</b>：编译器把单个 <code>.c</code> 编译成的机器码 + 符号表；还不能直接运行，需要链接器把多个 <code>.o</code> 合成可执行文件.
+</div>
+<div style="display:flex;align-items:flex-start;gap:16px;margin-top:7px;">
+<div style="flex:1.05;min-width:0;">
+<div class="col-label">命令逐项看</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>$ clang <span class="token operator">-</span>c calc<span class="token punctuation">.</span>c        <span class="token macro property"><span class="token directive-hash">#</span> 编译 calc.c → calc.o</span>
+$ clang <span class="token operator">-</span>c stack<span class="token punctuation">.</span>c       <span class="token macro property"><span class="token directive-hash">#</span> 编译 stack.c → stack.o</span>
+$ clang <span class="token operator">-</span>c token<span class="token punctuation">.</span>c       <span class="token macro property"><span class="token directive-hash">#</span> 编译 token.c → token.o</span>
+
+$ clang <span class="token operator">-</span>o calc calc<span class="token punctuation">.</span>o stack<span class="token punctuation">.</span>o token<span class="token punctuation">.</span>o
+<span class="token macro property"><span class="token directive-hash">#</span> 链接：合并 .o + libc，生成可执行文件 calc</span></code></pre>
+<div style="margin-top:5px;padding:4px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<code>-c</code> = compile only（只编译，不链接）；<code>-o 名字</code> = output，指定输出文件名.
+</div>
+</div>
+<div style="flex:0.95;min-width:0;">
+<ul>
+<li>
+<p><b>编译:</b> 每个 <code>.c</code> 独立编译成 <code>.o</code>；<code>.h</code> 不编译，预处理时插入</p>
+
+</li>
+<li>
+<p><b>链接:</b> 把多个 <code>.o</code> 和库函数合并，解决“这里调用、那里定义”的符号引用</p>
+
+</li>
+<li>
+<p>例: <code>calc.o</code> 里有未定义的 <code>push/pop/get_token</code>，链接器去 <code>stack.o</code>/<code>token.o</code> 找定义</p>
+
+</li>
+<li>
+<p><code>undefined reference</code>：只声明/调用，没有把定义所在的 <code>.o</code> 参与链接</p>
+
+</li>
+<li>
+<p><code>multiple definition</code>：同一函数/全局变量在多个 <code>.c</code> 或头文件里定义</p>
+
+</li>
+</ul>
+<div style="margin-top:6px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>一步编译:</b> <code>clang -o calc calc.c stack.c token.c</code> = 编译每个 <code>.c</code> + 链接（适合小项目；Makefile 便于增量重编）.
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="makefile--只重编需要改的部分">makefile: 只重编需要改的部分 </h5>
 <hr>
 <div style="font-size:0.62em;line-height:1.38;text-align:left;">
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
@@ -646,37 +696,47 @@ token<span class="token punctuation">.</span>o<span class="token operator">:</sp
 <div style="margin-top:6px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
 <b>关键:</b> 规则三要素 = 目标、依赖、命令；命令行前是 <b>TAB</b>.
 </div>
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn/Makefile" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 Makefile</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn-complete/Makefile" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 Makefile</a>
 </div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="220" class="slide " data-source-line="220" data-h="12" data-v="0"><h5 id="演示--rpn-计算器拆成多文件">演示: RPN 计算器拆成多文件 </h5>
+</section><section data-notes="" lineno="234" class="slide " data-source-line="234" data-h="13" data-v="0"><h5 id="演示--rpn-计算器拆成多文件">演示: RPN 计算器拆成多文件 </h5>
 <hr>
-<div style="font-size:0.64em;line-height:1.42;text-align:left;">
+<div style="font-size:0.62em;line-height:1.38;text-align:left;">
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-<b>RPN（Reverse Polish Notation，逆波兰表示法，即后缀表达式）</b>：操作数在前、运算符在后，无需括号；<code>30 5 - 7 *</code> 等价于 <code>(30 - 5) * 7</code>，应输出 <code>175</code>.<br>计算时数字入栈，遇到运算符弹出两个操作数计算后入栈，读到 EOF 后打印栈顶.
+<b>RPN（Reverse Polish Notation，逆波兰表示法，即后缀表达式）</b>：操作数在前、运算符在后，无需括号；<code>30 5 - 7 *</code> 等价于 <code>(30 - 5) * 7</code>，应输出 <code>175</code>.<br>完整可运行版本在 <code>code/files/rpn-complete/</code>；<code>rpn/</code> 为课堂编码 TODO 骨架.
 </div>
-<div style="display:flex;align-items:flex-start;gap:16px;margin-top:7px;">
+<div style="display:flex;align-items:flex-start;gap:16px;margin-top:6px;">
 <div style="flex:1.05;min-width:0;">
-<div class="col-label">文件与包含关系（都在 code/rpn/ 目录下）</div>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>calc<span class="token punctuation">.</span>c    main：读记号、计算、输出
-stack<span class="token punctuation">.</span>c   push<span class="token operator">/</span>pop<span class="token operator">/</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token operator">+</span> <span class="token keyword keyword-static">static</span> contents<span class="token operator">/</span>top
-stack<span class="token punctuation">.</span>h   函数原型 <span class="token operator">+</span> STACK_SIZE
-token<span class="token punctuation">.</span>c   <span class="token function">get_token</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
-token<span class="token punctuation">.</span>h   get_token 原型
-Makefile  <span class="token number">4</span> 条规则</code></pre>
+<div class="col-label">完整版目录: rpn-complete/</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>rpn<span class="token operator">-</span>complete<span class="token operator">/</span>
+├── Makefile
+├── calc<span class="token punctuation">.</span>c      main：读记号、计算、输出
+├── stack<span class="token punctuation">.</span>c     push<span class="token operator">/</span>pop<span class="token operator">/</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token operator">+</span> <span class="token keyword keyword-static">static</span> contents<span class="token operator">/</span>top
+├── stack<span class="token punctuation">.</span>h     函数原型 <span class="token operator">+</span> STACK_SIZE
+├── token<span class="token punctuation">.</span>c     <span class="token function">get_token</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+└── token<span class="token punctuation">.</span>h     get_token 原型</code></pre>
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code>calc<span class="token punctuation">.</span>c  → stack<span class="token punctuation">.</span>h<span class="token punctuation">,</span> token<span class="token punctuation">.</span>h
 stack<span class="token punctuation">.</span>c → stack<span class="token punctuation">.</span>h
 token<span class="token punctuation">.</span>c → token<span class="token punctuation">.</span>h</code></pre>
 </div>
 <div style="flex:0.95;min-width:0;">
 <div class="col-label">构建与运行</div>
-<pre data-role="codeBlock" data-info="C" class="language-c C"><code>$ make
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>$ cd code<span class="token operator">/</span>files<span class="token operator">/</span>rpn<span class="token operator">-</span>complete
+$ make
 $ <span class="token punctuation">.</span><span class="token operator">/</span>calc
 <span class="token number">30</span> <span class="token number">5</span> <span class="token operator">-</span> <span class="token number">7</span> <span class="token operator">*</span>
 <span class="token number">175</span></code></pre>
 <ul>
+<li>
+<p>在目录下打开 <code>Makefile</code> 和各个 <code>.c/.h</code> 进行现场演示</p>
+
+</li>
+<li>
+<p>也可一步编译: <code>clang calc.c stack.c token.c -o calc</code></p>
+
+</li>
 <li>
 <p>头文件只放<b>声明</b>；定义放 <code>.c</code></p>
 
@@ -686,26 +746,28 @@ $ <span class="token punctuation">.</span><span class="token operator">/</span>c
 
 </li>
 <li>
-<p>只被本文件调用的辅助函数也加 <code>static</code>，不写进 <code>.h</code></p>
-
-</li>
-<li>
-<p>先编译后链接；<code>Makefile</code> 命令行前是 <b>TAB</b></p>
+<p>Makefile 命令行前是 <b>TAB</b></p>
 
 </li>
 </ul>
-<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
-<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn/Makefile" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 Makefile</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn/calc.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 calc.c</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn/stack.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 stack.c</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn/token.c" style="display:inline-block;margin-top:5px;padding:4px 10px;background:#268bd2;color:#fff;border-radius:6px;font-size:0.9em;text-decoration:none;">⚡ 打开 token.c</a>
+<div style="display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:5px;">
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn-complete" style="display:inline-block;margin-top:4px;padding:3px 8px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.88em;text-decoration:none;">⚡ 打开 rpn-complete 目录</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn-complete/Makefile" style="display:inline-block;margin-top:4px;padding:3px 8px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.88em;text-decoration:none;">⚡ Makefile</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn-complete/calc.c" style="display:inline-block;margin-top:4px;padding:3px 8px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.88em;text-decoration:none;">⚡ calc.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn-complete/stack.c" style="display:inline-block;margin-top:4px;padding:3px 8px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.88em;text-decoration:none;">⚡ stack.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn-complete/token.c" style="display:inline-block;margin-top:4px;padding:3px 8px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.88em;text-decoration:none;">⚡ token.c</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn-complete/stack.h" style="display:inline-block;margin-top:4px;padding:3px 8px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.88em;text-decoration:none;">⚡ stack.h</a>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/14-multi-file/code/files/rpn-complete/token.h" style="display:inline-block;margin-top:4px;padding:3px 8px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.88em;text-decoration:none;">⚡ token.h</a>
 </div>
 </div>
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="234" class="slide " data-source-line="234" data-h="13" data-v="0"><h5 id="课堂编码--拆成多文件">课堂编码: 拆成多文件 </h5>
+</section><section data-notes="" lineno="248" class="slide " data-source-line="248" data-h="14" data-v="0"><h5 id="课堂编码--拆成多文件">课堂编码: 拆成多文件 </h5>
 <hr>
 <div style="font-size:0.68em;line-height:1.45;text-align:left;">
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-<b>任务:</b> 补全 <code>calc.c</code> / <code>stack.c</code> / <code>token.c</code> 中的 TODO，用 <code>Makefile</code> 构建，运行 <code>./calc</code> 输入 <code>30 5 - 7 *</code>，输出 <code>175</code>.
+<b>任务:</b> 补全 <code>rpn/</code> 下 <code>calc.c</code> / <code>stack.c</code> / <code>token.c</code> 中的 TODO，用 <code>Makefile</code> 构建，运行 <code>./calc</code> 输入 <code>30 5 - 7 *</code>，输出 <code>175</code>（上一页 <code>rpn-complete/</code> 为完整版演示）.
 </div>
 <div style="display:flex;align-items:flex-start;gap:18px;margin-top:9px;">
 <div style="flex:1.05;min-width:0;">
@@ -733,7 +795,7 @@ $ <span class="token punctuation">.</span><span class="token operator">/</span>c
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="248" class="slide " data-source-line="248" data-h="14" data-v="0"><h5 id="链接期间的错误--undefined-reference">链接期间的错误: undefined reference </h5>
+</section><section data-notes="" lineno="262" class="slide " data-source-line="262" data-h="15" data-v="0"><h5 id="链接期间的错误--undefined-reference">链接期间的错误: undefined reference </h5>
 <hr>
 <div style="font-size:0.68em;line-height:1.45;text-align:left;">
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
@@ -770,7 +832,7 @@ Undefined symbols <span class="token keyword keyword-for">for</span> architectur
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="262" class="slide " data-source-line="262" data-h="15" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
+</section><section data-notes="" lineno="276" class="slide " data-source-line="276" data-h="16" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div style="flex:1.15;font-size:0.64em;">
@@ -793,7 +855,7 @@ extern <span class="token keyword keyword-int">int</span> n<span class="token pu
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="32" class="slide " data-source-line="32" data-h="16" data-v="0"><div class="bottom20"></div>
+</section><section data-notes="" lineno="32" class="slide " data-source-line="32" data-h="17" data-v="0"><div class="bottom20"></div>
 <hr class="width50 center">
 <h2 id="未完待续">未完待续 </h2>
 </section>
