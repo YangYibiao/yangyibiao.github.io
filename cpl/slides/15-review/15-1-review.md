@@ -61,6 +61,8 @@ presentation:
 
 - 重点与易错点串讲
 
+- 手写重点：链表与二维字符数组
+
 - 重点考点清单（按知识模块）
 
 - 考试形式与评分
@@ -103,26 +105,50 @@ presentation:
 ---
 
 
-<!-- slide data-notes="" -->##### 考试题型介绍
+<!-- slide data-notes="" -->
+
+##### 考试题型介绍
 
 ---
 
-<div style="font-size:0.72em;line-height:1.45;text-align:left;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:0.68em;line-height:1.38;text-align:left;max-width:1180px;margin:0 auto;">
 
-| 题型 | 常见形式 | 主要考察 | 答题要点 |
-| :-- | :-- | :-- | :-- |
-| 程序阅读 / 结果填空 | 给出完整程序，填写运行输出结果 | 程序阅读与执行过程跟踪 | 先理解程序功能，再列表跟踪变量、循环、递归与指针变化；注意边界和副作用 |
-| 程序填空 | 给出功能说明和不完整程序，补全空缺代码 | 函数接口理解与代码补全 | 先看函数原型、参数、返回值和调用方式；注意数组下标、指针与链表边界 |
-| 程序改错 | 给出含若干错误的程序，定位并改正 | 调试、排错与逻辑修正 | 先理解程序目标，再检查下标映射、循环边界、逻辑连接、参数匹配和指针更新 |
-| 程序设计 | 按功能要求独立编写函数或完整程序并调试 | 独立编码、调试与综合应用 | 先搭 main 与输入/输出框架，再实现核心函数；注意输入校验、边界情况和输出格式 |
+<div style="padding:7px 10px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:6px;">
+<div style="font-weight:700;color:#268bd2;font-size:1.05em;margin-bottom:2px;">① 程序阅读 / 结果填空</div>
+<div><b>形式:</b> 给出完整程序，填写运行输出结果</div>
+<div><b>考察:</b> 程序阅读与执行过程跟踪</div>
+<div><b>要点:</b> 先理解程序功能，再列表跟踪变量、循环、递归与指针变化；注意边界和副作用</div>
+</div>
 
-<div style="margin-top:8px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
-<b>一句总括：</b>四种题型分别对应“==能读、能补、能改、能写==”；复习时不要只背语法，要能手推程序、手写代码、手查边界.
+<div style="padding:7px 10px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:6px;">
+<div style="font-weight:700;color:#b58900;font-size:1.05em;margin-bottom:2px;">② 程序填空</div>
+<div><b>形式:</b> 给出功能说明和不完整程序，补全空缺代码</div>
+<div><b>考察:</b> 函数接口理解与代码补全</div>
+<div><b>要点:</b> 先看函数原型、参数、返回值和调用方式；注意数组下标、指针和链表边界</div>
+</div>
+
+<div style="padding:7px 10px;background:#eef4e6;border-left:4px solid #859900;border-radius:6px;">
+<div style="font-weight:700;color:#859900;font-size:1.05em;margin-bottom:2px;">③ 程序改错</div>
+<div><b>形式:</b> 给出含若干错误的程序，定位并改正</div>
+<div><b>考察:</b> 调试、排错与逻辑修正</div>
+<div><b>要点:</b> 先理解程序目标，再检查下标映射、循环边界、逻辑连接、参数匹配和指针更新</div>
+</div>
+
+<div style="padding:7px 10px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:6px;">
+<div style="font-weight:700;color:#dc322f;font-size:1.05em;margin-bottom:2px;">④ 程序设计</div>
+<div><b>形式:</b> 按功能要求独立编写函数或完整程序并调试</div>
+<div><b>考察:</b> 独立编码、调试与综合应用</div>
+<div><b>要点:</b> 先搭 main 与输入/输出框架，再补核心函数；注意输入校验、边界情况和输出格式</div>
 </div>
 
 </div>
 
----<!-- slide data-notes="" -->
+<div style="margin:7px auto 0;max-width:1180px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.70em;line-height:1.36;text-align:left;">
+<b>一句总括:</b> 四种题型分别对应“<span style="color:#268bd2;font-weight:700;">能读、能补、能改、能写</span>”；复习时不要只背语法，要能手推程序、手写代码、手查边界.
+</div>
+
+---
+<!-- slide data-notes="" -->
 
 ##### 易错点串讲 (1): 类型与运算
 
@@ -232,7 +258,7 @@ int fact(int n) {
 
 ---
 
-<div style="display:flex;align-items:flex-start;gap:20px;font-size:0.74em;line-height:1.44;text-align:left;">
+<div style="display:flex;align-items:flex-start;gap:20px;font-size:0.72em;line-height:1.42;text-align:left;">
 
 <div style="flex:1.1;min-width:0;">
 
@@ -272,7 +298,7 @@ if (q != NULL) {
 
 </div>
 
-<svg viewBox="0 0 400 140" width="720" height="252" style="max-width:100%;height:auto;display:block;margin:0 auto -8px;flex-shrink:0;" role="img" aria-label="程序内存布局">
+<svg viewBox="0 0 400 140" width="700" height="238" style="max-width:100%;height:auto;display:block;margin:0 auto -8px;flex-shrink:0;" role="img" aria-label="程序内存布局">
   <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
     <text x="84" y="20" font-size="9" fill="#93a1a1" text-anchor="end">高地址</text>
     <text x="84" y="126" font-size="9" fill="#93a1a1" text-anchor="end">低地址</text>
@@ -414,6 +440,136 @@ int fact(int n) {
 
 <!-- slide data-notes="" -->
 
+##### 手写重点: 单链表基本操作
+
+---
+
+<div class="ll-write" style="font-size:0.62em;line-height:1.34;text-align:left;max-width:1200px;margin:0 auto;">
+
+<style>.ll-write pre code{font-size:14px!important;line-height:1.18!important;}</style>
+
+<div style="padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>必须能手写:</b> 结点定义、创建结点、头插/按序插入、遍历、删除、释放；注意空表、表头、表尾和 <code>malloc</code> 失败检查.
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:16px;margin-top:6px;">
+
+<div style="flex:1;min-width:0;">
+
+<div style="font-weight:700;margin-bottom:3px;">创建 + 遍历</div>
+
+```C
+typedef struct node {
+    int value;
+    struct node *next;
+} Node;
+
+Node *create_node(int v) {
+    Node *p = malloc(sizeof(Node));
+    if (p == NULL) return NULL;
+    p->value = v;
+    p->next = NULL;
+    return p;
+}
+
+void print_list(Node *head) {
+    for (Node *p = head; p != NULL; p = p->next)
+        printf("%d ", p->value);
+}
+```
+
+</div>
+
+<div style="flex:1;min-width:0;">
+
+<div style="font-weight:700;margin-bottom:3px;">按序插入（升序）</div>
+
+```C
+Node *insert_sorted(Node *head, Node *n) {
+    if (head == NULL || n->value < head->value) {
+        n->next = head;
+        return n;
+    }
+    Node *p = head;
+    while (p->next != NULL && p->next->value < n->value)
+        p = p->next;
+    n->next = p->next;
+    p->next = n;
+    return head;
+}
+```
+
+<div style="margin-top:4px;padding:4px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>调用:</b> <code>head = insert_sorted(head, n);</code>；函数可能改变头指针，必须接住返回值.
+</div>
+
+</div>
+
+</div>
+
+<div style="margin-top:4px;padding:4px 8px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>例:</b> <code>10→20→30</code> 插入 <code>25</code> → <code>10→20→25→30</code>.<br>删除/释放同样要返回新的 <code>head</code>；头插、空表、表头、表尾、结点不存在都要分别处理.
+</div>
+
+</div>
+
+---
+<!-- slide data-notes="" -->
+
+##### 手写重点: 二维字符数组（字符串数组）
+
+---
+
+<div class="arr-write" style="display:flex;align-items:flex-start;gap:18px;font-size:0.66em;line-height:1.4;text-align:left;">
+
+<style>.arr-write pre code{font-size:14px!important;line-height:1.18!important;}</style>
+
+<div style="flex:1.05;min-width:0;">
+
+- 定义: <code>char words[3][20] = {"cat", "dog", "bird"};</code> 每行一个字符串，末尾必须有 <code>'\0'</code>
+
+- 访问: <code>words[i]</code> 是第 i 行字符串；<code>words[i][j]</code> 是第 i 行第 j 个字符；输出 <code>printf("%s", words[i])</code>
+
+- 输入/修改: <code>scanf("%19s", words[i])</code>；<code>strcpy(words[i], "new")</code>；不能写 <code>words[i] = "new"</code>；清空写 <code>words[i][0] = '\0'</code>
+
+- 函数参数: <code>void show(char s[][20], int n)</code>；第二维长度必须写出，第一维可省略；内部 <code>s[i][j]</code> 访问
+
+- 注意: <code>char names[5][20]</code> 是二维字符数组；<code>char *names[5]</code> 是指针数组，两者不同
+
+- 常见: <code>char chunks[10][256];</code> 切分/收集字符串时，每行末尾手动补 <code>'\0'</code>
+
+</div>
+
+<div style="flex:0.95;min-width:0;">
+
+<div style="font-weight:700;margin-bottom:3px;">小例子</div>
+
+```C
+char words[3][20] = {"cat", "dog", "bird"};
+
+for (int i = 0; i < 3; i++)
+    printf("%s\n", words[i]);
+printf("%c\n", words[0][1]);  /* 'a' */
+
+strcpy(words[0], "tiger");   /* 修改一行 */
+scanf("%19s", words[1]);     /* 读入一行 */
+
+void show(char s[][20], int n) {
+    for (int i = 0; i < n; i++)
+        printf("[%d] %s\n", i + 1, s[i]);
+}
+
+char chunks[10][256];
+chunks[count][len] = '\0';   /* 每块补结束符 */
+```
+
+</div>
+
+</div>
+
+---
+<!-- slide data-notes="" -->
+
 ##### 核心考点清单 (1): 语法、控制流与函数
 
 ---
@@ -441,10 +597,10 @@ int fact(int n) {
 <div style="font-size:0.84em;line-height:1.5;text-align:left;">
 
 - ==数组==: 一维/二维数组声明、初始化、下标范围、标记数组计数、矩阵按行/按列遍历
-- ==字符串==: 字符数组与 <code>'\0'</code>、<code>strlen/strcpy/strcmp</code>（<code>string.h</code>）、<code>ctype.h</code> 字符判断、二维字符数组、切分/分段/统计
+- ==字符串==: 字符数组与 <code>'\0'</code>、<code>strlen/strcpy/strcmp</code>（<code>string.h</code>）、<code>ctype.h</code> 字符判断、二维字符数组（字符串数组，声明/传参/下标访问）、切分/分段/统计
 - ==结构体==: 定义、<code>typedef</code> 别名（结构标记与类型名）、初始化、成员访问、<code>-></code>、结构体数组、按字段比较/排序、链表结点结构
 - ==指针==: 地址与解引用、指针作参数、<code>malloc/free</code>、动态内存生命周期、释放后不再访问
-- ==链表==: 创建结点、遍历、头插/尾插/按序插入、删除、释放；重点检查空表、表头、表尾和 <code>next</code> 更新顺序
+- ==链表==: 创建结点、遍历、头插/尾插/按序插入、删除、释放；重点检查空表、表头、表尾和 <code>next</code> 更新顺序，<b>必须能手写</b>
 - ==文件==: <code>fopen/fclose</code>、打开失败检查、<code>fprintf/fscanf/fgets</code>；<code>printf</code> 输出屏幕，<code>fprintf(fp, ...)</code> 写文件
 - ==综合编程==: 输入校验、空输入/边界值/非法输入、循环累加与数值近似、素数等基本整数算法、函数拆分与返回值
 - ==答题检查==: 输出格式、换行、提示文字、学号姓名等要求；用样例和边界用例自测
