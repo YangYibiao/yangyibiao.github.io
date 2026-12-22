@@ -61,7 +61,11 @@ presentation:
 
 - 重点与易错点串讲
 
+- 图解回顾：指针与链表
+
 - 手写重点：链表与二维字符数组
+
+- 字符串处理函数复习
 
 - 重点考点清单（按知识模块）
 
@@ -438,9 +442,207 @@ int fact(int n) {
 
 </div>
 
-<!-- slide data-notes="" -->
+<!-- slide data-notes="" -->##### 图解回顾 (1): 指针存的是地址
 
-##### 手写重点: 单链表基本操作
+---
+
+<div style="display:flex;align-items:flex-start;gap:20px;font-size:0.78em;line-height:1.5;text-align:left;max-width:1200px;margin:0 auto;">
+
+<div style="flex:0.95;min-width:0;">
+
+<code>int i = 42; int *p = &amp;i;</code>
+
+<svg viewBox="0 0 460 300" style="max-width:100%;height:auto;display:block;margin:0 auto;" role="img" aria-label="i 与 p 在内存中的关系">
+  <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
+    <text x="230" y="18" font-size="14" fill="#073642" text-anchor="middle">p 和 i 都在内存里</text>
+
+    <!-- 门牌: 小圆角地址牌贴住变量框左侧 (右端压在框下, 只露出左段) -->
+    <rect x="42" y="81" width="66" height="22" rx="4" fill="#e3eef7" stroke="#268bd2" stroke-width="1.1"/>
+    <text x="72" y="96" font-size="12" fill="#268bd2" text-anchor="middle" font-family="Menlo, monospace">0x1000</text>
+    <rect x="100" y="60" width="190" height="64" rx="6" fill="#fdf6e3" stroke="#b58900" stroke-width="2"/>
+    <text x="112" y="82" font-size="16" fill="#b58900">int i</text>
+    <text x="195" y="104" font-size="19" fill="#073642" text-anchor="middle">42</text>
+
+    <rect x="42" y="231" width="66" height="22" rx="4" fill="#e3eef7" stroke="#268bd2" stroke-width="1.1"/>
+    <text x="72" y="246" font-size="12" fill="#268bd2" text-anchor="middle" font-family="Menlo, monospace">0x2000</text>
+    <rect x="100" y="210" width="190" height="64" rx="6" fill="#fdf6e3" stroke="#268bd2" stroke-width="2"/>
+    <text x="112" y="232" font-size="16" fill="#268bd2">int *p</text>
+    <text x="195" y="254" font-size="16.5" fill="#268bd2" text-anchor="middle">0x1000</text>
+
+    <defs>
+      <marker id="ptr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="#268bd2"/>
+      </marker>
+    </defs>
+    <path d="M292 242 C 350 242, 350 84, 292 84" fill="none" stroke="#268bd2" stroke-width="2" marker-end="url(#ptr-arrow)"/>
+    <text x="358" y="168" font-size="13" fill="#268bd2">p 指向 i</text>
+    <text x="230" y="292" font-size="13" fill="#586e75" text-anchor="middle">p 的值是 i 的地址; p 自己也有地址</text>
+  </g>
+</svg>
+
+</div>
+
+<div style="flex:1.05;min-width:0;">
+
+- <code>i</code> 住在 <code>0x1000</code>，里面存 <code>42</code>
+- <code>p</code> 住在 <code>0x2000</code>，里面存的是 <code>0x1000</code>，也就是 <b>i 的地址</b>
+- <code>*p</code> 就是访问 <code>i</code>，<code>&amp;i</code> 就是 <code>p</code> 的值
+- 指针变量自己也有地址：<code>&amp;p</code> 是 <code>0x2000</code>
+- 记忆：<b>指针 = 存地址的变量</b>；<code>a[i]</code> 等价于 <code>*(a + i)</code>
+
+<div style="margin-top:8px;padding:5px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>看图:</b> 箭头从 <code>p</code> 的格子指向 <code>i</code> 的格子——因为 <code>p</code> 里存的是 <code>i</code> 的地址.
+</div>
+
+</div>
+
+</div>
+
+---<!-- slide data-notes="" -->##### 图解回顾 (2): 链表 = 结点 + next 地址
+
+---
+
+<div style="font-size:0.75em;line-height:1.42;text-align:left;max-width:1200px;margin:0 auto;">
+
+<div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>head 存第一个结点的地址（门牌号）</b>；每个结点由<b>数据区 + next 地址区</b>组成；最后一个结点的 <code>next</code> 是 <code>NULL</code>.
+</div>
+
+<div style="text-align:center;margin-top:4px;">
+<svg viewBox="0 0 960 150" style="display:block;width:94%;max-width:940px;height:auto;margin:0 auto;" role="img" aria-label="head 存第一个结点的地址，结点带内存地址的链表">
+  <defs>
+    <marker id="ll-addr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#1a6fb5"/>
+    </marker>
+  </defs>
+  <g font-family="LXGWWenKai, 'Noto Sans SC', sans-serif">
+    <text x="12" y="40" font-size="18" font-weight="700" fill="#859900">head</text>
+    <rect x="10" y="56" width="110" height="68" rx="8" fill="#eaf3fa" stroke="#268bd2" stroke-width="1.8"/>
+    <text x="65" y="100" font-size="20" font-weight="700" fill="#073642" text-anchor="middle">0x1000</text>
+    <line x1="124" y1="90" x2="152" y2="90" stroke="#1a6fb5" stroke-width="2" marker-end="url(#ll-addr-arrow)"/>
+
+    <text x="275" y="40" font-size="18" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x1000</text>
+    <rect x="160" y="56" width="230" height="68" rx="8" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.8"/>
+    <rect x="280" y="56" width="110" height="68" fill="#eaf3fa"/>
+    <line x1="280" y1="56" x2="280" y2="124" stroke="#93a1a1" stroke-width="1.2"/>
+    <text x="220" y="101" font-size="24" font-weight="700" fill="#073642" text-anchor="middle">10</text>
+    <text x="335" y="99" font-size="19" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x2000</text>
+    <circle cx="377" cy="90" r="3" fill="#1a6fb5"/>
+    <line x1="379" y1="90" x2="418" y2="90" stroke="#1a6fb5" stroke-width="2" marker-end="url(#ll-addr-arrow)"/>
+
+    <text x="545" y="40" font-size="18" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x2000</text>
+    <rect x="430" y="56" width="230" height="68" rx="8" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.8"/>
+    <rect x="550" y="56" width="110" height="68" fill="#eaf3fa"/>
+    <line x1="550" y1="56" x2="550" y2="124" stroke="#93a1a1" stroke-width="1.2"/>
+    <text x="490" y="101" font-size="24" font-weight="700" fill="#073642" text-anchor="middle">20</text>
+    <text x="605" y="99" font-size="19" font-weight="700" fill="#1a6fb5" text-anchor="middle">0x3000</text>
+    <circle cx="647" cy="90" r="3" fill="#1a6fb5"/>
+    <line x1="649" y1="90" x2="688" y2="90" stroke="#1a6fb5" stroke-width="2" marker-end="url(#ll-addr-arrow)"/>
+
+    <text x="815" y="40" font-size="18" font-weight="700" fill="#1a6fb5" text-anchor="middle">结点 @0x3000</text>
+    <rect x="700" y="56" width="230" height="68" rx="8" fill="#fdf6e3" stroke="#93a1a1" stroke-width="1.8"/>
+    <rect x="820" y="56" width="110" height="68" fill="#eaf3fa"/>
+    <line x1="820" y1="56" x2="820" y2="124" stroke="#93a1a1" stroke-width="1.2"/>
+    <text x="760" y="101" font-size="24" font-weight="700" fill="#073642" text-anchor="middle">30</text>
+    <text x="875" y="99" font-size="19" font-weight="700" fill="#586e75" text-anchor="middle">NULL</text>
+  </g>
+</svg>
+</div>
+
+<div style="display:flex;gap:12px;margin-top:5px;">
+
+<div style="flex:1;padding:5px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<b>head:</b> 存 <code>0x1000</code>（第一个结点的地址），不是存值 <code>10</code>.
+</div>
+
+<div style="flex:1;padding:5px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>next:</b> 每个 <code>next</code> 存下一个结点的地址；末尾结点 <code>next = NULL</code>；遍历写 <code>for (Node *p = head; p != NULL; p = p-&gt;next)</code>.
+</div>
+
+</div>
+
+<div style="margin-top:5px;padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>手写要牢记:</b> 插入/删除只改指针（<code>next</code> / <code>head</code>），不移动结点；先处理空表、表头和表尾.
+</div>
+
+</div>
+
+---<!-- slide data-notes="" -->##### 现场手写: 链表框架补全
+
+---
+
+<div class="ll-task" style="font-size:0.63em;line-height:1.36;text-align:left;max-width:1200px;margin:0 auto;">
+
+<style>.ll-task pre code{font-size:13px!important;line-height:1.18!important;}</style>
+
+<div style="padding:5px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>任务:</b> 补全下面 4 处标号代码，现场手写并调试；完成后对照下一页参考实现.
+</div>
+
+<div style="display:flex;align-items:flex-start;gap:18px;margin-top:7px;">
+
+<div style="flex:1.1;min-width:0;">
+
+```C
+typedef struct node {
+    int value;
+    struct node *next;
+} Node;
+
+Node *create_node(int v) {
+    Node *p = malloc(sizeof(Node));
+    if (p == NULL) return NULL;
+    p->value = v;
+    ______;              /* ① 新结点 next 置空 */
+    return p;
+}
+
+Node *insert_sorted(Node *head, Node *n) {
+    if (head == NULL || n->value < head->value) {
+        n->next = ______;   /* ② 空表/插头 */
+        return n;
+    }
+    Node *p = head;
+    while (p->next != NULL && ______ )  /* ③ 找位置 */
+        p = p->next;
+    n->next = p->next;
+    ______ = n;          /* ④ 接上 */
+    return head;
+}
+```
+
+</div>
+
+<div style="flex:0.9;min-width:0;">
+
+<div style="padding:5px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>要求:</b><br>
+① 创建 3 个结点: <code>20, 10, 30</code><br>
+② 依次插入到升序链表<br>
+③ 输出应为 <code>10 20 30</code><br>
+④ 再测：空表插入、插到表头、插到表尾
+</div>
+
+<div style="margin-top:6px;padding:5px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<b>提示:</b><br>
+- <code>create_node</code> 返回结点地址，<code>head</code> 接住返回值<br>
+- 插入前找位置: <code>p-&gt;value &lt; n-&gt;value</code> 且 <code>p-&gt;next-&gt;value &gt;= n-&gt;value</code><br>
+- 表头插入返回 <code>n</code>；否则返回原 <code>head</code>
+</div>
+
+<div style="margin-top:6px;padding:5px 9px;background:#f2f4f0;border-left:4px solid #93a1a1;border-radius:4px;">
+<b>现场节奏:</b> 独立写 5 分钟 → 同桌互查 → 3 组边界测试 → 对照下一页参考实现.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+---<!-- slide data-notes="" -->
+
+##### 参考实现: 单链表基本操作
 
 ---
 
@@ -520,9 +722,11 @@ Node *insert_sorted(Node *head, Node *n) {
 
 ---
 
-<div class="arr-write" style="display:flex;align-items:flex-start;gap:18px;font-size:0.66em;line-height:1.4;text-align:left;">
+<div class="arr-write" style="font-size:0.66em;line-height:1.4;text-align:left;">
 
 <style>.arr-write pre code{font-size:14px!important;line-height:1.18!important;}</style>
+
+<div style="display:flex;align-items:flex-start;gap:18px;">
 
 <div style="flex:1.05;min-width:0;">
 
@@ -567,8 +771,71 @@ chunks[count][len] = '\0';   /* 每块补结束符 */
 
 </div>
 
+<div style="margin-top:5px;padding:4px 8px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;font-size:0.9em;">
+<b>练一练:</b> 定义 <code>char words[3][20] = {"pear", "apple", "banana"};</code>，用 <code>show()</code> 输出；把 <code>words[1]</code> 改为 <code>"orange"</code>，再输出各行的第 2 个字符.
+</div>
+</div>
+
 ---
-<!-- slide data-notes="" -->
+<!-- slide data-notes="" -->##### 字符串处理函数复习
+
+---
+
+<div class="str-fn" style="font-size:0.66em;line-height:1.4;text-align:left;max-width:1220px;margin:0 auto;">
+
+<style>.str-fn pre code{font-size:14px!important;line-height:1.18!important;}</style>
+
+<div style="display:flex;align-items:flex-start;gap:18px;">
+
+<div style="flex:1.05;min-width:0;">
+
+- <code>strlen(s)</code>: 字符串长度，<b>不含</b> <code>'\0'</code>；和 <code>sizeof(s)</code> 不同（数组容量）
+
+- <code>strcpy(dst, src)</code>: 复制含 <code>'\0'</code>；<code>dst</code> 必须够大；不能写 <code>dst = src</code>
+
+- <code>strcat(dst, src)</code>: 把 <code>src</code> 接到 <code>dst</code> 末尾；注意剩余空间
+
+- <code>strcmp(a, b)</code>: 相等返回 <code>0</code>；<code>&lt;0</code>/<code>&gt;0</code> 表示字典序；不能用 <code>==</code> 比较内容
+
+- <code>strchr(s, ch)</code> / <code>strstr(s, sub)</code>: 查找字符/子串，返回指针或 <code>NULL</code>
+
+- <code>ctype.h</code>: <code>isdigit/isalpha/isupper/islower/isspace/toupper/tolower</code>；传参用 <code>(unsigned char)</code>
+
+</div>
+
+<div style="flex:0.95;min-width:0;">
+
+<div style="font-weight:700;margin-bottom:3px;">小例子</div>
+
+```C
+char s[20] = "hello";
+printf("%zu\n", strlen(s));   /* 5 */
+
+char d[20];
+strcpy(d, s);                 /* d = "hello" */
+strcat(d, "!");               /* d = "hello!" */
+if (strcmp(d, "hello!") == 0)
+    printf("equal\n");
+
+char *p = strchr(d, 'e');     /* 指向 'e'，找不到返回 NULL */
+char text[] = "a3B17c";
+int cnt = 0;
+for (int i = 0; text[i] != '\0'; i++)
+    if (isdigit((unsigned char)text[i])) cnt++;
+printf("%d\n", cnt);          /* 3 */
+```
+
+</div>
+
+</div>
+
+<div style="margin-top:6px;padding:4px 8px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:4px;">
+<b>练一练:</b> 给定 <code>char s[] = "Hello, C 2026";</code>，用 <code>strlen</code> 和 <code>ctype.h</code> 写函数：统计数字字符个数，并把所有小写字母也转成大写后输出.
+</div>
+
+</div>
+
+---<!-- slide data-notes="" -->
 
 ##### 核心考点清单 (1): 语法、控制流与函数
 
