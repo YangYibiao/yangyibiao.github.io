@@ -763,7 +763,167 @@ $ <span class="token punctuation">.</span><span class="token operator">/</span>c
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="248" class="slide " data-source-line="248" data-h="14" data-v="0"><h5 id="课堂编码--拆成多文件">课堂编码: 拆成多文件 </h5>
+</section><section data-notes="" lineno="248" class="slide " data-source-line="248" data-h="14" data-v="0"><h5 id="源码演示--1---stack-h-与-stack-c">源码演示 (1): stack.h 与 stack.c </h5>
+<hr>
+<div class="rpn-src" style="font-size:0.68em;line-height:1.35;text-align:left;max-width:1240px;margin:0 auto;">
+<style>.rpn-src pre code{font-size:13px!important;line-height:1.16!important;}</style>
+<div style="display:flex;align-items:flex-start;gap:16px;">
+<div style="flex:0.72;min-width:0;">
+<div class="col-label">stack.h — 只放声明</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifndef</span> STACK_H</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> STACK_H</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> STACK_SIZE 100</span>
+
+<span class="token keyword keyword-void">void</span> <span class="token function">make_empty</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">is_empty</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">is_full</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">pop</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span></code></pre>
+</div>
+<div style="flex:1.28;min-width:0;">
+<div class="col-label">stack.c — 定义 + static 内部状态</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdlib.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> "stack.h"</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> contents<span class="token punctuation">[</span>STACK_SIZE<span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> top <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-void">void</span> <span class="token function">make_empty</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> top <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">is_empty</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword keyword-return">return</span> top <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">is_full</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token keyword keyword-return">return</span> top <span class="token operator">==</span> STACK_SIZE<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+
+<span class="token keyword keyword-void">void</span> <span class="token function">push</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">is_full</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">fprintf</span><span class="token punctuation">(</span>stderr<span class="token punctuation">,</span> <span class="token string">"Error: stack overflow\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">exit</span><span class="token punctuation">(</span>EXIT_FAILURE<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    contents<span class="token punctuation">[</span>top<span class="token operator">++</span><span class="token punctuation">]</span> <span class="token operator">=</span> i<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-int">int</span> <span class="token function">pop</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">is_empty</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">fprintf</span><span class="token punctuation">(</span>stderr<span class="token punctuation">,</span> <span class="token string">"Error: stack underflow\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">exit</span><span class="token punctuation">(</span>EXIT_FAILURE<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword keyword-return">return</span> contents<span class="token punctuation">[</span><span class="token operator">--</span>top<span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+</div>
+<div style="margin-top:5px;padding:4px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>现场编译:</b> <code>clang -c stack.c</code> 生成 <code>stack.o</code>；<code>stack.h</code> 不单独编译，随 <code>stack.c</code> 一起被包含.
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="262" class="slide " data-source-line="262" data-h="15" data-v="0"><h5 id="源码演示--2---token-h-与-token-c">源码演示 (2): token.h 与 token.c </h5>
+<hr>
+<div class="rpn-src" style="font-size:0.68em;line-height:1.35;text-align:left;max-width:1240px;margin:0 auto;">
+<style>.rpn-src pre code{font-size:13px!important;line-height:1.16!important;}</style>
+<div style="display:flex;align-items:flex-start;gap:16px;">
+<div style="flex:0.72;min-width:0;">
+<div class="col-label">token.h — 只放声明</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifndef</span> TOKEN_H</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> TOKEN_H</span>
+
+<span class="token keyword keyword-int">int</span> <span class="token function">get_token</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span></code></pre>
+</div>
+<div style="flex:1.28;min-width:0;">
+<div class="col-label">token.c — 读入数字 / 运算符 / EOF</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;ctype.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> "token.h"</span>
+
+<span class="token keyword keyword-int">int</span> <span class="token function">get_token</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> ch<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>ch <span class="token operator">=</span> <span class="token function">getchar</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">!=</span> EOF <span class="token operator">&amp;&amp;</span> <span class="token function">isspace</span><span class="token punctuation">(</span>ch<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ch <span class="token operator">==</span> EOF<span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> EOF<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">isdigit</span><span class="token punctuation">(</span>ch<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-int">int</span> value <span class="token operator">=</span> ch <span class="token operator">-</span> <span class="token string">'0'</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>ch <span class="token operator">=</span> <span class="token function">getchar</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">!=</span> EOF <span class="token operator">&amp;&amp;</span> <span class="token function">isdigit</span><span class="token punctuation">(</span>ch<span class="token punctuation">)</span><span class="token punctuation">)</span>
+            value <span class="token operator">=</span> value <span class="token operator">*</span> <span class="token number">10</span> <span class="token operator">+</span> <span class="token punctuation">(</span>ch <span class="token operator">-</span> <span class="token string">'0'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ch <span class="token operator">!=</span> EOF<span class="token punctuation">)</span>
+            <span class="token function">ungetc</span><span class="token punctuation">(</span>ch<span class="token punctuation">,</span> stdin<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-return">return</span> value<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword keyword-return">return</span> ch<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+</div>
+<div style="margin-top:5px;padding:4px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>现场编译:</b> <code>clang -c token.c</code> 生成 <code>token.o</code>；处理后把下一个字符 <code>ungetc</code> 回输入流，留给下一次 <code>get_token()</code>.
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="276" class="slide " data-source-line="276" data-h="16" data-v="0"><h5 id="源码演示--3---calc-c-makefile-与链接运行">源码演示 (3): calc.c、Makefile 与链接运行 </h5>
+<hr>
+<div class="rpn-src" style="font-size:0.68em;line-height:1.35;text-align:left;max-width:1240px;margin:0 auto;">
+<style>.rpn-src pre code{font-size:13px!important;line-height:1.16!important;}</style>
+<div style="display:flex;align-items:flex-start;gap:16px;">
+<div style="flex:1.08;min-width:0;">
+<div class="col-label">calc.c — main 主循环</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> "stack.h"</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> "token.h"</span>
+
+<span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> token<span class="token punctuation">,</span> op1<span class="token punctuation">,</span> op2<span class="token punctuation">;</span>
+    <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>token <span class="token operator">=</span> <span class="token function">get_token</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">!=</span> EOF<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>token <span class="token operator">==</span> <span class="token string">'+'</span> <span class="token operator">||</span> token <span class="token operator">==</span> <span class="token string">'-'</span> <span class="token operator">||</span> token <span class="token operator">==</span> <span class="token string">'*'</span> <span class="token operator">||</span> token <span class="token operator">==</span> <span class="token string">'/'</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            op2 <span class="token operator">=</span> <span class="token function">pop</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            op1 <span class="token operator">=</span> <span class="token function">pop</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword keyword-switch">switch</span> <span class="token punctuation">(</span>token<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword keyword-case">case</span> <span class="token string">'+'</span><span class="token operator">:</span> <span class="token function">push</span><span class="token punctuation">(</span>op1 <span class="token operator">+</span> op2<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+            <span class="token keyword keyword-case">case</span> <span class="token string">'-'</span><span class="token operator">:</span> <span class="token function">push</span><span class="token punctuation">(</span>op1 <span class="token operator">-</span> op2<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+            <span class="token keyword keyword-case">case</span> <span class="token string">'*'</span><span class="token operator">:</span> <span class="token function">push</span><span class="token punctuation">(</span>op1 <span class="token operator">*</span> op2<span class="token punctuation">)</span><span class="token punctuation">;</span> <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+            <span class="token keyword keyword-case">case</span> <span class="token string">'/'</span><span class="token operator">:</span>
+                <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>op2 <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                    <span class="token function">fprintf</span><span class="token punctuation">(</span>stderr<span class="token punctuation">,</span> <span class="token string">"Error: divide by zero\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    <span class="token keyword keyword-return">return</span> <span class="token number">1</span><span class="token punctuation">;</span>
+                <span class="token punctuation">}</span>
+                <span class="token function">push</span><span class="token punctuation">(</span>op1 <span class="token operator">/</span> op2<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span> <span class="token keyword keyword-else">else</span> <span class="token punctuation">{</span>
+            <span class="token function">push</span><span class="token punctuation">(</span>token<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">is_empty</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d\n"</span><span class="token punctuation">,</span> <span class="token function">pop</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre>
+</div>
+<div style="flex:0.92;min-width:0;">
+<div class="col-label">Makefile</div>
+<pre data-role="codeBlock" data-info="C" class="language-c C"><code>calc<span class="token operator">:</span> calc<span class="token punctuation">.</span>o stack<span class="token punctuation">.</span>o token<span class="token punctuation">.</span>o
+	clang <span class="token operator">-</span>o calc calc<span class="token punctuation">.</span>o stack<span class="token punctuation">.</span>o token<span class="token punctuation">.</span>o
+calc<span class="token punctuation">.</span>o<span class="token operator">:</span> calc<span class="token punctuation">.</span>c stack<span class="token punctuation">.</span>h token<span class="token punctuation">.</span>h
+	clang <span class="token operator">-</span>c calc<span class="token punctuation">.</span>c
+stack<span class="token punctuation">.</span>o<span class="token operator">:</span> stack<span class="token punctuation">.</span>c stack<span class="token punctuation">.</span>h
+	clang <span class="token operator">-</span>c stack<span class="token punctuation">.</span>c
+token<span class="token punctuation">.</span>o<span class="token operator">:</span> token<span class="token punctuation">.</span>c token<span class="token punctuation">.</span>h
+	clang <span class="token operator">-</span>c token<span class="token punctuation">.</span>c</code></pre>
+<div style="margin-top:5px;padding:4px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-family:Menlo,monospace;font-size:0.92em;line-height:1.4;">
+<p>$ clang -c calc.c<br><br> $ clang -o calc calc.o stack.o token.o<br><br> $ ./calc<br><br> 30 5 - 7 *<br><br> 175</p>
+</div>
+<div style="margin-top:4px;padding:4px 8px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>也可以:</b> 在目录下执行 <code>make</code>，依次编译三个 <code>.c</code> 再链接；最后运行 <code>./calc</code>.
+</div>
+</div>
+</div>
+</div>
+<hr>
+</section><section data-notes="" lineno="290" class="slide " data-source-line="290" data-h="17" data-v="0"><h5 id="课堂编码--拆成多文件">课堂编码: 拆成多文件 </h5>
 <hr>
 <div style="font-size:0.68em;line-height:1.45;text-align:left;">
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
@@ -795,7 +955,7 @@ $ <span class="token punctuation">.</span><span class="token operator">/</span>c
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="262" class="slide " data-source-line="262" data-h="15" data-v="0"><h5 id="链接期间的错误--undefined-reference">链接期间的错误: undefined reference </h5>
+</section><section data-notes="" lineno="304" class="slide " data-source-line="304" data-h="18" data-v="0"><h5 id="链接期间的错误--undefined-reference">链接期间的错误: undefined reference </h5>
 <hr>
 <div style="font-size:0.68em;line-height:1.45;text-align:left;">
 <div style="padding:5px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
@@ -832,7 +992,7 @@ Undefined symbols <span class="token keyword keyword-for">for</span> architectur
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="276" class="slide " data-source-line="276" data-h="16" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
+</section><section data-notes="" lineno="318" class="slide " data-source-line="318" data-h="19" data-v="0"><h5 id="课堂小测">课堂小测 </h5>
 <hr>
 <div style="display:flex;align-items:flex-start;gap:24px;">
 <div style="flex:1.15;font-size:0.64em;">
@@ -855,7 +1015,7 @@ extern <span class="token keyword keyword-int">int</span> n<span class="token pu
 </div>
 </div>
 <hr>
-</section><section data-notes="" lineno="32" class="slide " data-source-line="32" data-h="17" data-v="0"><div class="bottom20"></div>
+</section><section data-notes="" lineno="32" class="slide " data-source-line="32" data-h="20" data-v="0"><div class="bottom20"></div>
 <hr class="width50 center">
 <h2 id="未完待续">未完待续 </h2>
 </section>

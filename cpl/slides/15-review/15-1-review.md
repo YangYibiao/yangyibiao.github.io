@@ -73,6 +73,8 @@ presentation:
 
 - 模拟练习
 
+- 专项训练题单（9 题）
+
 - 学期回顾与结语
 
 ---
@@ -933,7 +935,172 @@ printf("%d\n", cnt);          /* 3 */
 ---
 
 
-<!-- slide data-notes="" -->
+<!-- slide data-notes="" -->##### 专项训练题单 (1): 程序阅读与改错
+
+---
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:0.62em;line-height:1.32;text-align:left;max-width:1220px;margin:0 auto;">
+
+<div style="padding:6px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:6px;">
+<div style="font-weight:700;color:#268bd2;">1. 程序阅读：写输出（类型 / 循环 / 短路）</div>
+
+```C
+int a = 7 / 2;
+double b = 7 / 2;
+double c = 7.0 / 2;
+int s = 0;
+for (int i = 0; i < 5; i += 2)
+    if (i != 2 || s < 3) s += i;
+printf("%d %.1f %.1f %d\n", a, b, c, s);
+```
+
+</div>
+
+<div style="padding:6px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:6px;">
+<div style="font-weight:700;color:#b58900;">2. 程序阅读：写输出（递归）</div>
+
+```C
+int f(int n) {
+    if (n <= 1) return 1;
+    return n + f(n - 1);
+}
+int main(void) {
+    printf("%d\n", f(4));
+    return 0;
+}
+```
+
+</div>
+
+<div style="padding:6px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:6px;">
+<div style="font-weight:700;color:#859900;">5. 程序改错：二维数组</div>
+
+```C
+int a[3][3] = {{1,2,3},{4,5,6},{7,8,9}};
+int i, j, sum = 0;
+for (i = 0; i <= 3; i++)
+    for (j = 0; j < 3; j++)
+        sum += a[i][j];
+```
+
+找出边界/越界错误，修正并说明原因；再改成“求主对角线元素之和”。
+
+</div>
+
+<div style="padding:6px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:6px;">
+<div style="font-weight:700;color:#dc322f;">6. 程序改错：字符串与指针</div>
+
+```C
+char s[5];
+strcpy(s, "hello");
+int *p;
+*p = 10;
+char t[10] = "abc";
+if (t == "abc") printf("ok\n");
+```
+
+</div>
+
+</div>
+
+---<!-- slide data-notes="" -->##### 专项训练题单 (2): 程序填空
+
+---
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;font-size:0.70em;line-height:1.42;text-align:left;max-width:1220px;margin:0 auto;">
+
+<div style="padding:8px 11px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:6px;">
+<div style="font-weight:700;color:#268bd2;font-size:1.05em;">3. 程序填空：单链表</div>
+先独立完成前面《现场手写: 链表框架补全》的 4 个空（①–④），不要先看下一页参考实现.<br><br>
+<b>验收:</b><br>
+- 用 <code>create_node</code> 创建 <code>20, 10, 30</code>；<br>
+- 依次 <code>insert_sorted</code>，输出 <code>10 20 30</code>；<br>
+- 测试空表插入、插到表头、插到表尾；<br>
+- 说明 <code>typedef struct node { ... } Node;</code> 中结构标记与类型别名的关系.
+</div>
+
+<div style="padding:8px 11px;background:#eef4e6;border-left:4px solid #859900;border-radius:6px;">
+<div style="font-weight:700;color:#859900;font-size:1.05em;">4. 程序填空：字符串与二维字符数组</div>
+
+```C
+int count_digit(char s[]) {
+    int i, cnt = 0;
+    for (i = 0; s[i] != '\0'; i++)
+        if (______) cnt++;
+    return cnt;
+}
+void show(char words[][20], int n) {
+    for (int i = 0; i < n; i++)
+        printf("%s\n", ______);
+}
+```
+
+补全两处空白；写 <code>main</code> 读入 3 个单词存入 <code>words[3][20]</code>，输出数字字符个数并调用 <code>show</code>.
+</div>
+
+</div>
+
+---<!-- slide data-notes="" -->##### 专项训练题单 (3): 程序设计
+
+---
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;font-size:0.70em;line-height:1.42;text-align:left;max-width:1220px;margin:0 auto;">
+
+<div style="padding:8px 11px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:6px;">
+<div style="font-weight:700;color:#b58900;font-size:1.05em;">7. 程序设计：二维字符数组 + 文件</div>
+输入 <code>n</code>（1≤n≤20）个小写英文单词（长度≤19），存入二维字符数组；按字典序从小到大排序输出，并写入 <code>result.txt</code>（每行一个单词）.<br><br>
+<b>样例:</b> 输入 <code>3</code>，再输入 <code>banana apple cat</code><br>
+<div style="margin:4px 0;padding:4px 7px;background:#fff;border-radius:4px;line-height:1.35;">
+输出:<br><code>apple</code><br><code>banana</code><br><code>cat</code>
+</div>
+<b>自测:</b> <code>n=1</code>、重复单词、长度 19 的单词.
+</div>
+
+<div style="padding:8px 11px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:6px;">
+<div style="font-weight:700;color:#dc322f;font-size:1.05em;">8. 程序设计：数组 + 指针统计</div>
+输入 <code>n</code>（1≤n≤100）个整数存入数组；用指针遍历求最大值及其第一次出现的下标，并统计大于平均值的元素个数，结果输出并写入 <code>result.txt</code>.<br><br>
+<b>样例:</b> 输入 <code>5</code>，再输入 <code>3 9 1 9 2</code><br>
+输出：<code>max=9 index=1 above_avg=2</code><br><br>
+<b>自测:</b> <code>n=1</code>、全相同、全负数.
+</div>
+
+</div>
+
+---<!-- slide data-notes="" -->##### 专项训练题单 (4): 多文件实践与自测
+
+---
+
+<div style="font-size:0.62em;line-height:1.36;text-align:left;max-width:1220px;margin:0 auto;">
+
+<div style="padding:6px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:6px;">
+<div style="font-weight:700;color:#268bd2;">9. 多文件实践：给 RPN 计算器增加取余运算 <code>%</code></div>
+在 <code>rpn-complete/</code> 基础上完成：<br>
+① <code>token.c</code> 识别运算符 <code>%</code>；② <code>calc.c</code> 遇到 <code>%</code> 时弹出两个操作数，计算 <code>op1 % op2</code> 并压回栈；除数为 0 时输出错误；③ 保持 <code>stack.h/stack.c/token.h</code> 接口不变；④ <code>make</code> 构建并测试：
+<code>17 5 %</code> → <code>2</code>，<code>10 3 % 2 +</code> → <code>3</code>，除数为 0 的情况.
+</div>
+
+<div style="display:flex;gap:12px;margin-top:8px;">
+
+<div style="flex:1;padding:6px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>训练要求:</b><br>
+- 先独立写，再编译运行；<br>
+- 用样例 + 边界数据自测；<br>
+- 记录用到的知识点和遇到的错误.
+</div>
+
+<div style="flex:1;padding:6px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
+<b>自测提示:</b><br>
+- 编译/链接错误先看第一个错误；<br>
+- 链表题画图跟踪 <code>head/prev/cur/next</code>；<br>
+- 字符串题检查 <code>'\0'</code> 与数组长度；<br>
+- 输出格式与换行要完全一致.
+</div>
+
+</div>
+
+</div>
+
+---<!-- slide data-notes="" -->
 
 ##### 一学期的旅程
 

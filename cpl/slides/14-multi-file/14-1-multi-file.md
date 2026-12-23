@@ -839,7 +839,229 @@ $ ./calc
 </div>
 
 ---
-<!-- slide data-notes="" -->
+<!-- slide data-notes="" -->##### 源码演示 (1): stack.h 与 stack.c
+
+---
+
+<div class="rpn-src" style="font-size:0.68em;line-height:1.35;text-align:left;max-width:1240px;margin:0 auto;">
+
+<style>.rpn-src pre code{font-size:13px!important;line-height:1.16!important;}</style>
+
+<div style="display:flex;align-items:flex-start;gap:16px;">
+
+<div style="flex:0.72;min-width:0;">
+
+<div class="col-label">stack.h — 只放声明</div>
+
+```C
+#ifndef STACK_H
+#define STACK_H
+
+#define STACK_SIZE 100
+
+void make_empty(void);
+int is_empty(void);
+int is_full(void);
+void push(int i);
+int pop(void);
+
+#endif
+```
+
+</div>
+
+<div style="flex:1.28;min-width:0;">
+
+<div class="col-label">stack.c — 定义 + static 内部状态</div>
+
+```C
+#include <stdio.h>
+#include <stdlib.h>
+#include "stack.h"
+
+static int contents[STACK_SIZE];
+static int top = 0;
+
+void make_empty(void) { top = 0; }
+int is_empty(void) { return top == 0; }
+int is_full(void) { return top == STACK_SIZE; }
+
+void push(int i) {
+    if (is_full()) {
+        fprintf(stderr, "Error: stack overflow\n");
+        exit(EXIT_FAILURE);
+    }
+    contents[top++] = i;
+}
+
+int pop(void) {
+    if (is_empty()) {
+        fprintf(stderr, "Error: stack underflow\n");
+        exit(EXIT_FAILURE);
+    }
+    return contents[--top];
+}
+```
+
+</div>
+
+</div>
+
+<div style="margin-top:5px;padding:4px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>现场编译:</b> <code>clang -c stack.c</code> 生成 <code>stack.o</code>；<code>stack.h</code> 不单独编译，随 <code>stack.c</code> 一起被包含.
+</div>
+
+</div>
+
+---<!-- slide data-notes="" -->##### 源码演示 (2): token.h 与 token.c
+
+---
+
+<div class="rpn-src" style="font-size:0.68em;line-height:1.35;text-align:left;max-width:1240px;margin:0 auto;">
+
+<style>.rpn-src pre code{font-size:13px!important;line-height:1.16!important;}</style>
+
+<div style="display:flex;align-items:flex-start;gap:16px;">
+
+<div style="flex:0.72;min-width:0;">
+
+<div class="col-label">token.h — 只放声明</div>
+
+```C
+#ifndef TOKEN_H
+#define TOKEN_H
+
+int get_token(void);
+
+#endif
+```
+
+</div>
+
+<div style="flex:1.28;min-width:0;">
+
+<div class="col-label">token.c — 读入数字 / 运算符 / EOF</div>
+
+```C
+#include <ctype.h>
+#include <stdio.h>
+#include "token.h"
+
+int get_token(void)
+{
+    int ch;
+
+    while ((ch = getchar()) != EOF && isspace(ch))
+        ;
+    if (ch == EOF)
+        return EOF;
+
+    if (isdigit(ch)) {
+        int value = ch - '0';
+        while ((ch = getchar()) != EOF && isdigit(ch))
+            value = value * 10 + (ch - '0');
+        if (ch != EOF)
+            ungetc(ch, stdin);
+        return value;
+    }
+    return ch;
+}
+```
+
+</div>
+
+</div>
+
+<div style="margin-top:5px;padding:4px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>现场编译:</b> <code>clang -c token.c</code> 生成 <code>token.o</code>；处理后把下一个字符 <code>ungetc</code> 回输入流，留给下一次 <code>get_token()</code>.
+</div>
+
+</div>
+
+---<!-- slide data-notes="" -->##### 源码演示 (3): calc.c、Makefile 与链接运行
+
+---
+
+<div class="rpn-src" style="font-size:0.68em;line-height:1.35;text-align:left;max-width:1240px;margin:0 auto;">
+
+<style>.rpn-src pre code{font-size:13px!important;line-height:1.16!important;}</style>
+
+<div style="display:flex;align-items:flex-start;gap:16px;">
+
+<div style="flex:1.08;min-width:0;">
+
+<div class="col-label">calc.c — main 主循环</div>
+
+```C
+#include <stdio.h>
+#include "stack.h"
+#include "token.h"
+
+int main(void)
+{
+    int token, op1, op2;
+    while ((token = get_token()) != EOF) {
+        if (token == '+' || token == '-' || token == '*' || token == '/') {
+            op2 = pop();
+            op1 = pop();
+            switch (token) {
+            case '+': push(op1 + op2); break;
+            case '-': push(op1 - op2); break;
+            case '*': push(op1 * op2); break;
+            case '/':
+                if (op2 == 0) {
+                    fprintf(stderr, "Error: divide by zero\n");
+                    return 1;
+                }
+                push(op1 / op2);
+                break;
+            }
+        } else {
+            push(token);
+        }
+    }
+    if (!is_empty())
+        printf("%d\n", pop());
+    return 0;
+}
+```
+
+</div>
+
+<div style="flex:0.92;min-width:0;">
+
+<div class="col-label">Makefile</div>
+
+```makefile
+calc: calc.o stack.o token.o
+	clang -o calc calc.o stack.o token.o
+calc.o: calc.c stack.h token.h
+	clang -c calc.c
+stack.o: stack.c stack.h
+	clang -c stack.c
+token.o: token.c token.h
+	clang -c token.c
+```
+
+<div style="margin-top:5px;padding:4px 8px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-family:Menlo,monospace;font-size:0.92em;line-height:1.4;">
+$ clang -c calc.c<br>
+$ clang -o calc calc.o stack.o token.o<br>
+$ ./calc<br>
+30 5 - 7 *<br>
+175
+</div>
+
+<div style="margin-top:4px;padding:4px 8px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
+<b>也可以:</b> 在目录下执行 <code>make</code>，依次编译三个 <code>.c</code> 再链接；最后运行 <code>./calc</code>.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+---<!-- slide data-notes="" -->
 
 ##### 课堂编码: 拆成多文件
 
