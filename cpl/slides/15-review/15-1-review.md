@@ -932,6 +932,15 @@ printf("%d\n", cnt);          /* 3 */
 <b>写完检查:</b> 样例是否正确？空输入、单个元素、全相同、最大值在边界时是否仍正确？输出格式和换行是否一致？
 </div>
 
+<div style="margin-top:8px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;font-size:0.82em;">
+<b>VS Code 空白文件（仅 main 框架）:</b><br>
+<a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/15-review/code/mock1-string-count.c" style="display:inline-block;margin:3px 5px 0 0;padding:4px 10px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.88em;text-decoration:none;">⚡ 第1题</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/15-review/code/mock2-pointer-max.c" style="display:inline-block;margin:3px 5px 0 0;padding:4px 10px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.88em;text-decoration:none;">⚡ 第2题</a><a href="vscode://file/Users/yangyibiao/Documents/Seafile/GitRepo/yangyibiao.github.io/cpl/slides/15-review/code/mock3-student-sort.c" style="display:inline-block;margin:3px 5px 0 0;padding:4px 10px;background:#268bd2;color:#fff;border-radius:5px;font-size:0.88em;text-decoration:none;">⚡ 第3题</a>
+</div>
+
+<div style="margin-top:6px;font-size:0.82em;">
+更多考试风格训练：<a href="15-2-practice.html">专项训练题（考试风格）</a>
+</div>
+
 ---
 
 

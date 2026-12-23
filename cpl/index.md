@@ -68,7 +68,7 @@
 |   ^   | [链表 (二)](slides/12-linked-list/12-2-linked-list-ii.html) | 链表（二）：综合应用（约瑟夫、反转/合并） |
 | 第13周 | [文件操作](slides/13-files/13-1-files.html) | 文件操作：文件与流、打开/关闭、读写定位 |
 | 第14周 | [多文件组织](slides/14-multi-file/14-1-multi-file.html) | 多文件组织：预处理、宏、头文件、编译链接与 Makefile |
-| 第15周 | [总复习与答疑](slides/15-review/15-1-review.html) | 总复习与答疑：知识地图、易错点、模拟题 |
+| 第15周 | [总复习与答疑](slides/15-review/15-1-review.html)<br>[专项训练题（考试风格）](slides/15-review/15-2-practice.html) | 总复习与答疑：知识地图、易错点、模拟题、考试风格训练 |
 
 </div>
 
