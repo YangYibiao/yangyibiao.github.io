@@ -64,10 +64,10 @@ presentation:
 - 手写重点：链表与二维字符数组
 - 字符串处理函数复习
 - 重点考点清单（按知识模块）
-- 补充知识点速览（多文件、排序查找等）
+- 补充知识点速览（预处理、排序查找等）
 - 考试形式与评分
 - 模拟练习
-- 专项训练题单（9 题）
+- 专项训练题单（8 题）
 - 学期回顾与结语
 
 </div>
@@ -351,8 +351,6 @@ if (q != NULL) {
 - 文件: `fopen` 后必须检查返回值是否为 `NULL`；用完 `fclose`
 
 - `fgetc` 返回 `int`，和 `EOF` 比较；`fgets` 返回 `char *`，和 `NULL` 比较
-
-- 多文件: 原型和类型定义放 ==.h==，实现放 ==.c==，头文件加保护宏
 
 </div>
 
@@ -870,18 +868,19 @@ printf("%d\n", cnt);          /* 3 */
 </div>
 
 ---
-<!-- slide data-notes="" -->##### 补充知识点 (1): 多文件、预处理与指针进阶
+<!-- slide data-notes="" -->
+
+##### 补充知识点 (1): 预处理与指针进阶
 
 ---
 
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:0.62em;line-height:1.36;text-align:left;max-width:1220px;margin:0 auto;">
 
 <div style="padding:6px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:6px;">
-<div style="font-weight:700;color:#268bd2;font-size:1.05em;">预处理与多文件</div>
+<div style="font-weight:700;color:#268bd2;font-size:1.05em;">预处理与宏</div>
 - <code>#define</code> 宏/带参宏：文本替换，注意加括号与副作用
-- <code>#include</code> 插入头文件；<code>#ifndef/#define/#endif</code> 头文件保护
-- <code>.h</code> 放声明，<code>.c</code> 放定义；<code>static</code> 本文件可见，<code>extern</code> 声明共享变量
-- <code>clang -c x.c</code> → <code>x.o</code>；<code>clang -o app a.o b.o</code> 链接；Makefile 命令行前是 TAB
+- <code>#include</code> 插入文件；<code>#ifndef/#define/#endif</code> 条件编译/头文件保护
+- 带参宏参数与宏名之间不要加空格；宏定义末尾不加分号
 </div>
 
 <div style="padding:6px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:6px;">
@@ -901,13 +900,14 @@ printf("%d\n", cnt);          /* 3 */
 
 <div style="padding:6px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:6px;">
 <div style="font-weight:700;color:#dc322f;font-size:1.05em;">答题提醒</div>
-- 多文件题先看接口/声明；链接错误多为缺少定义或漏链 <code>.o</code>
+- 预处理只做文本替换，不计算表达式；注意宏展开的括号与副作用
 - 指针数组与二维数组不要混用；指针数组元素要指向有效内存
 </div>
 
 </div>
 
----<!-- slide data-notes="" -->##### 补充知识点 (2): 排序查找、文件细节与类型工具
+---
+<!-- slide data-notes="" -->##### 补充知识点 (2): 排序查找、文件细节与类型工具
 
 ---
 
@@ -1006,7 +1006,7 @@ printf("%d\n", cnt);          /* 3 */
 </div>
 
 <div style="margin-top:6px;font-size:0.82em;">
-更多考试风格训练：<a href="15-2-practice.html">专项训练题（考试风格）</a>
+更多考试风格训练：<a href="15-2-practice.html">专项训练题</a> · <a href="15-4-practice-advanced.html">进阶训练题</a>
 </div>
 
 ---
@@ -1139,40 +1139,6 @@ void show(char words[][20], int n) {
 <b>样例:</b> 输入 <code>5</code>，再输入 <code>3 9 1 9 2</code><br>
 输出：<code>max=9 index=1 above_avg=2</code><br><br>
 <b>自测:</b> <code>n=1</code>、全相同、全负数.
-</div>
-
-</div>
-
----<!-- slide data-notes="" -->##### 专项训练题单 (4): 多文件实践与自测
-
----
-
-<div style="font-size:0.62em;line-height:1.36;text-align:left;max-width:1220px;margin:0 auto;">
-
-<div style="padding:6px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:6px;">
-<div style="font-weight:700;color:#268bd2;">9. 多文件实践：给 RPN 计算器增加取余运算 <code>%</code></div>
-在 <code>rpn-complete/</code> 基础上完成：<br>
-① <code>token.c</code> 识别运算符 <code>%</code>；② <code>calc.c</code> 遇到 <code>%</code> 时弹出两个操作数，计算 <code>op1 % op2</code> 并压回栈；除数为 0 时输出错误；③ 保持 <code>stack.h/stack.c/token.h</code> 接口不变；④ <code>make</code> 构建并测试：
-<code>17 5 %</code> → <code>2</code>，<code>10 3 % 2 +</code> → <code>3</code>，除数为 0 的情况.
-</div>
-
-<div style="display:flex;gap:12px;margin-top:8px;">
-
-<div style="flex:1;padding:6px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:4px;">
-<b>训练要求:</b><br>
-- 先独立写，再编译运行；<br>
-- 用样例 + 边界数据自测；<br>
-- 记录用到的知识点和遇到的错误.
-</div>
-
-<div style="flex:1;padding:6px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:4px;">
-<b>自测提示:</b><br>
-- 编译/链接错误先看第一个错误；<br>
-- 链表题画图跟踪 <code>head/prev/cur/next</code>；<br>
-- 字符串题检查 <code>'\0'</code> 与数组长度；<br>
-- 输出格式与换行要完全一致.
-</div>
-
 </div>
 
 </div>

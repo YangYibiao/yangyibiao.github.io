@@ -1,4 +1,5 @@
 ---
+password: "***REMOVED***"
 presentation:
   width: 1280
   height: 720
@@ -469,3 +470,4 @@ int main(void) {
 - 程序填空/改错：先理解函数接口与边界，再动笔.
 - 程序设计：先写输入/输出框架，再写核心函数；最后用边界数据自测.
 - 多文件与链表综合练习可继续使用 `15-1-review` 中的手写任务与 `rpn-complete/` 目录.
+- **进阶练习**：<a href="15-4-practice-advanced.html">15-4-practice-advanced.html</a>（答案：<a href="15-5-practice-advanced-answers.html">15-5-practice-advanced-answers.html</a>）
