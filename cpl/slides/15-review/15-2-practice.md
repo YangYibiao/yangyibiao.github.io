@@ -113,14 +113,13 @@ int main(void) {
 ```C
 #include <stdio.h>
 
-int g(int n) {
-    if (n <= 0) return 1;
-    if (n % 2 == 0) return g(n - 2) + n;
-    return g(n - 1) * 2;
+int f(int n) {
+    if (n <= 1) return n;
+    return n + f(n / 2);
 }
 
 int main(void) {
-    printf("%d\n", g(5));
+    printf("%d\n", f(10));
     return 0;
 }
 ```
@@ -174,7 +173,7 @@ int main(void) {
 
 <div class="qslide" style="font-size:0.62em;line-height:1.3;text-align:left;">
 
-阅读程序，写出前 3 行输出（按成绩降序；成绩相同按 id 升序）：
+阅读程序，写出前 3 行输出（按成绩降序；成绩相同按 id 降序）：
 
 ```C
 #include <stdio.h>
@@ -186,7 +185,7 @@ int main(void) {
     for (i = 0; i < 5; i++) {
         j = k - 1;
         while (j >= 0 && (q[j].score < a[i].score ||
-               (q[j].score == a[i].score && q[j].id > a[i].id))) {
+               (q[j].score == a[i].score && q[j].id < a[i].id))) {
             q[j + 1] = q[j];
             j--;
         }
@@ -403,7 +402,7 @@ int main(void) {
 
 计算前 `n` 项（`n≥1`，即到 `x^(n-1)/(n-1)!` 为止）.
 
-**main 要求：** 从键盘读入 `x` 和 `n`；若 `n≤0` 输出 `illegal input`；否则输出结果，保留 6 位小数.
+**main 要求：** 从键盘读入 `x` 和 `n`；若 `n≤0` 输出 `invalid input`；否则输出结果，保留 6 位小数.
 
 **样例输入：** `1.0 5`　　**输出：** `2.708333`<br>
 **边界：** `x=0`、`n=1`、`n<=0` 的情况.
@@ -422,14 +421,13 @@ int main(void) {
 
 - 删除重复单词（保留第一次出现的单词）；
 - 按字典序从小到大排序；
-- 将结果每行一个输出到屏幕，并写入文件 `out.txt`；
-- 屏幕和文件最后输出本人学号姓名（用你的真实学号姓名）.
+- 将结果每行一个输出到屏幕，并写入文件 `words.txt`；
 
 **样例输入：**
 `6` 然后 `pear apple pear banana apple cat`
 
 **样例输出：**
-`apple` / `banana` / `cat` / `pear` / `你的学号姓名`
+`apple` / `banana` / `cat` / `pear`
 
 **自测：** n=1、全部相同、含重复、长度为 19 的单词.
 
@@ -448,13 +446,12 @@ int main(void) {
 - 按成绩从高到低排序；
 - 成绩相同按姓名字典序升序排序；
 - 将排序结果每行一个输出到屏幕，并写入 `scores.txt`；
-- 屏幕和文件最后输出本人学号姓名.
 
 **样例输入：**
 `4` 然后 `Li 90`, `Wang 95`, `Zhao 90`, `Chen 85`
 
 **样例输出：**
-`Wang 95` / `Li 90` / `Zhao 90` / `Chen 85` / `你的学号姓名`
+`Wang 95` / `Li 90` / `Zhao 90` / `Chen 85`
 
 **自测：** n=1、成绩全部相同、姓名相同或前缀相同的情况.
 

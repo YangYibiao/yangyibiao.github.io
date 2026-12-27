@@ -178,14 +178,13 @@ document.addEventListener("DOMContentLoaded", function () {
 <p>阅读下面递归程序，写出输出，并简述调用过程：</p>
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
 
-<span class="token keyword keyword-int">int</span> <span class="token function">g</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> n<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>n <span class="token operator">&lt;=</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token keyword keyword-return">return</span> <span class="token number">1</span><span class="token punctuation">;</span>
-    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>n <span class="token operator">%</span> <span class="token number">2</span> <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token keyword keyword-return">return</span> <span class="token function">g</span><span class="token punctuation">(</span>n <span class="token operator">-</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token operator">+</span> n<span class="token punctuation">;</span>
-    <span class="token keyword keyword-return">return</span> <span class="token function">g</span><span class="token punctuation">(</span>n <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">*</span> <span class="token number">2</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">f</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> n<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>n <span class="token operator">&lt;=</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token keyword keyword-return">return</span> n<span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> n <span class="token operator">+</span> <span class="token function">f</span><span class="token punctuation">(</span>n <span class="token operator">/</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
 
 <span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
-    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d\n"</span><span class="token punctuation">,</span> <span class="token function">g</span><span class="token punctuation">(</span><span class="token number">5</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"%d\n"</span><span class="token punctuation">,</span> <span class="token function">f</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
     <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span></code></pre>
 <div style="margin-top:8px;padding:5px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
@@ -221,7 +220,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </section><section data-notes="" lineno="122" class="slide " data-source-line="122" data-h="5" data-v="0"><h5 id="一-程序阅读-4-结构体数组">一、程序阅读 4（结构体数组） </h5>
 <hr>
 <div class="qslide" style="font-size:0.62em;line-height:1.3;text-align:left;">
-<p>阅读程序，写出前 3 行输出（按成绩降序；成绩相同按 id 升序）：</p>
+<p>阅读程序，写出前 3 行输出（按成绩降序；成绩相同按 id 降序）：</p>
 <pre data-role="codeBlock" data-info="C" class="language-c C"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
 <span class="token keyword keyword-struct">struct</span> Item <span class="token punctuation">{</span> <span class="token keyword keyword-int">int</span> id<span class="token punctuation">;</span> <span class="token keyword keyword-int">int</span> score<span class="token punctuation">;</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
 <span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
@@ -231,7 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
     <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span>i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator"><</span> <span class="token number">5</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
         j <span class="token operator">=</span> k <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">;</span>
         <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span>j <span class="token operator">&gt;=</span> <span class="token number">0</span> <span class="token operator">&amp;&amp;</span> <span class="token punctuation">(</span>q<span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>score <span class="token operator"><</span> a<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>score <span class="token operator">||</span>
-               <span class="token punctuation">(</span>q<span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>score <span class="token operator">==</span> a<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>score <span class="token operator">&amp;&amp;</span> q<span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>id <span class="token operator">></span> a<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>id<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+               <span class="token punctuation">(</span>q<span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>score <span class="token operator">==</span> a<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>score <span class="token operator">&amp;&amp;</span> q<span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">.</span>id <span class="token operator"><</span> a<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>id<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
             q<span class="token punctuation">[</span>j <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> q<span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">;</span>
             j<span class="token operator">--</span><span class="token punctuation">;</span>
         <span class="token punctuation">}</span>
@@ -395,7 +394,7 @@ Node <span class="token operator">*</span><span class="token function">create_no
 <p>编写函数 <code>double power(double x, int n)</code> 计算 <code>x^n</code>（n≥0），再编写 <code>double exp_series(double x, int n)</code> 用级数</p>
 <p><code>e^x = 1 + x + x^2/2! + x^3/3! + ...</code></p>
 <p>计算前 <code>n</code> 项（<code>n≥1</code>，即到 <code>x^(n-1)/(n-1)!</code> 为止）.</p>
-<p><strong>main 要求：</strong> 从键盘读入 <code>x</code> 和 <code>n</code>；若 <code>n≤0</code> 输出 <code>illegal input</code>；否则输出结果，保留 6 位小数.</p>
+<p><strong>main 要求：</strong> 从键盘读入 <code>x</code> 和 <code>n</code>；若 <code>n≤0</code> 输出 <code>invalid input</code>；否则输出结果，保留 6 位小数.</p>
 <p><strong>样例输入：</strong> <code>1.0 5</code>　　<strong>输出：</strong> <code>2.708333</code><br><br> <strong>边界：</strong> <code>x=0</code>、<code>n=1</code>、<code>n&lt;=0</code> 的情况.</p>
 </div>
 <hr>
@@ -413,16 +412,12 @@ Node <span class="token operator">*</span><span class="token function">create_no
 
 </li>
 <li>
-<p>将结果每行一个输出到屏幕，并写入文件 <code>out.txt</code>；</p>
-
-</li>
-<li>
-<p>屏幕和文件最后输出本人学号姓名（用你的真实学号姓名）.</p>
+<p>将结果每行一个输出到屏幕，并写入文件 <code>words.txt</code>；</p>
 
 </li>
 </ul>
 <p><strong>样例输入：</strong> <code>6</code> 然后 <code>pear apple pear banana apple cat</code></p>
-<p><strong>样例输出：</strong> <code>apple</code> / <code>banana</code> / <code>cat</code> / <code>pear</code> / <code>你的学号姓名</code></p>
+<p><strong>样例输出：</strong> <code>apple</code> / <code>banana</code> / <code>cat</code> / <code>pear</code></p>
 <p><strong>自测：</strong> n=1、全部相同、含重复、长度为 19 的单词.</p>
 </div>
 <hr>
@@ -443,13 +438,9 @@ Node <span class="token operator">*</span><span class="token function">create_no
 <p>将排序结果每行一个输出到屏幕，并写入 <code>scores.txt</code>；</p>
 
 </li>
-<li>
-<p>屏幕和文件最后输出本人学号姓名.</p>
-
-</li>
 </ul>
 <p><strong>样例输入：</strong> <code>4</code> 然后 <code>Li 90</code>, <code>Wang 95</code>, <code>Zhao 90</code>, <code>Chen 85</code></p>
-<p><strong>样例输出：</strong> <code>Wang 95</code> / <code>Li 90</code> / <code>Zhao 90</code> / <code>Chen 85</code> / <code>你的学号姓名</code></p>
+<p><strong>样例输出：</strong> <code>Wang 95</code> / <code>Li 90</code> / <code>Zhao 90</code> / <code>Chen 85</code></p>
 <p><strong>自测：</strong> n=1、成绩全部相同、姓名相同或前缀相同的情况.</p>
 </div>
 <hr>
