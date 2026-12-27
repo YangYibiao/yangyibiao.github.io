@@ -55,31 +55,24 @@ presentation:
 
 ---
 
+<div style="font-size:0.86em;line-height:1.45;">
+
 - 全学期知识地图
-
 - 考试题型介绍
-
 - 重点与易错点串讲
-
 - 图解回顾：指针与链表
-
 - 手写重点：链表与二维字符数组
-
 - 字符串处理函数复习
-
 - 重点考点清单（按知识模块）
-
+- 补充知识点速览（多文件、排序查找等）
 - 考试形式与评分
-
 - 模拟练习
-
 - 专项训练题单（9 题）
-
 - 学期回顾与结语
 
+</div>
+
 ---
-
-
 <!-- slide data-notes="" -->
 
 
@@ -877,7 +870,82 @@ printf("%d\n", cnt);          /* 3 */
 </div>
 
 ---
-<!-- slide data-notes="" -->
+<!-- slide data-notes="" -->##### 补充知识点 (1): 多文件、预处理与指针进阶
+
+---
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:0.62em;line-height:1.36;text-align:left;max-width:1220px;margin:0 auto;">
+
+<div style="padding:6px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:6px;">
+<div style="font-weight:700;color:#268bd2;font-size:1.05em;">预处理与多文件</div>
+- <code>#define</code> 宏/带参宏：文本替换，注意加括号与副作用
+- <code>#include</code> 插入头文件；<code>#ifndef/#define/#endif</code> 头文件保护
+- <code>.h</code> 放声明，<code>.c</code> 放定义；<code>static</code> 本文件可见，<code>extern</code> 声明共享变量
+- <code>clang -c x.c</code> → <code>x.o</code>；<code>clang -o app a.o b.o</code> 链接；Makefile 命令行前是 TAB
+</div>
+
+<div style="padding:6px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:6px;">
+<div style="font-weight:700;color:#b58900;font-size:1.05em;">指针进阶</div>
+- 指针数组与二维字符数组：<code>char *p[5]</code> 存 5 个指针；<code>char s[5][20]</code> 存 5 行字符
+- <code>char **p</code> 指向字符指针；<code>main(int argc, char *argv[])</code>
+- 函数指针：<code>int (*fp)(int, int) = add;</code>
+- <code>qsort</code> 需要比较函数：<code>int cmp(const void *a, const void *b)</code>
+</div>
+
+<div style="padding:6px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:6px;">
+<div style="font-weight:700;color:#859900;font-size:1.05em;">动态内存</div>
+- <code>int *p = malloc(n * sizeof *p);</code> 使用前检查 <code>p != NULL</code>
+- 用完 <code>free(p); p = NULL;</code>；不要重复释放或释放后访问
+- 动态数组、链表结点常用；<code>sizeof *p</code> 不依赖具体类型
+</div>
+
+<div style="padding:6px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:6px;">
+<div style="font-weight:700;color:#dc322f;font-size:1.05em;">答题提醒</div>
+- 多文件题先看接口/声明；链接错误多为缺少定义或漏链 <code>.o</code>
+- 指针数组与二维数组不要混用；指针数组元素要指向有效内存
+</div>
+
+</div>
+
+---<!-- slide data-notes="" -->##### 补充知识点 (2): 排序查找、文件细节与类型工具
+
+---
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:0.62em;line-height:1.36;text-align:left;max-width:1220px;margin:0 auto;">
+
+<div style="padding:6px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:6px;">
+<div style="font-weight:700;color:#268bd2;font-size:1.05em;">排序与查找</div>
+- 选择排序：每轮找最小/最大，交换到前面；O(n²)
+- 冒泡排序：相邻逆序就交换，通常 n-1 趟；O(n²)
+- 插入排序：把当前元素插入前面已排好部分；基本有序时快
+- 顺序查找 O(n)；二分查找要求有序，注意 <code>low &lt;= high</code> 与 <code>mid = low + (high - low) / 2</code>
+</div>
+
+<div style="padding:6px 9px;background:#fdf6e3;border-left:4px solid #b58900;border-radius:6px;">
+<div style="font-weight:700;color:#b58900;font-size:1.05em;">文件 I/O 细节</div>
+- 打开模式：<code>r</code> 只读 / <code>w</code> 清空写 / <code>a</code> 追加；<code>fopen</code> 判 <code>NULL</code>，用完 <code>fclose</code>
+- <code>fgetc(fp)</code> 返回 <code>int</code>，与 <code>EOF</code> 比较；<code>fputc</code> 写字符
+- <code>fgets(buf, n, fp)</code> 返回 <code>char *</code>，与 <code>NULL</code> 比较，可能保留 <code>'\n'</code>；<code>fputs</code> 不自动加换行
+- <code>printf</code> 输出屏幕；<code>fprintf(fp, ...)</code> 写文件
+</div>
+
+<div style="padding:6px 9px;background:#eef4e6;border-left:4px solid #859900;border-radius:6px;">
+<div style="font-weight:700;color:#859900;font-size:1.05em;">枚举 / 联合 / const / sizeof</div>
+- <code>enum Color { RED, GREEN, BLUE };</code> 枚举常量默认从 0 递增
+- <code>union Data { int i; char c[4]; };</code> 成员共享同一块内存，同一时刻使用一个成员
+- <code>const</code> 修饰只读；<code>const struct Player *p</code> 表示指向内容只读
+- <code>sizeof(struct)</code> 可能含对齐填充；<code>sizeof(s)</code> 与 <code>strlen(s)</code> 不同
+</div>
+
+<div style="padding:6px 9px;background:#fff4f2;border-left:4px solid #dc322f;border-radius:6px;">
+<div style="font-weight:700;color:#dc322f;font-size:1.05em;">复习优先级</div>
+- 这些属于课程覆盖/低频考点：先掌握前面的高频主线
+- 至少能读懂代码、说出作用/输出；遇到题按“声明 → 定义 → 使用”检查
+</div>
+
+</div>
+
+---<!-- slide data-notes="" -->
 
 
 ##### 考试形式与评分
