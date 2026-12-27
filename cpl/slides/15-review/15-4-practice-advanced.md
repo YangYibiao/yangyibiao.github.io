@@ -48,7 +48,7 @@ presentation:
 
 #### [yangyibiao@nju.edu.cn](mailto:yangyibiao@nju.edu.cn)
 
-<style>.qslide pre code{font-size:12.5px!important;line-height:1.16!important;max-height:none!important;overflow:visible!important;}</style>
+<style>.qslide pre code{font-size:12.5px!important;line-height:1.16!important;max-height:none;overflow:visible;}</style>
 
 <!-- slide data-notes="" -->
 
@@ -56,58 +56,15 @@ presentation:
 
 ---
 
-- 本套题目为**原创考试风格进阶练习**，不包含考试原题，难度高于 `15-2-practice`.
+- 本套题目为**原创考试风格进阶练习**，主题与题型顺序已重新打散，不包含考试原题.
 - 建议限时 **120 分钟**独立完成，再对照参考答案与测试要点.
 - 题型：程序阅读 4 题、程序填空 2 题、程序改错 2 题、程序设计 3 题.
-- 建议先完成 `15-2-practice`，再用本套检验综合能力.
+- 标准基础练习：<a href="15-2-practice.html">15-2-practice.html</a>
 - 答案：<a href="15-5-practice-advanced-answers.html">15-5-practice-advanced-answers.html</a>
 
 <!-- slide data-notes="" -->
 
-##### 一、程序阅读 1（写出输出）
-
----
-
-<div class="qslide" style="font-size:0.66em;line-height:1.34;text-align:left;">
-
-阅读程序，写出输出（注意交换范围、下标位置和字符筛选）：
-
-```C
-#include <stdio.h>
-#include <string.h>
-#include <ctype.h>
-
-int main(void) {
-    char s[] = "a1b2c3d4";
-    int n = (int)strlen(s);
-    for (int i = 0; i < n / 2; i++) {
-        if (i % 2 == 0) {
-            char t = s[i];
-            s[i] = s[n - 1 - i];
-            s[n - 1 - i] = t;
-        }
-    }
-    int k = 0;
-    for (int i = 0; i < n; i++) {
-        if (isdigit((unsigned char)s[i]) && (s[i] - '0') % 2 == 0)
-            continue;
-        s[k++] = s[i];
-    }
-    s[k] = '\0';
-    printf("%s\n", s);
-    return 0;
-}
-```
-
-<div style="margin-top:6px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
-<b>输出:</b> ______________________________
-</div>
-
-</div>
-
-<!-- slide data-notes="" -->
-
-##### 一、程序阅读 2（递推与计数器）
+##### 一、程序阅读 1（递归与全局计数）
 
 ---
 
@@ -134,7 +91,7 @@ int main(void) {
 }
 ```
 
-<div style="margin-top:8px;padding:5px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<div style="margin-top:7px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
 <b>输出:</b> ____________________　<b>cnt 含义:</b> ______________________________
 </div>
 
@@ -142,7 +99,7 @@ int main(void) {
 
 <!-- slide data-notes="" -->
 
-##### 一、程序阅读 3（二维数组旋转与加权求和）
+##### 一、程序阅读 2（二维数组旋转与加权求和）
 
 ---
 
@@ -163,7 +120,6 @@ int main(void) {
             a[i][j] = a[i][j + 1];
         a[i][3] = t;
     }
-
     for (i = 0; i < 4; i++) {
         int col = i % 3;
         sum += a[col][i] * (i + 1);
@@ -182,39 +138,75 @@ int main(void) {
 
 <!-- slide data-notes="" -->
 
-##### 一、程序阅读 4（结构体数组冒泡排序）
+##### 一、程序阅读 3（函数指针数组）
 
 ---
 
-<div class="qslide" style="font-size:0.58em;line-height:1.24;text-align:left;">
+<div class="qslide" style="font-size:0.66em;line-height:1.34;text-align:left;">
 
-阅读程序，写出输出（按 `key` 升序；`key` 相同按 `val` 降序）：
+阅读程序，写出输出（注意 `fp[i % 2]` 调用的是哪个函数）：
 
 ```C
 #include <stdio.h>
 
-struct Rec { int key; int val; };
+int inc(int x) { return x + 1; }
+int dbl(int x) { return x * 2; }
 
 int main(void) {
-    struct Rec a[6] = {{2,4}, {1,5}, {2,3}, {3,1}, {1,2}, {3,6}};
-    int i, j;
-    for (i = 0; i < 5; i++)
-        for (j = 0; j < 5 - i; j++)
-            if (a[j].key > a[j + 1].key ||
-                (a[j].key == a[j + 1].key && a[j].val < a[j + 1].val)) {
-                struct Rec t = a[j];
-                a[j] = a[j + 1];
-                a[j + 1] = t;
-            }
-    for (i = 0; i < 6; i++)
-        printf("%d-%d ", a[i].key, a[i].val);
-    printf("\n");
+    int a[4] = {2, 5, 7, 3};
+    int (*fp[2])(int) = {inc, dbl};
+    int s = 0;
+    for (int i = 0; i < 4; i++)
+        s += fp[i % 2](a[i]);
+    printf("%d\n", s);
     return 0;
 }
 ```
 
 <div style="margin-top:6px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
-<b>输出:</b> ____________________________________________________________
+<b>输出:</b> ______________________________
+</div>
+
+</div>
+
+<!-- slide data-notes="" -->
+
+##### 一、程序阅读 4（typedef 结点与指针链）
+
+---
+
+<div class="qslide" style="font-size:0.64em;line-height:1.3;text-align:left;">
+
+阅读程序，写出输出（注意每个结点 `next` 指向哪里）：
+
+```C
+#include <stdio.h>
+
+typedef struct node {
+    int value;
+    struct node *next;
+} Node;
+
+int main(void) {
+    Node n[4];
+    for (int i = 0; i < 4; i++) {
+        n[i].value = (i + 1) * 10;
+        n[i].next = (i < 3) ? &n[i + 1] : NULL;
+    }
+    Node *p = &n[0];
+    int sum = 0;
+    while (p != NULL) {
+        if (p->value % 20 == 0) sum += p->value;
+        else sum -= p->value;
+        p = p->next;
+    }
+    printf("%d\n", sum);
+    return 0;
+}
+```
+
+<div style="margin-top:6px;padding:4px 9px;background:#f7f9fc;border-left:4px solid #268bd2;border-radius:4px;">
+<b>输出:</b> ______________________________
 </div>
 
 </div>
@@ -225,9 +217,9 @@ int main(void) {
 
 ---
 
-<div class="qslide" style="font-size:0.62em;line-height:1.3;text-align:left;">
+<div class="qslide" style="font-size:0.64em;line-height:1.3;text-align:left;">
 
-`a`、`b` 是两个按 `value` 升序排列的带头结点的单链表（这里用哨兵结点 `dummy` 简化）。补全 `merge_list` 中 4 处空白：
+`a`、`b` 是两个按 `value` 升序排列的带头结点的单链表（用哨兵结点 `dummy` 简化）。补全 `merge_list` 中 4 处空白：
 
 ```C
 #include <stdlib.h>
@@ -261,41 +253,35 @@ Node *merge_list(Node *a, Node *b) {
 
 <!-- slide data-notes="" -->
 
-##### 二、程序填空 6（二维字符数组去重与排序）
+##### 二、程序填空 6（指针数组与字符串排序）
 
 ---
 
-<div class="qslide" style="font-size:0.64em;line-height:1.32;text-align:left;">
+<div class="qslide" style="font-size:0.66em;line-height:1.34;text-align:left;">
 
-补全 4 处空白，使 `unique_words` 原地去重，`sort_words` 按字典序升序排序：
+`names` 是字符串指针数组；补全 `sort_names` 与 `find_name` 中 4 处空白：
 
 ```C
 #include <string.h>
 
-int unique_words(char words[][32], int n) {
-    int i, j, m = 0;
-    for (i = 0; i < n; i++) {
-        for (j = 0; j < m; j++)
-            if (strcmp(words[i], words[j]) == ______) /* 【1】 */
-                break;
-        if (j == ______) {                  /* 【2】 */
-            strcpy(words[m], words[i]);
-            m++;
-        }
-    }
-    return m;
-}
-
-void sort_words(char words[][32], int n) {
+void sort_names(char *names[], int n) {
     int i, j;
-    char tmp[32];
+    char *tmp;
     for (i = 0; i < n - 1; i++)
         for (j = 0; j < n - 1 - i; j++)
-            if (strcmp(words[j], words[j + 1]) ______ 0) { /* 【3】 */
-                strcpy(tmp, words[j]);
-                strcpy(words[j], words[j + 1]);
-                strcpy(words[j + 1], ______);     /* 【4】 */
+            if (strcmp(names[j], names[j + 1]) ______ 0) { /* 【1】 */
+                tmp = names[j];
+                names[j] = names[j + 1];
+                names[j + 1] = ______;        /* 【2】 */
             }
+}
+
+int find_name(char *names[], int n, const char *key) {
+    int i;
+    for (i = 0; i < n; i++)
+        if (strcmp(names[i], key) == ______)  /* 【3】 */
+            return i;
+    return ______;                            /* 【4】 */
 }
 ```
 
@@ -303,48 +289,43 @@ void sort_words(char words[][32], int n) {
 
 <!-- slide data-notes="" -->
 
-##### 三、程序改错 7（矩阵转置与对称判断）
+##### 三、程序改错 7（单链表删除结点）
 
 ---
 
-<div class="qslide" style="font-size:0.52em;line-height:1.16;text-align:left;">
+<div class="qslide" style="font-size:0.56em;line-height:1.22;text-align:left;">
 
-程序求转置矩阵元素之和并判断是否对称；共有 4 处错误，找出并改正：
+程序删除链表中值为 `target` 的第一个结点；共有 4 处错误，找出并改正：
 
 ```C
 #include <stdio.h>
-#define N 3
 
-void transpose(int a[][N], int b[][N]) {
-    int i, j;
-    for (i = 0; i < N; i++)
-        for (j = 0; j < N; j++)
-            b[i][j] = a[j][i];
-}
+typedef struct node {
+    int value;
+    struct node *next;
+} Node;
 
-int is_sym(int a[][N]) {
-    int i, j;
-    for (i = 0; i < N; i++)
-        for (j = 0; j < N; j++)
-            if (a[i][j] != a[j][i])
-                return 0;
-    return 1;
+Node *remove_node(Node *head, int target) {
+    Node *cur = head, prev = NULL;        /* FOUND 1 */
+    while (cur != NULL && cur->value != target) {
+        prev = cur;
+        cur = cur->next;
+    }
+    if (cur == NULL) return NULL;         /* FOUND 2 */
+    if (prev = NULL)                      /* FOUND 3 */
+        head = cur->next;
+    else
+        prev->next = cur;                 /* FOUND 4 */
+    return head;
 }
 
 int main(void) {
-    int a[N][N] = {{1,2,3}, {4,5,6}, {7,8,9}};
-    int b[N][N];
-    int i, j, sum = 1;                    /* FOUND 1 */
-    transpose(a, b);
-    for (i = 0; i <= N; i++)              /* FOUND 2 */
-        for (j = 0; j < N; j++)
-            sum += b[i][j];
-    printf("sum=%d\n", sum);
-    for (i = 0; i < N; i++) {
-        for (j = 0; j < N; j++)
-            printf("%d%c", b[i][j], j == N ? '\n' : ' '); /* FOUND 3 */
-    }
-    printf("sym=%s\n", is_sym(b[N][N]) ? "yes" : "no");  /* FOUND 4 */
+    Node c = {3, NULL}, b = {2, &c}, a = {1, &b};
+    Node *head = &a;
+    head = remove_node(head, 2);
+    for (Node *p = head; p != NULL; p = p->next)
+        printf("%d ", p->value);
+    printf("\n");
     return 0;
 }
 ```
@@ -391,11 +372,11 @@ int main(void) {
 
 ---
 
-<div class="qslide" style="font-size:0.66em;line-height:1.38;text-align:left;">
+<div class="qslide" style="font-size:0.68em;line-height:1.4;text-align:left;">
 
 编写两个函数：
 
-- `void compress(const char *src, char *dst)`：将只含小写字母的字符串压缩为“字符+连续次数”，例如 `aaabbc` → `a3b2c1`，`abcd` → `a1b1c1d1`.
+- `void compress(const char *src, char *dst)`：将只含小写字母的字符串压缩为“字符+连续次数”，例如 `aaabbc` → `a3b2c1`，`abcd` → `a1b1c1d1`；
 - `void decompress(const char *src, char *dst)`：把压缩串还原（次数可能为多位数）.
 
 **main 要求：** 输入长度≤100的小写字母串，调用 `compress`，输出压缩结果并写入 `encoded.txt`；再调用 `decompress`，若还原结果与原串相同输出 `same`，否则输出 `different`.
@@ -407,41 +388,40 @@ int main(void) {
 
 <!-- slide data-notes="" -->
 
-##### 四、程序设计 10（函数 + 二分法求根）
+##### 四、程序设计 10（大整数加法）
 
 ---
 
-<div class="qslide" style="font-size:0.68em;line-height:1.42;text-align:left;">
+<div class="qslide" style="font-size:0.68em;line-height:1.4;text-align:left;">
 
-编写函数 `double f(double x)` 计算 `f(x) = x^3 - x - 1`；  
-编写函数 `double bisect(double l, double r, int n)` 用二分法求 `f(x)=0` 在 `[l, r]` 内的根，迭代 `n` 次.
+输入两个非负大整数（每个长度不超过 100，只含数字字符），计算并输出它们的和；不能直接使用 `int`/`long long` 存放整个数.
 
-**main 要求：** 输入 `l`、`r` 和 `n`；若 `l >= r`、`n <= 0` 或 `f(l) * f(r) > 0`，输出 `invalid input`；否则输出根，保留 6 位小数.
+**要求：**
+- 若输入不是纯数字，输出 `invalid input`；
+- 用字符串保存输入，数组保存逐位结果，处理进位；
+- 输出结果不能有多余前导零（结果 0 输出 `0`）.
 
-**样例输入：** `1 2 100`　　**输出：** `1.324718`<br>
-**边界：** 根在端点、`n=1`、区间端点函数异号检查.
+**样例：** 输入 `123 89` → 输出 `212`；输入 `99999999999999999999 1` → 输出 `100000000000000000000`<br>
+**自测：** 不同长度、连续进位、结果为 0、含非数字.
 
 </div>
 
 <!-- slide data-notes="" -->
 
-##### 四、程序设计 11（二维字符数组词频统计 + 文件）
+##### 四、程序设计 11（二维字符数组词频统计）
 
 ---
 
-<div class="qslide" style="font-size:0.64em;line-height:1.36;text-align:left;">
+<div class="qslide" style="font-size:0.68em;line-height:1.4;text-align:left;">
 
 输入 `n`（1≤n≤30）个小写英文单词（长度≤19），存入二维字符数组 `char words[30][20]`：
 
 - 统计每个不同单词出现的次数；
 - 按出现次数从高到低排序，次数相同按单词字典序升序；
-- 每行输出 `单词 次数` 到屏幕，并写入 `freq.txt`（每行一个 `单词 次数`）.
+- 每行输出 `单词 次数` 到**屏幕**（本题不要求写文件）.
 
-**样例输入：**
-`6` 然后 `red blue red green blue red`
-
-**样例输出：**
-`red 3` / `blue 2` / `green 1`
+**样例输入：** `6` 然后 `red blue red green blue red`<br>
+**样例输出：** `red 3` / `blue 2` / `green 1`
 
 **自测：** 频次相同、所有单词相同、n=1、含多个不同单词.
 
@@ -455,6 +435,5 @@ int main(void) {
 
 - 先限时独立完成，再查看参考答案与测试要点：
   <a href="15-5-practice-advanced-answers.html">打开进阶答案</a>
-- 进阶题重点练过程跟踪、边界情况、指针/二维数组和函数拆分.
-- 读程序题一定要画变量表；改错题先写出“原意”再定位错误.
+- 阅读题要画变量/指针变化表；改错题先写“原意”再定位错误.
 - 如果本套题吃力，建议先回看 `15-1-review` 的易错点串讲与手写重点.

@@ -69,26 +69,12 @@ presentation:
 **1. 输出：**
 
 ```text
-13cbda
-```
-
-过程：`i=0` 交换 `s[0]` 与 `s[7]`，`i=2` 交换 `s[2]` 与 `s[5]`，得到 `4132cbda`；再去掉偶数数字 `4`、`2`，得到 `13cbda`.
-
-**2. 输出：**
-
-```text
 3 7
 ```
 
 说明：`f(a,b)` 用反复相减求最大公因子，返回 `3`；`cnt` 统计函数 `f` 被调用的总次数，共 `7` 次.
 
-<!-- slide data-notes="" -->
-
-##### 程序阅读 3–4 答案
-
----
-
-**3. 输出：**
+**2. 输出：**
 
 ```text
 56
@@ -104,13 +90,27 @@ presentation:
 
 加权和：`2*1 + 7*2 + 12*3 + 1*4 = 56`.
 
+<!-- slide data-notes="" -->
+
+##### 程序阅读 3–4 答案
+
+---
+
+**3. 输出：**
+
+```text
+27
+```
+
+说明：`fp[0]=inc`、`fp[1]=dbl`；依次计算 `inc(2)=3`、`dbl(5)=10`、`inc(7)=8`、`dbl(3)=6`，和为 `27`.
+
 **4. 输出：**
 
 ```text
-1-5 1-2 2-4 2-3 3-6 3-1 
+20
 ```
 
-说明：按 `key` 升序，`key` 相同按 `val` 降序.
+说明：4 个结点值依次为 `10,20,30,40`，其中 20、40 加，10、30 减：`-10+20-30+40=20`.
 
 <!-- slide data-notes="" -->
 
@@ -118,7 +118,7 @@ presentation:
 
 ---
 
-<div style="font-size:0.78em;line-height:1.35;text-align:left;">
+<div style="font-size:0.80em;line-height:1.38;text-align:left;">
 
 
 **5. 合并两个有序链表**
@@ -128,47 +128,38 @@ presentation:
 - 【3】`tail->next`
 - 【4】`(a != NULL) ? a : b`
 
-**6. 二维字符数组去重与排序**
+**6. 指针数组与字符串排序**
 
-- 【1】`0`
-- 【2】`m`
-- 【3】`>`
-- 【4】`tmp`
+- 【1】`>`
+- 【2】`tmp`
+- 【3】`0`
+- 【4】`-1`
 
-说明：`strcmp` 相等返回 `0`；冒泡排序按字典序升序，比较结果 `> 0` 时交换.
+说明：`strcmp` 相等返回 `0`；排序时比较结果 `> 0` 交换指针，而非交换字符串内容.
 
 </div>
 <!-- slide data-notes="" -->
 
-##### 程序改错 7 答案
+##### 程序改错 7 答案（单链表删除结点）
 
 ---
 
-**7. 矩阵转置与对称判断（4 处）**
-
-- FOUND 1：`int sum = 1;` → `int sum = 0;`
-- FOUND 2：`for (i = 0; i <= N; i++)` → `for (i = 0; i < N; i++)`
-- FOUND 3：`j == N ? '\n' : ' '` → `j == N - 1 ? '\n' : ' '`
-- FOUND 4：`is_sym(b[N][N])` → `is_sym(b)`（或 `&b[0][0]`）
+- FOUND 1：`Node *cur = head, prev = NULL;` → `Node *prev = NULL;`
+- FOUND 2：`if (cur == NULL) return NULL;` → `if (cur == NULL) return head;`
+- FOUND 3：`if (prev = NULL)` → `if (prev == NULL)`
+- FOUND 4：`prev->next = cur;` → `prev->next = cur->next;`
 
 输出：
 
 ```text
-sum=45
-1 4 7
-2 5 8
-3 6 9
-sym=no
+1 3
 ```
 
----
 <!-- slide data-notes="" -->
 
-##### 程序改错 8 答案
+##### 程序改错 8 答案（字符串反转与比较）
 
 ---
-
-**8. 字符串反转与比较（4 处）**
 
 - FOUND 1：`for (i = 0; i <= n; i++)` → `for (i = 0; i < n; i++)`
 - FOUND 2：`dst[i] = src[n - i];` → `dst[i] = src[n - 1 - i];`
@@ -177,7 +168,6 @@ sym=no
 
 输出：`fedcba`，随后输出 `ok`.
 
----
 <!-- slide data-notes="" -->
 
 ##### 程序设计 9 参考实现
@@ -261,43 +251,39 @@ int main(void) {
 
 ---
 
-<div class="ans" style="font-size:0.58em;line-height:1.26;text-align:left;">
+<div class="ans" style="font-size:0.58em;line-height:1.25;text-align:left;">
 
 ```C
 #include <stdio.h>
-#include <math.h>
-
-double f(double x) {
-    return x * x * x - x - 1.0;
-}
-
-double bisect(double l, double r, int n) {
-    double mid = l;
-    for (int i = 0; i < n; i++) {
-        mid = (l + r) / 2.0;
-        if (fabs(f(mid)) < 1e-12) return mid;
-        if (f(l) * f(mid) <= 0)
-            r = mid;
-        else
-            l = mid;
-    }
-    return (l + r) / 2.0;
-}
+#include <string.h>
+#include <ctype.h>
 
 int main(void) {
-    double l, r;
-    int n;
-    if (scanf("%lf%lf%d", &l, &r, &n) != 3 ||
-        l >= r || n <= 0 || f(l) * f(r) > 0) {
-        printf("invalid input\n");
-        return 0;
+    char a[105], b[105];
+    int res[110];
+    if (scanf("%104s%104s", a, b) != 2) return 0;
+    int la = (int)strlen(a), lb = (int)strlen(b);
+    for (int i = 0; i < la; i++)
+        if (!isdigit((unsigned char)a[i])) { printf("invalid input\n"); return 0; }
+    for (int i = 0; i < lb; i++)
+        if (!isdigit((unsigned char)b[i])) { printf("invalid input\n"); return 0; }
+
+    int i = la - 1, j = lb - 1, k = 0, carry = 0;
+    while (i >= 0 || j >= 0 || carry) {
+        int s = carry;
+        if (i >= 0) s += a[i--] - '0';
+        if (j >= 0) s += b[j--] - '0';
+        res[k++] = s % 10;
+        carry = s / 10;
     }
-    printf("%.6f\n", bisect(l, r, n));
+    for (int t = k - 1; t >= 0; t--)
+        printf("%d", res[t]);
+    printf("\n");
     return 0;
 }
 ```
 
-测试：`1 2 100` → `1.324718`；`2 1 100` → `invalid input`.
+测试：`123 89` → `212`；`99999999999999999999 1` → `100000000000000000000`.
 
 </div>
 
@@ -307,8 +293,7 @@ int main(void) {
 
 ---
 
-<style>#ans11 pre code{font-size:10.5px!important;line-height:1.08!important;}</style>
-<div id="ans11" class="ans" style="font-size:0.56em;line-height:1.22;text-align:left;">
+<div class="ans" style="font-size:0.58em;line-height:1.26;text-align:left;">
 
 ```C
 #include <stdio.h>
@@ -335,13 +320,8 @@ int main(void) {
                 strcpy(tmpw, uniq[i]); strcpy(uniq[i], uniq[j]); strcpy(uniq[j], tmpw);
                 tmpc = cnt[i]; cnt[i] = cnt[j]; cnt[j] = tmpc;
             }
-    FILE *fp = fopen("freq.txt", "w");
-    if (fp == NULL) { printf("file error\n"); return 1; }
-    for (i = 0; i < m; i++) {
+    for (i = 0; i < m; i++)
         printf("%s %d\n", uniq[i], cnt[i]);
-        fprintf(fp, "%s %d\n", uniq[i], cnt[i]);
-    }
-    fclose(fp);
     return 0;
 }
 ```
@@ -356,8 +336,8 @@ int main(void) {
 
 ---
 
-- 阅读题：先手写变量表；数组交换、下标 `n-1-i`、递归调用次数要逐步跟踪.
+- 阅读题：手写变量/指针表；递归题记录调用次数；宏展开注意多次求值.
 - 填空/改错：先明确函数“原意”，再检查边界、返回值和指针更新.
-- 编程题：先写输入/输出框架，再补核心函数；记得边界与文件写入.
+- 编程题：先写输入/输出框架，再补核心函数；记得边界与进位.
 - 文件：`fopen` 判 `NULL`；写完关闭 `fclose`.
 - 自测：空串/单元素/全相同/重复值/多位数等边界都要覆盖.

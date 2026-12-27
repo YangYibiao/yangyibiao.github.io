@@ -48,7 +48,7 @@ presentation:
 
 #### [yangyibiao@nju.edu.cn](mailto:yangyibiao@nju.edu.cn)
 
-<style>.ans pre code{font-size:12.5px!important;line-height:1.16!important;max-height:none!important;overflow:visible!important;}</style>
+<style>.ans pre code{font-size:11.5px!important;line-height:1.14!important;max-height:none!important;overflow:visible!important;}</style>
 
 <!-- slide data-notes="" -->
 
@@ -58,7 +58,7 @@ presentation:
 
 - 对应练习卷：<a href="15-2-practice.html">15-2-practice.html</a>
 - 建议先独立完成练习，再对照答案与测试要点.
-- 程序设计题给出的是参考实现，解法不唯一；只要功能、边界和输出格式正确即可.
+- 程序设计题给出参考实现，解法不唯一；以功能、边界和输出格式正确为准.
 
 <!-- slide data-notes="" -->
 
@@ -69,18 +69,18 @@ presentation:
 **1. 输出：**
 
 ```text
-b3e
+3 6 4 1 5 9 | 1
 ```
 
-过程：`aB3dE` 先大小写互换得 `Ab3De`；再保留数字或小写字母，得到 `b3e`.
+过程：`p` 指向 `a[1]`、`q` 指向 `a[4]`；`sum=1`，`a[1]` 变为 `1+5=6`；之后 `p` 指向 `a[3]`、`q` 指向 `a[2]`，条件 `p < q` 不成立，循环结束.
 
 **2. 输出：**
 
 ```text
-18
+6 7
 ```
 
-过程：`f(1)=1`；`f(2)=2+f(1)=3`；`f(5)=5+f(2)=8`；`f(10)=10+f(5)=18`.
+过程：`i=1` 触发 `continue`；`i=2` 执行 `s-=1`；`i=3` 执行 `s+=3`；`i=4` 跳过；`i=5` `s-=1`；`i=6` `s+=6`；最终 `i=6, s=7`.
 
 <!-- slide data-notes="" -->
 
@@ -91,20 +91,18 @@ b3e
 **3. 输出：**
 
 ```text
-5 5
+(1,2) (5,-2) (2,3) | -2
 ```
 
-说明：三行最大值列号依次为 `0, 2, 3`，`sum = 0+2+3 = 5`；最大值置 0 后 `best = 1 + 1 + 3 = 5`.
+说明：`move(a+i, i, -i)` 依次修改三个点；乘积和为 `1*2 + 5*(-2) + 2*3 = -2`.
 
 **4. 输出：**
 
 ```text
-3 12
-2 8
-1 8
+16 75
 ```
 
-说明：插入排序按 `score` 降序、`id` 降序排列；前 3 项为 `(3,12), (2,8), (1,8)`.
+说明：`TWICE(x)` 展开为 `((x)+(x))`，每轮调用 `next_id()` 两次；循环中取到 `10..15`，和为 `75`；循环结束后下一次 `next_id()` 返回 `16`.
 
 <!-- slide data-notes="" -->
 
@@ -112,54 +110,55 @@ b3e
 
 ---
 
-<div style="font-size:0.82em;line-height:1.42;text-align:left;">
+<div style="font-size:0.80em;line-height:1.38;text-align:left;">
 
 
-**5. 单链表删除**
+**5. 文件与字符统计**
 
-- 【1】`NULL`
-- 【2】`next`
-- 【3】`next`（或 `cur->next`，但 `cur` 即将释放，推荐用前面保存的 `next`）
-- 【4】`p->next`
+- 【1】`"r"`
+- 【2】`fgetc(fp)`
+- 【3】`isdigit((unsigned char)ch)`
+- 【4】`fclose(fp)`
 
-**6. 字符串与二维字符数组**
+**6. 数组原地去重**
 
-- 【1】`'\0'`
-- 【2】`has_digit = 1`
-- 【3】`has_digit`
-- 【4】`0`
+- 【1】`1`
+- 【2】`k - 1`
+- 【3】`k`
+- 【4】`k`
 
-说明：`strcmp` 相等返回 `0`；`isdigit` 传参前转 `unsigned char` 更稳妥.
+说明：`k` 记录去重后有效长度；新元素与 `a[k-1]` 比较，不同则放到 `a[k]`.
 
 </div>
 <!-- slide data-notes="" -->
 
-##### 程序改错 7–8 答案
+##### 程序改错 7 答案（数组循环左移）
 
 ---
 
-**7. 二维数组统计（4 处）**
-
-1. `int m = 0;` → `int m = a[r][0];`（防止全为负数时出错）
-2. `for (j = 0; j <= N; j++)` → `for (j = 1; j < N; j++)`（或 `j=0; j<N`）
-3. `for (i = 0; i <= N; i++)` → `for (i = 0; i < N; i++)`
-4. `is_symmetric(a[N][N])` → `is_symmetric(a)`（或 `&a[0][0]`）
+- FOUND 1：`k = k / n;` → `k = k % n;`
+- FOUND 2：`for (j = 0; j < n; j++)` → `for (j = 0; j < n - 1; j++)`
+- FOUND 3：`a[n] = tmp;` → `a[n - 1] = tmp;`
+- FOUND 4：`for (i = 0; i <= 6; i++)` → `for (i = 0; i < 6; i++)`
 
 输出：
 
 ```text
-total=14
-sym=yes
+3 4 5 6 1 2
 ```
 
-**8. 字符串与指针（4 处）**
+<!-- slide data-notes="" -->
 
-1. 增加 `#include <ctype.h>`，并写 `toupper((unsigned char)src[i])`
-2. `char s[5] = "hello";` → `char s[6] = "hello";` 或 `char s[] = "hello";`
-3. `copy_upper(s, t);` → `copy_upper(t, s);`
-4. `strcmp(t, "HELLO") == 1` → `strcmp(t, "HELLO") == 0`
+##### 程序改错 8 答案（文件读取与统计）
 
-输出：`HELLO`，随后输出 `ok`.
+---
+
+- FOUND 1：`fopen("data.txt", "w")` → `fopen("data.txt", "r")`
+- FOUND 2：`if (fp = NULL)` → `if (fp == NULL)`
+- FOUND 3：`while (fgets(line, 100, fp) == NULL)` → `while (fgets(line, 100, fp) != NULL)`
+- FOUND 4：`printf("%d\n", line);` → `printf("%d\n", lines);`
+
+说明：文件打开后必须检查 `fp == NULL`，循环读到 `NULL` 停止，最后输出 `lines`.
 
 <!-- slide data-notes="" -->
 
@@ -167,43 +166,41 @@ sym=yes
 
 ---
 
-<div class="ans" style="font-size:0.60em;line-height:1.26;text-align:left;">
+<div class="ans" style="font-size:0.60em;line-height:1.25;text-align:left;">
 
 ```C
 #include <stdio.h>
 
-double power(double x, int n) {
-    double p = 1.0;
-    for (int i = 0; i < n; i++) p *= x;
-    return p;
+int is_leap(int y) {
+    return (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
 }
 
-double fact(int n) {
-    double f = 1.0;
-    for (int i = 2; i <= n; i++) f *= i;
-    return f;
+int days_in_month(int y, int m) {
+    static int d[] = {0,31,28,31,30,31,30,31,31,30,31,30,31};
+    if (m == 2 && is_leap(y)) return 29;
+    return d[m];
 }
 
-double exp_series(double x, int n) {
-    double sum = 0.0;
-    for (int k = 0; k < n; k++)
-        sum += power(x, k) / fact(k);
-    return sum;
+int day_of_year(int y, int m, int d) {
+    int i, s = 0;
+    for (i = 1; i < m; i++) s += days_in_month(y, i);
+    return s + d;
 }
 
 int main(void) {
-    double x;
-    int n;
-    if (scanf("%lf%d", &x, &n) != 2 || n <= 0) {
+    int y, m, d;
+    if (scanf("%d%d%d", &y, &m, &d) != 3 ||
+        y < 1 || m < 1 || m > 12 ||
+        d < 1 || d > days_in_month(y, m)) {
         printf("invalid input\n");
         return 0;
     }
-    printf("%.6f\n", exp_series(x, n));
+    printf("%d\n", day_of_year(y, m, d));
     return 0;
 }
 ```
 
-测试：`1.0 5` → `2.708333`；`0 1` → `1.000000`；`2.0 0` → `invalid input`.
+测试：`2024 3 1` → `61`；`2023 2 29` → `invalid input`.
 
 </div>
 
@@ -213,7 +210,7 @@ int main(void) {
 
 ---
 
-<div class="ans" style="font-size:0.55em;line-height:1.22;text-align:left;">
+<div class="ans" style="font-size:0.56em;line-height:1.22;text-align:left;">
 
 ```C
 #include <stdio.h>
@@ -222,14 +219,12 @@ int main(void) {
 int main(void) {
     int n, i, j, m = 0;
     char words[20][20], uniq[20][20], tmp[20];
-
     if (scanf("%d", &n) != 1 || n < 1 || n > 20) {
         printf("invalid input\n");
         return 0;
     }
     for (i = 0; i < n; i++)
         scanf("%19s", words[i]);
-
     for (i = 0; i < n; i++) {
         for (j = 0; j < m; j++)
             if (strcmp(words[i], uniq[j]) == 0) break;
@@ -242,14 +237,8 @@ int main(void) {
                 strcpy(uniq[i], uniq[j]);
                 strcpy(uniq[j], tmp);
             }
-
-    FILE *fp = fopen("words.txt", "w");
-    if (fp == NULL) { printf("file error\n"); return 1; }
-    for (i = 0; i < m; i++) {
+    for (i = 0; i < m; i++)
         printf("%s\n", uniq[i]);
-        fprintf(fp, "%s\n", uniq[i]);
-    }
-    fclose(fp);
     return 0;
 }
 ```
@@ -262,43 +251,45 @@ int main(void) {
 
 ---
 
-<div class="ans" style="font-size:0.58em;line-height:1.24;text-align:left;">
+<div class="ans" style="font-size:0.56em;line-height:1.22;text-align:left;">
 
 ```C
 #include <stdio.h>
 #include <string.h>
 
-typedef struct { char name[20]; int score; } Student;
+typedef struct { char name[20]; int unit; int count; } Product;
 
 int main(void) {
     int n, i, j;
-    Student a[30], t;
-
+    Product a[30], t;
     if (scanf("%d", &n) != 1 || n < 1 || n > 30) {
         printf("invalid input\n");
         return 0;
     }
     for (i = 0; i < n; i++)
-        scanf("%19s%d", a[i].name, &a[i].score);
+        scanf("%19s%d%d", a[i].name, &a[i].unit, &a[i].count);
 
     for (i = 0; i < n - 1; i++)
         for (j = i + 1; j < n; j++)
-            if (a[j].score > a[i].score ||
-                (a[j].score == a[i].score &&
+            if (a[j].unit * a[j].count > a[i].unit * a[i].count ||
+                (a[j].unit * a[j].count == a[i].unit * a[i].count &&
                  strcmp(a[j].name, a[i].name) < 0)) {
                 t = a[i]; a[i] = a[j]; a[j] = t;
             }
 
-    FILE *fp = fopen("scores.txt", "w");
+    FILE *fp = fopen("stock.txt", "w");
     if (fp == NULL) { printf("file error\n"); return 1; }
     for (i = 0; i < n; i++) {
-        printf("%s %d\n", a[i].name, a[i].score);
-        fprintf(fp, "%s %d\n", a[i].name, a[i].score);
+        int total = a[i].unit * a[i].count;
+        printf("%s %d\n", a[i].name, total);
+        fprintf(fp, "%s %d\n", a[i].name, total);
     }
     fclose(fp);
     return 0;
 }
 ```
+
+测试：`3 pen 5 10 bag 80 2 cup 12 5` → `bag 160` / `cup 60` / `pen 50`.
 
 </div>
 
@@ -308,9 +299,7 @@ int main(void) {
 
 ---
 
-- 先看题目规定的输入格式、输出格式、换行和固定输出信息.
-- 字符串题检查：`'\0'` 是否保留、数组是否够大、比较是否用 `strcmp`.
-- 二维数组/指针题检查：下标范围、参数类型、`&a[0][0]` 与 `a` 的区别.
-- 链表题先处理空表/表头/表尾，明确 `prev/cur/next` 的更新顺序.
-- 文件题检查 `fopen` 是否返回 `NULL`，结束记得 `fclose`.
-- 交卷前用样例、空输入、单元素、重复值、边界值各测一次.
+- 阅读题：画变量/指针表；注意宏展开、静态变量、`continue` 跳转位置.
+- 填空/改错：先明确函数原意，再检查文件模式、边界和返回.
+- 编程题：先写输入校验与输出框架；文件题记得检查 `fopen` 并 `fclose`.
+- 自测：空输入、单元素、边界值、重复值都要覆盖.
