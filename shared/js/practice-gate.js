@@ -1,6 +1,6 @@
 (function(){
   var KEY = 'cpl_practice_unlocked';
-  var HASH = '052b5ebd041dc6778ff1e045bc31ce907709e1b4650afc4e709627c84884bd16';
+  var HASH = '2a44bf6ea76c2be9683392566a1590fed44293d01020f62178b34a1a8aad394d';
   try {
     if (sessionStorage.getItem(KEY) === '1') return;
   } catch (e) {}

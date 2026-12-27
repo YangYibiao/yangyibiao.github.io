@@ -540,7 +540,7 @@ tail_html = re.sub(r'<script src="[^"]*practice-gate\.js"></script>\n?', '', tai
 if _pwd:
     import hashlib as _hashlib
     _h = _hashlib.sha256(_pwd.encode('utf-8')).hexdigest()
-    if _h != '052b5ebd041dc6778ff1e045bc31ce907709e1b4650afc4e709627c84884bd16':
+    if _h != '2a44bf6ea76c2be9683392566a1590fed44293d01020f62178b34a1a8aad394d':
         print('WARN: 外部密码门只支持统一密码 ***REMOVED***，请更新 shared/js/practice-gate.js 中的 HASH')
     _rel = os.path.relpath(os.path.join(here, '..', '..', 'shared', 'js', 'practice-gate.js'), BASE).replace(os.sep, '/')
     tail_html = tail_html.replace('</body>', '<script src="' + _rel + '"></script>\n</body>', 1)
