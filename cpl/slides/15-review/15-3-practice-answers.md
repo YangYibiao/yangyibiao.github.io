@@ -1,5 +1,5 @@
 ---
-password: "***REMOVED***"
+gate: practice
 presentation:
   width: 1280
   height: 720

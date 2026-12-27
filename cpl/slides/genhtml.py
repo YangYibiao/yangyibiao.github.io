@@ -525,23 +525,18 @@ def build_section(block, idx):
 sections = [s for s in (build_section(b, i) for i, b in enumerate(blocks)) if s]
 body_out = ''.join(sections)
 
-# ---- 密码门: md 头部 front matter 里写 password: xxx 时, 页面先显示密码遮罩 ----
-import hashlib as _hashlib
-_pwd = None
+# ---- 密码门: md 头部 front matter 里写 gate: practice 时, 页面加载外部密码门脚本 ----
 _fm = re.match(r'---\s*\n(.*?)\n---', md, re.S)
+_gate = None
 if _fm:
-    _m = re.search(r'^password:\s*["\']?([^"\'\n]+)["\']?\s*$', _fm.group(1), re.M)
+    _m = re.search(r'^gate:\s*(\S+)', _fm.group(1), re.M)
     if _m:
-        _pwd = _m.group(1).strip()
-# 先移除已有的密码门 (未设置密码时也要清除, 否则重新生成会残留旧遮罩)
+        _gate = _m.group(1).strip()
+# 先移除已有的密码门 (未设置时也要清除, 否则重新生成会残留旧遮罩)
 tail_html = re.sub(r'<div id="cpl-gate".*?\n\}\)\(\);\n</script>\n?', '', tail_html, flags=re.S)
 tail_html = re.sub(r'<script src="[^"]*practice-gate\.js"></script>\n?', '', tail_html)
 
-if _pwd:
-    import hashlib as _hashlib
-    _h = _hashlib.sha256(_pwd.encode('utf-8')).hexdigest()
-    if _h != '2a44bf6ea76c2be9683392566a1590fed44293d01020f62178b34a1a8aad394d':
-        print('WARN: 外部密码门只支持统一密码 ***REMOVED***，请更新 shared/js/practice-gate.js 中的 HASH')
+if _gate:
     _rel = os.path.relpath(os.path.join(here, '..', '..', 'shared', 'js', 'practice-gate.js'), BASE).replace(os.sep, '/')
     tail_html = tail_html.replace('</body>', '<script src="' + _rel + '"></script>\n</body>', 1)
 
